@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lia Adventure: Elarien Chronicles — Protótipo Jogável</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- TELA DE TÍTULO -->
+  <div id="title-screen">
+    <div class="title-overlay">
+      <p class="title-kicker">©2027 TOTTENHAMSTUDIOS</p>
+      <h1>LIA ADVENTURE</h1>
+      <h2>✦ ELARIEN CHRONICLES ✦</h2>
+      <p class="title-sub">A coruja acordou. As flores de Elarien sumiram. A vila precisa de você, Lia.</p>
+      <div class="title-buttons">
+        <button id="btn-start" class="btn-primary">▶ Começar aventura</button>
+        <button id="btn-continue" class="btn">↻ Continuar</button>
+        <button id="btn-how" class="btn">? Como jogar</button>
+        <button id="btn-gallery" class="btn">🖼 Galeria de personagens</button>
+      </div>
+      <p class="title-note">Protótipo local jogável • WASD/setas para mover • Espaço atacar • E interagir • Q habilidade da coruja</p>
+    </div>
+  </div>
+
+  <!-- COMO JOGAR -->
+  <div id="how-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Como jogar</h2>
+      <p><b>Objetivo:</b> ajude Lia a recuperar as Flores de Elarien, acender as tochas da Floresta Sussurrante e derrotar o Guardião das Sombras no Templo de Elarien.</p>
+      <ul>
+        <li><b>Mover:</b> WASD ou setas (celular: joystick)</li>
+        <li><b>Correr:</b> Shift (gasta energia)</li>
+        <li><b>Atacar:</b> Espaço — espada da Lia</li>
+        <li><b>Interagir / falar:</b> E perto de pessoas, flores, baús e fogueiras</li>
+        <li><b>Habilidade da coruja:</b> Q — o pio atordoa sombras e acende tochas (20 de energia)</li>
+        <li><b>Poção de cura:</b> H (se tiver na mochila)</li>
+        <li><b>Pausar:</b> P &nbsp;•&nbsp; <b>Mochila:</b> I &nbsp;•&nbsp; <b>Som:</b> M</li>
+      </ul>
+      <p><b>Dica:</b> descanse na fogueira para curar e <b>salvar o jogo</b>. Inimigos dão XP e moedas. Suba de nível para ficar mais forte antes do chefe.</p>
+      <p><b>Áreas:</b> 1. Vila do Pôr do Sol (tutorial) → 2. Floresta Sussurrante (tochas) → 3. Templo de Elarien (chefe).</p>
+      <button id="btn-how-close" class="btn-primary">Entendi, vamos jogar!</button>
+    </div>
+  </div>
+
+  <!-- GALERIA -->
+  <div id="gallery-modal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Galeria de personagens</h2>
+      <p>Artes originais enviadas pela criadora do jogo. Os fundos foram removidos só nas cópias usadas no jogo — os arquivos originais estão intactos em <code>sprites/</code>.</p>
+      <div class="gallery-grid">
+        <figure><img src="assets/lia-transparent.png" alt="Lia"><figcaption><b>Lia</b> — a heroína, cabelo vermelho, vestido preto e uma coruja na cabeça.</figcaption></figure>
+        <figure><img src="assets/luna-transparent.png" alt="Luna"><figcaption><b>Luna</b> — moradora da vila, roupa tática preta. Dá a missão das flores.</figcaption></figure>
+        <figure><img src="assets/ren-transparent.png" alt="Ren"><figcaption><b>Ren</b> — guardião da vila. Libera o caminho para a floresta.</figcaption></figure>
+        <figure><img src="assets/owl-transparent.png" alt="Coruja"><figcaption><b>Coruja</b> — companheira da Lia. Segue você, atordoa inimigos e acende tochas.</figcaption></figure>
+      </div>
+      <p class="gallery-sheet">Folha de sprites da Lia (idle / andar / correr / expressões):</p>
+      <img class="sheet-img" src="../sprites/05-lia-spritesheet.png" alt="Folha de sprites da Lia">
+      <button id="btn-gallery-close" class="btn-primary">Fechar galeria</button>
+    </div>
+  </div>
+
+  <!-- JOGO -->
+  <div id="game-screen" class="hidden">
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-name">LIA <span id="hud-level">Nv 1</span></div>
+        <div class="bar hp"><div id="hp-fill"></div><span id="hp-text"></span></div>
+        <div class="bar energy"><div id="energy-fill"></div><span id="energy-text"></span></div>
+        <div class="bar xp"><div id="xp-fill"></div><span id="xp-text"></span></div>
+      </div>
+      <div class="hud-mid">
+        <div id="objective">🎯 Fale com Luna na vila</div>
+        <div id="area-name">🌇 Vila do Pôr do Sol</div>
+      </div>
+      <div class="hud-right">
+        <div>🪙 <span id="coins">0</span> &nbsp; 🌸 <span id="flowers">0/3</span> &nbsp; 💎 <span id="fragments">0/3</span></div>
+        <canvas id="minimap" width="170" height="110"></canvas>
+        <div class="hud-buttons">
+          <button id="btn-mute" title="Som (M)">🔊</button>
+          <button id="btn-inventory" title="Mochila (I)">🎒</button>
+          <button id="btn-pause" title="Pausar (P)">⏸</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="toast"></div>
+
+    <!-- DIÁLOGO -->
+    <div id="dialogue" class="hidden">
+      <img id="dlg-portrait" src="assets/lia-expr-normal.png" alt="">
+      <div class="dlg-body">
+        <div id="dlg-name">Lia</div>
+        <div id="dlg-text"></div>
+        <div class="dlg-hint">E / clique para continuar ▸</div>
+      </div>
+    </div>
+
+    <!-- MOCHILA -->
+    <div id="inventory" class="hidden">
+      <h3>🎒 Mochila</h3>
+      <div id="inv-list"></div>
+      <p class="inv-hint">Poção: pressione H ou clique em “Usar” para curar 40 de HP.</p>
+      <button id="btn-inv-close" class="btn">Fechar (I)</button>
+    </div>
+
+    <!-- PAUSA / FIM -->
+    <div id="pause-screen" class="overlay hidden">
+      <h2>⏸ Pausado</h2>
+      <p>Respire. A coruja está guardando seu lugar.</p>
+      <button id="btn-resume" class="btn-primary">Continuar (P)</button>
+      <button id="btn-quit-title" class="btn">Voltar ao título</button>
+    </div>
+    <div id="end-screen" class="overlay hidden">
+      <h2 id="end-title">✨ Vitória!</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <button id="btn-end-restart" class="btn-primary">Jogar novamente</button>
+      <button id="btn-end-title" class="btn">Voltar ao título</button>
+    </div>
+
+    <!-- CONTROLES MÓVEIS -->
+    <div id="mobile-controls">
+      <div id="joystick"><div id="stick"></div></div>
+      <div class="mobile-buttons">
+        <button data-k="attack">⚔️</button>
+        <button data-k="owl">🦉</button>
+        <button data-k="interact">💬</button>
+        <button data-k="run">🏃</button>
+      </div>
+    </div>
+    <div id="hint-bar">WASD mover • Shift correr • Espaço atacar • E interagir • Q coruja • H poção • P pausa</div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

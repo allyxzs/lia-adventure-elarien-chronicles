@@ -1,0 +1,73 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#191930;color:#fff;font-family:"Trebuchet MS",Verdana,sans-serif;overflow:hidden}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer}
+#app{height:100vh;display:flex;align-items:center;justify-content:center;background:#191930}
+/* ---------- Título ---------- */
+#title-screen{position:fixed;inset:0;background:url("../sprites/01-tela-carregamento.png") center/cover no-repeat #191930;display:flex;align-items:flex-end;justify-content:center}
+.title-overlay{width:100%;text-align:center;padding:28px 16px 22px;background:linear-gradient(transparent,rgba(10,8,25,.88) 45%,rgba(10,8,25,.95))}
+.title-kicker{letter-spacing:3px;font-size:12px;color:#ffd9ec}
+#title-screen h1{font-size:clamp(38px,7vw,72px);color:#ff5fb8;text-shadow:3px 3px 0 #7a1e5c,0 0 24px rgba(255,95,184,.7);letter-spacing:2px}
+#title-screen h2{font-size:clamp(16px,3vw,28px);color:#c9a7ff;letter-spacing:4px;margin:2px 0 10px}
+.title-sub{color:#ffe9f5;font-size:15px;margin-bottom:16px}
+.title-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn,.btn-primary{border:2px solid #ff5fb8;background:#2a2140;color:#fff;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:bold}
+.btn-primary{background:#ff5fb8;color:#2a0a1e;box-shadow:0 4px 0 #b8327f}
+.btn-primary:hover,.btn:hover{filter:brightness(1.15)}
+.title-note{margin-top:14px;font-size:12px;color:#cbb8d6}
+/* ---------- Modais ---------- */
+.modal{position:fixed;inset:0;background:rgba(8,6,20,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal-box{background:#241b3a;border:2px solid #ff5fb8;border-radius:14px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:20px}
+.modal-box h2{color:#ff8ac6;margin-bottom:10px}
+.modal-box p,.modal-box li{font-size:14px;line-height:1.5;margin-bottom:8px}
+.modal-box ul{padding-left:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gallery-grid figure{background:#191930;border:1px solid #5b4a7a;border-radius:10px;padding:8px;text-align:center}
+.gallery-grid img{height:150px;image-rendering:pixelated}
+.gallery-grid figcaption{font-size:12px;line-height:1.4;margin-top:6px}
+.sheet-img{width:100%;image-rendering:pixelated;border:1px solid #5b4a7a;border-radius:8px;margin:6px 0 12px}
+/* ---------- Jogo ---------- */
+#game-screen{position:fixed;inset:0;background:#191930;display:flex;flex-direction:column}
+#hud{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:#241b3a;border-bottom:2px solid #ff5fb8;z-index:5}
+.hud-name{font-weight:bold;color:#ff8ac6}
+.bar{position:relative;width:220px;height:16px;background:#111;border:1px solid #555;border-radius:8px;margin:3px 0;overflow:hidden}
+.bar>div{height:100%;transition:width .2s}
+.bar span{position:absolute;inset:0;text-align:center;font-size:11px;line-height:16px}
+.hp #hp-fill{background:#e5484d}.energy #energy-fill{background:#3aa7ff}.xp #xp-fill{background:#ffd23a}
+#objective{font-size:14px;background:#191930;border:1px solid #c9a7ff;border-radius:8px;padding:6px 10px;margin-bottom:4px}
+#area-name{text-align:center;color:#ffd9ec;font-size:13px}
+.hud-right{text-align:right;font-size:14px}
+#minimap{background:#0f2a1a;border:1px solid #5b4a7a;border-radius:6px;margin-top:4px}
+.hud-buttons button{background:#2a2140;color:#fff;border:1px solid #ff5fb8;border-radius:6px;padding:4px 8px;font-size:14px}
+#game{display:block;margin:0 auto;background:#2a5d3a;max-width:100%;max-height:calc(100vh - 150px);image-rendering:pixelated}
+#toast{position:fixed;left:50%;top:120px;transform:translateX(-50%);background:rgba(20,12,40,.92);border:1px solid #ffd23a;color:#ffe9a8;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+/* Diálogo */
+#dialogue{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,94vw);display:flex;gap:12px;background:rgba(24,16,48,.96);border:2px solid #ff5fb8;border-radius:14px;padding:12px;z-index:30;cursor:pointer}
+#dlg-portrait{width:110px;height:110px;object-fit:contain;image-rendering:pixelated;background:#191930;border-radius:10px}
+#dlg-name{color:#ff8ac6;font-weight:bold;margin-bottom:4px}
+#dlg-text{font-size:15px;line-height:1.5;min-height:44px}
+.dlg-hint{text-align:right;font-size:11px;color:#cbb8d6;margin-top:6px}
+/* Mochila / overlays */
+#inventory{position:fixed;right:14px;top:130px;width:280px;background:rgba(24,16,48,.97);border:2px solid #ffd23a;border-radius:12px;padding:14px;z-index:25}
+#inventory h3{margin-bottom:8px;color:#ffd23a}
+#inv-list div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #5b4a7a;font-size:14px}
+.inv-hint{font-size:12px;color:#cbb8d6;margin:8px 0}
+.overlay{position:fixed;inset:0;background:rgba(8,6,20,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:40;text-align:center;padding:16px}
+.overlay h2{font-size:36px;color:#ff8ac6}
+.overlay p{max-width:520px;line-height:1.5}
+#end-stats{font-size:14px;line-height:1.7;background:#241b3a;border:1px solid #5b4a7a;border-radius:10px;padding:12px 18px}
+/* Mobile */
+#mobile-controls{display:none}
+#hint-bar{text-align:center;font-size:12px;color:#cbb8d6;padding:6px}
+@media (pointer:coarse),(max-width:760px){
+  .bar{width:150px}
+  #minimap{display:none}
+  #hint-bar{display:none}
+  #mobile-controls{display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px 14px}
+  #joystick{width:110px;height:110px;border:2px solid #ff5fb8;border-radius:50%;background:rgba(255,255,255,.08);position:relative;touch-action:none}
+  #stick{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:#ff5fb8}
+  .mobile-buttons{display:flex;gap:8px}
+  .mobile-buttons button{width:56px;height:56px;border-radius:50%;font-size:22px;background:#2a2140;border:2px solid #ff5fb8}
+  #game{max-height:calc(100vh - 240px)}
+}
