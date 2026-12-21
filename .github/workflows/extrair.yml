@@ -1,0 +1,21 @@
+name: Extrair pacote
+on:
+  push:
+    paths: [".upload/**"]
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e publicar
+        run: |
+          if [ ! -f .upload/pacote.zip ]; then echo "sem pacote"; exit 0; fi
+          unzip -q -o .upload/pacote.zip
+          rm -rf .upload .github/workflows/extrair.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "assets: sprites, mapas e conteudo completo do jogo"
+          git push
