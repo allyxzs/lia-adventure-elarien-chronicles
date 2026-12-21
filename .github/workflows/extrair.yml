@@ -1,7 +1,8 @@
 name: Extrair pacote
 on:
   push:
-    paths: [".upload/**"]
+    paths: [".upload/**", ".github/workflows/extrair.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -12,7 +13,9 @@ jobs:
       - name: Extrair e publicar
         run: |
           if [ ! -f .upload/pacote.zip ]; then echo "sem pacote"; exit 0; fi
-          unzip -q -o .upload/pacote.zip
+          cat .upload/pacote.z01 .upload/pacote.z02 .upload/pacote.z03 .upload/pacote.z04 .upload/pacote.z05 .upload/pacote.z06 .upload/pacote.z07 .upload/pacote.z08 .upload/pacote.zip > /tmp/full.zip
+          unzip -q -o /tmp/full.zip || true
+          test -d assets && test -d sprites
           rm -rf .upload .github/workflows/extrair.yml
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
