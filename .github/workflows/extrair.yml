@@ -1,8 +1,7 @@
 name: Extrair pacote
 on:
   push:
-    paths: [".upload/**", ".github/workflows/extrair.yml"]
-  workflow_dispatch:
+    paths: [".upload/**"]
 permissions:
   contents: write
 jobs:
@@ -12,10 +11,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extrair e publicar
         run: |
-          if [ ! -f .upload/pacote.zip ]; then echo "sem pacote"; exit 0; fi
-          cat .upload/pacote.z01 .upload/pacote.z02 .upload/pacote.z03 .upload/pacote.z04 .upload/pacote.z05 .upload/pacote.z06 .upload/pacote.z07 .upload/pacote.z08 .upload/pacote.zip > /tmp/full.zip
-          unzip -q -o /tmp/full.zip || true
-          test -d assets && test -d sprites
+          if [ ! -f .upload/pronto.txt ]; then echo "aguardando partes"; exit 0; fi
+          cat .upload/pacote.tar.aa .upload/pacote.tar.ab .upload/pacote.tar.ac .upload/pacote.tar.ad .upload/pacote.tar.ae .upload/pacote.tar.af .upload/pacote.tar.ag .upload/pacote.tar.ah .upload/pacote.tar.ai | tar -xf -
+          test -d assets && test -d sprites && test -f lia-adventure-jogo.html
           rm -rf .upload .github/workflows/extrair.yml
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
