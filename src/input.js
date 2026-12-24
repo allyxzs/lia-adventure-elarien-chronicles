@@ -1,0 +1,190 @@
+'use strict';
+const keys = {},
+  bindings = {
+    KeyW: 'up',
+    KeyA: 'left',
+    KeyS: 'down',
+    KeyD: 'right',
+    ShiftLeft: 'run',
+    Space: 'attack',
+    KeyE: 'interact',
+    KeyQ: 'owl',
+    KeyC: 'perch',
+    KeyT: 'swap',
+    KeyH: 'heal',
+    KeyI: 'pack',
+    KeyN: 'map',
+    KeyJ: 'journal',
+    KeyP: 'pause',
+    KeyM: 'mute',
+    KeyK: 'skills',
+    KeyX: 'dodge',
+  };
+const commands = {
+  up: 'Cima',
+  left: 'Esquerda',
+  down: 'Baixo',
+  right: 'Direita',
+  run: 'Correr',
+  attack: 'Ataque',
+  interact: 'Interação',
+  owl: 'Técnica',
+  perch: 'Pousar',
+  swap: 'Trocar',
+  heal: 'Poção',
+  pack: 'Mochila',
+  map: 'Mapa',
+  journal: 'Diário',
+  pause: 'Pausa',
+  mute: 'Som',
+  skills: 'Talentos',
+  dodge: 'Esquiva',
+};
+const joy = $('joystick'),
+  stick = $('stick'),
+  pointers = new Map();
+let joyId = null;
+function resetKeys() {
+  for (const k in keys) keys[k] = false;
+  pointers.clear();
+  joyId = null;
+  stick.style.transform = '';
+  runtime.charging = null;
+}
+function resolveKey(code) {
+  const alt = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', ShiftRight: 'run' };
+  return (
+    alt[code] ||
+    Object.keys(commands).find((k) => options.keys[k] === code) ||
+    (!options.keys[bindings[code]] && bindings[code])
+  );
+}
+function action(k, up = false) {
+  if (up) {
+    if (k === 'attack' && runtime.charging != null && playing()) {
+      attack(performance.now() - runtime.charging >= 500);
+      runtime.charging = null;
+    }
+    keys[k] = false;
+    return;
+  }
+  if (tab) {
+    if (['pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
+    return;
+  }
+  if (!runtime.started || runtime.over) return;
+  if (k === 'mute') return toggleMute();
+  if (runtime.arena && ['map', 'pack', 'skills', 'journal'].includes(k)) return pause();
+  if (runtime.resting) {
+    if (k === 'interact') $('btn-wake').click();
+    return;
+  }
+  if (runtime.dialogue) {
+    if (k === 'interact') advanceDialogue();
+    return;
+  }
+  if (k === 'attack') {
+    runtime.charging = performance.now();
+    return;
+  }
+  const f = {
+    interact,
+    owl: owlSkill,
+    swap: swapChar,
+    perch: toggleOwlMode,
+    heal: usePotion,
+    pack: inventory,
+    map: worldMap,
+    journal,
+    pause,
+    skills,
+    dodge,
+  }[k];
+  if (f) f();
+  else keys[k] = true;
+}
+function playing() {
+  return runtime.started && !runtime.over && !runtime.resting && !runtime.paused && !runtime.dialogue;
+}
+window.addEventListener('keydown', (e) => {
+  if (remap) {
+    e.preventDefault();
+    if (
+      e.code !== 'Escape' &&
+      ((resolveKey(e.code) && resolveKey(e.code) !== remap) || e.ctrlKey || e.altKey || e.metaKey)
+    )
+      return;
+    if (e.code !== 'Escape') options.keys[remap] = e.code;
+    remap = '';
+    saveGame();
+    settings();
+    return;
+  }
+  if (e.code === 'Escape' && tab) {
+    closePanel();
+    return;
+  }
+  if (tab && ['Space', 'Enter', 'ArrowLeft', 'ArrowRight'].includes(e.code)) return;
+  const k = resolveKey(e.code);
+  if (!k || (!runtime.started && !tab) || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault();
+  if (!e.repeat) action(k);
+});
+window.addEventListener('keyup', (e) => {
+  const k = resolveKey(e.code);
+  if (k) action(k, true);
+});
+function focusLost() {
+  resetKeys();
+  if (runtime.started) {
+    saveGame();
+    if (playing()) pause();
+  }
+  mix();
+}
+window.addEventListener('blur', focusLost);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) focusLost();
+  else mix();
+});
+$('dialogue').onclick = advanceDialogue;
+function joyMove(e) {
+  if (e.pointerId !== joyId) return;
+  const r = joy.getBoundingClientRect();
+  let x = ((e.clientX - r.left) * 2) / r.width - 1,
+    y = ((e.clientY - r.top) * 2) / r.height - 1,
+    l = Math.max(1, Math.hypot(x, y));
+  x /= l;
+  y /= l;
+  stick.style.transform = 'translate(' + x * r.width * 0.31 + 'px,' + y * r.height * 0.31 + 'px)';
+  Object.assign(keys, { left: x < -0.28, right: x > 0.28, up: y < -0.28, down: y > 0.28 });
+}
+joy.onpointerdown = (e) => {
+  if (playing() && joyId == null) {
+    joyId = e.pointerId;
+    joy.setPointerCapture(joyId);
+    joyMove(e);
+  }
+};
+joy.onpointermove = joyMove;
+for (let b of document.querySelectorAll('[data-k]'))
+  b.onpointerdown = (e) => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, b.dataset.k);
+    action(b.dataset.k);
+  };
+function releasePointer(e) {
+  if (e.pointerId === joyId) {
+    joyId = null;
+    stick.style.transform = '';
+    keys.up = keys.down = keys.left = keys.right = false;
+  }
+  const k = pointers.get(e.pointerId);
+  if (!k) return;
+  pointers.delete(e.pointerId);
+  if (e.type !== 'pointerup' && k === 'attack') runtime.charging = null;
+  action(k, true);
+}
+for (let ev of ['pointercancel', 'lostpointercapture', 'pointerup'])
+  window.addEventListener(ev, releasePointer);

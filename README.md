@@ -1,74 +1,68 @@
-# Lia Adventure: Elarien Chronicles 🌸
+# Lia Adventure 2.0 — The Awakening of Elarien
 
-Jogo de aventura em pixel art, em português, criado a partir dos sprites e mapas originais da criadora. Explore a Vila do Pôr do Sol, a Floresta Sussurrante e o Templo de Elarien ao lado da coruja companheira e dos aliados **Yume** e **Tatsuya**. No Mapa 2, **Lari** se junta ao grupo, acompanhada da ovelha Mel.
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Atlas de Elarien](docs/CATALOGO.md) · [Testes e pendências](docs/VALIDACAO.md)
 
-## ▶️ Jogar
+Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)**
+![A Vila do Pôr do Sol no navegador](docs/vila.png)
 
-Sem instalar nada: o jogo roda direto no navegador, no computador ou no celular, e o progresso salva no próprio aparelho (localStorage).
+Esta é a **candidata 2.0** de Elarien Chronicles, em português brasileiro. A história tem seis atos, um final e exploração livre depois dos créditos. A duração e o acabamento de animações ainda estão em avaliação.
 
-![Gameplay do Lia Adventure](docs/gameplay.gif)
+## Uma estrada em duas direções
 
-## O jogo
+Lia usa a espada azul. Com a coruja pousada, ataques também lançam folhas. Lari dispara magia dourada a distância e Mel investe contra criaturas próximas. Uma flor brilhante no chão pode esconder uma memória. Tente a técnica do outro companheiro se um deles não reconhecer o rastro.
 
-- **Área 1 — Vila do Pôr do Sol:** conheça Yume e Tatsuya, colete as Flores de Elarien e abra o caminho da floresta.
-- **Área 2 — Floresta Sussurrante:** acenda as tochas com a habilidade da coruja, enfrente slimes, o javali de musgo e o Tronco Vivo, e receba Lari no grupo.
-- **Área 3 — Templo de Elarien:** atravesse os portais e enfrente o Guardião das Sombras.
-- **Expansão — O Despertar dos Três Faróis:** novas criaturas, chefes e desafios depois da história principal.
-- **Sistemas:** HP, energia, XP e níveis, moedas, baús, inventário e poções, diálogos com retratos e expressões, fogueira que cura e salva, minimapa, rastreador de objetivo, música chiptune procedural em WebAudio e telas de vitória e derrota.
+| Campos de Elarien | Floresta Sussurrante |
+|---|---|
+| ![Lia a caminho de Lari](docs/campos.png) | ![Travessia da floresta durante o teste no Chromium](docs/floresta.gif) |
 
-![Lia e Lari na fogueira](docs/print-fogueira.jpg)
+Comece na casa de Yume. Depois de colher três flores, fale com Tatsuya, use o portal leste e procure Lari nos Campos. Volte à vila e siga para o sul. O marcador dourado aponta na direção do objetivo, inclusive quando um rio ou uma parede exige um desvio.
 
-![HUD e menu do jogo](docs/print-hud.jpg)
+Em Miralume, o Cartógrafo quer uma descrição da vista do Vale das Brumas. Leia a placa no nordeste do vale e volte para receber a viagem rápida. O Grande Portão exige os três faróis e uma visita aos arquivos de Sylwen.
+
+![Aviso de onda do Leviatã na Costa das Marés](docs/leviata.png)
 
 ## Controles
 
-| Tecla | Ação |
+| Ação | Teclas padrão |
 |---|---|
-| WASD / setas | Mover |
-| Shift | Correr (gasta energia) |
-| Espaço | Atacar |
-| E | Interagir, falar, colher, abrir baú, descansar |
-| Q | Habilidade da coruja |
-| H | Usar poção de cura |
-| I | Mochila |
-| T | Trocar de personagem (quando Lari entra no grupo) |
-| P | Pausar |
-| M | Ligar e desligar o som |
+| Caminhar e correr | Setas ou WASD, Shift |
+| Conversar, avançar, usar e atravessar | E |
+| Golpear ou carregar | Soltar Espaço, segurar por meio segundo para carregar |
+| Esquivar e usar poção | X e H |
+| Técnica de exploração ou combate | Q |
+| Pousar ou soltar a coruja | C |
+| Alternar entre Lia e Lari | T |
+| Mochila, diário, talentos, mapa | I, J, K, N |
+| Menu, fechar painel, som | P, Esc, M |
 
-No celular, joystick e botões aparecem na tela.
+No celular, use o direcional e os oito botões. O balão conversa, a seta esquiva e a cruz consome uma poção. Toque na pausa para abrir os demais menus. Os ajustes oferecem remapeamento, escala dos painéis, velocidade das falas, partículas, tremor e três volumes.
 
-## Rodar localmente
+<details><summary>Ver a interface em retrato e a batalha no templo</summary>
+
+<img src="docs/retrato.png" width="260" alt="Interface em retrato no Chromium" />
+<img src="docs/templo.png" width="540" alt="Combate diante do altar" />
+
+</details>
+
+## Progresso e pós-jogo
+
+Escolha um dos três arquivos no início. A gravação automática ocorre nas transições, em eventos importantes e aproximadamente a cada 20 segundos ativos. Em **Jornada**, salve manualmente ou exporte seu JSON. Em **Arquivos e continuar**, importe no slot escolhido. O armazenamento é local ao navegador, ao perfil e ao endereço. Exporte antes de limpar os dados ou mudar de aparelho. O jogo antigo não gravava a sessão em disco.
+
+Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro circuitos de três ondas. Em Novo Jogo+, escolha outro arquivo para levar nível, talentos e equipamentos ao ciclo seguinte.
+
+## Execução local
+
+A raiz do repositório já é a distribuição estática. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
-git clone https://github.com/allyxzs/lia-adventure-elarien-chronicles.git
-cd lia-adventure-elarien-chronicles
 python3 -m http.server 8000
-# abra http://localhost:8000/
 ```
 
-Também dá para abrir o `index.html` direto no navegador. O arquivo `lia-adventure-jogo.html` é a versão autocontida antiga do protótipo, guardada como registro.
-
-## Estrutura do repositório
-
-- `index.html` — o jogo completo (HTML, CSS e JavaScript)
-- `assets/` — sprites e folhas de animação usados pelo jogo
-- `sprites/` — artes originais enviadas pela criadora, intactas
-- `game/` — protótipo inicial separado em HTML, CSS e JS
-- `tools/` — ferramentas em Python de limpeza e medição de sprites
-- `correcoes/` — prints de correções visuais feitas durante o desenvolvimento
-- `docs/` — GIF e prints deste README
-- `tests/` — validação automática da estrutura do jogo
-
-## Limitações honestas
-
-- A verificação do jogo foi feita por testes automatizados, medição e simulação; ainda não houve uma travessia completa jogada do início ao fim em aparelho físico.
-- Algumas criaturas novas da expansão usam silhuetas desenhadas em canvas enquanto aguardam sprites finais, e NPCs reutilizam sprites de andar.
-- A música é procedural, gerada em WebAudio, não é uma trilha composta.
-- O save fica no navegador: limpar os dados do navegador apaga o progresso.
-- Não há multiplayer.
+Abra [o jogo local](http://localhost:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/VALIDACAO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
 
 ## Créditos
 
-Arte, sprites, mapas e personagens: Allyson Santos Lima (allyxzs), © TOTTENHAMSTUDIOS, como na tela de título original. Desenvolvimento com a EDITH e o time Tottão. Veja [LICENSE](LICENSE).
+Criação, arte, sprites, mapas, personagens e história originais de **Allyson Santos Lima (allyxzs) · © TOTTENHAMSTUDIOS**. Os originais em [sprites/](sprites/) permanecem intactos. As novas ilustrações e trilhas instrumentais foram produzidas com assistência de IA para Elarien. As imagens e o GIF acima foram capturados na execução do jogo.
+
+[Licença](LICENSE) · [Mudanças](CHANGELOG.md) · [Auditoria](docs/AUDITORIA.md) · [Arquitetura e arte](docs/TECNICA.md) · [Catálogo](docs/CATALOGO.md)

@@ -1,0 +1,346 @@
+'use strict';
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function placeActors() {
+  const a = areaDef(),
+    used = [
+      ...(a.exits || []),
+      ...(a.sites || []),
+      ...(a.chests || []),
+      a.campfire,
+      a.portal,
+      a.portal2,
+      ...(a.flowers || []),
+    ].filter(Boolean);
+  for (const n of a.npcs || []) {
+    n.home ??= { x: n.x, y: n.y };
+    const origin = n.home;
+    let p = safePoint(origin.x, origin.y);
+    for (let j = 0; j < 65 && used.some((u) => distance(p, u) < 106); j++)
+      p = safePoint(
+        origin.x + Math.cos(j * 2.4) * 25 * Math.sqrt(j + 1),
+        origin.y + Math.sin(j * 2.4) * 25 * Math.sqrt(j + 1),
+      );
+    Object.assign(n, p, { baseX: p.x, baseY: p.y });
+    used.push(n);
+  }
+  for (let e of runtime.enemies) {
+    const d = ENEMY_DEFS[e.type],
+      m = 1 + state.cycle * 0.32;
+    e.maxHp = e.hp = Math.round(d.hp * m);
+    e.dmg = Math.round(d.dmg * m);
+    Object.assign(e, safePoint(e.x, e.y, enemyBox(e)));
+    Object.assign(e, {
+      home: { x: e.x, y: e.y },
+      style: d.style,
+      phaseNo: 1,
+      mode: 'patrulha',
+      turn: 0,
+      wait: 0,
+      step: 0,
+    });
+  }
+}
+function walkNPCs() {
+  const night = isNight();
+  for (const n of areaNPCs()) {
+    if (n.face == null || n.service || distance(state, n) < 112) continue;
+    const dx = Math.round((night ? -1 : 1) * 24 * Math.sin(runtime.time * 0.6 + n.face));
+    const x = n.baseX + dx,
+      y = n.baseY;
+    if (!collides(x, y, PLAYER_BOX) && !areaNPCs().some((o) => o !== n && Math.hypot(o.x - x, o.y - y) < 82)) {
+      n.walk = x !== n.x;
+      n.x = x;
+    }
+  }
+}
+function ready(e) {
+  if (e.type === 'bossanc') return state.doorOpen;
+  if (e.type === 'quartzboss') return state.side.minaGate;
+  if (e.type === 'griffinboss') return state.side.obsGate;
+  if (e.type === 'vael') return state.side.vaelthar;
+  return true;
+}
+function dodge() {
+  if (runtime.dashCd > 0 || state.energy < 16) return toast('Esquiva • espere ou recupere energia.');
+  state.energy -= 16;
+  runtime.dashCd = 0.72;
+  runtime.hitCd = Math.max(0.34, runtime.hitCd);
+  if (state.activeChar === 'lia' && knows('raiz')) runtime.root = { x: state.x, y: state.y, life: 2 };
+  if (state.activeChar === 'lari' && knows('reflexo'))
+    for (let b of runtime.bullets)
+      if (distance(b, state) < 140) {
+        b.ally = true;
+        b.vx *= -1;
+        b.vy *= -1;
+      }
+  const [x, y] = heading();
+  runtime.dash = { x, y, life: 0.17 };
+}
+function heading() {
+  return { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[state.dir];
+}
+function tickSkills(dt) {
+  if (runtime.arena?.advance) {
+    runtime.arena.advance -= dt;
+    if (runtime.arena.advance <= 0) {
+      delete runtime.arena.advance;
+      nextWave();
+    }
+  }
+  for (let k of ['hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
+    runtime[k] = Math.max(0, (runtime[k] || 0) - dt);
+  if (runtime.dash?.life > 0) {
+    const d = runtime.dash;
+    d.life -= dt;
+    for (let i = 0; i < 4; i++) moveEntity(state, d.x * 165 * dt, d.y * 165 * dt, PLAYER_BOX);
+    burst(state.x, state.y - 8, '#cdeeee', 2);
+  }
+  if (runtime.root?.life > 0) {
+    const r = runtime.root;
+    r.life -= dt;
+    for (let e of runtime.enemies) if (!e.dead && distance(e, r) < 78 && !patterns[e.type]) e.stun = 0.6;
+  }
+  walkNPCs();
+  if (state.playSeconds - lastSave >= 20) {
+    lastSave = state.playSeconds;
+    saveGame();
+  }
+}
+function fire(source, angle, speed, dmg, ally = false, life = 2.6) {
+  runtime.bullets.push({
+    x: source.x,
+    y: source.y,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    life,
+    dmg,
+    ally,
+    hit: new Set(),
+    type: source.type,
+  });
+}
+function projectileTick(dt) {
+  for (let b of runtime.bullets) {
+    for (let i = 0; i < 3 && b.life > 0; i++) {
+      b.x += (b.vx * dt) / 3;
+      b.y += (b.vy * dt) / 3;
+      b.life -= dt / 3;
+      if (collides(b.x, b.y)) {
+        b.life = 0;
+        break;
+      }
+      if (b.ally) {
+        for (let e of runtime.enemies)
+          if (!e.dead && !b.hit.has(e) && distance(e, b) < e.r + 10) {
+            damageEnemy(e, b.dmg);
+            b.hit.add(e);
+            if (!knows('eco')) {
+              b.life = 0;
+              break;
+            }
+          }
+      } else if (distance(state, b) < 23) {
+        hurtPlayer(b.dmg, true);
+        b.life = 0;
+      }
+    }
+  }
+  runtime.bullets = runtime.bullets.filter((b) => b.life > 0);
+}
+function steer(e, x, y, speed, dt) {
+  const angle = Math.atan2(y, x),
+    v = dt * speed,
+    box = enemyBox(e);
+  for (let off of [0, 0.6, -0.6, 1.25, -1.25, 1.6, -1.6]) {
+    const dx = Math.cos(angle + off) * v,
+      dy = Math.sin(angle + off) * v;
+    if (!collides(e.x + dx, e.y + dy, box)) {
+      e.x += dx;
+      e.y += dy;
+      e.moving = true;
+      e.face = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+      e.dir8 = dir8Of(dx, dy);
+      return;
+    }
+  }
+}
+function zone(x, y, r, hole = 0) {
+  return { x, y, r, hole };
+}
+function telegraph(e, kind) {
+  e.kind = kind;
+  e.mode = 'preparo';
+  e.wait = kind === 'mordida' ? 0.38 : 0.83;
+  e.prepT = e.wait;
+  const { x, y } = state;
+  e.aim = Math.atan2(y - e.y, x - e.x);
+  e.zones = [];
+  const z = (r, h = 0) => zone(e.x, e.y, r, h);
+  switch (kind) {
+    case 'mordida':
+      e.zones = [z(e.r + 52)];
+      break;
+    case 'abalo':
+    case 'escudo':
+      e.zones = [z(175)];
+      break;
+    case 'raízes':
+      e.zones = [zone(x, y, 72), zone(x + 118, y, 58), zone(x - 118, y, 58)];
+      break;
+    case 'queda':
+      e.zones = [zone(x, y, 78), zone(x, y - 130, 70), zone(x, y + 130, 70)];
+      break;
+    case 'onda':
+      e.zones = [-2, -1, 0, 1, 2].map((i) => zone(x + i * 114, y, 66));
+      break;
+    case 'corrente':
+      e.zones = [-2, -1, 0, 1, 2].map((i) => zone(x, y + i * 115, 66));
+      break;
+    case 'eclipse':
+      e.zones = [z(310, 92)];
+      break;
+    case 'eco':
+      e.zones = [zone(x, y, 92), zone(e.x * 2 - x, e.y * 2 - y, 92)];
+      break;
+    case 'aurora':
+      e.zones = [z(200, 76), zone(x, y, 54)];
+      break;
+    case 'bote':
+      e.zones = Array.from({ length: 6 }, (_, i) =>
+        zone(e.x + Math.cos(e.aim) * i * 49, e.y + Math.sin(e.aim) * i * 49, 42),
+      );
+      break;
+    case 'cruz':
+      e.zones = [z(105)];
+  }
+}
+function release(e) {
+  const k = e.kind,
+    shoot = (n, span, offset = e.aim) => {
+      for (let i = 0; i < n; i++) fire(e, offset + (i - (n - 1) / 2) * span, 205 + e.phaseNo * 17, e.dmg);
+    };
+  for (const z of e.zones) {
+    const d = distance(z, state);
+    if (d <= z.r && d >= z.hole && clearLine(e, state)) {
+      if (k === 'raízes' || k === 'corrente') if (runtime.hitCd <= 0) runtime.slow = 1.8;
+      hurtPlayer(e.dmg, k !== 'mordida');
+    }
+    burst(z.x, z.y, '#ffab71', 10);
+  }
+  if (k === 'bote')
+    for (let i = 0; i < 30; i++) moveEntity(e, Math.cos(e.aim) * 8, Math.sin(e.aim) * 8, enemyBox(e));
+  if (k === 'leque' || k === 'corrente') shoot(5, 0.25);
+  if (k === 'raio') shoot(1, 0);
+  if (k === 'cruz') shoot(4, Math.PI / 2, e.turn * 0.35);
+  if (['espiral', 'anel', 'aurora'].includes(k))
+    shoot(k === 'anel' ? 8 : 12, (Math.PI * 2) / (k === 'anel' ? 8 : 12), e.turn * 0.43);
+  if (k === 'eco') {
+    const target = safePoint(2 * state.x - e.x, 2 * state.y - e.y, enemyBox(e));
+    if (clearLine(state, target)) Object.assign(e, target);
+  }
+  e.mode = 'golpe';
+  e.wait = 0.32;
+  e.atkT = e.atkDur = 0.36;
+  e.atkCd = 1;
+  e.turn++;
+  e.prepT = 0;
+  e.zones = [];
+}
+function think(e, dt) {
+  const d = distance(e, state),
+    boss = patterns[e.type],
+    visible = d < 610 && clearLine(e, state);
+  e.wait -= dt;
+  e.moving = false;
+  if (!ready(e)) return;
+  if (boss) {
+    const phase = 1 + Math.min(boss.length - 4, Math.floor((1 - e.hp / e.maxHp) * (boss.length - 3)));
+    if (e.phaseNo !== phase) {
+      e.phaseNo = phase;
+      e.enraged = true;
+      e.mode = 'alerta';
+      e.wait = 0.7;
+      e.zones = [];
+      e.turn = 0;
+      burst(e.x, e.y, '#d6aeff', 20);
+      toast(e.name + ' • Fase ' + phase);
+    }
+  }
+  if (e.mode === 'preparo') {
+    e.prepT = e.wait;
+    if (e.wait <= 0) release(e);
+    return;
+  }
+  if (e.mode === 'golpe') {
+    if (e.wait <= 0) {
+      e.mode = 'recuperação';
+      e.wait = boss ? 1.06 : 0.66;
+    }
+    return;
+  }
+  if (e.mode === 'recuperação' && e.wait > 0) return;
+  if (visible && d < (boss ? 540 : 335)) {
+    e.last = { x: state.x, y: state.y };
+    e.search = 2.2;
+  } else e.search = (e.search || 0) - dt;
+  if (!e.last || e.search <= 0) {
+    if (boss) return;
+    e.step += dt;
+    e.mode = e.step % 6 < 2 ? 'repouso' : 'patrulha';
+    if (e.mode === 'patrulha') {
+      let x = e.home.x + 75 * Math.cos(e.step * 0.65 + e.phase) - e.x,
+        y = e.home.y + 64 * Math.sin(e.step * 0.65) - e.y;
+      if (Math.hypot(x, y) > 12) steer(e, x, y, 40, dt);
+    }
+    return;
+  }
+  if (!e.seen) {
+    e.seen = true;
+    e.mode = 'alerta';
+    e.wait = boss ? 1.25 : 0.34;
+    if (boss) {
+      sfx.boss();
+      toast(e.name + ' • Vulnerável a ' + (ENEMY_DEFS[e.type].weak === 'lia' ? 'aço' : 'ouro'));
+    }
+    return;
+  }
+  if (e.mode === 'alerta' && e.wait > 0) return;
+  let dx = e.last.x - e.x,
+    dy = e.last.y - e.y;
+  if (!visible) {
+    e.mode = 'investiga';
+    steer(e, dx, dy, e.speed, dt);
+    return;
+  }
+  if (e.style === 'guarda' && distance(e, e.home) > 240) {
+    steer(e, e.home.x - e.x, e.home.y - e.y, e.speed, dt);
+    return;
+  }
+  if (((e.style === 'magia' && d < 125) || (e.style === 'voo' && e.atkCd > 0)) && e.wait > -0.45) {
+    e.mode = 'recuo';
+    steer(e, -dx, -dy, e.speed * 1.6, dt);
+    return;
+  }
+  if (d < (boss ? 345 : e.style === 'magia' ? 290 : e.style === 'voo' ? 180 : e.r + 42) && e.atkCd <= 0) {
+    let kind = boss
+      ? boss[2 + e.phaseNo]
+      : e.style === 'magia'
+        ? 'raio'
+        : e.style === 'voo'
+          ? 'bote'
+          : e.style === 'guarda'
+            ? 'abalo'
+            : 'mordida';
+    if (boss && e.turn % 3 === 2) kind = boss[3];
+    if (kind === 'escudo' && d > 165) kind = 'leque';
+    telegraph(e, kind);
+    return;
+  }
+  e.mode = 'perseguição';
+  if (e.style === 'alcateia' && d > 105) {
+    const side = Math.sin(e.phase) > 0 ? 1 : -1;
+    dx += dy * side * 0.72;
+    dy -= (state.x - e.x) * side * 0.72;
+  }
+  steer(e, dx, dy, e.speed * (e.enraged ? 1.25 : 1), dt);
+}
