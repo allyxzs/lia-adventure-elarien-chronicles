@@ -8,6 +8,7 @@
 - O pós-jogo oferece reencontros, dois guardiões opcionais, quatro circuitos e Novo Jogo+.
 - Três arquivos locais com cópias, importação e exportação substituem a sessão em memória.
 - Código extraído do HTML, imagens agrupadas em atlas e controles por ponteiro. Testes em Chromium e catálogo em docs/.
+- Cura por poção corrigida, localização de 13 ecos revista e testes ampliados para as entregas, chefes opcionais e circuitos.
 - A validação de duração e as animações direcionais completas seguem abertas. Consulte docs/VALIDACAO.md.
 
 ## 1.0.0 — 2026-12-21

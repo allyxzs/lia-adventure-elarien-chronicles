@@ -97,7 +97,7 @@ function usePotion() {
   sfx.heal();
   toast('🧪 Poção usada! +40 HP');
   updateHUD();
-  renderInventory();
+  saveGame();
 }
 function attack(charged = false) {
   if (runtime.dialogue || runtime.paused || runtime.resting || runtime.atkCd > 0) return;

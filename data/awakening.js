@@ -455,10 +455,24 @@ const echoes = {
   observatorio: [840, 670, 'O norte se move quando a aurora para.'],
   auralis: [1400, 810, 'As pedras da praça vieram de Noctel.'],
 };
+const memorySites = {
+  jardins: [1460, 235],
+  biblioteca: [575, 1030],
+  subsolo: [1655, 759],
+  noctel: [254, 839],
+  cinzas: [1570, 1028],
+  pantano: [911, 378],
+  porto: [1340, 1095],
+  costa: [254, 415],
+  fortaleza: [1396, 168],
+  santuario: [800, 860],
+  eclipse: [1602, 477],
+  palacio: [902, 875],
+  coracao: [1272, 928],
+};
 for (let [i, k] of routes.entries())
   echoes[k] = [
-    480,
-    720,
+    ...memorySites[k],
     [
       'A rainha enxertou aqui o último ramo de Noctel.',
       'Há uma folha em branco para cada amanhã que não chegou.',

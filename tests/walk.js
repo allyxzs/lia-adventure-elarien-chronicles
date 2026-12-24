@@ -311,6 +311,119 @@ function journey() {
   fight();
   check(state.won && !runtime.paused, 'pós-jogo');
   go('palacio');
+  // Ensaio isolado. Acesso direto a cada ambiente após os créditos.
+  // Dentro de cada mapa, usa a colisão, os comandos e os alvos reais.
+  function revisit() {
+    function arrive(k) {
+      enterArea(k);
+      if (state.activeChar !== 'lia') {
+        for (let i = 0; i < 22 && runtime.swapCd > 0; i++) frame();
+        action('swap');
+      }
+      if (areaDef().campfire && state.hp < state.maxHp * 0.7) use(areaDef().campfire, 48);
+    }
+    function battle(e) {
+      for (let i = 0; i < 2700 && !e.dead; i++) {
+        if (distance(state, e) > 96 || !clearLine(state, e)) walk(e, 64);
+        if (e.dead) break;
+        const dx = e.x - state.x,
+          dy = e.y - state.y;
+        if (runtime.atkCd <= 0) {
+          const key = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+          keys[key] = true;
+          frame();
+          resetKeys();
+          strike();
+        }
+        if (e.mode === 'preparo' && e.wait < 0.22 && runtime.dashCd <= 0 && state.energy >= 16)
+          action('dodge');
+        if (runtime.skillCd <= 0 && state.energy > 40) action('owl');
+        frame();
+      }
+      check(e.dead, e.type);
+      talk();
+    }
+    for (const [k, [x, y]] of Object.entries(echoes)) {
+      arrive(k);
+      if (areaDef().trial) fight();
+      for (const s of areaDef().sites || []) {
+        if (
+          s.item === 'Caixa de Ferramentas' ||
+          ['criptaSecret', 'ponteRota', 'galeriaPonte'].includes(s.flag) ||
+          (s.kind === 'lantern' && k === 'bosque')
+        )
+          use(s);
+      }
+      if (k === 'galerias') npc('mineiro');
+      for (const e of runtime.enemies) {
+        if (['boar', 'book', 'fraggolem'].includes(e.type) && !state.kills[e.type]) battle(e);
+      }
+      if (state.secrets[k]) continue;
+      if (['campos', 'ponte', 'noctel', 'pantano', 'palacio'].includes(k)) {
+        for (let i = 0; i < 22 && runtime.swapCd > 0; i++) frame();
+        action('swap');
+      }
+      walk({ x, y }, 130);
+      action('owl');
+      talk();
+      check(state.secrets[k], 'eco de ' + k);
+    }
+    arrive('room8');
+    npc('room8');
+    arrive('room1');
+    npc('room1');
+    Array.from(page.querySelectorAll('article'))
+      .find((c) => c.textContent.includes('Orvalho'))
+      .querySelector('button')
+      .click();
+    closePanel();
+    for (const [i, [k]] of jobs.entries()) {
+      arrive(k);
+      npc('job' + i);
+      check(state.contracts[i] === 'ativa', 'ativação ' + i);
+      npc('job' + i);
+      check(state.contracts[i] === 'feita', 'entrega ' + i);
+      const coins = state.coins,
+        amount = state.inv[gift(i)];
+      npc('job' + i);
+      check(state.coins === coins && state.inv[gift(i)] === amount, 'duplicação ' + i);
+    }
+    // Equipa as recompensas que ganhou na jornada antes da prova de três ondas.
+    category = '';
+    inventory();
+    for (const cat of ['Espada', 'Armadura', 'Amuleto', 'Anel', 'Relíquia']) {
+      const best = gear.filter((k) => ITEMS[k].category === cat && state.inv[k]).pop();
+      check(best, 'sem equipamento de ' + cat);
+      if (state.equip[cat] !== best) {
+        Array.from(page.querySelectorAll('article'))
+          .find((c) => c.querySelector('h4').textContent.startsWith(best + ' ×'))
+          .querySelector('button')
+          .click();
+      }
+      check(state.equip[cat] === best, 'equipar ' + best);
+    }
+    closePanel();
+    for (const [i, circuit] of circuits.entries()) {
+      arrive('room3');
+      arenaMenu();
+      page.querySelectorAll('article button')[i].click();
+      const counts = JSON.stringify(state.kills);
+      for (let j = 0; j < 14 && runtime.arena; j++) {
+        const e = runtime.enemies.find((e) => !e.dead);
+        if (e) battle(e);
+        else for (let n = 0; n < 27; n++) frame();
+      }
+      check(!runtime.arena && state.side['trial' + i] && state.inv[gear[circuit[3]]], 'arena ' + i);
+      check(JSON.stringify(state.kills) === counts, 'arena alterou o bestiário');
+    }
+    return [
+      Object.keys(state.secrets).length,
+      Object.keys(state.contracts).length,
+      Object.keys(state.defeated).length,
+      circuits.map((_, i) => state.side['trial' + i]),
+    ];
+  }
+  window.revisit = revisit;
   return { log, ticks, level: state.level, seconds: state.playSeconds, bosses: Object.keys(state.defeated) };
 }
 // Casos isolados com estados controlados, separados da travessia.
@@ -325,6 +438,19 @@ function invariants() {
   };
   skip();
   const v = areaDef();
+  state.hp -= 50;
+  const drinks = state.potions;
+  action('heal');
+  const healed = readSave().state;
+  check(
+    healed.hp === state.maxHp - 10 &&
+      healed.potions === drinks - 1 &&
+      healed.inv['Poção de cura'] === drinks - 1,
+    'cura rápida',
+  );
+  grant('Poção de cura');
+  consume('Poção de cura');
+  check(state.hp === state.maxHp && state.potions === drinks - 1, 'cura na mochila');
   Object.assign(state, v.flowers[0]);
   interact();
   check(!state.flowers, 'colheita prematura');

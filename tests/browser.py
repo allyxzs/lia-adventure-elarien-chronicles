@@ -102,6 +102,10 @@ def run(pw,profile):
      enterArea('caverna');if(runtime.boss?.type!=='elk')return false
      return true
     }""")
+    post=p.evaluate('revisit()')
+    assert post[:3]==[32,34,17] and len(post[3])==4 and min(post[3])>0
+    assert p.evaluate("Object.values(readSave().state.contracts).filter(k=>k==='feita').length===34")
+    print('Após os créditos',post)
     p.evaluate("enterArea('village');arenaMenu();page.querySelector('button').click()")
     assert p.evaluate("""()=>{
       if(!runtime.arena||saveGame())return false
@@ -113,7 +117,7 @@ def run(pw,profile):
     }""")
     assert p.evaluate("""()=>{
       closePanel();enterArea('village');let n=areaDef().npcs.find(n=>n.id==='job1'||n.id==='job0')
-      state.secrets.village=true;contract(n);contract(n);let before=state.coins;contract(n)
+      let before=state.coins;contract(n)
       while(runtime.dialogue)advanceDialogue()
       return state.coins===before&&state.contracts[0]==='feita'
     }""")
