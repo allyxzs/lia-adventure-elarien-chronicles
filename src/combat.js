@@ -278,8 +278,7 @@ function damageEnemy(e, dmg) {
       state.seed = true;
       state.inv['Semente de Elarien'] = 1;
       state.quest = 'beacons';
-      state.fragments += 1;
-      state.inv['Fragmento de Elarien']++;
+      if (state.fragments < 3) {state.fragments++; state.inv['Fragmento de Elarien']++;}
       state.inv['Relíquia Solar']++;
       runtime.pendingAncestral = true;
       runtime.victoryT = BOSSANC_DEAD_DUR + 0.25;

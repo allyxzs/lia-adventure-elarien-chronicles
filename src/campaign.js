@@ -61,6 +61,9 @@ function barrier() {
   if (b && !state.defeated[b.type]) return 'Vença ' + ENEMY_DEFS[b.type].name + '.';
   return '';
 }
+function campaignExit(a = areaDef()) {
+  return a.exits?.find(e => ['plot','garden','archive'].includes(e.req));
+}
 function goal() {
   if (runtime.arena) return circuits[runtime.arena.i][0] + ' • Onda ' + runtime.arena.wave + ' de 3';
   const a = areaDef();
@@ -70,7 +73,10 @@ function goal() {
     return state.side.sylwen
       ? 'Abra o Grande Portão ao norte.'
       : 'Vá aos Jardins, a leste. Encontre Sylwen na Biblioteca.';
-  if (chapters[state.area]) return barrier() || 'Siga para leste • ' + AREAS[a.exits.at(-1).to].name;
+  if (chapters[state.area]) {
+    const next = campaignExit(a);
+    return barrier() || (next ? 'Siga para leste • ' + AREAS[next.to].name : 'Retorne pelo oeste.');
+  }
   if (state.area === 'village' && state.talkedTatsuya && !state.lariMet)
     return 'Encontre Lari nos Campos pelo portal a leste.';
   if (

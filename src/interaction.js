@@ -82,6 +82,7 @@ function interact() {
     }
     updateObjective();
     updateHUD();
+    saveGame();
     return;
   }
   if (t.kind === 'chest') {
@@ -97,6 +98,7 @@ function interact() {
       toast(`🧰 Baú aberto! +${c.coins} moedas, +1 poção e ✦ ${c.item}!`, 3400);
     } else toast(`🧰 Baú aberto! +${c.coins} moedas e +1 poção de cura!`);
     updateHUD();
+    saveGame();
     return;
   }
   if (t.kind === 'campfire') {
@@ -110,6 +112,7 @@ function interact() {
     $('rest-screen').classList.remove('hidden');
     toast(saved ? 'Descanso salvo.' : 'Descanso sem gravação. Exporte pelo menu.');
     updateHUD();
+    saveGame();
     return;
   }
   if (t.kind === 'torch') {

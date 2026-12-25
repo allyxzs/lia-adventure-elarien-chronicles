@@ -106,6 +106,27 @@ function validateSave(raw) {
       flags[id][k] = [...new Set(a)];
     }
   }
+  // Índices de coleta são a fonte de verdade para as contagens salvas.
+  const count = (id,kind) => flags[id].sites.filter(i=>AREAS[id].sites[i].kind===kind).length;
+  if (doc.version===2 && (p.flowers!==flags.village.flowers.length ||
+      p.torches!==flags.forest.torches.length || p.runesLit!==count('templepath','rune') ||
+      (p.quest==='flowers' && p.flowers===3) || (p.quest==='torches' && p.torches===3) ||
+      (p.quest==='talk-yume' && p.flowers>0))) throw Error('Coletas incompatíveis com a missão');
+  if (p.crystalSeq.some((c,i)=>c!==['amber','blue','green'][i])) throw Error('Sequência de cristais inválida');
+  flags.temple.crystalsOn=[...p.crystalSeq];
+  if(p.crystalSeq.length===3) p.doorOpen=true;
+  for(const id of ['bosque','observatorio']){
+    const lantern=AREAS[id].sites.find(s=>s.kind==='lantern');
+    const n=count(id,'lantern');
+    if(n) p.side[lantern.countFlag]=n;
+    if(n===lantern.need) p.side[lantern.openFlag]=true;
+  }
+  for (const [key,order] of Object.entries(orders)) {
+    const seq=p.side['seq'+key];
+    if (seq && (!order.startsWith(seq)||seq===order&&!p.side[key])) p.side['seq'+key]='';
+  }
+  if (p.defeated.vael && !p.won) { p.won=true; p.side.credits=true; }
+  if (p.choices.tide && !['resgate','luz'].includes(p.choices.tide)) throw Error('Escolha inválida');
   let prefs = { ...defaults, keys: {}, ...doc.options };
   if (
     !record(prefs.keys) ||

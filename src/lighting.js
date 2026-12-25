@@ -195,7 +195,7 @@ function waypoint() {
   for (const id of Object.keys(cast))
     if (npc(id) && !state.side[id] && !(id === 'nerion' && state.choices.tide)) return npc(id);
   if (runtime.boss && !runtime.boss.dead) return runtime.boss;
-  if (chapters[k]) return a.exits.at(-1);
+  if (chapters[k]) return campaignExit(a);
   return out(
     {
       temple: 'cripta',
