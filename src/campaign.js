@@ -3,6 +3,11 @@ function speak(n, text) {
   openDialogue([{ name: n.name, img: 'face' + n.face, text }]);
 }
 function plotTalk(n) {
+  if(n.id==='iara'||n.id==='dario'){
+    const i=n.id==='iara'?0:1;
+    if(!state.side[n.id]){state.side[n.id]=true;grant(i?'Bálsamo rosa':'Chá de hortelã');saveGame()}
+    return openDialogue([scenes.ilhas[i]])
+  }
   if(n.id==='curadora')return museum();
   if (n.job != null) return contract(n);
   if (n.service) return service(n);
@@ -71,6 +76,7 @@ function campaignExit(a = areaDef()) {
 function goal() {
   if (runtime.arena) return circuits[runtime.arena.i][0] + ' • Onda ' + runtime.arena.wave + ' de 3';
   const a = areaDef();
+  if(a.expedition)return tideGoal();
   if (a.room) return 'Fale com ' + a.npcs[0].name + ' • Saída ao sul';
   if (state.won) return 'Pós-jogo • Ilha do Reflexo, Caverna dos Sussurros e novos pedidos';
   if (state.area === 'auralis')
@@ -120,6 +126,7 @@ function seal(s, animal = false) {
   updateObjective();
 }
 function explore() {
+  if(areaDef().expedition && useTide(true))return true;
   if(localSecret())return true;
   const k = state.area,
     p = echoes[k],

@@ -35,6 +35,9 @@ function nearestInteractable() {
 /* Requisitos das saídas da expansão: cada trava tem nome e explicação —
    nada de transição aleatória ou porta que abre sem motivo. */
 function exitLockReason(ex) {
+  if(ex.req==='waterRoad'&&!state.beacons.water)return 'Restaure o Farol das Águas.';
+  if(ex.req==='bells'&&!(state.side.lowBell&&state.side.highBell))return 'Toque os sinos da cheia e da vazante.';
+  if(ex.req==='reflection'&&!(state.choices.tide&&state.side.lowBell&&state.side.highBell))return 'Resolva a maré na Várzea dos Sinos, a sudoeste do Lago, e decida o destino dos barcos.';
   if (ex.req === 'plot' || ex.req === 'archive' || ex.req === 'garden') return barrier();
   if (ex.req === 'beaconWind' && !Object.values(state.beacons).every(Boolean))
     return 'Acenda os três faróis do lago, da mina e do observatório.';
@@ -59,6 +62,7 @@ function interact() {
     advanceDialogue();
     return;
   }
+  if(areaDef().expedition && useTide(false))return;
   if(state.area==='lago'&&distance(state,{x:411,y:783})<94)return fishing();
   const t = nearestInteractable();
   if (!t) return;

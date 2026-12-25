@@ -174,6 +174,7 @@ function waypoint() {
   const nearest = (points) => points.sort((u, v) => distance(state, u) - distance(state, v))[0];
   const site = (kind) =>
     nearest(a.sites?.filter((p, i) => p.kind === kind && !flagList('sites').includes(i)) || []);
+  if(a.expedition)return tideTarget();
   if (a.room) return a.npcs[0];
   if (state.won) return;
   if (k === 'village') {

@@ -34,7 +34,7 @@ async function loadAssets() {
   );
   await Promise.all(
     Object.entries({
-      beasts: 6,
+      tide:4, beasts: 6,
       lunges: 6,
       emotion: 6,
       moves: 4,
@@ -44,11 +44,12 @@ async function loadAssets() {
       tiles: 4,
       icons: 8,
     }).map(async ([k, n]) => {
-      const page = await loadImage('assets/v2/' + k + '.webp'),
+      const page = await loadImage(k==='tide'?'assets/v3/mare.webp':'assets/v2/' + k + '.webp'),
         b = page.width / n;
       for (let i = 0; i < n * n; i++) IMG[k + i] = crop(page, (i % n) * b, Math.floor(i / n) * b, b, b);
     }),
   );
   for (const [k, img] of Object.entries(IMG))
     if (k.startsWith('folk')) IMG['face' + k.slice(4)] = crop(img, 13, 1, 62, 62);
+  for(let i=0;i<2;i++){IMG['folk'+(36+i)]=IMG['tide'+4*i];IMG['face'+(36+i)]=crop(IMG['tide'+4*i],32,0,128,110)}
 }

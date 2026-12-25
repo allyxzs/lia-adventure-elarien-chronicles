@@ -54,6 +54,7 @@ function walkNPCs() {
   }
 }
 function ready(e) {
+  if(e.type==='bordador')return state.side.mirrorA&&state.side.mirrorB;
   if (e.type === 'bossanc') return state.doorOpen;
   if (e.type === 'quartzboss') return state.side.minaGate;
   if (e.type === 'griffinboss') return state.side.obsGate;
@@ -177,6 +178,16 @@ function telegraph(e, kind) {
   e.zones = [];
   const z = (r, h = 0) => zone(e.x, e.y, r, h);
   switch (kind) {
+    case 'costura':
+    case 'renda': {
+      const cross=kind==='renda';
+      e.wait=e.prepT=1.25*difficulty().warning;
+      for(let i=-4;i<=4;i++){
+        e.zones.push(zone(x+i*69,y+i*42,46));
+        if(cross&&i!==0)e.zones.push(zone(x-i*69,y+i*42,46));
+      }
+      break;
+    }
     case 'mordida':
       e.zones = [z(e.r + 52)];
       break;

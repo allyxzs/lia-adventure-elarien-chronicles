@@ -211,6 +211,7 @@ const newNames = {
   phoenix: 'Fênix de Vidro',
   elk: 'Cervo do Último Outono',
 };
+ENEMY_DEFS.bordador={name:'Bordador de Sal',hp:1260,dmg:32,speed:60,xp:470,coins:188,r:48,art:'tide8'};
 const major = [
   'bossanc',
   'tideboss',
@@ -226,6 +227,7 @@ const elite = ['bell', 'hound', 'pitcher', 'swan', 'clock', 'clam'],
   optional = ['phoenix', 'elk'];
 // vida, dano, velocidade, padrão de abertura e de fúria
 const patterns = {
+  bordador: [1260,32,60,'costura','renda'],
   bossanc: [390, 19, 50, 'raízes', 'anel'],
   tideboss: [460, 22, 62, 'leque', 'onda'],
   quartzboss: [550, 27, 38, 'queda', 'abalo'],

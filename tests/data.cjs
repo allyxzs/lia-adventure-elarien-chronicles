@@ -43,7 +43,7 @@ for(const [i,job] of jobs.entries()){
  assert(people.has('job'+i)&&job[4]&&typeof job[5]==='function'&&job[6]&&ITEMS[gift(i)]);if(job[7])assert(ITEMS[job[7]])
 }
 for(let k of major)assert(patterns[k].length>=5)
-assert(maps.filter(k=>!AREAS[k].room).length===32)
+assert(maps.filter(k=>!AREAS[k].room).length===34)
 assert(people.size>=50&&jobs.length>=30&&Object.keys(ITEMS).length>=70)
 console.log(maps.length,'ambientes,',people.size,'atores,',jobs.length,'pedidos,',Object.keys(ITEMS).length,'itens,',all.size,'imagens de origem')
 `,

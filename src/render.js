@@ -296,7 +296,7 @@ function drawNPC(n) {
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
   const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
-  const img = n.face != null ? IMG['folk' + n.face] : IMG[n.img + '-walk-down-' + f] || IMG[n.img];
+  const img = n.face>=36?IMG['tide'+(4*(n.face-36)+(n.walk?[0,1,0,2][f]:distance(n,state)<124?3:0))]:n.face != null ? IMG['folk' + n.face] : IMG[n.img + '-walk-down-' + f] || IMG[n.img];
   if (!img) return;
   const h = n.id === 'filhote' ? 52 : 92;
   drawSprite(
@@ -595,7 +595,7 @@ function drawEnemy(e) {
     barY = sy + e.r * 0.9 - h - 10;
   } else {
     const key = ENEMY_DEFS[e.type].art;
-    const img = IMG[e.mode === 'golpe' ? key.replace('beasts', 'lunges') : key];
+    const img = e.type==='bordador'? IMG['tide'+(e.dead?(e.deadT>.6?14:15):e.hitT>0?11:e.mode==='golpe'?10:e.mode==='preparo'?9:e.moving?12+Math.floor(runtime.time*6)%2:8)]: IMG[e.mode === 'golpe' ? key.replace('beasts', 'lunges') : key];
     let h = patterns[e.type] ? (major.includes(e.type) ? 178 : 136) : Math.max(68, e.r * 3);
     const t = runtime.time + e.phase,
       bob = e.moving ? Math.abs(Math.sin(t * 10)) * 9 : Math.sin(t * 3) * 2;

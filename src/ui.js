@@ -490,18 +490,18 @@ function worldMap() {
   el(
     'p',
     ids.filter(seen).length +
-      '/32 • Sua região em dourado. ! indica pedidos. ✦ marca ecos encontrados. ' +
+      '/'+ids.length+' • Sua região em dourado. ! indica pedidos. ✦ marca ecos encontrados. ' +
       (state.hasMap
         ? 'Viaje para uma região visitada fora de combate.'
         : 'Obtenha o mapa do Cartógrafo em Miralume para viajar.'),
   );
   const c = el('canvas', '', page, 'chart');
   c.width = 704;
-  c.height = 312;
+  c.height = 80*Math.ceil(ids.length/8);
   const m = c.getContext('2d');
   m.imageSmoothingEnabled = false;
   const xy = (i) => [46 + 87 * (Math.floor(i / 8) % 2 ? 7 - (i % 8) : i % 8), 45 + 75 * Math.floor(i / 8)];
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < ids.length; i++) {
     const k = ids[i],
       a = AREAS[k],
       [x, y] = xy(i);
@@ -556,7 +556,7 @@ function worldMap() {
         'land11',
         'land12',
         'land13',
-        'land14',
+        'land14','flantern-0','tide8',
       ][i];
       m.drawImage(IMG[symbol], x - 19, y - 24, 38, 36);
     }

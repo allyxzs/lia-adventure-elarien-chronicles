@@ -37,7 +37,7 @@ function ledger(){
  el('h3','Guia de retorno');
  for(const [k,a] of Object.entries(AREAS))if(state.discovered.includes(k)){
  const n=a.chests?.length||0;
- el('p',a.name+' · '+(a.room?(state.side['sealRoom'+k.slice(4)]?'Selo ✓':'Selo oculto'):(state.secrets[k]?'Eco ✓':'Eco oculto'))+(n?' · Baús '+runtime.flags[k].chests.length+'/'+n:''));
+ el('p',a.name+' · '+(a.room?(state.side['sealRoom'+k.slice(4)]?'Selo ✓':'Selo oculto'):(a.expedition?'Trilha de maré':state.secrets[k]?'Eco ✓':'Eco oculto'))+(n?' · Baús '+runtime.flags[k].chests.length+'/'+n:''));
  }
 }
 function museum(){
@@ -94,6 +94,7 @@ function localSecret(){
  toast(seals[i]+' • +1 Orvalho • Museu de Auralis',3500);return true
 }
 function expeditionDecor(){
+ if(areaDef().expedition)drawTide();
  const a=areaDef();
  if(a.room){
  const i=Number(state.area.slice(4)),[x,y]=roomPoints[i];
@@ -105,5 +106,49 @@ function expeditionDecor(){
  if(state.area==='lago'){
  drawSprite(IMG['m2-barrel'],411-runtime.camX,783-runtime.camY,59,68);
  label('E • Pescar',411-runtime.camX,701-runtime.camY);
+ }
+}
+const shore={
+ varzea:[{x:704,y:712,key:'sluice',label:'E • Comporta'},{x:760,y:1045,key:'lowBell',label:'Q • Mel'},{x:1480,y:395,key:'highBell',label:'Q • Coruja'}],
+ avesso:[{x:745,y:283,key:'mirrorA',label:'Q • Coruja'},{x:745,y:1010,key:'mirrorB',label:'Q • Mel'}]
+};
+function tideTarget(){
+ const s=state.side,a=shore[state.area];
+ if(state.area==='varzea')return s.lowBell&&s.highBell?areaDef().exits[1]:!s.highTide&&!s.lowBell?a[1]:s.highTide&&!s.highBell?a[2]:a[0];
+ return !s.mirrorA?a[0]:!s.mirrorB?a[1]:state.defeated.bordador?areaDef().exits[0]:runtime.boss;
+}
+function tideGoal(){
+ const t=tideTarget();
+ return t?.key==='sluice'?'Inverta a maré na comporta central com E.':t?.key?'Ative '+t.label+' • '+(state.area==='varzea'?(state.side.highTide?'Cheia':'Vazante'):'Reflexos do cais'):state.area==='varzea'?'Atalho ao Vale aberto • Ilhas pelo Porto.':state.defeated.bordador?'Mar livre • volte ao Porto.':'Bordador de Sal • saia da linha dos pontos!';
+}
+function useTide(animal){
+ const s=state.side,p=shore[state.area].find(p=>distance(p,state)<(animal?173:88));
+ if(!p||animal===(p.key==='sluice'))return false;
+ if(!animal)s.highTide=!s.highTide;
+ else{
+ if(s[p.key]){toast('Já está aceso.');return true}
+ if(p.key==='lowBell'&&s.highTide||p.key==='highBell'&&!s.highTide){toast('Inverta a maré na comporta.');return true}
+ if((p.key==='lowBell'||p.key==='mirrorB')!==(state.activeChar==='lari')){toast('Troque de companheiro • T');return true}
+ s[p.key]=true;grant('Mel solar');burst(p.x,p.y,'#ffc85c',20);
+ if(state.area==='avesso'&&s.mirrorA&&s.mirrorB)sfx.boss()
+ }
+ sfx.torch();updateObjective();saveGame();return true
+}
+function drawTide(){
+ for(const p of shore[state.area]){
+ const x=p.x-runtime.camX,y=p.y-runtime.camY;
+ const on=state.side[p.key];
+ drawSprite(IMG[p.key==='sluice'?'extra15':on?'crystal-blue-on':'flantern-0'],x,y,72,86);
+ label((on?'✓ ':'')+p.label,x,y-89)
+ }
+ if(state.area==='varzea'&&state.side.highTide)for(let i=0;i<4;i++)drawSprite(IMG.extra14,648+144*i-runtime.camX,284+Math.sin(i+runtime.time)*6-runtime.camY,112,94);
+ const e=runtime.boss;
+ if(e?.type==='bordador'&&e.mode==='preparo'){
+ ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.setLineDash([14,8]);
+ for(let sign of e.kind==='renda'?[1,-1]:[1]){
+ const start=e.zones[0],x=start.x+276-runtime.camX,y=start.y+168-runtime.camY;
+ ctx.beginPath();ctx.moveTo(x-sign*276,y-168);ctx.lineTo(x+sign*276,y+168);ctx.stroke()
+ }
+ ctx.restore()
  }
 }

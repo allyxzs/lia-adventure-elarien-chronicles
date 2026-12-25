@@ -82,7 +82,7 @@ def run(pw,profile):
     p.evaluate((root/'tests/walk.js').read_text()+';window.audit=diagnostics;window.walkAll=journey;window.regress=invariants;true')
     d=p.evaluate('audit()')
     assert not d['issues'],d['issues']
-    assert len(d['types'])==50
+    assert len(d['types'])==51
     print('Navegação e renderização OK',len(d['maps']))
     assert p.evaluate("regress()")
     p.evaluate('startGame();options.speed=0')

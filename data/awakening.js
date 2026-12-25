@@ -214,6 +214,25 @@ const decor = {
   r: ['t4-rock4', 143, 110],
 };
 const routes = Object.keys(chapters);
+// Expedições opcionais. A ordem da rota principal é independente.
+chapters.varzea=['Várzea dos Sinos',0,'glassfrog floralguardian raizlobo','',`
+tt..f..A..tt
+t.C.~~~~.e.t
+...=...=...f
+.~.=.R.=.~~.
+<+++..+=+++>
+t.n~.e.~..ft
+..S~...~..e.
+tt.~.f.~~..t`];
+chapters.avesso=['Ilhas do Avesso',6,'ray mistwolf','bordador',`
+~~~.R..R.~~~
+~.C..~~..A.~
+~.e.~..~...~
+..==.++.==..
+<.n.++++.X..
+..==.++.==..
+~.S.~..~.e.~
+~~~.A..A.~~~`];
 function exit(x, y, to, sx, sy, req) {
   return { x, y, to, sx, sy, req, pc: 'blue', label: AREAS[to].name };
 }
@@ -353,6 +372,15 @@ rooms.forEach(([parent, name, x, y, detail, tile, service, owner, face], i) => {
   );
   (host.exits ??= []).push(exit(x, y, id, 480, 405));
 });
+AREAS.lago.exits.push(exit(375,1320,'varzea',165,720,'waterRoad'));
+AREAS.varzea.exits.push(exit(80,720,'lago',355,1250),exit(1820,720,'vale',620,720,'bells'));
+AREAS.porto.exits.push(exit(1330,835,'avesso',165,720,'reflection'));
+AREAS.avesso.exits.push(exit(80,720,'porto',1330,735));
+for (const [k,id,name,face] of [['varzea','iara','Iara',36],['avesso','dario','Dário',37]]){
+  const a=AREAS[k];
+  a.npcs.push({...a.places[0],id,name,face});
+  a.expedition=true;
+}
 const orders = {
   jardins: '213',
   biblioteca: '312',
