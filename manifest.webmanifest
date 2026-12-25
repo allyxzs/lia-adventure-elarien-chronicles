@@ -1,0 +1,15 @@
+{
+  "name": "Lia Adventure • Elarien Chronicles",
+  "short_name": "Lia Adventure",
+  "lang": "pt-BR",
+  "description": "Uma aventura de Lia, Lari, a coruja e Mel pelas terras de Elarien.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#191930",
+  "theme_color": "#241c39",
+  "icons": [
+    { "src": "assets/v3/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/v3/512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

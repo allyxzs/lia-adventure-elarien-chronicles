@@ -4,7 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="assets/v3/192.png">
+<link rel="apple-touch-icon" href="assets/v3/192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#241c39">
 <title>Lia Adventure 3.0 — Edição Completa</title>
 <link rel="stylesheet" href="src/game.css">
 </head>
@@ -16,7 +19,7 @@
       <p id="load" class="title-sub">Carregando Elarien…</p><div class="title-buttons">
         <button disabled id="btn-start" class="btn-primary">▶ Começar aventura</button>
         <button disabled id="btn-continue" class="btn">Arquivos e continuar</button>
-        <button id="btn-how" class="btn">? Como jogar</button>
+        <button id="btn-how" class="btn">Como jogar e instalar</button>
         <button id="btn-gallery" class="btn">🖼 Galeria de personagens</button>
       </div>
       <p class="title-note">Allyson Santos Lima • TOTTENHAMSTUDIOS</p>
@@ -33,6 +36,8 @@
       <p>P abre o menu. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
       <p>Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
 <p>Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
+<p id="offline-hint" aria-live="polite">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve cerca de 70 MB.</p>
+<button id="download" class="btn">Preparar jogo offline</button>
 <button id="btn-how-close"  class="btn-primary">Entendi, vamos jogar!</button>
     </div>
   </div>
@@ -378,5 +383,6 @@
 <script src="src/ui.js"></script>
 <script src="src/expedition.js"></script>
 <script src="src/gamepad.js"></script>
+<script src="src/offline.js"></script>
 <script src="src/main.js"></script>
 </body></html>

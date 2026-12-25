@@ -14,4 +14,6 @@ for f in [*root.glob('data/*.js'),*root.glob('src/*.js'),root/'tests/walk.js']:
 for path in ['LICENSE','docs/gameplay.gif','README.md','CHANGELOG.md','assets/title-art.png']:
     assert (root/path).stat().st_size > 0
 subprocess.run(['node','tests/data.cjs'],cwd=root,check=True)
+subprocess.run(['node','--check','sw.js'],cwd=root,check=True)
+subprocess.run(['node','tools/offline.cjs','--check'],cwd=root,check=True)
 print('HTML e scripts OK')
