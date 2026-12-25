@@ -13,7 +13,7 @@ O index.html reúne o palco, os painéis acessíveis por botões e a galeria ori
 | Combate | data/enemies.js e src/combat.js, encounters.js, companions.js, trials.js. Padrões por fase, zonas de perigo, dano, patrulha, alvos e ondas. |
 | Progressão | data/items.js. Índice do equipamento, efeito e preço, talentos com pré-requisito e consumíveis. |
 | Desenho | src/animation.js, render.js, lighting.js e loader.js. Filas por base vertical, descarte de peças fora da tela e camadas de clima. |
-| Interface e áudio | src/ui.js, hud.js, game.css e audio.js. O painel suspende a simulação. Duas faixas instrumentais e uma ambiência em MP3, com transição de volume. Os efeitos WebAudio vieram do jogo fornecido. |
+| Interface e áudio | src/ui.js, hud.js, game.css e audio.js. O painel suspende a simulação. Sete faixas instrumentais e uma ambiência em MP3, com transição de volume. Os efeitos WebAudio vieram do jogo fornecido. |
 
 ### Ampliação
 
@@ -35,5 +35,31 @@ Não se persistem tiros, quadros de animação, danos parciais aos inimigos comu
 - Use a base de 16 px, chão de 96 px e âncora central nos pés. O palco mede 960 × 540 e reduz a largura lógica em retrato. Arredonde a câmera, desative a interpolação e mantenha o aspecto. O navegador pode aplicar escala fracionária em telas pequenas.
 - Mantenha o cabelo vermelho de Lia e o marrom ondulado de Lari. Ouro indica magia de Lari, azul e verde identificam a espada e a coruja. As imagens novas de ação possuem oito poses por protagonista em moves. Os seis retratos de emotion têm três expressões cada.
 - Use contornos escuros, sombra de contato curta e contraste entre solo e equipamento. Em regiões de pedra, separe o chão violeta das peças claras. Em Lunamar, reserve o turquesa para água e o coral para a costa. Deixe a passagem central livre.
-- As folhas beasts e lunges usam 6 × 6 células. A folha extra agrega criaturas e mobília. folk reúne moradores. As faces, os 64 ícones e os terrenos são recortados uma vez no carregamento. Para indicar perigo, combine nome do golpe, exclamação e perímetro tracejado.
+- As folhas beasts e lunges usam 6 × 6 células. A folha extra agrega criaturas e mobília. folk reúne moradores. As faces, os 64 ícones e os terrenos são recortados uma vez no primeiro uso. Para indicar perigo, combine nome do golpe, exclamação e perímetro tracejado.
 - Confira cada sprite em movimento nos dois sentidos e diante de uma parede clara e outra escura. Em paisagem, confira a ordem dos pés. Em retrato, mantenha os botões fora da área central do combate.
+
+## Edição 3.0
+
+As novas falas estão em [data/scenes.js](../data/scenes.js). A lista de capítulos mantém a sequência do enredo separada das expedições. As duas saídas opcionais têm requisitos próprios em src/interaction.js. O marcador no mapa procura a saída de campanha pelo requisito da passagem. A rota indicada é uma direção em linha reta e pode exigir contornar obstáculos.
+
+O registro em src/expedition.js calcula a porcentagem pela soma dos objetivos, com arredondamento para baixo. A pesca concede as três espécies antes de sortear repetições. O preparo de Mel solar consome uma escama e um Orvalho. Os prêmios da Curadora e dos sinos usam marcadores individuais. O save mantém o formato 2. As opções de dificuldade e flashes recebem valores padrão na ausência de configuração. Projeções, tempo de Convergência e dano parcial de monstros são transitórios.
+
+### Arte e som
+
+Os 73 arquivos fornecidos em sprites/ continuam intactos. Os ícones de instalação usam a imagem original da coruja em assets/owl-transparent.png. As cinco folhas adicionadas em assets/v3 foram produzidas para o projeto com geração de imagens assistida por IA, recortadas e organizadas em grades com transparência. A orientação dos índices é da esquerda para a direita e de cima para baixo.
+
+| Folha | Organização e uso |
+|---|---|
+| mare.webp | 4 × 4. Duas linhas para Iara e Dário. Nas duas últimas, repouso, preparação, golpe, dano, movimento e queda do Bordador. |
+| greet.webp | 6 × 6. Saudações na ordem de folk, alternadas com a expressão neutra. |
+| cast.webp | 6 × 4. Sylwen, Kael, Lysera, Nerion, Aelora e Vaelthar. Fileiras de passada, conjuração, impacto e queda do eco. |
+| down.webp | 6 × 6. Queda na ordem das 36 criaturas de beasts. |
+| strike.webp | 4 × 5. Seis pares de preparação e ataque, seguidos das oito quedas das criaturas de extra. |
+
+As cinco novas faixas score0 a score4 em MP3 são trechos de uma composição instrumental original gerada para a atualização com o Sound da OpenAI e preparada com FFmpeg. As quatro primeiras atendem às regiões das águas, cristais, Auralis e terras esquecidas. A última assume a música assim que o guardião detecta o grupo. O tema da vila e o da noite continuam nas terras iniciais e ancestrais. Aviso, água e esquiva usam síntese Web Audio.
+
+### Instalação e manutenção
+
+O navegador só registra sw.js ao solicitar a cópia offline. O escopo relativo mantém os arquivos deste jogo separados de outros projetos no mesmo domínio. A instalação baixa até seis recursos de cada vez, prepara um cache por revisão e conserva a versão ativa se o download falhar. As requisições de intervalo das faixas usam respostas parciais. O service worker não armazena progresso.
+
+Após editar um arquivo usado no jogo, execute `node tools/offline.cjs`. Inclua offline-list.js no commit. O teste estático compara a lista e a revisão com o conteúdo dos arquivos. O diretório raiz continua pronto para servir por HTTP sem instalar pacotes.

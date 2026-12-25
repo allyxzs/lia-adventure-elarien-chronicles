@@ -1,6 +1,6 @@
 # A costura da manhã
 
-Proposta de roteiro para a Edição Completa, separada do jogo para leitura e aprovação de Allyson Santos Lima. Os títulos abaixo identificam as cenas. As falas e os nomes novos estão em avaliação. Os seis textos de [falas-novas-rascunhos.md](../falas-novas-rascunhos.md) seguem independentes.
+Roteiro aprovado para a Edição Completa em 25/12/2026 e integrado em [data/scenes.js](../data/scenes.js). Os títulos abaixo identificam as cenas. Os seis textos de [falas-novas-rascunhos.md](../falas-novas-rascunhos.md) seguem independentes.
 
 ## I · O talo
 

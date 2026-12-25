@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.0 — Edição Completa · 25/12/2026
+
+- **A costura da manhã** liga o fio vermelho de Yume, o sino de Mel e as escolhas de Nerion a duas conclusões. As cenas podem ser puladas.
+- A Várzea dos Sinos, Iara, Dário e as Ilhas do Avesso trazem atalhos, reflexos e o Bordador de Sal. O diário acompanha 44 locais, 51 baús, 34 pedidos e os demais objetivos de Expedição.
+- O Lago oferece três capturas. A botica usa escamas. O Museu de Auralis recebe dez selos de interiores e entrega três prêmios.
+- Convergência, ecos dos aliados, três dificuldades, investidas terrestres, teias e afinidades revistas mudam o combate. Os avisos de ataques incluem linhas e nomes.
+- Novos quadros de cumprimentos, passadas, golpes, impactos e quedas. Trilha por região, tema de combate com guardiões e novos efeitos.
+- Suporte a gamepad padrão, redução de flashes, telas de início, derrota e créditos revistas. Instalação e cópia offline opcionais.
+- Correções de consistência dos saves 2.0, destinos de Jardins e Porto, posições de encontro e interrupção da costura do Bordador. Recortes dos atlas sob demanda.
+- [Validação, medições e limites conhecidos](docs/VALIDACAO-3.0.md).
+
 ## 2.0 — The Awakening of Elarien • candidata de 24/12/2026
 
 - O Grande Portão passa a ligar Auralis ao subsolo. A campanha chega ao Coração de Elarien, com escolha em Lunamar, epílogo e créditos.
