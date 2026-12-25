@@ -322,6 +322,7 @@ function damageEnemy(e, dmg) {
             text: 'O vento mudou — agora ele canta em vez de uivar. O Farol dos Ventos voltou a girar sobre o mundo!',
           },
         ]);
+      if(lit===3)scene('lista');
       if (lit >= 3)
         toast(
           '✨ OS TRÊS FARÓIS ESTÃO ACESOS! Algo antigo despertou sob a Cidade de Auralis… volte lá e procure o Grande Portão!',

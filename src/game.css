@@ -1004,3 +1004,4 @@ button:disabled {
     margin: 0;
   }
 }
+#skip-scene{border:1px solid #c29962;color:#ffebb5;background:#31233d;padding:6px 10px;font:inherit;cursor:pointer}

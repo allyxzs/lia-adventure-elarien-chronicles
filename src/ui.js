@@ -463,7 +463,7 @@ function choice() {
 }
 function credits() {
   panel('Créditos');
-  el('h2', 'Amanhã, em Elarien');
+  el('h2', state.choices.tide==='resgate'?'A mesa comprida':'Sete janelas');
   el('p', 'Lia Adventure 2.0 • The Awakening of Elarien');
   el(
     'p',

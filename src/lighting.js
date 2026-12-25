@@ -245,3 +245,15 @@ function compass() {
   ctx.fill();
   ctx.restore();
 }
+function harborLights(){
+ const k=state.area,rescue=state.choices.tide==='resgate';
+ if(!state.choices.tide||!(k==='porto'||(state.won&&k==='village')))return;
+ for(let i=0;i<7;i++){
+   const x=(k==='porto'?230+i*240:510+i*130)-runtime.camX;
+   const y=(k==='porto'?1040:850)-runtime.camY;
+   if(rescue && k==='porto')drawSprite(IMG.extra14,x,y+75+Math.round(Math.sin(runtime.time*2+i)*4),101,93);
+   drawSprite(IMG['flantern-'+(Math.floor(runtime.time*3+i)%4)]||IMG['flantern-0'],x,y,46,63);
+   if(!rescue&&k==='porto')drawSprite(IMG['m2-barrel'],x,y+52,52,58);
+ }
+ if(k==='village'&&rescue)for(let i=0;i<5;i++)drawSprite(IMG.extra9,605+i*140-runtime.camX,901-runtime.camY,145,104);
+}

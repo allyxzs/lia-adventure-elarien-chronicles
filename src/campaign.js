@@ -6,6 +6,7 @@ function plotTalk(n) {
   if (n.job != null) return contract(n);
   if (n.service) return service(n);
   const k = n.id;
+  if(k==='nerion' && state.choices.tide)return openDialogue([scenes.cais[state.choices.tide==='resgate'?0:1]]);
   if (k === 'nerion' && !state.choices.tide) return choice();
   if (k === 'sylwen' && !state.side.biblioteca)
     return speak(n, 'Recupere as páginas nos três selos. ' + instruct.biblioteca);
@@ -42,6 +43,8 @@ function plotTalk(n) {
         img: 'lari-expr-sad',
         text: 'Mel procura minha mãe toda vez que a porta abre. Eu também. A gente aprendeu a abrir a porta mesmo assim.',
       });
+    if (k==='kael')scene('margem');
+    if(k==='vaelthar')scene('jardim');
     updateObjective();
     saveGame();
     return;
@@ -155,6 +158,7 @@ function explore() {
 }
 function epilogue() {
   state.won = true;
+  state.choices.ending=state.choices.tide==='resgate'?'mesa':'janelas';
   state.side.credits = true;
   state.hp = state.maxHp;
   state.energy = state.maxEnergy;
@@ -183,6 +187,7 @@ function epilogue() {
       text: 'Mel comeu a primeira flor da primavera. Acho que o reino vai sobreviver.',
     },
     { name: 'Yume', img: 'yume-expr-smug', text: 'Amanhã, Lia, é a sua vez de regar.' },
+    ...scenes[state.choices.ending],
   ]);
   saveGame();
 }

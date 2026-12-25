@@ -107,6 +107,7 @@ function playing() {
   return runtime.started && !runtime.over && !runtime.resting && !runtime.paused && !runtime.dialogue;
 }
 window.addEventListener('keydown', (e) => {
+  if(e.code==='Escape'&&runtime.dialogue){skipScene();return}
   if (remap) {
     e.preventDefault();
     if (

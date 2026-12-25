@@ -78,6 +78,7 @@ function interact() {
     toast(`🌸 Flor de Elarien coletada! (${state.flowers}/3)`);
     if (state.flowers >= 3) {
       state.quest = 'talk-tatsuya';
+      scene('fio');
       toast('🌸 Todas as flores! Fale com Tatsuya para abrir a floresta.', 3500);
     }
     updateObjective();
@@ -319,6 +320,7 @@ function interact() {
     saveGame();
     if (a.portal.to === 'village') {
       enterArea('village', { x: 1800, y: 540 });
+      if(state.lariMet)scene('sino');
       toast('🌇 De volta à Vila do Pôr do Sol!');
     } else if (a.portal.to === 'forest') {
       enterArea('forest');

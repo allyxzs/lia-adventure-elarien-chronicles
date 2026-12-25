@@ -743,3 +743,18 @@ function npcDialogue(npc) {
 }
 
 /* ---------------- Interação ---------------- */
+function scene(key) {
+  if(state.side['scene_'+key])return;
+  state.side['scene_'+key]=true;
+  if(runtime.dialogue) runtime.dialogue.push(...scenes[key]);
+  else openDialogue([...scenes[key]]);
+  saveGame();
+}
+function skipScene(){
+  if(!runtime.dialogue)return;
+  clearInterval(runtime.typeTimer);
+  runtime.typing=false;
+  runtime.dlgIdx=runtime.dialogue.length-1;
+  advanceDialogue();
+}
+$('skip-scene').onclick=e=>{e.stopPropagation();skipScene()};

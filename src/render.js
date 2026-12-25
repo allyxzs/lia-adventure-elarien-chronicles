@@ -1165,6 +1165,7 @@ function render() {
   // eram comparados com os pés da Lia, nunca com os dos inimigos.
   const px = state.x - runtime.camX,
     py = state.y - runtime.camY;
+  harborLights();
   hazards();
   const fila = [];
   for (const p of a.props || []) {
