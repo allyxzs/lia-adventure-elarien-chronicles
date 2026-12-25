@@ -63,6 +63,7 @@ function brew(){
  },page,!s.scales||!state.inv.Orvalho)
 }
 function fishing(){
+ sfx.water();
  panel('Pesca • Lago Espelhado');
  el('p','Recolha a linha quando a boia tocar a faixa listrada. Cada peixe solto deixa uma escama para Lysera.');
  const channel=el('div','',page,'river'),float=el('span','◆',channel);

@@ -2,11 +2,13 @@
 function loop(t) {
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
   lastT = t;
+  pollPad();
   if (runtime.started && !runtime.paused && !document.hidden) {
     runtime.slowFrames = Math.max(0, Math.min(100, (runtime.slowFrames || 0) + (dt > 0.028 ? 2 : -0.35)));
     if (runtime.slowFrames > 75) runtime.economy = true;
     else if (runtime.slowFrames < 10) runtime.economy = false;
     if (!runtime.over) update(dt);
+    if((runtime.boss?.seen && !runtime.boss.dead)!==(playingScore===6) && musicZone()!==playingScore) mix();
     runtime.camX = Math.round(runtime.camX);
     runtime.camY = Math.round(runtime.camY);
     render();
@@ -97,7 +99,7 @@ $('btn-end-title').onclick = showTitle;
 loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
-    $('load').textContent = 'THE AWAKENING OF ELARIEN  •  2.0';
+    $('load').textContent = 'EDIÇÃO COMPLETA   ✦   3.0';
     requestAnimationFrame(loop);
   })
   .catch((err) => {

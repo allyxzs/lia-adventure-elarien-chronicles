@@ -1008,3 +1008,17 @@ button:disabled {
 .river{height:42px;background:linear-gradient(90deg,#224466 45%,transparent 45% 74%,#224466 74%),repeating-linear-gradient(45deg,#407c73 0 6px,#7ac690 6px 11px);border:2px solid #eed198;position:relative;margin:18px}
 .river span{position:absolute;color:#ffcb62;top:2px;font-size:26px;transform:translateX(-50%);text-shadow:2px 2px #321c35}
 #page progress{accent-color:#f4c576;width:42%}
+#title-screen .btn,#title-screen .btn-primary,#end-screen button{border-radius:2px;border:2px solid #eac280;background:#211b34;color:#fff4ce;box-shadow:0 3px 0 #0e0a24}
+#title-screen .btn-primary,#end-screen .btn-primary{background:#ffd780;color:#372039}
+#title-screen .title-sub{font:bold 14px Georgia;letter-spacing:.21em;color:#ffe2a6}
+#title-screen .title-overlay{background:linear-gradient(transparent,#17112bd9 32%,#130f23)}
+#end-screen{background:radial-gradient(#372342ee,#100e21f2);gap:12px}
+#end-screen canvas{height:min(26vh,174px);image-rendering:pixelated;animation:descend .54s ease-out both}
+@keyframes descend{from{transform:translateY(-22px);opacity:.15}}
+button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offset:2px}
+#page .difficulties{background:#17152a;padding:8px 12px;border-left:3px solid var(--gold)}
+#game-screen:has(#dialogue:not(.hidden)) #mobile-controls{visibility:hidden}
+#game-screen:has(#dialogue:not(.hidden)) #toast{display:none}
+#dialogue .dlg-hint{display:flex;align-items:center;justify-content:space-between}
+#dlg-text{line-height:1.32}
+@media(max-height:555px){#dialogue{bottom:max(10px,env(safe-area-inset-bottom));max-height:67dvh}#dlg-portrait{max-height:80px}.mobile-buttons button{width:42px;height:42px}}

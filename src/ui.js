@@ -467,7 +467,7 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide==='resgate'?'A mesa comprida':'Sete janelas');
-  el('p', 'Lia Adventure 2.0 • The Awakening of Elarien');
+  el('p', 'Lia Adventure 3.0 • Edição Completa');
   el(
     'p',
     'Criação, arte, personagens e história original de Allyson Santos Lima (allyxzs) • © TOTTENHAMSTUDIOS',
@@ -604,8 +604,8 @@ function settings() {
     };
     r.onchange = saveGame;
   }
-  for (let k of ['shake', 'particles'])
-    button((k === 'shake' ? 'Tremor' : 'Partículas') + (options[k] ? ' ✓' : ' ×'), () => {
+  for (let k of ['shake', 'particles','flashes'])
+    button(({shake:'Tremor',particles:'Partículas',flashes:'Flashes'}[k]) + (options[k] ? ' ✓' : ' ×'), () => {
       options[k] = !options[k];
       saveGame();
       settings();

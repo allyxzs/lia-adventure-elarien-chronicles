@@ -64,7 +64,7 @@ function ready(e) {
 function dodge() {
   if (runtime.dashCd > 0 || state.energy < 16) return toast('Esquiva • espere ou recupere energia.');
   state.energy -= 16;
-  runtime.dashCd = 0.72;
+  sfx.dash();runtime.dashCd = 0.72;
   runtime.hitCd = Math.max(0.34, runtime.hitCd);
   if (state.activeChar === 'lia' && knows('raiz')) runtime.root = { x: state.x, y: state.y, life: 2 };
   if (state.activeChar === 'lari' && knows('reflexo'))
@@ -170,6 +170,7 @@ function zone(x, y, r, hole = 0) {
 }
 function telegraph(e, kind) {
   e.kind = kind;
+  if(patterns[e.type])sfx.warning();
   e.mode = 'preparo';
   e.wait = (kind === 'mordida' ? 0.38 : 0.83)*difficulty().warning;
   e.prepT = e.wait;

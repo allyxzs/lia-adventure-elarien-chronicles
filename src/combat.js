@@ -350,7 +350,7 @@ function damageEnemy(e, dmg) {
   }
 }
 function burst(x, y, color, n) {
-  n = Math.min(options.particles && !runtime.economy ? n : 3, 160 - runtime.particles.length);
+  n = Math.min(options.flashes && options.particles && !runtime.economy ? n : 3, 160 - runtime.particles.length);
   for (let i = 0; i < n; i++)
     runtime.particles.push({
       x,
@@ -380,6 +380,10 @@ function hurtPlayer(dmg, magic = false) {
 /* ---------------- Fim de jogo ---------------- */
 function endGame(won) {
   runtime.over = true;
+  runtime.fallStart=performance.now();
+  const portrait=crop(IMG['moves'+(state.activeChar==='lia'?1:9)],0,0,IMG.moves1.width,IMG.moves1.height);
+  $('end-screen').querySelector('canvas')?.remove();
+  $('end-screen').prepend(portrait);
   resetKeys();
   stopMusic();
   $('end-title').textContent = (state.activeChar === 'lia' ? 'Lia' : 'Lari') + ' caiu em batalha';

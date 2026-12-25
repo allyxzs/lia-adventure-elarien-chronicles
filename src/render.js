@@ -553,7 +553,7 @@ function drawEnemy(e) {
     sy = e.y - runtime.camY;
   const spr = slimeSprite(e) || creatureSprite(e) || templeSprite(e);
   ctx.save();
-  if (e.hitT > 0) ctx.globalAlpha = 0.5;
+  if (options.flashes && e.hitT > 0) ctx.globalAlpha = 0.5;
   let barY;
   if (spr) {
     // SLIMES COM SPRITE (folhas da criadora): sombrinha no chão e o corpo
@@ -600,7 +600,7 @@ function drawEnemy(e) {
     const t = runtime.time + e.phase,
       bob = e.moving ? Math.abs(Math.sin(t * 10)) * 9 : Math.sin(t * 3) * 2;
     if (e.dead) ctx.globalAlpha = Math.max(0, Math.min(1, e.deadT * 1.6));
-    if (e.mode === 'preparo') ctx.filter = 'brightness(1.38)';
+    if (options.flashes && e.mode === 'preparo') ctx.filter = 'brightness(1.38)';
     if (e.mode === 'alerta') h *= 1 + 0.12 * Math.sin(e.wait * 6);
     groundShadow(sx, sy + e.r * 0.85, e.r * 1.22, 8, 0.34);
     ctx.translate(sx, sy + e.r * 0.9);
