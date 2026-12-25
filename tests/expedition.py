@@ -4,6 +4,21 @@ import browser as t
 
 def verify(p):
     t.begin(p)
+    assert p.evaluate('''()=>{
+      const pad={index:1,connected:true,axes:[1,0],buttons:Array.from({length:16},()=>({pressed:false}))}
+      Object.defineProperty(navigator,'getGamepads',{value:()=>pad.connected?[pad]:[],configurable:true})
+      const press=i=>{pad.buttons[i].pressed=true;pollPad();pad.buttons[i].pressed=false;pollPad()}
+      pollPad();if(!keys.right)return false
+      pad.axes[0]=0;press(9)
+      if(keys.right||!runtime.paused||!tab)return false
+      press(13);if(!modal.contains(document.activeElement))return false
+      press(1);if(!playing())return false
+      pad.buttons[2].pressed=true;pollPad();if(runtime.charging==null)return false
+      pad.connected=false;pollPad()
+      delete navigator.getGamepads
+      return !runtime.charging&&!activePad.size&&!runtime.atkT
+    }''')
+    print('Controle emulado, menu e desconexão durante ataque OK')
     p.evaluate((t.root/'tests/walk.js').read_text()+';window.inspectMaps=diagnostics;window.path=findPath;true')
     d=p.evaluate('inspectMaps()')
     assert not d['issues'],d['issues']
@@ -41,6 +56,26 @@ def verify(p):
       return e.hp<hp && runtime.duet>0 && runtime.bond===0
     }""")
     print('Dificuldades e Convergência OK')
+    assert p.evaluate('''()=>{
+      enterArea('avesso');const e=runtime.boss;
+      state.side.mirrorA=state.side.mirrorB=true;
+      telegraph(e,'renda');render();e.zones=[];e.dead=true;e.deadT=1.2;render()
+      for(let type of [...artOrder,'bordador']){
+        const mob={type,mode:'patrulha',phase:0}
+        const a=battlePose(mob)
+        mob.mode='golpe';const b=battlePose(mob)
+        mob.dead=true;const c=battlePose(mob)
+        if(!a||!b||!c||a===c||b===c)return false
+      }
+      for(const [k,n] of [['greet',36],['cast',24],['strike',20],['down',36],['tide',16]]){
+        for(let i=0;i<n;i++)if(!IMG[k+i]?.width)return false
+      }
+      enterArea('campos');state.side.sylwen=true;summonEcho();
+      const a=runtime.echo;
+      for(let i=0;i<2;i++){fire(a,0,0,20);projectileTick(.02);drawEcho(a)}
+      return a.hp===0&&a.life<1;
+    }''')
+    print('Quadros, eco de combate e interrupção da renda OK')
     for k in ['luz','resgate']:
         p.evaluate("startGame();skipScene();state.choices.tide='"+k+"';state.defeated.vael=true;epilogue();skipScene()")
         assert p.evaluate("tab==='Créditos' && state.choices.ending===" + ("'mesa'" if k=='resgate' else "'janelas'"))

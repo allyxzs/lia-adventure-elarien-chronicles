@@ -108,6 +108,16 @@ def run(pw,profile):
     print('Após os créditos',post)
     assert p.evaluate("coast()")
     print('Maré, atalhos e Bordador OK')
+    print(p.evaluate("collect()"))
+    for i in range(3):
+        p.wait_for_function("parseFloat(document.querySelector('.river span')?.style.left)>49&&parseFloat(document.querySelector('.river span')?.style.left)<60", timeout=5000)
+        p.get_by_text('Recolher linha',exact=True).click()
+        if i<2:p.get_by_text('Lançar novamente',exact=True).click()
+    p.evaluate('visitShop()')
+    p.get_by_text('Preparar Mel solar',exact=False).click()
+    p.evaluate('closePanel();startGame(true)')
+    assert p.evaluate('completion()===100'),p.evaluate('records()')
+    print('Expedição 100% após recarregar',p.evaluate('records()'))
     p.evaluate("enterArea('village');arenaMenu();page.querySelector('button').click()")
     assert p.evaluate("""()=>{
       if(!runtime.arena||saveGame())return false
@@ -129,6 +139,8 @@ def run(pw,profile):
     }""")
     p.evaluate('options.speed=0;while(runtime.dialogue)advanceDialogue()')
     print('Vila 1200×785',perf(p))
+    print('Novo Jogo+',p.evaluate('walkAll(true)'))
+    assert p.evaluate("state.won&&state.choices.ending==='janelas'")
     c.close()
     browser=pw.chromium.launch(**args)
     mobile=browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844})

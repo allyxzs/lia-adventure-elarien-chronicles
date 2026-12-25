@@ -92,7 +92,7 @@ function diagnostics() {
   }
   return { issues, maps, types: [...types], names: names.size };
 }
-function journey() {
+function journey(alternative = false) {
   let log = [],
     ticks = 0;
   const check = (v, why) => {
@@ -291,7 +291,7 @@ function journey() {
   go('porto');
   npc('nerion');
   check(tab === 'A maré de Nerion', 'escolha');
-  page.querySelector('button').click();
+  page.querySelectorAll('button')[Number(alternative)].click();
   go('costa');
   fight();
   go('fortaleza');
@@ -310,6 +310,7 @@ function journey() {
   npc('vaelthar');
   fight();
   check(state.won && !runtime.paused, 'pós-jogo');
+  check(state.choices.ending === (alternative ? 'janelas' : 'mesa'), 'epílogo');
   go('palacio');
   // Ensaio isolado. Acesso direto a cada ambiente após os créditos.
   // Dentro de cada mapa, usa a colisão, os comandos e os alvos reais.
@@ -343,6 +344,39 @@ function journey() {
       check(e.dead, e.type);
       talk();
     }
+    window.collect = () => {
+      arrive('campos');
+      for (const e of runtime.enemies) if (e.type === 'slimeRoxo' && !e.dead) battle(e);
+      for (const [k, a] of Object.entries(AREAS)) {
+        if (!a.chests?.length) continue;
+        arrive(k);
+        for (const [i, c] of a.chests.entries()) {
+          if (!flagList('chests').includes(i)) use(c, 49);
+          check(flagList('chests').includes(i), 'baú ' + i);
+        }
+      }
+      arrive('miralume');
+      npc('ferreiroM');
+      for (const [i, [x, y]] of roomPoints.entries()) {
+        arrive('room' + i);
+        walk({ x, y }, 112);
+        action('owl');
+        talk();
+        check(state.side['sealRoom' + i], 'selo ' + i);
+      }
+      arrive('auralis');
+      npc('curadora');
+      for (let i = 0; i < 3; i++) page.querySelectorAll('button')[i].click();
+      closePanel();
+      arrive('lago');
+      use({ x: 411, y: 1053 }, 44);
+      window.visitShop = () => {
+        closePanel();
+        arrive('room1');
+        npc('room1');
+      };
+      return records();
+    };
     for (const [k, [x, y]] of Object.entries(echoes)) {
       arrive(k);
       if (areaDef().trial) fight();
@@ -425,28 +459,32 @@ function journey() {
   }
   window.revisit = revisit;
   window.coast = () => {
-    const changeHero = name => {
-      if (state.activeChar!==name) {
-        for(let i=0;i<22 && runtime.swapCd>0;i++)frame();
+    const changeHero = (name) => {
+      if (state.activeChar !== name) {
+        for (let i = 0; i < 22 && runtime.swapCd > 0; i++) frame();
         action('swap');
       }
     };
-    const activate = (i,name)=>{
-      if(name)changeHero(name);
-      const target=shore[state.area][i];
-      walk(target,55);
-      action(name?'owl':'interact');talk();
-      check(state.side[target.key==='sluice'?'highTide':target.key],target.key);
+    const activate = (i, name) => {
+      if (name) changeHero(name);
+      const target = shore[state.area][i];
+      walk(target, 55);
+      action(name ? 'owl' : 'interact');
+      talk();
+      check(state.side[target.key === 'sluice' ? 'highTide' : target.key], target.key);
     };
     enterArea('lago');
     go('varzea');
     npc('iara');
-    activate(1,'lari');activate(0);activate(2,'lia');
+    activate(1, 'lari');
+    activate(0);
+    activate(2, 'lia');
     go('vale');
     enterArea('porto');
     go('avesso');
     npc('dario');
-    activate(0,'lia');activate(1,'lari');
+    activate(0, 'lia');
+    activate(1, 'lari');
     changeHero('lia');
     fight();
     go('porto');

@@ -24,9 +24,18 @@ function beep(freq, dur, type, vol, when = 0) {
   o.stop(t + dur);
 }
 const sfx = {
-  warning(){beep(146,.23,'triangle',.16);beep(122,.18,'triangle',.12,.21)},
-  water(){beep(390,.09,'sine',.14);beep(765,.13,'sine',.09,.07)},
-  dash(){beep(154,.1,'triangle',.08);beep(335,.08,'triangle',.07,.04)},
+  warning() {
+    beep(146, 0.23, 'triangle', 0.16);
+    beep(122, 0.18, 'triangle', 0.12, 0.21);
+  },
+  water() {
+    beep(390, 0.09, 'sine', 0.14);
+    beep(765, 0.13, 'sine', 0.09, 0.07);
+  },
+  dash() {
+    beep(154, 0.1, 'triangle', 0.08);
+    beep(335, 0.08, 'triangle', 0.07, 0.04);
+  },
   coin() {
     beep(988, 0.09, 'square', 0.06);
     beep(1319, 0.14, 'square', 0.06, 0.07);
@@ -57,40 +66,69 @@ const sfx = {
     [220, 207, 196, 185].forEach((f, i) => beep(f, 0.3, 'sawtooth', 0.07, i * 0.18));
   },
 };
-const ambient=new Audio('assets/v2/amb.mp3');
-const tracks=['assets/v2/music.mp3','assets/v2/night.mp3',...Array.from({length:5},(_,i)=>'assets/v3/score'+i+'.mp3')].map(url=>{
- const a=new Audio();a.preload='none';a.src=url;return a
+const ambient = new Audio('assets/v2/amb.mp3');
+const tracks = [
+  'assets/v2/music.mp3',
+  'assets/v2/night.mp3',
+  ...Array.from({ length: 5 }, (_, i) => 'assets/v3/score' + i + '.mp3'),
+].map((url) => {
+  const a = new Audio();
+  a.preload = 'none';
+  a.src = url;
+  return a;
 });
-const allAudio=[ambient,...tracks];
-for(const a of allAudio){a.volume=0;a.loop=true}
-let playingScore=-1;
-function musicZone(){
- if(runtime.boss?.seen&&!runtime.boss.dead)return 6;
- const a=areaDef(), k=a.room?a.exits[0].to:state.area;
- if(['vale','miralume','rota','ilha','lago','bosque','caverna','varzea'].includes(k))return 2;
- if(['mina','galerias','montanhas','ponte','observatorio'].includes(k))return 3;
- if(['auralis','jardins','biblioteca','subsolo','noctel'].includes(k))return 4;
- if(['cinzas','pantano','porto','costa','fortaleza','avesso'].includes(k))return 5;
- if(['temple','cripta','santuario','eclipse','palacio','coracao'].includes(k))return 1;
- return 0;
+const allAudio = [ambient, ...tracks];
+for (const a of allAudio) {
+  a.volume = 0;
+  a.loop = true;
 }
-function mix(){
- playingScore=musicZone();
- const on=runtime.started&&!runtime.paused&&!runtime.over&&!muted&&!document.hidden;
- for(const a of allAudio){
-  const target=on?(a===ambient?options.ambient*.26:tracks[playingScore]===a?options.music:0)/100:0;
-  clearInterval(a.fade);
-  if(!on||(!target&&a.paused)){a.pause();a.volume=0;continue}
-  if(target&&a.paused)a.play().catch(()=>{});
-  let step=0,from=a.volume;
-  a.fade=setInterval(()=>{
-    a.volume=Math.max(0,Math.min(1,from+(target-from)*++step/16));
-    if(step===16){clearInterval(a.fade);if(!target)a.pause()}
-  },40)
- }
+let playingScore = -1;
+function musicZone() {
+  if (runtime.boss?.seen && !runtime.boss.dead) return 6;
+  const a = areaDef(),
+    k = a.room ? a.exits[0].to : state.area;
+  if (['vale', 'miralume', 'rota', 'ilha', 'lago', 'bosque', 'caverna', 'varzea'].includes(k)) return 2;
+  if (['mina', 'galerias', 'montanhas', 'ponte', 'observatorio'].includes(k)) return 3;
+  if (['auralis', 'jardins', 'biblioteca', 'subsolo', 'noctel'].includes(k)) return 4;
+  if (['cinzas', 'pantano', 'porto', 'costa', 'fortaleza', 'avesso'].includes(k)) return 5;
+  if (['temple', 'cripta', 'santuario', 'eclipse', 'palacio', 'coracao'].includes(k)) return 1;
+  return 0;
 }
-function startMusic(){mix()}
-function stopMusic(){for(const a of allAudio){clearInterval(a.fade);a.pause();a.volume=0}}
+function mix() {
+  playingScore = musicZone();
+  const on = runtime.started && !runtime.paused && !runtime.over && !muted && !document.hidden;
+  for (const a of allAudio) {
+    const target = on
+      ? (a === ambient ? options.ambient * 0.26 : tracks[playingScore] === a ? options.music : 0) / 100
+      : 0;
+    clearInterval(a.fade);
+    if (!on || (!target && a.paused)) {
+      a.pause();
+      a.volume = 0;
+      continue;
+    }
+    if (target && a.paused) a.play().catch(() => {});
+    let step = 0,
+      from = a.volume;
+    a.fade = setInterval(() => {
+      a.volume = Math.max(0, Math.min(1, from + ((target - from) * ++step) / 16));
+      if (step === 16) {
+        clearInterval(a.fade);
+        if (!target) a.pause();
+      }
+    }, 40);
+  }
+}
+function startMusic() {
+  mix();
+}
+function stopMusic() {
+  for (const a of allAudio) {
+    clearInterval(a.fade);
+    a.pause();
+    a.volume = 0;
+  }
+}
 function applyOptions() {
   muted = options.mute;
   $('btn-mute').textContent = muted ? '🔇' : '🔊';

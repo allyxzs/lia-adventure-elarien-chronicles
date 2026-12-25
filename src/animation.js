@@ -217,7 +217,7 @@ function swapChar() {
   Object.assign(state, safePoint(m.x, m.y));
   runtime.mate = { x: px, y: py, dir: state.dir, frame: 0, animT: 0, moving: false };
   state.activeChar = state.activeChar === 'lia' ? 'lari' : 'lia';
-  if(runtime.bond===4) convergence();
+  if (runtime.bond === 4) convergence();
   if (state.activeChar === 'lari') {
     // CORUJINHA DESCANSANDO (pedido da criadora): com a Lari no comando,
     // a corujinha NÃO voa — ela fica pousada DESCANSANDO na cabeça da
@@ -282,7 +282,7 @@ function toggleOwlMode() {
 // Oito poses em cada linha dupla do atlas. O pé fica 6 px acima da borda.
 function actionPose(x, y) {
   let pose = runtime.over
-    ? 1
+    ? Number(performance.now() - runtime.fallStart > 270)
     : runtime.hurt > 0
       ? 0
       : runtime.dash?.life > 0
@@ -303,4 +303,71 @@ function actionPose(x, y) {
   groundShadow(x, y - 2, 24, 6, 0.33);
   drawSprite(frame, x, y + 6, 118, 118, flip);
   return true;
+}
+
+// Quadros de impacto, golpe e queda. O Bordador ocupa as duas últimas linhas de Maré.
+function battlePose(e) {
+  if (e.type === 'bordador') {
+    const i = e.dead
+      ? e.deadT > 0.6
+        ? 14
+        : 15
+      : e.hitT > 0
+        ? 11
+        : e.mode === 'golpe'
+          ? 10
+          : e.mode === 'preparo'
+            ? 9
+            : e.moving
+              ? 12 + (Math.floor(runtime.time * 6) % 2)
+              : 8;
+    return IMG['tide' + i];
+  }
+  const key = ENEMY_DEFS[e.type].art,
+    attack = e.mode === 'golpe';
+  if (key.startsWith('extra')) {
+    const i = Number(key.slice(5));
+    if (e.dead) return IMG['strike' + (12 + i)];
+    if (i < 6 && (attack || e.mode === 'preparo')) return IMG['strike' + (2 * i + Number(attack))];
+  }
+  return IMG[e.dead ? key.replace('beasts', 'down') : attack ? key.replace('beasts', 'lunges') : key];
+}
+
+// Anima os apoios em contrafase. A faixa superior cobre a junta dos pés.
+function stepped(img, x, y, h, phase, flip) {
+  const w = Math.round((h * img.width) / img.height),
+    half = Math.floor(w / 2);
+  const cut = Math.floor(img.height * 0.73),
+    upper = Math.round((h * cut) / img.height);
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  if (flip) ctx.scale(-1, 1);
+  for (let i = 0; i < 2; i++) {
+    const lift = Math.max(0, Math.round(phase * (i ? 1 : -1) * h * 0.056));
+    ctx.drawImage(
+      img,
+      (img.width * i) / 2,
+      cut,
+      img.width / 2,
+      img.height - cut,
+      (i - 1) * half,
+      upper - h - lift,
+      half,
+      h - upper,
+    );
+  }
+  ctx.drawImage(img, 0, 0, img.width, cut, -half, -h, half * 2, upper);
+  ctx.restore();
+}
+
+function drawEcho(a) {
+  const t = a.life,
+    row = a.hp <= 0 ? 3 : a.hit > 0 ? 2 : a.cast > 0 ? 1 : 0;
+  const x = a.x - runtime.camX,
+    y = a.y - runtime.camY;
+  ctx.save();
+  ctx.globalAlpha = Math.min(0.86, t * 2);
+  groundShadow(x, y, 21, 6, 0.3);
+  drawSprite(IMG['cast' + (row * 6 + a.face)], x, y + 5, 100, 100, a.left);
+  ctx.restore();
 }

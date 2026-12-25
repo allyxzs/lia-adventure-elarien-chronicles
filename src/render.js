@@ -296,19 +296,38 @@ function drawNPC(n) {
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
   const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
-  const img = n.face>=36?IMG['tide'+(4*(n.face-36)+(n.walk?[0,1,0,2][f]:distance(n,state)<124?3:0))]:n.face != null ? IMG['folk' + n.face] : IMG[n.img + '-walk-down-' + f] || IMG[n.img];
+  const near = distance(n, state) < 124,
+    left = n.dir === 'left';
+  let img;
+  if (n.face == null)
+    img =
+      IMG[n.img + '-walk-' + (n.walk ? n.dir : 'down') + '-' + f] ||
+      IMG[n.img + '-walk-down-' + f] ||
+      IMG[n.img];
+  else if (n.face >= 36) img = IMG['tide' + (4 * (n.face - 36) + (n.walk ? [0, 1, 0, 2][f] : near ? 3 : 0))];
+  else if (near && Math.floor(runtime.time * 2) % 5 < 3) img = IMG['greet' + n.face];
+  else if (n.walk && n.face < 6 && f % 2) img = IMG['cast' + n.face];
+  else img = IMG['folk' + n.face];
   if (!img) return;
   const h = n.id === 'filhote' ? 52 : 92;
-  drawSprite(
-    img,
-    sx,
-    sy - (n.walk ? Math.abs(Math.sin(runtime.time * 8)) * 4 : 0),
-    (h * img.width) / img.height,
-    h,
-  );
+  if (n.walk && n.face >= 6 && n.face < 36) stepped(img, sx, sy, h, Math.sin(runtime.time * 11), left);
+  else
+    drawSprite(
+      img,
+      sx,
+      sy - (n.walk ? (f % 2) * 2 : 0),
+      (h * img.width) / img.height,
+      h,
+      n.walk && n.face != null && left,
+    );
   label(
-    (n.job != null ? (state.contracts[n.job] === 'feita' ? '✓ ' : state.contracts[n.job] ? '? ' : '! ') : '') +
-      n.name,
+    (n.job != null
+      ? state.contracts[n.job] === 'feita'
+        ? '✓ '
+        : state.contracts[n.job]
+          ? '? '
+          : '! '
+      : '') + n.name,
     sx,
     sy - h - 5,
   );
@@ -594,8 +613,7 @@ function drawEnemy(e) {
     drawSprite(spr, sx, sy + e.r * 0.9, w, h, flipE);
     barY = sy + e.r * 0.9 - h - 10;
   } else {
-    const key = ENEMY_DEFS[e.type].art;
-    const img = e.type==='bordador'? IMG['tide'+(e.dead?(e.deadT>.6?14:15):e.hitT>0?11:e.mode==='golpe'?10:e.mode==='preparo'?9:e.moving?12+Math.floor(runtime.time*6)%2:8)]: IMG[e.mode === 'golpe' ? key.replace('beasts', 'lunges') : key];
+    const img = battlePose(e);
     let h = patterns[e.type] ? (major.includes(e.type) ? 178 : 136) : Math.max(68, e.r * 3);
     const t = runtime.time + e.phase,
       bob = e.moving ? Math.abs(Math.sin(t * 10)) * 9 : Math.sin(t * 3) * 2;
@@ -604,18 +622,22 @@ function drawEnemy(e) {
     if (e.mode === 'alerta') h *= 1 + 0.12 * Math.sin(e.wait * 6);
     groundShadow(sx, sy + e.r * 0.85, e.r * 1.22, 8, 0.34);
     ctx.translate(sx, sy + e.r * 0.9);
-    ctx.rotate(
-      e.dead
-        ? 1.6 * (1 - Math.min(1, e.deadT))
-        : e.stun > 0
-          ? 0.19
-          : e.mode === 'golpe'
-            ? 0.18
-            : e.moving
-              ? 0.07 * Math.sin(t * 10)
-              : 0,
-    );
-    drawSprite(img, e.hitT > 0 ? 6 : 0, e.mode === 'preparo' ? 6 : -bob, h, h, state.x > e.x);
+    const flip = state.x > e.x;
+    if (e.dead) drawSprite(img, 0, 0, h, h, flip);
+    else if (e.hitT > 0 || e.stun > 0) {
+      const push = Math.round(Math.min(1, e.hitT / 0.15) * 9) * (flip ? -1 : 1);
+      drawSprite(img, push, Math.round(2 * Math.sin(t * 28)), h, h, flip);
+    } else if (e.mode === 'golpe' || e.mode === 'preparo') {
+      const thrust = e.mode === 'golpe' ? 12 : -4;
+      drawSprite(img, flip ? thrust : -thrust, thrust > 0 ? -4 : 3, h, h, flip);
+    } else if (
+      e.moving &&
+      !['voo'].includes(e.style) &&
+      !['moth', 'lumefish', 'misteel', 'stormcrow', 'ray', 'griffinboss'].includes(e.type) &&
+      e.type !== 'bordador'
+    ) {
+      stepped(img, 0, -bob * 0.3, h, Math.sin(t * 10), flip);
+    } else drawSprite(img, 0, -bob, h, h, flip);
     barY = sy + e.r * 0.9 - h - 9;
   }
   ctx.restore();
@@ -1076,7 +1098,11 @@ function render() {
     ctx.fillStyle = '#fff';
     ctx.font = '11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(open2 ? '➜ ' + a.portal2.label : '🔒 ' + a.portal2.label + ' (missões da vila!)', sx, sy + 58);
+    ctx.fillText(
+      open2 ? '➜ ' + a.portal2.label : '🔒 ' + a.portal2.label + ' (missões da vila!)',
+      sx,
+      sy + 58,
+    );
   }
   // SAÍDAS DAS REGIÕES NOVAS (expansão): portais nomeados, cada um com
   // sua cor e seu destino — trancados mostram o cadeado (o motivo está
@@ -1185,6 +1211,7 @@ function render() {
     } else fila.push({ k: p.base, f: () => drawOneProp(p) });
   }
   if (!a.propsOnly) for (const o of a.obstacles) fila.push({ k: o.y + o.h, f: () => drawObstacle(o) });
+  if (runtime.echo) fila.push({ k: runtime.echo.y, f: () => drawEcho(runtime.echo) });
   for (const n of areaNPCs()) fila.push({ k: n.y, f: () => drawNPC(n) });
   for (const s of runtime.sheep) fila.push({ k: s.y, f: () => drawSheep(s) });
   if (runtime.pet) fila.push({ k: runtime.pet.y, f: () => drawPet() });

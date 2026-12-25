@@ -207,7 +207,7 @@ function damageEnemy(e, dmg) {
   e.label = (critical ? '✦ ' : '') + dmg;
   if (e.stun > 0 && patterns[e.type]) e.stun = Math.min(0.2, e.stun);
   // corpo já derrotado não leva dano de novo
-  if (state.lariMet && !runtime.duet) runtime.bond=Math.min(4,(runtime.bond||0)+1);
+  if (state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
   e.hp -= dmg;
   e.hitT = 0.15;
   // ATINGIDO: as criaturas da floresta têm fileira própria de dano na
@@ -216,7 +216,14 @@ function damageEnemy(e, dmg) {
   burst(e.x, e.y, '#fff', 6);
   if (e.hp <= 0) {
     e.dead = true;
-    e.deadT = e.type === 'bossanc' ? BOSSANC_DEAD_DUR : patterns[e.type] ? 1.2 : 0.5;
+    e.deadT =
+      e.type === 'bossanc'
+        ? BOSSANC_DEAD_DUR
+        : CREATURE_SETS[e.type]
+          ? CREATURE_DEAD_DUR
+          : patterns[e.type]
+            ? 1.2
+            : 0.7;
     e.zones = [];
     e.atkT = 0;
     e.prepT = 0;
@@ -279,7 +286,10 @@ function damageEnemy(e, dmg) {
       state.seed = true;
       state.inv['Semente de Elarien'] = 1;
       state.quest = 'beacons';
-      if (state.fragments < 3) {state.fragments++; state.inv['Fragmento de Elarien']++;}
+      if (state.fragments < 3) {
+        state.fragments++;
+        state.inv['Fragmento de Elarien']++;
+      }
       state.inv['Relíquia Solar']++;
       runtime.pendingAncestral = true;
       runtime.victoryT = BOSSANC_DEAD_DUR + 0.25;
@@ -295,7 +305,11 @@ function damageEnemy(e, dmg) {
       burst(e.x, e.y - 20, '#ffd23a', 30);
       burst(e.x, e.y - 20, '#7ee7ff', 18);
       const fname =
-        e.beacon === 'water' ? 'Farol das Águas' : e.beacon === 'rock' ? 'Farol da Rocha' : 'Farol dos Ventos';
+        e.beacon === 'water'
+          ? 'Farol das Águas'
+          : e.beacon === 'rock'
+            ? 'Farol da Rocha'
+            : 'Farol dos Ventos';
       const lit = (state.beacons.water ? 1 : 0) + (state.beacons.rock ? 1 : 0) + (state.beacons.wind ? 1 : 0);
       toast(`🗼 O ${fname} FOI RESTAURADO! A Semente de Elarien pulsa em resposta. (${lit}/3 faróis)`, 4600);
       if (e.beacon === 'water')
@@ -322,7 +336,7 @@ function damageEnemy(e, dmg) {
             text: 'O vento mudou — agora ele canta em vez de uivar. O Farol dos Ventos voltou a girar sobre o mundo!',
           },
         ]);
-      if(lit===3)scene('lista');
+      if (lit === 3) scene('lista');
       if (lit >= 3)
         toast(
           '✨ OS TRÊS FARÓIS ESTÃO ACESOS! Algo antigo despertou sob a Cidade de Auralis… volte lá e procure o Grande Portão!',
@@ -350,7 +364,10 @@ function damageEnemy(e, dmg) {
   }
 }
 function burst(x, y, color, n) {
-  n = Math.min(options.flashes && options.particles && !runtime.economy ? n : 3, 160 - runtime.particles.length);
+  n = Math.min(
+    options.flashes && options.particles && !runtime.economy ? n : 3,
+    160 - runtime.particles.length,
+  );
   for (let i = 0; i < n; i++)
     runtime.particles.push({
       x,
@@ -380,8 +397,14 @@ function hurtPlayer(dmg, magic = false) {
 /* ---------------- Fim de jogo ---------------- */
 function endGame(won) {
   runtime.over = true;
-  runtime.fallStart=performance.now();
-  const portrait=crop(IMG['moves'+(state.activeChar==='lia'?1:9)],0,0,IMG.moves1.width,IMG.moves1.height);
+  runtime.fallStart = performance.now();
+  const portrait = crop(
+    IMG['moves' + (state.activeChar === 'lia' ? 1 : 9)],
+    0,
+    0,
+    IMG.moves1.width,
+    IMG.moves1.height,
+  );
   $('end-screen').querySelector('canvas')?.remove();
   $('end-screen').prepend(portrait);
   resetKeys();
@@ -393,50 +416,72 @@ function endGame(won) {
   $('end-screen').classList.remove('hidden');
 }
 
-const modes={
-  historia:{label:'História',hp:.8,damage:.55,warning:1.4,xp:1.15},
-  normal:{label:'Normal',hp:1,damage:1,warning:1,xp:1},
-  desafio:{label:'Desafio',hp:1.28,damage:1.34,warning:.83,xp:1}
+const modes = {
+  historia: { label: 'História', hp: 0.8, damage: 0.55, warning: 1.4, xp: 1.15 },
+  normal: { label: 'Normal', hp: 1, damage: 1, warning: 1, xp: 1 },
+  desafio: { label: 'Desafio', hp: 1.28, damage: 1.34, warning: 0.83, xp: 1 },
 };
-function difficulty(){return modes[options.difficulty]||modes.normal}
-function difficultyButtons(){
-  const box=el('div','',page,'difficulties');
-  const display=()=>{
+function difficulty() {
+  return modes[options.difficulty] || modes.normal;
+}
+function difficultyButtons() {
+  const box = el('div', '', page, 'difficulties');
+  const display = () => {
     box.replaceChildren();
-    for(const [key,d] of Object.entries(modes)){
-      const b=button(d.label,()=>{
-        options.difficulty=key;
-        if(runtime.started){
-          for(const e of runtime.enemies.filter(e=>!e.dead)){
-            const ratio=e.hp/e.maxHp;
-            e.maxHp=Math.round(ENEMY_DEFS[e.type].hp*(1+state.cycle*.32)*d.hp);
-            e.hp=Math.max(1,Math.round(e.maxHp*ratio));
-            e.dmg=Math.round(ENEMY_DEFS[e.type].dmg*(1+state.cycle*.32)*d.damage);
+    for (const [key, d] of Object.entries(modes)) {
+      const b = button(
+        d.label,
+        () => {
+          options.difficulty = key;
+          if (runtime.started) {
+            for (const e of runtime.enemies.filter((e) => !e.dead)) {
+              const ratio = e.hp / e.maxHp;
+              e.maxHp = Math.round(ENEMY_DEFS[e.type].hp * (1 + state.cycle * 0.32) * d.hp);
+              e.hp = Math.max(1, Math.round(e.maxHp * ratio));
+              e.dmg = Math.round(ENEMY_DEFS[e.type].dmg * (1 + state.cycle * 0.32) * d.damage);
+            }
+            saveGame();
           }
-          saveGame();
-        }
-        display();
-      },box);
-      b.setAttribute('aria-pressed',key===options.difficulty);
-      if(key===options.difficulty)b.style.background='#376951';
+          display();
+        },
+        box,
+      );
+      b.setAttribute('aria-pressed', key === options.difficulty);
+      if (key === options.difficulty) b.style.background = '#376951';
     }
-    el('p',({historia:'Mais tempo para esquivar, menos dano e mais experiência.',normal:'Perigos e recompensas clássicos de Elarien.',desafio:'Criaturas mais resistentes e menos tempo para reagir.'})[options.difficulty],box)
+    el(
+      'p',
+      {
+        historia: 'Mais tempo para esquivar, menos dano e mais experiência.',
+        normal: 'Perigos e recompensas clássicos de Elarien.',
+        desafio: 'Criaturas mais resistentes e menos tempo para reagir.',
+      }[options.difficulty],
+      box,
+    );
   };
   display();
 }
-function convergence(){
- const targets=runtime.enemies.filter(e=>!e.dead&&ready(e)&&distance(state,e)<350&&clearLine(state,e));
- if(!targets.length)return;
- runtime.bond=0;runtime.duet=.84;runtime.hitCd=Math.max(.75,runtime.hitCd);
- const [steel,gold]=stats();
- startOwlAtk(targets[0].x,targets[0].y,.55);
- if(petActive())startPetAtk(targets[0]);
- for(const e of targets){
-   e.zones=[];e.mode='recuperação';e.wait=.8;
-   e.stun=patterns[e.type]?.15:1.25;
-   damageEnemy(e,Math.round((steel+gold)*(knows('salto')||knows('voo')?1.5:1.1)));
-   burst(e.x,e.y,'#fbe56b',12);
- }
- if(knows('cura')) state.hp=Math.min(state.maxHp,state.hp+15);
- sfx.level();toast('Convergência • Mel e a coruja romperam a guarda!');
+function convergence() {
+  const targets = runtime.enemies.filter(
+    (e) => !e.dead && ready(e) && distance(state, e) < 350 && clearLine(state, e),
+  );
+  if (!targets.length) return;
+  summonEcho();
+  runtime.bond = 0;
+  runtime.duet = 0.84;
+  runtime.hitCd = Math.max(0.75, runtime.hitCd);
+  const [steel, gold] = stats();
+  startOwlAtk(targets[0].x, targets[0].y, 0.55);
+  if (petActive()) startPetAtk(targets[0]);
+  for (const e of targets) {
+    e.zones = [];
+    e.mode = 'recuperação';
+    e.wait = 0.8;
+    e.stun = patterns[e.type] ? 0.15 : 1.25;
+    damageEnemy(e, Math.round((steel + gold) * (knows('salto') || knows('voo') ? 1.5 : 1.1)));
+    burst(e.x, e.y, '#fbe56b', 12);
+  }
+  if (knows('cura')) state.hp = Math.min(state.maxHp, state.hp + 15);
+  sfx.level();
+  toast('Convergência • Mel e a coruja romperam a guarda!');
 }

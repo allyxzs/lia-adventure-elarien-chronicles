@@ -8,7 +8,8 @@ function loop(t) {
     if (runtime.slowFrames > 75) runtime.economy = true;
     else if (runtime.slowFrames < 10) runtime.economy = false;
     if (!runtime.over) update(dt);
-    if((runtime.boss?.seen && !runtime.boss.dead)!==(playingScore===6) && musicZone()!==playingScore) mix();
+    if ((!!runtime.boss?.seen && !runtime.boss.dead) !== (playingScore === 6) && musicZone() !== playingScore)
+      mix();
     runtime.camX = Math.round(runtime.camX);
     runtime.camY = Math.round(runtime.camY);
     render();

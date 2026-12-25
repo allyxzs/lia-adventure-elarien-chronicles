@@ -27,7 +27,7 @@ function placeActors() {
     const d = ENEMY_DEFS[e.type],
       m = (1 + state.cycle * 0.32) * difficulty().hp;
     e.maxHp = e.hp = Math.round(d.hp * m);
-    e.dmg = Math.round(d.dmg * (1+state.cycle*.32) * difficulty().damage);
+    e.dmg = Math.round(d.dmg * (1 + state.cycle * 0.32) * difficulty().damage);
     Object.assign(e, safePoint(e.x, e.y, enemyBox(e)));
     Object.assign(e, {
       home: { x: e.x, y: e.y },
@@ -43,18 +43,28 @@ function placeActors() {
 function walkNPCs() {
   const night = isNight();
   for (const n of areaNPCs()) {
-    if (n.face == null || n.service || distance(state, n) < 112) continue;
-    const dx = Math.round((night ? -1 : 1) * 24 * Math.sin(runtime.time * 0.6 + n.face));
+    n.walk = false;
+    if (
+      n.service ||
+      distance(state, n) < 112 ||
+      (n.face == null && !['yume', 'tatsuya', 'lari'].includes(n.id))
+    )
+      continue;
+    const dx = Math.round((night ? -1 : 1) * 30 * Math.sin(runtime.time * 0.85 + (n.face ?? n.baseX)));
     const x = n.baseX + dx,
       y = n.baseY;
-    if (!collides(x, y, PLAYER_BOX) && !areaNPCs().some((o) => o !== n && Math.hypot(o.x - x, o.y - y) < 82)) {
-      n.walk = x !== n.x;
+    if (
+      !collides(x, y, PLAYER_BOX) &&
+      !areaNPCs().some((o) => o !== n && Math.hypot(o.x - x, o.y - y) < 82)
+    ) {
+      if (x !== n.x) n.dir = x > n.x ? 'right' : 'left';
+      n.walk = Math.abs(Math.cos(runtime.time * 0.85 + (n.face ?? n.baseX))) > 0.16;
       n.x = x;
     }
   }
 }
 function ready(e) {
-  if(e.type==='bordador')return state.side.mirrorA&&state.side.mirrorB;
+  if (e.type === 'bordador') return state.side.mirrorA && state.side.mirrorB;
   if (e.type === 'bossanc') return state.doorOpen;
   if (e.type === 'quartzboss') return state.side.minaGate;
   if (e.type === 'griffinboss') return state.side.obsGate;
@@ -64,7 +74,8 @@ function ready(e) {
 function dodge() {
   if (runtime.dashCd > 0 || state.energy < 16) return toast('Esquiva • espere ou recupere energia.');
   state.energy -= 16;
-  sfx.dash();runtime.dashCd = 0.72;
+  sfx.dash();
+  runtime.dashCd = 0.72;
   runtime.hitCd = Math.max(0.34, runtime.hitCd);
   if (state.activeChar === 'lia' && knows('raiz')) runtime.root = { x: state.x, y: state.y, life: 2 };
   if (state.activeChar === 'lari' && knows('reflexo'))
@@ -88,7 +99,7 @@ function tickSkills(dt) {
       nextWave();
     }
   }
-  for (let k of ['duet','hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
+  for (let k of ['duet', 'hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
     runtime[k] = Math.max(0, (runtime[k] || 0) - dt);
   if (runtime.dash?.life > 0) {
     const d = runtime.dash;
@@ -102,6 +113,7 @@ function tickSkills(dt) {
     for (let e of runtime.enemies) if (!e.dead && distance(e, r) < 78 && !patterns[e.type]) e.stun = 0.6;
   }
   walkNPCs();
+  tickEcho(dt);
   if (state.playSeconds - lastSave >= 20) {
     lastSave = state.playSeconds;
     saveGame();
@@ -140,6 +152,13 @@ function projectileTick(dt) {
               break;
             }
           }
+      } else if (runtime.echo?.hp && distance(runtime.echo, b) < 25) {
+        const a = runtime.echo;
+        b.life = 0;
+        a.hit = 0.32;
+        a.hp--;
+        if (!a.hp) a.life = 0.85;
+        burst(a.x, a.y - 22, '#93ffff', 6);
       } else if (distance(state, b) < 23) {
         hurtPlayer(b.dmg, true);
         b.life = 0;
@@ -170,9 +189,9 @@ function zone(x, y, r, hole = 0) {
 }
 function telegraph(e, kind) {
   e.kind = kind;
-  if(patterns[e.type])sfx.warning();
+  if (patterns[e.type]) sfx.warning();
   e.mode = 'preparo';
-  e.wait = (kind === 'mordida' ? 0.38 : 0.83)*difficulty().warning;
+  e.wait = (kind === 'mordida' ? 0.38 : 0.83) * difficulty().warning;
   e.prepT = e.wait;
   const { x, y } = state;
   e.aim = Math.atan2(y - e.y, x - e.x);
@@ -181,11 +200,11 @@ function telegraph(e, kind) {
   switch (kind) {
     case 'costura':
     case 'renda': {
-      const cross=kind==='renda';
-      e.wait=e.prepT=1.25*difficulty().warning;
-      for(let i=-4;i<=4;i++){
-        e.zones.push(zone(x+i*69,y+i*42,46));
-        if(cross&&i!==0)e.zones.push(zone(x-i*69,y+i*42,46));
+      const cross = kind === 'renda';
+      e.wait = e.prepT = 1.25 * difficulty().warning;
+      for (let i = -4; i <= 4; i++) {
+        e.zones.push(zone(x + i * 69, y + i * 42, 46));
+        if (cross && i !== 0) e.zones.push(zone(x - i * 69, y + i * 42, 46));
       }
       break;
     }
@@ -218,7 +237,8 @@ function telegraph(e, kind) {
       e.zones = [z(200, 76), zone(x, y, 54)];
       break;
     case 'teia':
-      e.zones=[zone(x,y,76),zone(x-80,y+65,42),zone(x+80,y-65,42)]; break;
+      e.zones = [zone(x, y, 76), zone(x - 80, y + 65, 42), zone(x + 80, y - 65, 42)];
+      break;
     case 'carga':
     case 'bote':
       e.zones = Array.from({ length: 6 }, (_, i) =>
@@ -237,12 +257,12 @@ function release(e) {
   for (const z of e.zones) {
     const d = distance(z, state);
     if (d <= z.r && d >= z.hole && clearLine(e, state)) {
-      if (k === 'raízes' || k === 'corrente' || k==='teia') if (runtime.hitCd <= 0) runtime.slow = 1.8;
+      if (k === 'raízes' || k === 'corrente' || k === 'teia') if (runtime.hitCd <= 0) runtime.slow = 1.8;
       hurtPlayer(e.dmg, k !== 'mordida');
     }
     burst(z.x, z.y, '#ffab71', 10);
   }
-  if (k === 'bote'||k==='carga')
+  if (k === 'bote' || k === 'carga')
     for (let i = 0; i < 30; i++) moveEntity(e, Math.cos(e.aim) * 8, Math.sin(e.aim) * 8, enemyBox(e));
   if (k === 'leque' || k === 'corrente') shoot(5, 0.25);
   if (k === 'raio') shoot(1, 0);
@@ -289,7 +309,7 @@ function think(e, dt) {
   if (e.mode === 'golpe') {
     if (e.wait <= 0) {
       e.mode = 'recuperação';
-      e.wait = boss ? 1.06 : e.kind==='carga'?1.45:0.66;
+      e.wait = boss ? 1.06 : e.kind === 'carga' ? 1.45 : 0.66;
     }
     return;
   }
@@ -336,7 +356,19 @@ function think(e, dt) {
     steer(e, -dx, -dy, e.speed * 1.6, dt);
     return;
   }
-  if (d < (boss ? 345 : ['carga','teia'].includes(e.style)?220:e.style === 'magia' ? 290 : e.style === 'voo' ? 180 : e.r + 42) && e.atkCd <= 0) {
+  if (
+    d <
+      (boss
+        ? 345
+        : ['carga', 'teia'].includes(e.style)
+          ? 220
+          : e.style === 'magia'
+            ? 290
+            : e.style === 'voo'
+              ? 180
+              : e.r + 42) &&
+    e.atkCd <= 0
+  ) {
     let kind = boss
       ? boss[2 + e.phaseNo]
       : e.style === 'magia'
@@ -346,7 +378,7 @@ function think(e, dt) {
           : e.style === 'guarda'
             ? 'abalo'
             : 'mordida';
-    if(['teia','carga'].includes(e.style))kind=e.style;
+    if (['teia', 'carga'].includes(e.style)) kind = e.style;
     if (boss && e.turn % 3 === 2) kind = boss[3];
     if (kind === 'escudo' && d > 165) kind = 'leque';
     telegraph(e, kind);
@@ -359,4 +391,50 @@ function think(e, dt) {
     dy -= (state.x - e.x) * side * 0.72;
   }
   steer(e, dx, dy, e.speed * (e.enraged ? 1.25 : 1), dt);
+}
+
+// A projeção de um aliado pode absorver dois disparos. O NPC permanece no seu mapa.
+function summonEcho() {
+  const s = state.side,
+    flags = [s.sylwen, s.kael, s.brew, state.choices.tide, s.aelora, state.won];
+  const known = flags.map((v, i) => (v ? i : -1)).filter((i) => i >= 0);
+  if (!known.length || runtime.echo) return;
+  const face = known[(runtime.nextEcho || 0) % known.length];
+  runtime.nextEcho = (runtime.nextEcho || 0) + 1;
+  runtime.echo = {
+    ...safePoint(state.x + 50, state.y - 16),
+    face,
+    hp: 2,
+    life: 5,
+    hit: 0,
+    cast: 0,
+    delay: 0.5,
+  };
+}
+function tickEcho(dt) {
+  const a = runtime.echo;
+  if (!a) return;
+  a.life -= dt;
+  if (a.life <= 0) {
+    runtime.echo = null;
+    return;
+  }
+  if (!a.hp) return;
+  a.hit -= dt;
+  a.delay -= dt;
+  a.cast -= dt;
+  const target = runtime.enemies
+    .filter((e) => !e.dead && ready(e) && distance(e, a) < 425 && clearLine(a, e))
+    .sort((u, v) => distance(a, u) - distance(a, v))[0];
+  if (!target) return;
+  a.left = target.x < a.x;
+  const angle = Math.atan2(target.y - a.y, target.x - a.x);
+  if (distance(a, target) > 120)
+    moveEntity(a, Math.cos(angle) * dt * 112, Math.sin(angle) * dt * 112, PLAYER_BOX);
+  if (a.delay <= 0 && a.hit <= 0) {
+    a.cast = 0.38;
+    a.delay = 1.55;
+    fire(a, angle, 360, 8 + state.level, true, 1.25);
+    burst(a.x, a.y - 30, '#93ffff', 5);
+  }
 }
