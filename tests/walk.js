@@ -310,6 +310,8 @@ function journey(alternative = false) {
   npc('vaelthar');
   fight();
   check(state.won && !runtime.paused, 'pós-jogo');
+  for (const sceneKey of ['fio', 'sino', 'lista', 'margem', 'jardim'])
+    check(state.side['scene_' + sceneKey], sceneKey);
   check(state.choices.ending === (alternative ? 'janelas' : 'mesa'), 'epílogo');
   go('palacio');
   // Ensaio isolado. Acesso direto a cada ambiente após os créditos.
@@ -343,6 +345,16 @@ function journey(alternative = false) {
       }
       check(e.dead, e.type);
       talk();
+    }
+    if (alternative) {
+      // Aceita antes de coletar as memórias. Reabre o save antes de cobrar.
+      for (const [i, [k]] of jobs.entries()) {
+        arrive(k);
+        npc('job' + i);
+        check(state.contracts[i] === 'ativa', 'aceite ' + i);
+      }
+      startGame(true);
+      check(Object.keys(state.contracts).length === 34, 'pedidos após recarga');
     }
     window.collect = () => {
       arrive('campos');
@@ -411,9 +423,11 @@ function journey(alternative = false) {
       .querySelector('button')
       .click();
     closePanel();
-    for (const [i, [k]] of jobs.entries()) {
+    const deliveries = Array.from(jobs.entries());
+    if (alternative) deliveries.reverse();
+    for (const [i, [k]] of deliveries) {
       arrive(k);
-      npc('job' + i);
+      if (!alternative) npc('job' + i);
       check(state.contracts[i] === 'ativa', 'ativação ' + i);
       npc('job' + i);
       check(state.contracts[i] === 'feita', 'entrega ' + i);

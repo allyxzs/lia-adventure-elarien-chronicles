@@ -295,7 +295,7 @@ function drawTide() {
   if (state.area === 'varzea' && state.side.highTide)
     for (let i = 0; i < 4; i++)
       drawSprite(
-        IMG.extra14,
+        IMG.land10,
         648 + 144 * i - runtime.camX,
         284 + Math.sin(i + runtime.time) * 6 - runtime.camY,
         112,

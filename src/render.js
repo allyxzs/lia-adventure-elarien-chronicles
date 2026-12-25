@@ -10,7 +10,7 @@ function drawGround() {
   // O RIO VOLTA A CANTAR (expansão): com o Farol das Águas aceso, a
   // Rota do Rio Prateado clareia — o chão e a água mudam de verdade.
   surface(a.tile ?? 0, 0, 0, a.w, a.h);
-  for (const p of a.patches || []) surface(p.tile, p.x, p.y, p.w, p.h);
+  for (const p of a.patches || []) drawPathTile(a, p);
 }
 function drawObstacle(o) {
   const sx = o.x - runtime.camX,
@@ -669,6 +669,7 @@ function drawAreaDecor(a) {
       sy = w.y - cy;
     if (sx + w.w < 0 || sy + w.h < 0 || sx > VW || sy > VH) continue;
     surface(darkWater || state.area === 'pantano' || state.area === 'cinzas' ? 5 : 4, w.x, w.y, w.w, w.h);
+    if (a.expedition) riverBank(a, w, sx, sy);
     ctx.fillStyle = darkWater ? 'rgba(140,170,190,0.18)' : 'rgba(190,230,255,0.35)';
     const n = Math.max(2, Math.floor(w.w / 90));
     for (let i = 0; i < n; i++) {

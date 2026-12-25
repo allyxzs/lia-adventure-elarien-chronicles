@@ -89,11 +89,21 @@ function hazards() {
       ctx.stroke();
       ctx.restore();
     }
-    if(['anel','leque','raio','espiral','cruz','aurora','corrente'].includes(e.kind)) {
-      const n=({anel:8,leque:5,raio:1,espiral:12,cruz:4,aurora:12,corrente:5})[e.kind];
-      const spread=n===5?.25:Math.PI*2/n,angle=n===4?e.turn*.35:n>=8?e.turn*.43:e.aim;
-      ctx.save();ctx.strokeStyle='#ffec98';ctx.lineWidth=3;ctx.setLineDash([9,7]);
-      for(let i=0;i<n;i++){let a=angle+(i-(n-1)/2)*spread;ctx.beginPath();ctx.moveTo(e.x-runtime.camX,e.y-runtime.camY);ctx.lineTo(e.x-runtime.camX+Math.cos(a)*340,e.y-runtime.camY+Math.sin(a)*340);ctx.stroke()}
+    if (['anel', 'leque', 'raio', 'espiral', 'cruz', 'aurora', 'corrente'].includes(e.kind)) {
+      const n = { anel: 8, leque: 5, raio: 1, espiral: 12, cruz: 4, aurora: 12, corrente: 5 }[e.kind];
+      const spread = n === 5 ? 0.25 : (Math.PI * 2) / n,
+        angle = n === 4 ? e.turn * 0.35 : n >= 8 ? e.turn * 0.43 : e.aim;
+      ctx.save();
+      ctx.strokeStyle = '#ffec98';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([9, 7]);
+      for (let i = 0; i < n; i++) {
+        let a = angle + (i - (n - 1) / 2) * spread;
+        ctx.beginPath();
+        ctx.moveTo(e.x - runtime.camX, e.y - runtime.camY);
+        ctx.lineTo(e.x - runtime.camX + Math.cos(a) * 340, e.y - runtime.camY + Math.sin(a) * 340);
+        ctx.stroke();
+      }
       ctx.restore();
     }
     label('! ' + e.kind, e.x - runtime.camX, e.y - runtime.camY - e.r * 2 - 25);
@@ -153,7 +163,8 @@ function fringe(a) {
     ]) {
       const px = w.x + ox + (dx ? dx / 2 : ox ? 1 : -1),
         py = w.y + oy + (dy ? dy / 2 : oy ? 1 : -1);
-      if (a.waters.some((o) => o !== w && px >= o.x && px < o.x + o.w && py >= o.y && py < o.y + o.h)) continue;
+      if (a.waters.some((o) => o !== w && px >= o.x && px < o.x + o.w && py >= o.y && py < o.y + o.h))
+        continue;
       const color = a.tile === 6 ? '#f8eab3' : a.tile === 15 ? '#71894a' : '#275f65';
       ctx.fillStyle = color;
       ctx.fillRect(x + ox - 2, y + oy - 2, dx || 6, dy || 6);
@@ -174,12 +185,13 @@ function waypoint() {
   const nearest = (points) => points.sort((u, v) => distance(state, u) - distance(state, v))[0];
   const site = (kind) =>
     nearest(a.sites?.filter((p, i) => p.kind === kind && !flagList('sites').includes(i)) || []);
-  if(a.expedition)return tideTarget();
+  if (a.expedition) return tideTarget();
   if (a.room) return a.npcs[0];
   if (state.won) return;
   if (k === 'village') {
     if (state.quest === 'talk-yume') return npc('yume');
-    if (state.quest === 'flowers') return nearest(a.flowers.filter((_, i) => !flagList('flowers').includes(i)));
+    if (state.quest === 'flowers')
+      return nearest(a.flowers.filter((_, i) => !flagList('flowers').includes(i)));
     if (state.quest === 'talk-tatsuya') return npc('tatsuya');
     return state.lariMet ? a.portal : a.portal2;
   }
@@ -189,7 +201,8 @@ function waypoint() {
       : state.lariQuest === 'slimes'
         ? nearest(runtime.enemies.filter((e) => !e.dead && e.type === 'slimeRoxo'))
         : a.portal;
-  if (k === 'forest') return nearest(a.torches.filter((_, i) => !flagList('torches').includes(i))) || a.portal;
+  if (k === 'forest')
+    return nearest(a.torches.filter((_, i) => !flagList('torches').includes(i))) || a.portal;
   if (k === 'templepath') return site('rune') || a.portal;
   if (k === 'temple' && !state.doorOpen)
     return a.sites.find((p) => p.color === ['amber', 'blue', 'green'][state.crystalSeq.length]);
@@ -246,15 +259,81 @@ function compass() {
   ctx.fill();
   ctx.restore();
 }
-function harborLights(){
- const k=state.area,rescue=state.choices.tide==='resgate';
- if(!state.choices.tide||!(k==='porto'||(state.won&&k==='village')))return;
- for(let i=0;i<7;i++){
-   const x=(k==='porto'?230+i*240:510+i*130)-runtime.camX;
-   const y=(k==='porto'?1040:850)-runtime.camY;
-   if(rescue && k==='porto')drawSprite(IMG.extra14,x,y+75+Math.round(Math.sin(runtime.time*2+i)*4),101,93);
-   drawSprite(IMG['flantern-'+(Math.floor(runtime.time*3+i)%4)]||IMG['flantern-0'],x,y,46,63);
-   if(!rescue&&k==='porto')drawSprite(IMG['m2-barrel'],x,y+52,52,58);
- }
- if(k==='village'&&rescue)for(let i=0;i<5;i++)drawSprite(IMG.extra9,605+i*140-runtime.camX,901-runtime.camY,145,104);
+function harborLights() {
+  const k = state.area,
+    rescue = state.choices.tide === 'resgate';
+  if (!state.choices.tide || !(k === 'porto' || (state.won && k === 'village'))) return;
+  for (let i = 0; i < 7; i++) {
+    const x = (k === 'porto' ? 230 + i * 240 : 510 + i * 130) - runtime.camX;
+    const y = (k === 'porto' ? 1040 : 850) - runtime.camY;
+    if (rescue && k === 'porto')
+      drawSprite(IMG.land10, x, y + 75 + Math.round(Math.sin(runtime.time * 2 + i) * 4), 101, 93);
+    drawSprite(IMG['flantern-' + (Math.floor(runtime.time * 3 + i) % 4)] || IMG['flantern-0'], x, y, 46, 63);
+    if (!rescue && k === 'porto') drawSprite(IMG['m2-barrel'], x, y + 52, 52, 58);
+  }
+  if (k === 'village' && rescue)
+    for (let i = 0; i < 5; i++)
+      drawSprite(IMG.extra9, 605 + i * 140 - runtime.camX, 901 - runtime.camY, 145, 104);
+}
+
+// Os limites de caminho ficam presos ao chão. Cada faixa se liga à vizinha
+// do mesmo material, preservando a largura inteira das pontes.
+function drawPathTile(a, p) {
+  if (p.tile !== 2 || p.w !== 160 || !a.expedition) return surface(p.tile, p.x, p.y, p.w, p.h);
+  if (!p.contour) {
+    const has = (dx, dy) =>
+      a.patches.some((q) => q.tile === p.tile && q.x === p.x + dx * 160 && q.y === p.y + dy * 160);
+    const [l, r, u, d] = [has(-1, 0), has(1, 0), has(0, -1), has(0, 1)];
+    const contour = new Path2D();
+    for (let i = 0; i < 160; i += 5) {
+      const wave = Math.round(3 * Math.sin((p.x + i) / 41) + 1.7 * Math.cos((p.x + i) / 19)) * 3;
+      const edge = 4 * Math.round(1.5 * Math.sin((p.x + i) * 0.3));
+      const x = i - 80;
+      const rad = Math.round(Math.sqrt(Math.max(0, 56 * 56 - x * x)));
+      let top = u && Math.abs(x) < 46 ? 0 : 80 - rad + edge;
+      let bot = d && Math.abs(x) < 46 ? 160 : 80 + rad + edge;
+      if (x < 0 ? l : r) {
+        top = Math.min(top, 34 + wave + edge);
+        bot = Math.max(bot, 126 + wave - edge);
+      }
+      if (top < bot) contour.rect(p.x + i, p.y + top, 5, bot - top);
+    }
+    p.contour = contour;
+  }
+  ctx.save();
+  ctx.translate(-runtime.camX, -runtime.camY);
+  textures[2] ??= ctx.createPattern(IMG.tiles2, 'repeat');
+  ctx.fillStyle = textures[2];
+  ctx.fill(p.contour);
+  ctx.restore();
+}
+
+function riverBank(a, w, sx, sy) {
+  const salt = state.area === 'avesso';
+  w.banks ??= [
+    [1, 0],
+    [0, 1],
+    [-1, 0],
+    [0, -1],
+  ].filter(([dx, dy]) => !a.waters.some((q) => q.x === w.x + 160 * dx && q.y === w.y + 160 * dy));
+  for (const [dx, dy] of w.banks) {
+    const x = dx === 1 ? sx + 160 : sx,
+      y = dy === 1 ? sy + 160 : sy;
+    for (let i = 0; i < 160; i += 8) {
+      const depth = 5 + Math.round(3 * Math.sin((w.x + w.y + i) * 0.114));
+      const at = (start, len, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(
+          x + (dx ? -dx * start : i),
+          y + (dy ? -dy * start : i),
+          dx ? -dx * len : 8,
+          dy ? -dy * len : 8,
+        );
+      };
+      at(0, depth + 10, '#0a536c83');
+      at(0, depth, salt ? '#b68b67' : '#48662e');
+      at(depth, 3, salt ? '#f1ead5' : '#9abd53');
+      if (Math.cos(i * 0.15 + runtime.time * 2) > 0) at(depth + 6, 2, '#e9ffffab');
+    }
+  }
 }

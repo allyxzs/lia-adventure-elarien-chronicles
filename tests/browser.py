@@ -141,6 +141,9 @@ def run(pw,profile):
     print('Vila 1200×785',perf(p))
     print('Novo Jogo+',p.evaluate('walkAll(true)'))
     assert p.evaluate("state.won&&state.choices.ending==='janelas'")
+    second=p.evaluate("revisit()")
+    assert second[:3]==[32,34,17]
+    print('Pedidos antecipados em ordem inversa, após recarregar',second)
     c.close()
     browser=pw.chromium.launch(**args)
     mobile=browser.new_context(has_touch=True,is_mobile=True,viewport={'width':390,'height':844})

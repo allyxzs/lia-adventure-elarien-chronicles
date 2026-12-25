@@ -42,7 +42,13 @@ for(const k of maps){
 for(const [i,job] of jobs.entries()){
  assert(people.has('job'+i)&&job[4]&&typeof job[5]==='function'&&job[6]&&ITEMS[gift(i)]);if(job[7])assert(ITEMS[job[7]])
 }
-for(let k of major)assert(patterns[k].length>=5)
+for(const [k,group] of Object.entries(patterns)){
+ assert(ENEMY_DEFS[k]&&group.length>=5&&new Set(group.slice(3)).size>=2,k)
+}
+for(const n of ['cast','down','greet','mare','strike'])assert(fs.existsSync('assets/v3/'+n+'.webp'))
+for(let i=0;i<5;i++)assert(fs.statSync('assets/v3/score'+i+'.mp3').size>10000)
+assert(Object.keys(ENEMY_DEFS).length===53&&Object.keys(patterns).length===18);
+assert(Object.keys(echoes).length===32);
 assert(maps.filter(k=>!AREAS[k].room).length===34)
 assert(people.size>=50&&jobs.length>=30&&Object.keys(ITEMS).length>=70)
 console.log(maps.length,'ambientes,',people.size,'atores,',jobs.length,'pedidos,',Object.keys(ITEMS).length,'itens,',all.size,'imagens de origem')

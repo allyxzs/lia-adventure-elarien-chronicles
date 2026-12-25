@@ -81,6 +81,17 @@ def verify(p):
         assert p.evaluate("tab==='Créditos' && state.choices.ending===" + ("'mesa'" if k=='resgate' else "'janelas'"))
         p.evaluate('closePanel()')
     print('Dois epílogos e salto de cena OK')
+    assert p.evaluate('''()=>{
+      startGame();skipScene();
+      for(const hero of ['lia','lari']){
+        state.activeChar=hero;runtime.hitCd=0;hurtPlayer(5000);
+        if(!runtime.over||!document.querySelector('#end-screen canvas'))return false;
+        render();document.querySelector('#btn-end-restart').click();
+        if(!playing()||state.hp!==state.maxHp)return false;
+      }
+      return true;
+    }''')
+    print('Derrota e retomada das duas protagonistas OK')
     assert not t.errors,t.errors
 
 if __name__=='__main__':

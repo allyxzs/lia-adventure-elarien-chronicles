@@ -84,7 +84,7 @@ function pause() {
       ' moedas • ' +
       (isNight() ? 'Noite' : 'Dia'),
   );
-  button('Expedição • '+completion()+'%',ledger);
+  button('Expedição • ' + completion() + '%', ledger);
   button('Salvar agora', () => {
     el('p', saveGame() ? 'Jornada gravada.' : 'Armazenamento indisponível. Exporte o arquivo.');
   });
@@ -108,7 +108,7 @@ function pause() {
 }
 function slotsMenu(mode = 'load') {
   panel(mode === 'new' ? 'Nova jornada' : mode === 'plus' ? 'Novo Jogo+' : 'Arquivos');
-  if(mode==='new')difficultyButtons();
+  if (mode === 'new') difficultyButtons();
   if (mode === 'plus')
     el(
       'p',
@@ -272,7 +272,7 @@ function service(n) {
       'p',
       'Lysera • A névoa anda entrando nos pulmões dos meninos. Leve chá para o brejo. Preparei um frasco com as últimas folhas.',
     );
-  if(n.service==='potions')brew();
+  if (n.service === 'potions') brew();
   const forge = n.service === 'forge',
     stock = Object.keys(ITEMS).filter((k) => {
       const d = ITEMS[k];
@@ -321,10 +321,13 @@ function service(n) {
 function skills() {
   panel('Talentos', true);
   el('h3', state.points + ' pontos • um por nível e por guardião');
-  el('p','Convergência • acerte quatro golpes, depois troque de heroína com T para unir Mel e a coruja. A marca dura enquanto você estiver na área.');
+  el(
+    'p',
+    'Convergência • acerte quatro golpes, depois troque de heroína com T para unir Mel e a coruja. A marca dura enquanto você estiver na área.',
+  );
   const grid = el('div', '', page, 'grid');
   for (let [i, [id, [name, effect, need]]] of Object.entries(SKILLS).entries()) {
-    if(i===6)el('h3','Lari • Feiticeira Dourada',grid).style.gridColumn='1 / -1';
+    if (i === 6) el('h3', 'Lari • Feiticeira Dourada', grid).style.gridColumn = '1 / -1';
     const card = el('article', '', grid);
     el('h4', (i < 6 ? 'Lia' : 'Lari') + ' · ' + name, card);
     el('p', effect, card);
@@ -344,7 +347,7 @@ function skills() {
 }
 function journal() {
   panel('Diário', true);
-  button('Expedição • '+completion()+'%',ledger);
+  button('Expedição • ' + completion() + '%', ledger);
   el('h2', 'A Semente de Elarien');
   el('p', goal());
   const acts = [
@@ -407,7 +410,11 @@ function journal() {
     if (i >= 31 && !state.won) continue;
     const s = state.contracts[i],
       card = el('article', '');
-    el('h4', (s === 'feita' ? '✓ ' : s ? '◆ ' : '◇ ') + title + ' • ' + name + ' em ' + AREAS[area].name, card);
+    el(
+      'h4',
+      (s === 'feita' ? '✓ ' : s ? '◆ ' : '◇ ') + title + ' • ' + name + ' em ' + AREAS[area].name,
+      card,
+    );
     el(
       'p',
       (s === 'feita'
@@ -466,8 +473,12 @@ function choice() {
 }
 function credits() {
   panel('Créditos');
-  el('h2', state.choices.tide==='resgate'?'A mesa comprida':'Sete janelas');
+  el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
   el('p', 'Lia Adventure 3.0 • Edição Completa');
+  el(
+    'p',
+    'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
+  );
   el(
     'p',
     'Criação, arte, personagens e história original de Allyson Santos Lima (allyxzs) • © TOTTENHAMSTUDIOS',
@@ -485,19 +496,21 @@ function credits() {
 function worldMap() {
   if (runtime.arena) return pause();
   panel('Mapa', true);
-  const ids = Object.keys(AREAS).filter((k) => !AREAS[k].room),
+  const ids = [...Object.keys(echoes), ...Object.keys(AREAS).filter((k) => AREAS[k].expedition)],
     seen = (k) => state.discovered.includes(k);
   el(
     'p',
     ids.filter(seen).length +
-      '/'+ids.length+' • Sua região em dourado. ! indica pedidos. ✦ marca ecos encontrados. ' +
+      '/' +
+      ids.length +
+      ' • Sua região em dourado. ! indica pedidos. ✦ marca ecos encontrados. ' +
       (state.hasMap
         ? 'Viaje para uma região visitada fora de combate.'
         : 'Obtenha o mapa do Cartógrafo em Miralume para viajar.'),
   );
   const c = el('canvas', '', page, 'chart');
   c.width = 704;
-  c.height = 80*Math.ceil(ids.length/8);
+  c.height = 80 * Math.ceil(ids.length / 8);
   const m = c.getContext('2d');
   m.imageSmoothingEnabled = false;
   const xy = (i) => [46 + 87 * (Math.floor(i / 8) % 2 ? 7 - (i % 8) : i % 8), 45 + 75 * Math.floor(i / 8)];
@@ -550,13 +563,15 @@ function worldMap() {
         'land5',
         'land6',
         'land7',
-        'extra14',
-        'extra9',
+        'land10',
+        'land11',
         'land10',
         'land11',
         'land12',
         'land13',
-        'land14','flantern-0','tide8',
+        'land14',
+        'flantern-0',
+        'tide8',
       ][i];
       m.drawImage(IMG[symbol], x - 19, y - 24, 38, 36);
     }
@@ -604,12 +619,15 @@ function settings() {
     };
     r.onchange = saveGame;
   }
-  for (let k of ['shake', 'particles','flashes'])
-    button(({shake:'Tremor',particles:'Partículas',flashes:'Flashes'}[k]) + (options[k] ? ' ✓' : ' ×'), () => {
-      options[k] = !options[k];
-      saveGame();
-      settings();
-    });
+  for (let k of ['shake', 'particles', 'flashes'])
+    button(
+      { shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] + (options[k] ? ' ✓' : ' ×'),
+      () => {
+        options[k] = !options[k];
+        saveGame();
+        settings();
+      },
+    );
   el('p', 'Selecione uma ação e pressione uma tecla livre. Esc cancela.');
   for (let [code, action] of Object.entries(bindings))
     button(commands[action] + ' · ' + (options.keys[action] || code), (ev) => {

@@ -215,7 +215,12 @@ const decor = {
 };
 const routes = Object.keys(chapters);
 // Expedições opcionais. A ordem da rota principal é independente.
-chapters.varzea=['Várzea dos Sinos',0,'glassfrog floralguardian raizlobo','',`
+chapters.varzea = [
+  'Várzea dos Sinos',
+  0,
+  'glassfrog floralguardian raizlobo',
+  '',
+  `
 tt..f..A..tt
 t.C.~~~~.e.t
 ...=...=...f
@@ -223,8 +228,14 @@ t.C.~~~~.e.t
 <+++..+=+++>
 t.n~.e.~..ft
 ..S~...~..e.
-tt.~.f.~~..t`];
-chapters.avesso=['Ilhas do Avesso',6,'ray mistwolf','bordador',`
+tt.~.f.~~..t`,
+];
+chapters.avesso = [
+  'Ilhas do Avesso',
+  6,
+  'ray mistwolf',
+  'bordador',
+  `
 ~~~.R..R.~~~
 ~.C..~~..A.~
 ~.e.~..~...~
@@ -232,7 +243,8 @@ chapters.avesso=['Ilhas do Avesso',6,'ray mistwolf','bordador',`
 <.n.++++.X..
 ..==.++.==..
 ~.S.~..~.e.~
-~~~.A..A.~~~`];
+~~~.A..A.~~~`,
+];
 function exit(x, y, to, sx, sy, req) {
   return { x, y, to, sx, sy, req, pc: 'blue', label: AREAS[to].name };
 }
@@ -372,14 +384,17 @@ rooms.forEach(([parent, name, x, y, detail, tile, service, owner, face], i) => {
   );
   (host.exits ??= []).push(exit(x, y, id, 480, 405));
 });
-AREAS.lago.exits.push(exit(375,1320,'varzea',165,720,'waterRoad'));
-AREAS.varzea.exits.push(exit(80,720,'lago',355,1250),exit(1820,720,'vale',620,720,'bells'));
-AREAS.porto.exits.push(exit(1330,835,'avesso',165,720,'reflection'));
-AREAS.avesso.exits.push(exit(80,720,'porto',1330,735));
-for (const [k,id,name,face] of [['varzea','iara','Iara',36],['avesso','dario','Dário',37]]){
-  const a=AREAS[k];
-  a.npcs.push({...a.places[0],id,name,face});
-  a.expedition=true;
+AREAS.lago.exits.push(exit(375, 1320, 'varzea', 165, 720, 'waterRoad'));
+AREAS.varzea.exits.push(exit(80, 720, 'lago', 355, 1250), exit(1820, 720, 'vale', 620, 720, 'bells'));
+AREAS.porto.exits.push(exit(1330, 835, 'avesso', 165, 720, 'reflection'));
+AREAS.avesso.exits.push(exit(80, 720, 'porto', 1330, 735));
+for (const [k, id, name, face] of [
+  ['varzea', 'iara', 'Iara', 36],
+  ['avesso', 'dario', 'Dário', 37],
+]) {
+  const a = AREAS[k];
+  a.npcs.push({ ...a.places[0], id, name, face });
+  a.expedition = true;
 }
 const orders = {
   jardins: '213',
@@ -625,4 +640,44 @@ const furniture = {
 for (const [k, set] of Object.entries(furniture)) {
   const a = AREAS[k];
   for (const [i, x, y, h] of set) prop(a, 'land' + i, x, y, h, h);
+}
+
+// Marcos do cais, jardins ribeirinhos e restos da frota nas margens.
+for (const [region, landmarks] of Object.entries({
+  varzea: [
+    ['forest-lily', 521, 881, 69, 42],
+    ['forest-lotus', 590, 993, 68, 49],
+    ['forest-lily', 542, 1145, 80, 45],
+    ['forest-lanternpost', 273, 797, 54, 136],
+    ['forest-fern', 458, 898, 68, 50],
+    ['m2-daisies', 226, 979, 82, 48],
+    ['m2-flowers-yellow', 414, 1140, 119, 55],
+    ['forest-grass', 649, 940, 55, 37],
+    ['forest-lanternpost', 1096, 804, 54, 136],
+    ['forest-lanternpost', 1321, 805, 54, 136],
+    ['forest-lotus', 1164, 1016, 70, 50],
+    ['forest-lily', 920, 249, 72, 46],
+    ['m2-flowerbush', 1537, 504, 103, 57],
+    ['forest-lily', 1570, 569, 78, 39],
+  ],
+  avesso: [
+    ['land10', 1820, 755, 147, 145],
+    ['land9', 1110, 421, 96, 82],
+    ['land11', 1622, 955, 101, 79],
+    ['land11', 1404, 468, 93, 78],
+    ['m2-barrel', 1652, 890, 54, 67],
+    ['m2-barrel', 1688, 906, 47, 59],
+    ['m2-lamp2', 1248, 639, 60, 110],
+    ['m2-lamp2', 1248, 926, 60, 110],
+    ['t4-rock3', 1544, 1067, 82, 69],
+    ['t4-rock2', 1198, 1025, 76, 58],
+    ['land9', 334, 599, 100, 85],
+    ['m2-barrel', 306, 632, 51, 66],
+    ['m2-lamp2', 564, 625, 60, 110],
+    ['land11', 551, 901, 96, 74],
+    ['m2-stones', 1649, 544, 65, 34],
+    ['m2-stones', 1350, 944, 65, 34],
+  ],
+})) {
+  for (const [img, x, y, w, h] of landmarks) prop(AREAS[region], img, x, y, w, h, false);
 }
