@@ -4,6 +4,7 @@ function updateHUD() {
     (runtime.skillCd > 0 ? 'Técnica ' + runtime.skillCd.toFixed(1) + ' s' : 'Técnica pronta') +
     '  •  ' +
     (runtime.dashCd > 0 ? 'Esquiva ' + runtime.dashCd.toFixed(1) + ' s' : 'Esquiva pronta') +
+    (state.lariMet?' • '+(runtime.bond===4?'T ✦ Dupla':('✦ '+(runtime.bond||0)+'/4')):'')+
     (runtime.slow > 0 ? '  •  Lento' : '');
   const hc = $('hud-char');
   if (hc) hc.textContent = state.activeChar === 'lari' ? 'LARI' : 'LIA';

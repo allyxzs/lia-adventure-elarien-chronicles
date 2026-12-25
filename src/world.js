@@ -44,7 +44,7 @@ function enterArea(name, spawnPos) {
   $('toast').classList.remove('show');
   resetKeys();
   Object.assign(runtime, {
-    leaves: [],
+    bond:0, duet:0, leaves: [],
     particles: [],
     bullets: [],
     dash: null,

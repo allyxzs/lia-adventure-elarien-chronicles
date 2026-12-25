@@ -207,6 +207,7 @@ function damageEnemy(e, dmg) {
   e.label = (critical ? '✦ ' : '') + dmg;
   if (e.stun > 0 && patterns[e.type]) e.stun = Math.min(0.2, e.stun);
   // corpo já derrotado não leva dano de novo
+  if (state.lariMet && !runtime.duet) runtime.bond=Math.min(4,(runtime.bond||0)+1);
   e.hp -= dmg;
   e.hitT = 0.15;
   // ATINGIDO: as criaturas da floresta têm fileira própria de dano na
@@ -385,4 +386,52 @@ function endGame(won) {
     'A Semente guarda o caminho. Você pode voltar à entrada desta área com vida cheia.';
   $('end-stats').textContent = areaDef().name + ' • Nível ' + state.level;
   $('end-screen').classList.remove('hidden');
+}
+
+const modes={
+  historia:{label:'História',hp:.8,damage:.55,warning:1.4,xp:1.15},
+  normal:{label:'Normal',hp:1,damage:1,warning:1,xp:1},
+  desafio:{label:'Desafio',hp:1.28,damage:1.34,warning:.83,xp:1}
+};
+function difficulty(){return modes[options.difficulty]||modes.normal}
+function difficultyButtons(){
+  const box=el('div','',page,'difficulties');
+  const display=()=>{
+    box.replaceChildren();
+    for(const [key,d] of Object.entries(modes)){
+      const b=button(d.label,()=>{
+        options.difficulty=key;
+        if(runtime.started){
+          for(const e of runtime.enemies.filter(e=>!e.dead)){
+            const ratio=e.hp/e.maxHp;
+            e.maxHp=Math.round(ENEMY_DEFS[e.type].hp*(1+state.cycle*.32)*d.hp);
+            e.hp=Math.max(1,Math.round(e.maxHp*ratio));
+            e.dmg=Math.round(ENEMY_DEFS[e.type].dmg*(1+state.cycle*.32)*d.damage);
+          }
+          saveGame();
+        }
+        display();
+      },box);
+      b.setAttribute('aria-pressed',key===options.difficulty);
+      if(key===options.difficulty)b.style.background='#376951';
+    }
+    el('p',({historia:'Mais tempo para esquivar, menos dano e mais experiência.',normal:'Perigos e recompensas clássicos de Elarien.',desafio:'Criaturas mais resistentes e menos tempo para reagir.'})[options.difficulty],box)
+  };
+  display();
+}
+function convergence(){
+ const targets=runtime.enemies.filter(e=>!e.dead&&ready(e)&&distance(state,e)<350&&clearLine(state,e));
+ if(!targets.length)return;
+ runtime.bond=0;runtime.duet=.84;runtime.hitCd=Math.max(.75,runtime.hitCd);
+ const [steel,gold]=stats();
+ startOwlAtk(targets[0].x,targets[0].y,.55);
+ if(petActive())startPetAtk(targets[0]);
+ for(const e of targets){
+   e.zones=[];e.mode='recuperação';e.wait=.8;
+   e.stun=patterns[e.type]?.15:1.25;
+   damageEnemy(e,Math.round((steel+gold)*(knows('salto')||knows('voo')?1.5:1.1)));
+   burst(e.x,e.y,'#fbe56b',12);
+ }
+ if(knows('cura')) state.hp=Math.min(state.maxHp,state.hp+15);
+ sfx.level();toast('Convergência • Mel e a coruja romperam a guarda!');
 }

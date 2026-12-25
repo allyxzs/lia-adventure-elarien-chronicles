@@ -25,9 +25,9 @@ function placeActors() {
   }
   for (let e of runtime.enemies) {
     const d = ENEMY_DEFS[e.type],
-      m = 1 + state.cycle * 0.32;
+      m = (1 + state.cycle * 0.32) * difficulty().hp;
     e.maxHp = e.hp = Math.round(d.hp * m);
-    e.dmg = Math.round(d.dmg * m);
+    e.dmg = Math.round(d.dmg * (1+state.cycle*.32) * difficulty().damage);
     Object.assign(e, safePoint(e.x, e.y, enemyBox(e)));
     Object.assign(e, {
       home: { x: e.x, y: e.y },
@@ -87,7 +87,7 @@ function tickSkills(dt) {
       nextWave();
     }
   }
-  for (let k of ['hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
+  for (let k of ['duet','hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
     runtime[k] = Math.max(0, (runtime[k] || 0) - dt);
   if (runtime.dash?.life > 0) {
     const d = runtime.dash;
@@ -170,7 +170,7 @@ function zone(x, y, r, hole = 0) {
 function telegraph(e, kind) {
   e.kind = kind;
   e.mode = 'preparo';
-  e.wait = kind === 'mordida' ? 0.38 : 0.83;
+  e.wait = (kind === 'mordida' ? 0.38 : 0.83)*difficulty().warning;
   e.prepT = e.wait;
   const { x, y } = state;
   e.aim = Math.atan2(y - e.y, x - e.x);
@@ -205,6 +205,9 @@ function telegraph(e, kind) {
     case 'aurora':
       e.zones = [z(200, 76), zone(x, y, 54)];
       break;
+    case 'teia':
+      e.zones=[zone(x,y,76),zone(x-80,y+65,42),zone(x+80,y-65,42)]; break;
+    case 'carga':
     case 'bote':
       e.zones = Array.from({ length: 6 }, (_, i) =>
         zone(e.x + Math.cos(e.aim) * i * 49, e.y + Math.sin(e.aim) * i * 49, 42),
@@ -222,12 +225,12 @@ function release(e) {
   for (const z of e.zones) {
     const d = distance(z, state);
     if (d <= z.r && d >= z.hole && clearLine(e, state)) {
-      if (k === 'raízes' || k === 'corrente') if (runtime.hitCd <= 0) runtime.slow = 1.8;
+      if (k === 'raízes' || k === 'corrente' || k==='teia') if (runtime.hitCd <= 0) runtime.slow = 1.8;
       hurtPlayer(e.dmg, k !== 'mordida');
     }
     burst(z.x, z.y, '#ffab71', 10);
   }
-  if (k === 'bote')
+  if (k === 'bote'||k==='carga')
     for (let i = 0; i < 30; i++) moveEntity(e, Math.cos(e.aim) * 8, Math.sin(e.aim) * 8, enemyBox(e));
   if (k === 'leque' || k === 'corrente') shoot(5, 0.25);
   if (k === 'raio') shoot(1, 0);
@@ -274,7 +277,7 @@ function think(e, dt) {
   if (e.mode === 'golpe') {
     if (e.wait <= 0) {
       e.mode = 'recuperação';
-      e.wait = boss ? 1.06 : 0.66;
+      e.wait = boss ? 1.06 : e.kind==='carga'?1.45:0.66;
     }
     return;
   }
@@ -321,7 +324,7 @@ function think(e, dt) {
     steer(e, -dx, -dy, e.speed * 1.6, dt);
     return;
   }
-  if (d < (boss ? 345 : e.style === 'magia' ? 290 : e.style === 'voo' ? 180 : e.r + 42) && e.atkCd <= 0) {
+  if (d < (boss ? 345 : ['carga','teia'].includes(e.style)?220:e.style === 'magia' ? 290 : e.style === 'voo' ? 180 : e.r + 42) && e.atkCd <= 0) {
     let kind = boss
       ? boss[2 + e.phaseNo]
       : e.style === 'magia'
@@ -331,6 +334,7 @@ function think(e, dt) {
           : e.style === 'guarda'
             ? 'abalo'
             : 'mordida';
+    if(['teia','carga'].includes(e.style))kind=e.style;
     if (boss && e.turn % 3 === 2) kind = boss[3];
     if (kind === 'escudo' && d > 165) kind = 'leque';
     telegraph(e, kind);

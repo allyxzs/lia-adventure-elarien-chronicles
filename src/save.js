@@ -1,5 +1,6 @@
 'use strict';
 const defaults = {
+  difficulty:'normal', flashes:true,
   fx: 60,
   music: 40,
   ambient: 32,
@@ -136,6 +137,8 @@ function validateSave(raw) {
   for (let k in defaults)
     if (typeof defaults[k] === 'number' && (!natural(prefs[k]) || prefs[k] > (k === 'scale' ? 145 : 100)))
       prefs[k] = defaults[k];
+  if(!['historia','normal','desafio'].includes(prefs.difficulty)) prefs.difficulty='normal';
+  prefs.flashes=prefs.flashes!==false;
   prefs.scale = Math.max(85, prefs.scale);
   return { version: 2, state: p, flags, options: prefs, date: doc.date };
 }

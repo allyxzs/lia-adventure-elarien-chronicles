@@ -107,6 +107,7 @@ function pause() {
 }
 function slotsMenu(mode = 'load') {
   panel(mode === 'new' ? 'Nova jornada' : mode === 'plus' ? 'Novo Jogo+' : 'Arquivos');
+  if(mode==='new')difficultyButtons();
   if (mode === 'plus')
     el(
       'p',
@@ -318,8 +319,10 @@ function service(n) {
 function skills() {
   panel('Talentos', true);
   el('h3', state.points + ' pontos • um por nível e por guardião');
+  el('p','Convergência • acerte quatro golpes, depois troque de heroína com T para unir Mel e a coruja. A marca dura enquanto você estiver na área.');
   const grid = el('div', '', page, 'grid');
   for (let [i, [id, [name, effect, need]]] of Object.entries(SKILLS).entries()) {
+    if(i===6)el('h3','Lari • Feiticeira Dourada',grid).style.gridColumn='1 / -1';
     const card = el('article', '', grid);
     el('h4', (i < 6 ? 'Lia' : 'Lari') + ' · ' + name, card);
     el('p', effect, card);
@@ -578,6 +581,7 @@ function worldMap() {
 }
 function settings() {
   panel('Ajustes', true);
+  difficultyButtons();
   for (let [k, name, max, min] of [
     ['music', 'Música', 100, 0],
     ['fx', 'Efeitos', 100, 0],

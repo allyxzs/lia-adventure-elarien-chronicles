@@ -70,7 +70,7 @@ function toast(msg, ms) {
   toast._t = setTimeout(() => t.classList.remove('show'), ms || 2600);
 }
 function gainXp(n) {
-  state.xp += n;
+  state.xp += Math.round(n*difficulty().xp);
   while (state.xp >= state.level * 50) {
     const need = state.level * 50;
     state.points++;

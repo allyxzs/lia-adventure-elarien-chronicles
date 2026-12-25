@@ -217,6 +217,7 @@ function swapChar() {
   Object.assign(state, safePoint(m.x, m.y));
   runtime.mate = { x: px, y: py, dir: state.dir, frame: 0, animT: 0, moving: false };
   state.activeChar = state.activeChar === 'lia' ? 'lari' : 'lia';
+  if(runtime.bond===4) convergence();
   if (state.activeChar === 'lari') {
     // CORUJINHA DESCANSANDO (pedido da criadora): com a Lari no comando,
     // a corujinha NÃO voa — ela fica pousada DESCANSANDO na cabeça da

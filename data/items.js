@@ -39,7 +39,7 @@ for (const [i, [name, desc]] of [
   ['Licor das brasas', 'Fortalece golpes por 30 s'],
   ['Bálsamo rosa', 'Protege por 8 s'],
 ].entries())
-  ITEMS[name] = { category: 'Consumo', icon: 56 + i, desc, price: [14, 12, 22, 46, 30, 50, 64, 78][i] };
+  ITEMS[name] = { category: 'Consumo', icon: 56 + i, desc, price: [12, 10, 19, 46, 24, 38, 52, 65][i] };
 for (let [i, name] of Object.keys(freshState().inv).entries())
   ITEMS[name] ??= { category: 'Jornada', icon: 48 + (i % 8), desc: 'Registro da jornada • protegido' };
 const SKILLS = {

@@ -89,6 +89,13 @@ function hazards() {
       ctx.stroke();
       ctx.restore();
     }
+    if(['anel','leque','raio','espiral','cruz','aurora','corrente'].includes(e.kind)) {
+      const n=({anel:8,leque:5,raio:1,espiral:12,cruz:4,aurora:12,corrente:5})[e.kind];
+      const spread=n===5?.25:Math.PI*2/n,angle=n===4?e.turn*.35:n>=8?e.turn*.43:e.aim;
+      ctx.save();ctx.strokeStyle='#ffec98';ctx.lineWidth=3;ctx.setLineDash([9,7]);
+      for(let i=0;i<n;i++){let a=angle+(i-(n-1)/2)*spread;ctx.beginPath();ctx.moveTo(e.x-runtime.camX,e.y-runtime.camY);ctx.lineTo(e.x-runtime.camX+Math.cos(a)*340,e.y-runtime.camY+Math.sin(a)*340);ctx.stroke()}
+      ctx.restore();
+    }
     label('! ' + e.kind, e.x - runtime.camX, e.y - runtime.camY - e.r * 2 - 25);
   }
   const r = runtime.root;

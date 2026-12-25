@@ -263,7 +263,7 @@ for (let [type, [hp, dmg, speed]] of Object.entries(patterns))
 const shooters =
   'moth lumefish misteel lumespirit spirit stormcrow heightserpent book pumpkin witch mask ray'.split(' ');
 const tanks = 'guardian fraggolem trunk snail crystalbeetle crab'.split(' ');
-const flyers = 'stonebat stormcrow fox boar spider rootspider'.split(' ');
+const flyers = 'stonebat'.split(' ');
 for (const [key, d] of Object.entries(ENEMY_DEFS)) {
   d.style = patterns[key]
     ? 'chefe'
@@ -276,10 +276,12 @@ for (const [key, d] of Object.entries(ENEMY_DEFS)) {
           : key.endsWith('wolf') || key === 'raizlobo'
             ? 'alcateia'
             : 'caça';
+  if (key==='boar') d.style='carga';
+  if(['rootspider','spider'].includes(key)) d.style='teia';
   d.weak =
     d.style === 'guarda' ||
     d.style === 'alcateia' ||
-    ['leviathan', 'sentinel', 'quartzboss', 'tideboss'].includes(key)
+    ['boar','spider','rootspider','mushjump','floralguardian','cloudgoat','fox','pirate','hedgehog','hound','clock','clam','bell','scorpion','leviathan', 'sentinel', 'quartzboss', 'tideboss'].includes(key)
       ? 'lari'
       : 'lia';
 }
