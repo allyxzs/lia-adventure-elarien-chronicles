@@ -3,6 +3,7 @@ function speak(n, text) {
   openDialogue([{ name: n.name, img: 'face' + n.face, text }]);
 }
 function plotTalk(n) {
+  if(n.id==='curadora')return museum();
   if (n.job != null) return contract(n);
   if (n.service) return service(n);
   const k = n.id;
@@ -119,6 +120,7 @@ function seal(s, animal = false) {
   updateObjective();
 }
 function explore() {
+  if(localSecret())return true;
   const k = state.area,
     p = echoes[k],
     mel = state.activeChar === 'lari';

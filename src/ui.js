@@ -84,6 +84,7 @@ function pause() {
       ' moedas • ' +
       (isNight() ? 'Noite' : 'Dia'),
   );
+  button('Expedição • '+completion()+'%',ledger);
   button('Salvar agora', () => {
     el('p', saveGame() ? 'Jornada gravada.' : 'Armazenamento indisponível. Exporte o arquivo.');
   });
@@ -271,6 +272,7 @@ function service(n) {
       'p',
       'Lysera • A névoa anda entrando nos pulmões dos meninos. Leve chá para o brejo. Preparei um frasco com as últimas folhas.',
     );
+  if(n.service==='potions')brew();
   const forge = n.service === 'forge',
     stock = Object.keys(ITEMS).filter((k) => {
       const d = ITEMS[k];
@@ -342,6 +344,7 @@ function skills() {
 }
 function journal() {
   panel('Diário', true);
+  button('Expedição • '+completion()+'%',ledger);
   el('h2', 'A Semente de Elarien');
   el('p', goal());
   const acts = [

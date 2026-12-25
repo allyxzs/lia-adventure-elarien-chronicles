@@ -1005,3 +1005,6 @@ button:disabled {
   }
 }
 #skip-scene{border:1px solid #c29962;color:#ffebb5;background:#31233d;padding:6px 10px;font:inherit;cursor:pointer}
+.river{height:42px;background:linear-gradient(90deg,#224466 45%,transparent 45% 74%,#224466 74%),repeating-linear-gradient(45deg,#407c73 0 6px,#7ac690 6px 11px);border:2px solid #eed198;position:relative;margin:18px}
+.river span{position:absolute;color:#ffcb62;top:2px;font-size:26px;transform:translateX(-50%);text-shadow:2px 2px #321c35}
+#page progress{accent-color:#f4c576;width:42%}
