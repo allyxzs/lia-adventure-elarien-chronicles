@@ -16,7 +16,7 @@ def verify(p):
      }
      enterArea('auralis');museum();
      for(let i=0;i<3;i++)page.querySelectorAll('button')[i].click()
-     closePanel();enterArea('lago');Object.assign(state,{x:411,y:783});interact();
+     closePanel();enterArea('lago');Object.assign(state,{x:411,y:1053});interact();
      return state.side.museum3&&tab.startsWith('Pesca')
     }"""
     )

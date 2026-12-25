@@ -424,6 +424,34 @@ function journey() {
     ];
   }
   window.revisit = revisit;
+  window.coast = () => {
+    const changeHero = name => {
+      if (state.activeChar!==name) {
+        for(let i=0;i<22 && runtime.swapCd>0;i++)frame();
+        action('swap');
+      }
+    };
+    const activate = (i,name)=>{
+      if(name)changeHero(name);
+      const target=shore[state.area][i];
+      walk(target,55);
+      action(name?'owl':'interact');talk();
+      check(state.side[target.key==='sluice'?'highTide':target.key],target.key);
+    };
+    enterArea('lago');
+    go('varzea');
+    npc('iara');
+    activate(1,'lari');activate(0);activate(2,'lia');
+    go('vale');
+    enterArea('porto');
+    go('avesso');
+    npc('dario');
+    activate(0,'lia');activate(1,'lari');
+    changeHero('lia');
+    fight();
+    go('porto');
+    return readSave().state.defeated.bordador;
+  };
   return { log, ticks, level: state.level, seconds: state.playSeconds, bosses: Object.keys(state.defeated) };
 }
 // Casos isolados com estados controlados, separados da travessia.

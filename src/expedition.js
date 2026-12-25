@@ -104,13 +104,13 @@ function expeditionDecor(){
  }
  }
  if(state.area==='lago'){
- drawSprite(IMG['m2-barrel'],411-runtime.camX,783-runtime.camY,59,68);
- label('E • Pescar',411-runtime.camX,701-runtime.camY);
+ drawSprite(IMG['m2-barrel'],411-runtime.camX,1053-runtime.camY,59,68);
+ label('E • Pescar',411-runtime.camX,971-runtime.camY);
  }
 }
 const shore={
  varzea:[{x:704,y:712,key:'sluice',label:'E • Comporta'},{x:760,y:1045,key:'lowBell',label:'Q • Mel'},{x:1480,y:395,key:'highBell',label:'Q • Coruja'}],
- avesso:[{x:745,y:283,key:'mirrorA',label:'Q • Coruja'},{x:745,y:1010,key:'mirrorB',label:'Q • Mel'}]
+ avesso:[{x:688,y:283,key:'mirrorA',label:'Q • Coruja'},{x:889,y:1010,key:'mirrorB',label:'Q • Mel'}]
 };
 function tideTarget(){
  const s=state.side,a=shore[state.area];

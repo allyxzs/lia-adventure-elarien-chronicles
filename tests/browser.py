@@ -106,6 +106,8 @@ def run(pw,profile):
     assert post[:3]==[32,34,17] and len(post[3])==4 and min(post[3])>0
     assert p.evaluate("Object.values(readSave().state.contracts).filter(k=>k==='feita').length===34")
     print('Após os créditos',post)
+    assert p.evaluate("coast()")
+    print('Maré, atalhos e Bordador OK')
     p.evaluate("enterArea('village');arenaMenu();page.querySelector('button').click()")
     assert p.evaluate("""()=>{
       if(!runtime.arena||saveGame())return false

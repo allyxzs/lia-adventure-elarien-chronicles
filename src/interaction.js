@@ -63,7 +63,7 @@ function interact() {
     return;
   }
   if(areaDef().expedition && useTide(false))return;
-  if(state.area==='lago'&&distance(state,{x:411,y:783})<94)return fishing();
+  if(state.area==='lago'&&distance(state,{x:411,y:1053})<94)return fishing();
   const t = nearestInteractable();
   if (!t) return;
   const a = areaDef();
