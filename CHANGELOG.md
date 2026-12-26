@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.1 — Limpeza completa de sprites · 26/12/2026
+
+- Limpeza completa dos sprites de personagens, inimigos, árvores, casas, cercas, poço, moinho, loja e demais objetos: 979 arquivos auditados (assets/, sprites/, game/ e atlas em assets/v2/), 414 arquivos tratados.
+- 88 folhas e sprites que tinham fundo branco (ou preto, em dois retratos) agora têm fundo transparente, com o fundo removido por flood fill a partir das bordas e os brancos internos da arte preservados.
+- Pontinhos brancos isolados removidos: a auditoria final encontrou zero pontinhos isolados nos sprites tratados. Franja branca de borda removida em duas passadas conservadoras, sem deformar a arte; o resíduo medido é branco legítimo da arte (brilho dos portais, presas e pelagem, penas).
+- Mapas de chão, cenários completos, tiles e artes de tela foram preservados com fundo, porque chão não é sprite.
+- Cache offline regenerado e validação estrutural verde (44 ambientes, 70 atores, 34 pedidos, 77 itens, 806 imagens de origem).
+
 ## 3.0 — Edição Completa · 25/12/2026
 
 - **A costura da manhã** liga o fio vermelho de Yume, o sino de Mel e as escolhas de Nerion a duas conclusões. As cenas podem ser puladas.

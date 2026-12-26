@@ -1,4 +1,4 @@
-# Lia Adventure 3.0 — Edição Completa
+# Lia Adventure 3.0.1 — Edição Completa
 
 **[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Atlas de Elarien](docs/CATALOGO.md) · [Testes e pendências](docs/VALIDACAO-3.0.md)
 
