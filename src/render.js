@@ -723,6 +723,7 @@ function drawAreaDecor(a) {
       sy = w.y - cy;
     if (sx + w.w < 0 || sy + w.h < 0 || sx > VW || sy > VH) continue;
     surface(darkWater || state.area === 'pantano' || state.area === 'cinzas' ? 5 : 4, w.x, w.y, w.w, w.h);
+    tideSurface(w,sx,sy,t);
     if (a.expedition) riverBank(a, w, sx, sy);
     ctx.fillStyle = darkWater ? 'rgba(140,170,190,0.18)' : 'rgba(190,230,255,0.35)';
     const n = Math.max(2, Math.floor(w.w / 90));
@@ -878,6 +879,7 @@ function render() {
     }
   fringe(a);
   drawFlatProps(); // peças planas (decks) sempre ao fundo
+  floorTrim(a);
   // SOMBRAS DAS CONSTRUÇÕES E PEÇAS (pedido da criadora): cada peça com
   // base no chão (casas, celeiro, ferreiro, barracas, árvores, cercas,
   // poço, moinho, o cercado das ovelhas...) ganha uma sombra suave na
@@ -1250,6 +1252,7 @@ function render() {
   harborLights();
   hazards();
   const fila = [];
+  fila.push({k:state.area==="campos"?560:404,f:townSilk});
   queueField(fila);
   for (const p of a.props || []) {
     if (
@@ -1324,8 +1327,9 @@ function render() {
   ctx.globalAlpha = 1;
   // indicador de interação
   atmosphere();
+  regionLight(a);
   const t = nearestInteractable();
-  if (t && !runtime.dialogue) {
+  if (t && t.kind!=='field' && !runtime.dialogue) {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';

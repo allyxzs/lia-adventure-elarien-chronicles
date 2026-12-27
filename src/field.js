@@ -94,6 +94,24 @@ function fieldSurvey(q) {
   }
   if (stage !== 1) return;
   el('h2', q.target.title);
+  const view = el('canvas', '');
+  view.width = 240;
+  view.height = 86;
+  view.style.width = 'min(100%,240px)';
+  const art = view.getContext('2d');
+  art.imageSmoothingEnabled = false;
+  function icon(key, x) {
+    const sprite = IMG[key],
+      r = Math.min(72 / sprite.height, 72 / sprite.width);
+    art.drawImage(
+      sprite,
+      Math.round(x - (sprite.width * r) / 2),
+      Math.round(80 - sprite.height * r),
+      Math.round(sprite.width * r),
+      Math.round(sprite.height * r),
+    );
+  }
+  icon(q.target.img, 120);
   el('p', q.clue);
   if (
     (q.hero && q.hero !== state.activeChar) ||
@@ -117,6 +135,16 @@ function fieldSurvey(q) {
       names = drums ? ['Lua', 'Estrela', 'Sol'] : ['Apagada', 'Acesa'];
     const board = [0, 0, 0];
     function draw() {
+      art.clearRect(0, 0, 240, 86);
+      for (let j = 0; j < 3; j++) {
+        const k = board[j];
+        icon(
+          drums
+            ? ['crystal-blue-on', 'crystal-green-on', 'crystal-amber-on'][k]
+            : 'crystal-amber-' + (k ? 'on' : 'off'),
+          40 + j * 80,
+        );
+      }
       status.textContent = board.map((i) => names[i]).join(' • ');
       if (board.join('') === (drums ? '222' : '101')) solved();
     }
