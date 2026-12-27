@@ -296,12 +296,12 @@ function drawNPC(n) {
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
   const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
-  const near = distance(n, state) < 124,
+  const near = distance(n, state) < 112,
     left = n.dir === 'left';
   let img;
   if (n.face == null)
     img =
-      IMG[n.img + '-walk-' + (n.walk ? n.dir : 'down') + '-' + f] ||
+      IMG[n.img + '-walk-' + (n.walk || near ? n.dir : 'down') + '-' + f] ||
       IMG[n.img + '-walk-down-' + f] ||
       IMG[n.img];
   else if (n.face >= 36) img = IMG['tide' + (4 * (n.face - 36) + (n.walk ? [0, 1, 0, 2][f] : near ? 3 : 0))];
@@ -320,6 +320,13 @@ function drawNPC(n) {
       h,
       n.walk && n.face != null && left,
     );
+  if(n.busy){
+    const icon={forge:'icons1',brew:'icons57',notes:'land3',garden:'glowflower',rest:'icons50'}[n.busy];
+    const phase=Math.sin(runtime.time*(n.busy==='forge'?8:3));
+    if(n.busy==='rest'){
+      if(phase>.1)label('z Z',sx+25,sy-60-phase*8);
+    }else drawSprite(IMG[icon],sx+25,sy-15+phase*5,31,31);
+  }
   label(
     (n.job != null
       ? state.contracts[n.job] === 'feita'
@@ -332,176 +339,43 @@ function drawNPC(n) {
     sy - h - 5,
   );
 }
-function drawPlayerLari(px, py) {
-  groundShadow(px, py - 2, 20, 6, 0.3); // sombra embaixo dos pés da Lari
-  if (runtime.atkT > 0) {
-    const atkImg = lariAttackSprite();
-    if (atkImg) {
-      const h = 112,
-        w = (h * atkImg.width) / atkImg.height;
-      drawSprite(atkImg, px, py, w, h);
-      return;
-    }
-    // reserva: o antigo giro dourado (quadro lateral + arco de luz)
-    const p = 1 - runtime.atkT / ATK_DUR; // 0→1
-    const side = runtime.lastSide || 'right';
-    const img = IMG[`lari-walk-${side}-1`] || IMG['lari-walk-down-0'];
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,210,58,0.9)';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(px, py - 46, 44, -0.4 + p * 2.4, 0.9 + p * 2.4);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,138,198,0.7)';
-    ctx.beginPath();
-    ctx.arc(px, py - 46, 54, 2.6 - p * 2.4, 3.9 - p * 2.4);
-    ctx.stroke();
-    ctx.restore();
-    if (img) {
-      const h = 106,
-        w = (h * img.width) / img.height;
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(Math.sin(p * Math.PI) * 0.5 * (side === 'left' ? -1 : 1));
-      ctx.drawImage(img, -w / 2, -h, w, h);
-      ctx.restore();
-    }
-    return;
-  }
-  const f = runtime.moving ? animFrame % 4 : 0;
-  const img = IMG[`lari-walk-${state.dir}-${f}`] || IMG['lari-walk-down-0'];
-  if (img) {
-    const h = 104,
-      w = (h * img.width) / img.height;
-    drawSprite(img, px, py, w, h);
-  } else drawSprite(frameFor('idle', state.dir, animFrame), px, py, 58, 104);
-}
-/* A COMPANHEIRA (quem não está sendo controlada): segue a jogadora e é
-   desenhada na fila de profundidade, pelos pés dela, com os sprites
-   dela — a Lari com a folha dela; a Lia com os sprites dela. */
 function drawMate() {
   const m = runtime.mate;
   if (!m || !state.lariMet) return;
-  const sx = m.x - runtime.camX,
-    sy = m.y - runtime.camY;
-  groundShadow(sx, sy - 2, 19, 6, 0.3); // sombra embaixo dos pés da companheira
-  if (state.activeChar === 'lia') {
-    const img = IMG[`lari-walk-${m.dir}-${m.moving ? m.frame % 4 : 0}`] || IMG['lari-big'];
-    if (img) {
-      const h = 100,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy, w, h);
-    }
-    ctx.fillStyle = '#ffd9ec';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Lari', sx, sy - 104);
-  } else {
-    // BUG DAS 2 CORUJINHAS (correção da criadora): a companheira Lia era
-    // desenhada com os sprites ANTIGOS (frameFor), que têm uma corujinha
-    // DESENHADA na cabeça dela — somando com a coruja de verdade voando
-    // ao lado, apareciam DUAS corujas na tela. Agora a companheira usa
-    // as folhas novas SEM coruja (walk2 nas laterais, walk3 cima/baixo),
-    // as mesmas da Lia jogável: só existe UMA coruja no jogo, a que voa
-    // (ou a do sprite da dupla, quando ela pousa na cabeça da Lia).
-    let img = null,
-      mateH = 104;
-    if (runtime.owlMode === 'head') {
-      // CORUJINHA DESCANSANDO NA CABEÇA DA LIA (pedido da criadora):
-      // quando quem joga é a LARI, a coruja fica POUSADA na cabeça da
-      // Lia companheira — por isso a companheira é desenhada com os
-      // sprites da DUPLA (que já trazem a corujinha na cabeça) e a
-      // coruja NÃO é desenhada voando: continua existindo UMA coruja
-      // só. É esse descanso que libera a Mel para seguir a Lari.
-      const f = m.frame % 4;
-      img = m.moving
-        ? IMG[`lia-duo-walk-${m.dir}-${f}`]
-        : m.dir === 'up' || m.dir === 'down'
-          ? IMG[`lia-duo-idle-${m.dir}-${f}`]
-          : IMG[`lia-duo-walk-${m.dir}-0`];
-      img = img || IMG['lia-duo-walk-down-0'];
-      mateH = 116; // a dupla desenha maior: o corpo fica igual, a coruja vai por cima da cabeça
-    } else {
-      const set = m.dir === 'left' || m.dir === 'right' ? 'lia-walk2-' : 'lia-walk3-';
-      const fr = m.moving ? (m.frame % 4) * 2 : 0;
-      img = IMG[set + m.dir + '-' + fr] || IMG['lia-walk3-down-0'];
-    }
-    if (img) {
-      const h = mateH,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy, w, h);
-    } else drawSprite(frameFor(m.moving ? 'walk' : 'idle', m.dir, m.frame % 4), sx, sy, 56, 100);
-    ctx.fillStyle = '#ffd9ec';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Lia', sx, sy - 108);
-  }
+  const x = m.x - runtime.camX,
+    y = m.y - runtime.camY;
+  const hero = state.activeChar === 'lia' ? 'lari' : 'lia';
+  groundShadow(x, y - 2, 19, 6, 0.3);
+  heroLocomotion(
+    hero,
+    x,
+    y,
+    m.dir,
+    m.moving,
+    runtime.running && runtime.moving,
+    hero === 'lia' ? m.frame * 2 : m.frame,
+  );
+  ctx.fillStyle = '#ffd9ec';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    hero === 'lia' ? 'Lia' : 'Lari',
+    x,
+    y - (hero === 'lia' && runtime.owlMode === 'head' ? 136 : 108),
+  );
 }
-/* A Lia, desenhada pela fila de profundidade na posição (px,py) = pés dela. */
-function drawLia(px, py) {
-  if (actionPose(px, py)) return;
-  if (state.activeChar === 'lari') {
-    drawPlayerLari(px, py);
-    return;
-  }
-  groundShadow(px, py - 2, 21, 6, 0.3); // sombra embaixo dos pés da Lia
-  const atkImg = runtime.atkT > 0 ? attackSprite() : null;
-  if (atkImg) {
-    // ataque com a espada azul: sprite próprio, proporção original preservada
-    const h = 118,
-      w = (h * atkImg.width) / atkImg.height;
-    drawSprite(atkImg, px, py, w, h);
-  } else if (runtime.owlMode === 'head') {
-    // CORUJA NA CABEÇA: folha NOVA completa da dupla — parada, andando e
-    // correndo com a corujinha na cabeça em todos os quadros (4 por direção).
-    // TAMANHO (correção da criadora, REMEDIDO): a conta antiga estava
-    // errada — o corpo da Lia NÃO é 73% do quadro da dupla: medindo os
-    // quadros de andar pixel a pixel (do topo do cabelo dela aos pés), o
-    // corpo é ~90% do quadro (a coruja acrescenta só ~10% acima da
-    // cabeça). Com h=136 o corpo desenhado ia para ~122, uns 20% MAIOR
-    // que o dela sozinha e o da Lari (99–104) — por isso ela parecia
-    // gigante ao lado das outras. Com h=116, o corpo da Lia andando em
-    // dupla desenha a ~104, o MESMO tamanho dela sozinha e dos demais
-    // personagens humanos, e só a corujinha passa um pouquinho acima.
-    const duo = duoSprite();
-    if (duo) {
-      const h = 116,
-        w = (h * duo.width) / duo.height;
-      drawSprite(duo, px, py, w, h);
-    } else {
-      const st = runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle';
-      drawSprite(frameFor(st, state.dir, animFrame), px, py, 58, 104);
-    }
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  } else if (state.dir === 'left' || state.dir === 'right') {
-    // andar lateral novo (8 quadros); parado usa o 1º quadro do mesmo conjunto
-    const img2 = walkSideSprite();
-    if (img2) {
-      const h = 104,
-        w = (h * img2.width) / img2.height;
-      drawSprite(img2, px, py, w, h);
-    } else
-      drawSprite(
-        frameFor(runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle', state.dir, animFrame),
-        px,
-        py,
-        58,
-        104,
-      );
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  } else {
-    // andar novo para cima/baixo (8 quadros, folha nova); reserva: sprites antigos
-    const img3 = walkUDSprite();
-    if (img3) {
-      const h = 104,
-        w = (h * img3.width) / img3.height;
-      drawSprite(img3, px, py, w, h);
-    } else {
-      const st = runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle';
-      drawSprite(frameFor(st, state.dir, animFrame), px, py, 58, 104);
-    }
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  }
+function drawLia(x, y) {
+  groundShadow(x, y - 2, 21, 6, 0.3);
+  if (actionPose(x, y)) return;
+  heroLocomotion(
+    state.activeChar,
+    x,
+    y,
+    state.dir,
+    runtime.moving,
+    runtime.running,
+    state.activeChar === 'lia' ? runtime.anim8 : animFrame,
+  );
 }
 /* Âncora vertical compartilhada pela sombra e a ordenação. */
 function enemyBaseY(e) {
@@ -572,7 +446,21 @@ function drawEnemy(e) {
     sy = e.y - runtime.camY;
   const spr = slimeSprite(e) || creatureSprite(e) || templeSprite(e);
   ctx.save();
-  if (options.flashes && e.hitT > 0) ctx.globalAlpha = 0.5;
+  if (options.flashes && e.hitT > 0) ctx.globalAlpha = 0.65;
+  const special = patterns[e.type];
+  const flipAim = e.mode === 'preparo' || e.mode === 'golpe' ? Math.cos(e.aim) > 0 : state.x > e.x;
+  if (special && !e.dead && (e.phaseFlash > 0 || runtime.bossIntro === e)) {
+    const progress = e.phaseFlash > 0 ? 1 - e.phaseFlash / 0.7 : 1 - e.wait / 1.25;
+    const sigil = IMG['icons' + (major.includes(e.type) ? major.indexOf(e.type) + 40 : 49)];
+    ctx.save();
+    ctx.globalAlpha = options.flashes ? 0.92 : 0.6;
+    for (let i = 0; i < 4; i++) {
+      const t = i * Math.PI * 0.5 + progress * 1.6;
+      const r = 60 + Math.round(40 * Math.sin(progress * Math.PI));
+      drawSprite(sigil, sx + Math.cos(t) * r, sy - 45 + Math.sin(t) * r * 0.64, 28, 28);
+    }
+    ctx.restore();
+  }
   let barY;
   if (spr) {
     // SLIMES COM SPRITE (folhas da criadora): sombrinha no chão e o corpo
@@ -610,7 +498,9 @@ function drawEnemy(e) {
     // olhando para um lado — andar/investida para a direita, parado e
     // derrotado para a esquerda
     const flipE = e.type === 'boar' ? !!e._cflip : false;
-    drawSprite(spr, sx, sy + e.r * 0.9, w, h, flipE);
+    const fall = e.dead && !CREATURE_SETS[e.type] && !special;
+    if (fall) ctx.globalAlpha = Math.min(1, e.deadT * 2);
+    drawSprite(spr, sx, sy + e.r * 0.9, w, fall ? h * Math.min(1, 0.25 + e.deadT) : h, flipE);
     barY = sy + e.r * 0.9 - h - 10;
   } else {
     const img = battlePose(e);
@@ -622,9 +512,11 @@ function drawEnemy(e) {
     if (e.mode === 'alerta') h *= 1 + 0.12 * Math.sin(e.wait * 6);
     groundShadow(sx, sy + e.r * 0.85, e.r * 1.22, 8, 0.34);
     ctx.translate(sx, sy + e.r * 0.9);
-    const flip = state.x > e.x;
-    if (e.dead) drawSprite(img, 0, 0, h, h, flip);
-    else if (e.hitT > 0 || e.stun > 0) {
+    const flip = flipAim;
+    if (e.dead) {
+      const fade = Math.max(0, e.deadT - 0.86);
+      drawSprite(img, 0, -Math.round(14 * Math.sin(9 * fade)), h, h, flip);
+    } else if (e.hitT > 0 || e.stun > 0) {
       const push = Math.round(Math.min(1, e.hitT / 0.15) * 9) * (flip ? -1 : 1);
       drawSprite(img, push, Math.round(2 * Math.sin(t * 28)), h, h, flip);
     } else if (e.mode === 'golpe' || e.mode === 'preparo') {
@@ -637,12 +529,41 @@ function drawEnemy(e) {
       e.type !== 'bordador'
     ) {
       stepped(img, 0, -bob * 0.3, h, Math.sin(t * 10), flip);
+    } else if (e.mode === 'recuperação' && e.wait > 0) {
+      const bend = Math.round(8 * Math.min(1, e.wait * 3));
+      drawSprite(img, 0, bend, h, h, flip);
+    } else if (e.moving && ['lumefish', 'misteel', 'ray'].includes(e.type)) {
+      // Nado em onda. Os cortes seguem a coluna da cabeça até a cauda.
+      ctx.save();
+      if (flip) ctx.scale(-1, 1);
+      for (let i = 0; i < 8; i++) {
+        const x = Math.round((h * i) / 8),
+          w = Math.round((h * (i + 1)) / 8) - x;
+        ctx.drawImage(
+          img,
+          (img.width * i) / 8,
+          0,
+          img.width / 8,
+          img.height,
+          x - Math.round(h / 2),
+          -h + Math.round(Math.sin(t * 12 - i * 0.6) * 4),
+          w,
+          h,
+        );
+      }
+      ctx.restore();
     } else drawSprite(img, 0, -bob, h, h, flip);
     barY = sy + e.r * 0.9 - h - 9;
   }
   ctx.restore();
   if (e.dead) return; // corpo derrotado no chão não tem barra de HP
-  if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
+  if (runtime.bossIntro === e) {
+    const affinity = ENEMY_DEFS[e.type].weak === 'lia' ? 'Aço' : 'Ouro';
+    label(affinity + ' • E para pular', Math.min(VW - 75, Math.max(75, sx)), Math.max(76, barY - 14));
+  } else if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
+  else if (special && e.mode === 'recuperação' && e.wait > 0)
+    label('Guarda aberta', sx, barY - 12, '#9bf9c7');
+  else if (e.mode === 'alerta') label(e.phaseFlash > 0 ? 'Fase ' + e.phaseNo : '!', sx, barY - 12);
   const bw = e.type === 'boss' || e.type === 'bossanc' ? 110 : 44; // barra de HP do chefe é maior, como ele
   ctx.fillStyle = '#111';
   ctx.fillRect(sx - bw / 2, barY, bw, 6);
@@ -669,6 +590,7 @@ function drawAreaDecor(a) {
       sy = w.y - cy;
     if (sx + w.w < 0 || sy + w.h < 0 || sx > VW || sy > VH) continue;
     surface(darkWater || state.area === 'pantano' || state.area === 'cinzas' ? 5 : 4, w.x, w.y, w.w, w.h);
+    tideSurface(w,sx,sy,t);
     if (a.expedition) riverBank(a, w, sx, sy);
     ctx.fillStyle = darkWater ? 'rgba(140,170,190,0.18)' : 'rgba(190,230,255,0.35)';
     const n = Math.max(2, Math.floor(w.w / 90));
@@ -824,6 +746,7 @@ function render() {
     }
   fringe(a);
   drawFlatProps(); // peças planas (decks) sempre ao fundo
+  floorTrim(a);
   // SOMBRAS DAS CONSTRUÇÕES E PEÇAS (pedido da criadora): cada peça com
   // base no chão (casas, celeiro, ferreiro, barracas, árvores, cercas,
   // poço, moinho, o cercado das ovelhas...) ganha uma sombra suave na
@@ -1176,7 +1099,7 @@ function render() {
   // (correção da criadora). Na fila, ela respeita a mesma regra de todo
   // mundo: quem está ao sul fica na frente.
   if (runtime.owl && runtime.owlMode === 'fly' && !runtime.owlAtk) {
-    groundShadow(runtime.owl.x - runtime.camX, state.y - runtime.camY - 2, 13, 4, 0.16);
+    groundShadow(runtime.owl.x - runtime.camX, runtime.owl.y - runtime.camY + 32, 13, 4, 0.16);
   }
   // FILA ÚNICA DE PROFUNDIDADE (correção da criadora): peças do mapa, NPCs,
   // INIMIGOS e a Lia são desenhados numa fila só, ordenada pela base/pés de
@@ -1196,6 +1119,8 @@ function render() {
   harborLights();
   hazards();
   const fila = [];
+  fila.push({k:state.area==="campos"?560:404,f:townSilk});
+  queueField(fila);
   for (const p of a.props || []) {
     if (
       p.flat ||
@@ -1269,8 +1194,9 @@ function render() {
   ctx.globalAlpha = 1;
   // indicador de interação
   atmosphere();
+  regionLight(a);
   const t = nearestInteractable();
-  if (t && !runtime.dialogue) {
+  if (t && t.kind!=='field' && !runtime.dialogue) {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';

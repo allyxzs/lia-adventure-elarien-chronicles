@@ -16,10 +16,8 @@ function owlSkill() {
   if (state.activeChar === 'lari') {
     state.energy -= 20;
     sfx.torch();
-    runtime.atkT = ATK_DUR;
-    for (let i = 0; i < 10; i++) fire(state, (i * Math.PI) / 5, 390, stats()[1], true, 1);
-    const target = runtime.enemies.find((e) => !e.dead && distance(e, state) < 300 && clearLine(state, e));
-    if (target) startPetAtk(target);
+    cancelSwing();
+    beginSwing(false, true);
     return;
   }
   if (knows('cura')) state.hp = Math.min(state.maxHp, state.hp + 18);
@@ -44,43 +42,38 @@ function owlSkill() {
         updateObjective();
       }
     }
-  // atordoa e fere inimigos perto
-  for (const e of runtime.enemies) {
-    if (clearLine(state, e) && Math.hypot(e.x - state.x, e.y - state.y) < 150) {
-      e.stun = 2;
-      damageEnemy(e, 8);
-    }
-  }
-  burst(state.x, state.y - 20, '#ffd23a', 14);
-  // NOVO: a corujinha ataca com os sprites dela — mergulha no inimigo mais
-  // próximo cortando com as folhas; sem inimigo perto, corta o ar à frente.
-  let target = null,
-    best = knows('pena') ? 475 : 340;
-  for (const e of runtime.enemies) {
-    const d = Math.hypot(e.x - state.x, e.y - state.y);
-    if (!e.dead && clearLine(state, e) && d < best) {
-      best = d;
-      target = e;
-    }
-  }
-  if (runtime.owlMode === 'head') {
-    // Giro em dupla: ela sai da cabeça, gira em volta da Lia e volta.
-    startOwlAtk(state.x + 70, state.y - 60, 0.6);
-    for (const e of [...runtime.enemies]) {
-      if (Math.hypot(e.x - state.x, e.y - state.y) < 150) damageEnemy(e, 6);
-    }
-    burst(state.x, state.y - 40, '#7ed957', 16);
-    toast('🍃 Giro em dupla! A corujinha cortou tudo em volta da Lia!');
-  } else if (target) {
-    startOwlAtk(target.x, target.y, OWL_ATK_DUR);
-    target.stun = Math.max(target.stun, 1.2);
-    damageEnemy(target, 12);
-    burst(target.x, target.y, '#7ed957', 12);
-  } else {
-    const arc = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[state.dir];
-    startOwlAtk(state.x + arc[0] * 95, state.y - 30 + arc[1] * 95, OWL_ATK_DUR);
-  }
+  // A tocha responde no mesmo quadro. O impacto do mergulho tem relógio próprio.
+  const target = runtime.enemies
+    .filter(
+      (e) => !e.dead && ready(e) && distance(state, e) < (knows('pena') ? 475 : 340) && clearLine(state, e),
+    )
+    .sort((a, b) => distance(state, a) - distance(state, b))[0];
+  const [ux, uy] = heading();
+  const together = runtime.owlMode === 'head';
+  const dest = together
+    ? { x: state.x + 70, y: state.y - 60 }
+    : target || { x: state.x + ux * 95, y: state.y - 30 + uy * 95 };
+  startOwlAtk(dest.x, dest.y, together ? 0.6 : OWL_ATK_DUR);
+  runtime.dive = { target, together, x: dest.x, y: dest.y, left: 0.24 };
   updateHUD();
+}
+function diveImpact(a) {
+  for (const e of runtime.enemies) {
+    if (e.dead || !ready(e) || !clearLine(state, e)) continue;
+    const close = distance(state, e) < 150;
+    const direct = !a.together && e === a.target && distance(e, a) < 90;
+    if (a.assist) {
+      if (direct) {
+        damageEnemy(e, 4);
+        burst(e.x, e.y, '#7ed957', 6);
+      }
+      continue;
+    }
+    if (!(close || direct)) continue;
+    e.stun = close ? 2 : 1.2;
+    damageEnemy(e, (direct ? 12 : 0) + (close ? (a.together ? 14 : 8) : 0));
+    burst(e.x, e.y, '#7ed957', 8);
+  }
 }
 function usePotion() {
   if (state.potions <= 0) {
@@ -99,34 +92,112 @@ function usePotion() {
   updateHUD();
   saveGame();
 }
+// Janelas lidas pela simulação e pelo catálogo de poses. Tempos em segundos.
+const impactTime = { normal: 0.15, final: 0.19, counter: 0.12 };
+function cancelSwing() {
+  runtime.swing = null;
+  runtime.attackBuffer = null;
+  runtime.atkCd = runtime.atkT = runtime.slashT = 0;
+  runtime.chargedHit = false;
+}
 function attack(charged = false) {
-  if (runtime.dialogue || runtime.paused || runtime.resting || runtime.atkCd > 0) return;
-  runtime.atkCd = ATK_DUR;
-  runtime.slashT = 0.22;
-  runtime.atkT = ATK_DUR;
+  if (!playing()) return;
+  if (runtime.atkCd > 0) {
+    if (runtime.atkCd <= 0.145) runtime.attackBuffer = { charged, hero: state.activeChar };
+    return;
+  }
+  beginSwing(charged, false);
+}
+function beginSwing(charged, skill) {
   if (charged && state.energy < 18) charged = false;
-  state.energy = Math.max(0, state.energy - (charged ? 18 : 3));
+  const hero = state.activeChar,
+    counter = runtime.counter > 0 && hero === 'lia';
+  const combo = skill ? 1 : runtime.comboT > 0 ? (runtime.combo % 3) + 1 : 1;
+  const impact = counter ? impactTime.counter : charged || combo === 3 ? impactTime.final : impactTime.normal;
+  runtime.swing = {
+    hero,
+    dir: state.dir,
+    age: 0,
+    duration: ATK_DUR,
+    impact,
+    combo,
+    charged,
+    counter,
+    skill,
+    phase: 'preparo',
+    resolved: false,
+  };
+  if (!skill) state.energy = Math.max(0, state.energy - (charged ? 18 : 3));
+  runtime.counter = 0;
   runtime.chargedHit = charged;
-  runtime.combo = runtime.comboT > 0 ? (runtime.combo % 3) + 1 : 1;
-  runtime.comboT = 1;
-  const mult = charged ? 2.45 : runtime.combo === 3 ? 1.65 : 1;
-  const [hx, hy] = heading();
+  runtime.combo = combo;
+  runtime.comboT = skill ? 0 : 1;
+  runtime.atkCd = runtime.atkT = ATK_DUR;
+}
+function tickAttack(dt) {
+  const dive = runtime.dive;
+  if (dive && (dive.left -= dt) <= 0) {
+    runtime.dive = null;
+    diveImpact(dive);
+  }
+  const a = runtime.swing;
+  if (!a || runtime.dialogue) return;
+  if (a.hero !== state.activeChar) return cancelSwing();
+  a.age += dt;
+  runtime.atkCd = runtime.atkT = Math.max(0, a.duration - a.age);
+  if (!a.resolved && a.age >= a.impact) {
+    a.resolved = true;
+    a.phase = 'impacto';
+    runtime.slashT = 0.17;
+    resolveSwing(a);
+  } else if (a.age > a.impact + 0.085) a.phase = 'recuperação';
+  if (a.age >= a.duration) {
+    const next = runtime.attackBuffer;
+    cancelSwing();
+    if (next?.hero === state.activeChar) attack(next.charged);
+  }
+}
+function resolveSwing({ charged, combo, dir, skill, counter }) {
+  const mult = counter ? 2.7 : charged ? 2.45 : combo === 3 ? 1.65 : combo === 2 ? 1.12 : 1;
+  const [hx, hy] = heading(dir);
   if (state.activeChar === 'lari') {
     const aim = Math.atan2(hy, hx);
-    for (let off of knows('prisma') ? [-0.22, 0, 0.22] : [0])
-      fire(state, aim + off, 510, stats()[1] * mult * (off ? 0.48 : 1), true, 0.84);
-    const target = runtime.enemies.find((e) => !e.dead && distance(e, state) < 265 && clearLine(state, e));
-    if (target && runtime.pet.atkCd <= 0) startPetAtk(target);
+    const fan = skill
+      ? Array.from({ length: 10 }, (_, i) => (i * Math.PI) / 5)
+      : knows('prisma') || charged || combo === 3
+        ? [-0.22, 0, 0.22]
+        : combo === 2
+          ? [-0.08, 0.08]
+          : [0];
+    for (const off of fan) {
+      const scale = skill ? 1 : combo === 2 && !charged && !knows('prisma') ? 0.62 : off ? 0.48 : 1;
+      const shot = fire(
+        state,
+        aim + off,
+        skill ? 390 : charged ? 590 : 510,
+        stats()[1] * mult * scale,
+        true,
+        skill ? 1 : 0.84,
+      );
+      shot.charged = charged && off === 0;
+    }
+    if (skill) runtime.ward = 1.6;
+    const target = runtime.enemies.find(
+      (e) => !e.dead && ready(e) && distance(e, state) < (skill ? 300 : 265) && clearLine(state, e),
+    );
+    if (target && (skill || runtime.pet?.atkCd <= 0)) startPetAtk(target);
     sfx.torch();
     return;
   }
+  if (counter || charged || combo === 3) {
+    const step = counter ? 34 : charged ? 24 : 12;
+    moveEntity(state, hx * step, hy * step, PLAYER_BOX);
+  }
   sfx.hit();
-  // INVESTIDA DA MEL (pedido da criadora): jogando com a LARI, a
-  // ovelhinha que a segue avança JUNTO no inimigo mais perto dela,
-  // com os sprites de ataque da folha nova (a cabeçada com estrelas).
-  const reach = charged ? 126 : 82,
-    arc = { down: [0, 1], up: [0, -1], left: [-1, 0], right: [1, 0] }[state.dir];
+  const reach = charged || counter ? 126 : 88,
+    arc = [hx, hy];
   const together = runtime.owlMode === 'head' || knows('voo');
+  let follow;
   const dmg = (stats()[0] + (together ? 3 : 0)) * mult; // juntas: golpe mais forte; +bônus da lâmina do Ferreiro de Miralume
   for (const e of [...runtime.enemies]) {
     const dx = e.x - state.x,
@@ -137,9 +208,10 @@ function attack(charged = false) {
       dist < reach + e.r &&
       (dot > -0.2 || (runtime.combo === 3 && knows('corte'))) &&
       !e.dead &&
+      ready(e) &&
       clearLine(state, e)
     ) {
-      if ((charged && !patterns[e.type]) || (charged && knows('ruptura'))) {
+      if (counter || (charged && !patterns[e.type]) || (charged && knows('ruptura'))) {
         e.mode = 'recuperação';
         e.wait = 0.65;
         e.zones = [];
@@ -147,6 +219,13 @@ function attack(charged = false) {
       }
       if (charged && knows('ruptura')) state.hp = Math.min(state.maxHp, state.hp + 6);
       damageEnemy(e, dmg);
+      if (!e.dead && (!follow || dist < distance(state, follow))) follow = e;
+      if (!e.dead && !patterns[e.type] && e.mode !== 'preparo') {
+        const kick = charged || counter ? 22 : combo === 3 ? 13 : 5;
+        moveEntity(e, hx * kick, hy * kick, enemyBox(e));
+      }
+      runtime.hitstop = counter || combo === 3 || charged ? 0.045 : 0.02;
+      state.shake = Math.max(state.shake, charged || counter ? 0.32 : 0.13);
     }
   }
   if (together) {
@@ -167,44 +246,34 @@ function attack(charged = false) {
       });
     }
     burst(state.x + arc[0] * 40, state.y - 40, '#7ed957', 8);
-  } else {
-    // Voando, ela ajuda: mergulha no inimigo que a espada acabou de acertar.
-    let target = null,
-      best = 130;
-    for (const e of runtime.enemies) {
-      const d = Math.hypot(e.x - state.x, e.y - state.y);
-      if (!e.dead && clearLine(state, e) && d < best) {
-        best = d;
-        target = e;
-      }
-    }
-    if (target && !runtime.owlAtk) {
-      startOwlAtk(target.x, target.y, 0.45);
-      damageEnemy(target, 4);
-      burst(target.x, target.y, '#7ed957', 6);
-    }
+  } else if (follow && !runtime.owlAtk) {
+    startOwlAtk(follow.x, follow.y, 0.45);
+    runtime.dive = { target: follow, x: follow.x, y: follow.y, left: 0.2, assist: true };
   }
   updateHUD();
 }
 function damageEnemy(e, dmg) {
   if (e.dead || !ready(e) || !clearLine(state, e) || runtime.over) return;
-  if (e.type === 'vael' && e.phaseNo > 1) {
-    const gold = e.phaseNo === 2 || (e.phaseNo === 4 && e.turn % 2 === 0);
-    if (gold !== (state.activeChar === 'lari')) dmg *= 0.42;
-  }
+  const phaseWard = e.type === 'vael' && e.phaseNo > 1;
+  const gold = e.phaseNo === 2 || (e.phaseNo === 4 && e.turn % 2 === 0);
+  const weak = phaseWard
+    ? gold === (state.activeChar === 'lari')
+    : ENEMY_DEFS[e.type].weak === state.activeChar;
+  if (phaseWard && !weak) dmg *= 0.42;
   const critical = Math.random() * 100 < stats()[5];
   dmg = Math.max(
     1,
     Math.round(
       dmg *
-        (ENEMY_DEFS[e.type].weak === state.activeChar ? 1.18 : 0.88) *
+        (weak ? 1.18 : 0.88) *
         (critical ? 1.65 : 1) *
         (runtime.fury > 0 ? 1.3 : 1) *
         (e.mode === 'recuperação' ? 1.32 : 1) *
         (e.type === 'sentinel' && e.mode === 'preparo' ? 0.25 : 1),
     ),
   );
-  e.label = (critical ? '✦ ' : '') + dmg;
+  const guarded = e.type === 'sentinel' && e.mode === 'preparo';
+  e.label = (guarded ? 'Defesa · ' : weak ? 'Fraco · ' : 'Resiste · ') + (critical ? '✦ ' : '') + dmg;
   if (e.stun > 0 && patterns[e.type]) e.stun = Math.min(0.2, e.stun);
   // corpo já derrotado não leva dano de novo
   if (state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
@@ -216,6 +285,7 @@ function damageEnemy(e, dmg) {
   burst(e.x, e.y, '#fff', 6);
   if (e.hp <= 0) {
     e.dead = true;
+    if (runtime.bossIntro === e) runtime.bossIntro = null;
     e.deadT =
       e.type === 'bossanc'
         ? BOSSANC_DEAD_DUR
@@ -380,7 +450,22 @@ function burst(x, y, color, n) {
 }
 function hurtPlayer(dmg, magic = false) {
   dmg = Math.max(1, Math.round((dmg - stats()[2] * 0.65) * (magic ? 1 - stats()[4] / 100 : 1)));
-  if (runtime.hitCd > 0 || runtime.over) return;
+  if (runtime.over) return;
+  if (runtime.hitCd > 0) {
+    if (runtime.evade > 0 && state.activeChar === 'lia' && !runtime.counter) {
+      runtime.counter = 1.05;
+      burst(state.x, state.y - 34, '#b7e9ff', 9);
+      toast('Esquiva perfeita • contra-ataque!', 1050);
+    }
+    return;
+  }
+  if (runtime.ward > 0) {
+    runtime.ward = 0;
+    runtime.hitCd = 0.35;
+    burst(state.x, state.y - 50, '#ffdc68', 12);
+    toast('Proteção de Lari • golpe absorvido');
+    return;
+  }
   runtime.hitCd = 0.9;
   runtime.hurt = 0.24;
   state.hp -= dmg;
@@ -396,6 +481,10 @@ function hurtPlayer(dmg, magic = false) {
 
 /* ---------------- Fim de jogo ---------------- */
 function endGame(won) {
+  cancelSwing();
+  runtime.bullets.length = runtime.leaves.length = 0;
+  runtime.ward = runtime.counter = runtime.evade = 0;
+  runtime.dive = runtime.owlAtk = runtime.echo = null;
   runtime.over = true;
   runtime.fallStart = performance.now();
   const portrait = crop(

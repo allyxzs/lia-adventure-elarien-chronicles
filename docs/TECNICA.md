@@ -63,3 +63,10 @@ As cinco novas faixas score0 a score4 em MP3 são trechos de uma composição in
 O navegador só registra sw.js ao solicitar a cópia offline. O escopo relativo mantém os arquivos deste jogo separados de outros projetos no mesmo domínio. A instalação baixa até seis recursos de cada vez, prepara um cache por revisão e conserva a versão ativa se o download falhar. As requisições de intervalo das faixas usam respostas parciais. O service worker não armazena progresso.
 
 Após editar um arquivo usado no jogo, execute `node tools/offline.cjs`. Inclua offline-list.js no commit. O teste estático compara a lista e a revisão com o conteúdo dos arquivos. O diretório raiz continua pronto para servir por HTTP sem instalar pacotes.
+
+## Elarien Reforged · 3.0.2
+
+- O carregador registra os recortes por demanda. A abertura carrega o chão da vila. A seleção do arquivo e o início direto aquecem os outros quatro fundos com deduplicação. Se faltarem, a área permanece desenhada em ladrilhos. Rode `node tools/offline.cjs` após alterar arquivos do jogo.
+- A simulação mantém um golpe ativo em `runtime.swing`. A idade cruza o tempo de contato uma vez, renderização e colisão usam o mesmo instante. Trocar de área ou de protagonista cancela o golpe pendente. O manifesto em `src/heroes.js` dirige a [prévia](../tools/preview.html).
+- O seguimento testa o segmento dos pés antes de recorrer à busca de caminho com orçamento de nós. A coruja usa interpolação no tempo. A trama das rotas fica em `data/field.js` e o motor em `src/field.js`. No save de versão 2, as chaves `side.oficio_*` indicam pista lida, encontro resolvido e entrega concluída. Chave ausente indica rota nova.
+- Para a cópia autônoma, execute `node tools/portable.cjs destino.html` com um nome livre. O gerador incorpora áudio, scripts, atlas, fundos e galeria a partir da lista offline. O HTML é grande e não instala um service worker. A origem file pode ter armazenamento distinto por navegador e caminho. Exporte o save antes de mover a cópia.

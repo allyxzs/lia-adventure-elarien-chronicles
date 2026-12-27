@@ -40,10 +40,18 @@ function spawnEnemies() {
     runtime.boss = spawn(boss.type, boss.x, boss.y);
 }
 function enterArea(name, spawnPos) {
+  cancelSwing();
   clearTimeout(toast._t);
   $('toast').classList.remove('show');
   resetKeys();
   Object.assign(runtime, {
+    dive: null,
+    ward: 0,
+    counter: 0,
+    evade: 0,
+    hitstop: 0,
+    pace: 0,
+    bossIntro: null,
     echo: null,
     bond: 0,
     duet: 0,

@@ -108,6 +108,8 @@ def run(pw,profile):
     print('Após os créditos',post)
     assert p.evaluate("coast()")
     print('Maré, atalhos e Bordador OK')
+    assert p.evaluate((root/'tests/walk.js').read_text()+';'+(root/'tests/field.js').read_text()+';fieldRoute()')
+    print('Oito rotas concluídas, com releituras e entregas únicas')
     print(p.evaluate("collect()"))
     for i in range(3):
         p.wait_for_function("parseFloat(document.querySelector('.river span')?.style.left)>49&&parseFloat(document.querySelector('.river span')?.style.left)<60", timeout=5000)
@@ -162,7 +164,7 @@ def run(pw,profile):
     send('Cancel');p.wait_for_timeout(80)
     assert p.evaluate('!keys.right&&joyId==null')
     print('Retrato 390×844',perf(p))
-    for w,h in [(360,640),(390,844),(844,390),(667,375),(768,1024)]:
+    for w,h in [(360,640),(390,844),(844,390),(667,375),(768,1024),(1280,720),(1920,1080)]:
         p.set_viewport_size(dict(width=w,height=h))
         p.wait_for_timeout(90)
         for css in ['#joystick','[data-k="run"]','#btn-pause','#game']:
@@ -171,7 +173,7 @@ def run(pw,profile):
         p.tap('#btn-pause');p.tap('#close')
     browser.close()
     assert not errors,errors
-    print('Toque simultâneo, cancelamento e cinco resoluções OK')
+    print('Toque simultâneo, cancelamento e sete resoluções OK')
 if __name__=='__main__':
     errors=[]
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=root))

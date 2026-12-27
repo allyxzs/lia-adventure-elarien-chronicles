@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='678dca02dac0283dab';
+const revision='18b430a56b58c8e751';
 const files=[
   "assets/boar-dead-3.png",
   "assets/boar-hit-1.png",
@@ -160,7 +160,9 @@ const files=[
   "assets/v3/512.png",
   "assets/v3/cast.webp",
   "assets/v3/down.webp",
+  "assets/v3/gestures.webp",
   "assets/v3/greet.webp",
+  "assets/v3/heroes.webp",
   "assets/v3/mare.webp",
   "assets/v3/score0.mp3",
   "assets/v3/score1.mp3",
@@ -187,6 +189,7 @@ const files=[
   "data/awakening.js",
   "data/contracts.js",
   "data/enemies.js",
+  "data/field.js",
   "data/items.js",
   "data/scenes.js",
   "index.html",
@@ -199,8 +202,10 @@ const files=[
   "src/core.js",
   "src/encounters.js",
   "src/expedition.js",
+  "src/field.js",
   "src/game.css",
   "src/gamepad.js",
+  "src/heroes.js",
   "src/hud.js",
   "src/input.js",
   "src/interaction.js",

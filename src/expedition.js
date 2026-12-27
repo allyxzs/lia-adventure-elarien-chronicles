@@ -53,6 +53,7 @@ function records() {
       areas.reduce((n, k) => n + (runtime.flags[k]?.chests?.length || 0), 0),
       areas.reduce((n, k) => n + (AREAS[k].chests?.length || 0), 0),
     ],
+    ['Rotas de ofício', fieldRoutes.filter(q=>fieldStage(q)===3).length,fieldRoutes.length],
     ['Campanha', Number(state.won), 1],
   ];
 }
@@ -69,6 +70,7 @@ function ledger() {
     meter.max = t;
     meter.value = n;
   }
+  button('Consultar rotas de ofício',fieldLog);
   el('h3', 'A coleção da Curadora');
   el(
     'p',

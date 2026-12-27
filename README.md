@@ -1,8 +1,38 @@
-# Lia Adventure 3.0.1 — Edição Completa
+# Lia Adventure 3.0.2 — Elarien Reforged
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Atlas de Elarien](docs/CATALOGO.md) · [Testes e pendências](docs/VALIDACAO-3.0.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Atlas de Elarien](docs/CATALOGO.md) · [Testes e pendências](docs/3.0.2/RELATORIO-FINAL.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
+
+![Lia e a coruja na praça da Vila do Pôr do Sol](docs/3.0.2/village.jpg)
+
+## O fio que leva aos Campos
+
+Perto da casa de Yume há um fardo de lã. Examine o novelo e siga a pista até a ovelha Nuvem. Ela tem medo do barulho do metal. Quem da sua equipe consegue acalmá-la primeiro?
+
+Essa é uma das **oito rotas de ofício**. Abra o Diário e procure as marcas de cobre. Cada rota começa com um objeto fora de lugar e termina ao contar a descoberta a alguém da região. Duas também abrem atalhos. [Ver pistas e recompensas](docs/CATALOGO.md#rotas-de-ofício)
+
+| Golpes nas quatro direções | Corrida pela vila |
+|---|---|
+| ![Lia ataca ao norte, sul, oeste e leste](docs/3.0.2/golpes.gif) | ![Lia corre com a coruja](docs/3.0.2/corrida.gif) |
+
+**O instante do golpe importa.** Esquive com Lia quando o ataque for acertá-la. O aviso de contra-ataque dura pouco mais de um segundo. Golpeie enquanto ele estiver visível para avançar e interromper o inimigo. Com Lari, use a técnica para conjurar uma barreira que absorve um golpe por até 1,6 segundo.
+
+| Ataque e queda nos Campos | Aviso do Bordador de Sal |
+|---|---|
+| ![Criatura nos Campos](docs/3.0.2/encontro.gif) | ![Bordador prepara a costura](docs/3.0.2/bordador.gif) |
+
+Use **N** para abrir o mapa. Selecione uma ilha ou o nome de um lugar para consultar as conexões conhecidas. O losango indica uma rota de ofício, o ponto de exclamação indica pedidos e a estrela indica um eco descoberto. Ative **Alto contraste** nos ajustes para realçar os textos.
+
+<details><summary>Mapa completo, comparações e bastidores de animação</summary>
+
+![Mapa após registrar os destinos em um perfil de captura](docs/3.0.2/map.jpg)
+
+[Poses lado a lado](docs/3.0.2/poses.jpg) · [Mundo e encontros](docs/3.0.2/mundo.jpg) · [Tela em retrato](docs/3.0.2/retrato.jpg) · [Direção de arte](docs/3.0.2/DIRECAO-ARTISTICA.md) · [Ateliê de animação](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html)
+
+As capturas e GIFs da 3.0.2 vêm do Chromium com o motor em execução. Para comparar os ataques, o jogo foi posicionado na mesma praça e os quadros foram organizados em grade. Para mostrar as rotas, o perfil de captura recebeu todos os destinos. Os registros abaixo da aventura das marés são da edição 3.0.
+
+</details>
 
 ![Lia e Lari encontram Iara na Várzea dos Sinos](docs/varzea.webp)
 
@@ -54,13 +84,13 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/retrato-3.jpg" width="260" alt="Toque emulado em 390 por 844 no Chromium" />
+<img src="docs/3.0.2/mobile.jpg" width="260" alt="Toque emulado em 390 por 844 no Chromium" />
 
 </details>
 
 ## Jogar sem internet
 
-No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 62 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
+No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 66 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
 
 ## Progresso e pós-jogo
 
@@ -76,10 +106,10 @@ A raiz do repositório já é a distribuição estática. Não há servidor de a
 python3 -m http.server 8000
 ```
 
-Abra [o jogo local](http://localhost:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/VALIDACAO-3.0.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
+Abra [o jogo local](http://localhost:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.2/RELATORIO-FINAL.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
 
 ## Créditos
 
 Criação, arte, sprites, mapas, personagens e história originais de **Allyson Santos Lima (allyxzs) · © TOTTENHAMSTUDIOS**. Os originais em [sprites/](sprites/) permanecem intactos. As novas ilustrações e trilhas instrumentais foram produzidas com assistência de IA para Elarien. As imagens e o GIF acima foram capturados na execução do jogo.
 
-[Licença](LICENSE) · [Mudanças](CHANGELOG.md) · [Auditoria](docs/AUDITORIA-3.0.md) · [Arquitetura e arte](docs/TECNICA.md) · [Catálogo](docs/CATALOGO.md)
+[Licença](LICENSE) · [Mudanças](CHANGELOG.md) · [Auditoria](docs/3.0.2/AUDITORIA.md) · [Arquitetura e arte](docs/TECNICA.md) · [Catálogo](docs/CATALOGO.md)

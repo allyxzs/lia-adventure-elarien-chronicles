@@ -167,3 +167,20 @@ Os últimos três só aparecem depois dos créditos. Todos exigem retornar ao so
 | Relíquias | Carta do Rei, Códice do Véu, Ampulheta de Sal, Galáxia de Bolso, Osso do Grifo, Cálice de Noctel, Espelho de Aelora, Lira da Aurora |
 | Consumíveis | Poção de cura, Orvalho, Chá de hortelã, Mel solar, Tinta lunar, Gelo eterno, Licor das brasas, Bálsamo rosa |
 | Jornada | Flor de Elarien, Fragmento de Elarien, Moeda de Elarien, Relíquia Solar, Semente de Elarien, Mapa Regional, Fragmento de Cristal, Moeda Antiga, Flor Rara, Caixa de Ferramentas, Pérola do Rio, Coração do Lago, Selo dos Sussurros |
+
+## Rotas de ofício
+
+No Diário, escolha **Rotas de ofício** para ver o passo atual. Procure a marca de cobre, resolva o encontro e volte para contar a descoberta. A contagem da Expedição inclui as oito entregas, além dos pedidos tradicionais.
+
+| Rota | Primeira pista | Destino | Recompensa |
+|---|---|---|---|
+| O nó da pastora | Fardo na Vila | Nuvem nos Campos | Doce de favo |
+| Duas asas no escuro | Lampião na Floresta | Mariposa no Caminho do Templo | Pó de cobre |
+| Um poço sem voz | Jarro de Miralume | Sapo no Vale | Infusão de junco |
+| A sombra da rede | Rede do Lago | Peixe na Ilha | Sal de espelho e atalho |
+| O turno silencioso | Guincho na Mina | Redutor nas Galerias | Óleo de mica, Pedra de pulso e atalho |
+| Pólen de inverno | Canteiro de Auralis | Aranha nos Jardins | Néctar de seda |
+| Carona de concha | Barril no Porto | Ermitão na Costa | Pérola de sal |
+| As luzes de Iara | Baliza na Várzea | Astrolábio no Avesso | Água de proa e Essência da vazante |
+
+Os dez consumíveis acima elevam o catálogo de 77 a 87 itens.

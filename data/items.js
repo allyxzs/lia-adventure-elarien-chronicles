@@ -2,7 +2,16 @@
 const ITEMS = {},
   slots = ['Espada', 'Cajado', 'Armadura', 'Botas', 'Amuleto', 'Anel', 'Relíquia'];
 const effects = ['Força', 'Magia', 'Defesa', 'Passo', 'Resistência', 'Crítico', 'Renovação'];
-const families = ['da Vigília', 'do Luto', 'do Sol', 'da Geada', 'da Mata', 'de Brasa', 'Astral', 'da Aurora'];
+const families = [
+  'da Vigília',
+  'do Luto',
+  'do Sol',
+  'da Geada',
+  'da Mata',
+  'de Brasa',
+  'Astral',
+  'da Aurora',
+];
 const rarities = ['Comum', 'Comum', 'Incomum', 'Incomum', 'Raro', 'Raro', 'Épico', 'Lendário'];
 const relics = [
   'Carta do Rei',
@@ -84,35 +93,147 @@ function money(n) {
 }
 function consume(k) {
   if (!(state.inv[k] > 0) || ITEMS[k]?.category !== 'Consumo') return;
-  switch (ITEMS[k].icon) {
-    case 56:
-      usePotion();
-      return;
-    case 57:
-      state.energy = state.maxEnergy;
-      break;
-    case 58:
-      runtime.slow = 0;
-      state.hp = Math.min(state.maxHp, state.hp + 65);
-      break;
-    case 59:
-      state.hp = state.maxHp;
-      state.energy = state.maxEnergy;
-      break;
-    case 60:
-      runtime.skillCd = 0;
-      break;
-    case 61:
-      for (let e of runtime.enemies) if (distance(state, e) < 300 && clearLine(state, e)) e.stun = 2;
-      break;
-    case 62:
-      runtime.fury = 30;
-      break;
-    case 63:
-      runtime.hitCd = 8;
-      break;
-  }
+  if (ITEMS[k].use) {
+    if (k === 'Essência da vazante' && !state.lariMet)
+      return toast('Encontre Lari nos Campos antes de usar.');
+    ITEMS[k].use();
+  } else
+    switch (ITEMS[k].icon) {
+      case 56:
+        usePotion();
+        return;
+      case 57:
+        state.energy = state.maxEnergy;
+        break;
+      case 58:
+        runtime.slow = 0;
+        state.hp = Math.min(state.maxHp, state.hp + 65);
+        break;
+      case 59:
+        state.hp = state.maxHp;
+        state.energy = state.maxEnergy;
+        break;
+      case 60:
+        runtime.skillCd = 0;
+        break;
+      case 61:
+        for (let e of runtime.enemies) if (distance(state, e) < 300 && clearLine(state, e)) e.stun = 2;
+        break;
+      case 62:
+        runtime.fury = 30;
+        break;
+      case 63:
+        runtime.hitCd = 8;
+        break;
+    }
   grant(k, -1);
   sfx.heal();
   updateHUD();
+  saveGame();
 }
+
+// Receitas de ofício. O efeito é independente do ícone compartilhado com a família do item.
+const remedies = [
+  [
+    'Doce de favo',
+    59,
+    'Recupera 35 de vida e 25 de energia',
+    17,
+    () => {
+      mend(35, 25);
+    },
+  ],
+  [
+    'Pó de cobre',
+    60,
+    'Libera esquiva e troca de heroína',
+    21,
+    () => {
+      runtime.dashCd = runtime.swapCd = 0;
+    },
+  ],
+  [
+    'Infusão de junco',
+    58,
+    'Remove lentidão e recupera toda a energia',
+    22,
+    () => {
+      runtime.slow = 0;
+      mend(0, state.maxEnergy);
+    },
+  ],
+  [
+    'Sal de espelho',
+    61,
+    'Dissipa projéteis hostis a até 360 passos',
+    35,
+    () => {
+      runtime.bullets = runtime.bullets.filter((b) => b.ally || distance(b, state) > 360);
+    },
+  ],
+  [
+    'Óleo de mica',
+    62,
+    'Fortalece por 14 s e libera a técnica',
+    44,
+    () => {
+      runtime.skillCd = 0;
+      runtime.fury = Math.max(runtime.fury || 0, 14);
+    },
+  ],
+  [
+    'Pedra de pulso',
+    61,
+    'Prende criaturas comuns em linha de visão por 4 s',
+    56,
+    () => {
+      for (const e of runtime.enemies)
+        if (!e.dead && !patterns[e.type] && distance(e, state) < 410 && clearLine(state, e)) e.stun = 4;
+    },
+  ],
+  [
+    'Néctar de seda',
+    57,
+    'Recupera metade da vida máxima e remove lentidão',
+    40,
+    () => {
+      runtime.slow = 0;
+      mend(Math.ceil(state.maxHp / 2), 0);
+    },
+  ],
+  [
+    'Pérola de sal',
+    63,
+    'Protege por 5 s e recupera 40 de energia',
+    48,
+    () => {
+      runtime.hitCd = Math.max(runtime.hitCd, 5);
+      mend(0, 40);
+    },
+  ],
+  [
+    'Água de proa',
+    56,
+    'Recupera toda a vida e libera a esquiva',
+    46,
+    () => {
+      mend(state.maxHp, 0);
+      runtime.dashCd = 0;
+    },
+  ],
+  [
+    'Essência da vazante',
+    60,
+    'Preenche o vínculo para Convergência depois de conhecer Lari',
+    90,
+    () => {
+      runtime.bond = 4;
+    },
+  ],
+];
+function mend(health, energy) {
+  state.hp = Math.min(state.maxHp, state.hp + health);
+  state.energy = Math.min(state.maxEnergy, state.energy + energy);
+}
+for (const [name, icon, desc, price, use] of remedies)
+  ITEMS[name] = { category: 'Consumo', icon, desc, price, use };

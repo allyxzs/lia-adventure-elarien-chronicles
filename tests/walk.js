@@ -573,6 +573,8 @@ function invariants() {
   state.lariMet = true;
   swapChar();
   attack();
+  check(!runtime.bullets.some(e=>e.ally),'disparo prematuro');
+  for(let i=0;i<5;i++)update(.04);
   check(
     runtime.bullets.some((e) => e.ally),
     'magia',

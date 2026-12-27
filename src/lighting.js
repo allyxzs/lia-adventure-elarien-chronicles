@@ -142,6 +142,10 @@ function tracker() {
     let [x, y] = echoes[state.area];
     dot({ x, y }, '#fe9ceb', 6);
   }
+  const marker = fieldMarker();
+  if (marker) dot(marker.p, '#ff994b', 8);
+  for (const q of fieldRoutes)
+    if (fieldStage(q) === 2 && q.origin.area === state.area) dot(fieldOwner(q), '#ff994b', 8);
   dot(state, '#171427', 10);
   dot(state, 'white', 7);
 }
@@ -335,5 +339,168 @@ function riverBank(a, w, sx, sy) {
       at(depth, 3, salt ? '#f1ead5' : '#9abd53');
       if (Math.cos(i * 0.15 + runtime.time * 2) > 0) at(depth + 6, 2, '#e9ffffab');
     }
+  }
+}
+
+// Enfeites baixos ou suspensos. Nenhum obstáculo novo na malha de colisão.
+const roomTrim = [
+  ['m2-planter', 'm2-flowers-yellow', '#8b3837'],
+  ['m2-daisies', 'forest-mush', '#396759'],
+  ['m2-barrel', 't4-rock1', '#79402a'],
+  ['land3', 'land2', '#593565'],
+  ['crystal-blue-on', 'crystal-amber-on', '#396589'],
+  ['m2-pumpkins', 'm2-barrel', '#994a32'],
+  ['land8', 'land10', '#28647c'],
+  ['land9', 'extra6', '#6a4551'],
+  ['land0', 'm2-pinkbush', '#812753'],
+  ['forest-fern', 'forest-pine', '#335950'],
+];
+function floorTrim(a) {
+  if (!a.room) return;
+  const [left, right, tint] = roomTrim[Number(state.area.slice(4))];
+  const floor = (x, y, w, h, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x - runtime.camX, y - runtime.camY, w, h);
+  };
+  floor(348, 136, 264, 323, '#39213c');
+  floor(352, 140, 256, 315, '#e1b579');
+  floor(355, 143, 250, 309, tint);
+  floor(361, 149, 238, 297, '#d6a964');
+  floor(364, 152, 232, 291, tint);
+  for (let x = 357; x < 604; x += 11) floor(x, 459, 6, x % 3 ? 8 : 12, '#d6a964');
+  for (let y = 160; y < 443; y += 31)
+    for (const x of [370, 583]) {
+      floor(x + 2, y, 3, 10, '#efc588');
+      floor(x, y + 4, 7, 3, '#efc588');
+    }
+  for (const [key, x] of [
+    [left, 307],
+    [right, 653],
+  ]) {
+    const img = IMG[key],
+      h = Math.min(104, (76 * img.height) / img.width);
+    drawSprite(img, x - runtime.camX, 156 - runtime.camY, (h * img.width) / img.height, h);
+  }
+}
+
+// Pano recortado em fileiras de dois pixels, preso ao fio no topo.
+function pennants(x, y, w, n, colors) {
+  const tick = runtime.time;
+  for (let u = 0; u < w; u += 2) {
+    const curve = Math.sin((Math.PI * u) / w);
+    ctx.fillStyle = '#503638';
+    ctx.fillRect(x + u, y + Math.floor(curve * 21), 2, 3);
+  }
+  for (let i = 1; i <= n; i++) {
+    const pct = i / (n + 1),
+      px = Math.round(x + pct * w),
+      py = Math.round(y + 21 * Math.sin(Math.PI * pct));
+    const wave = Math.sin(tick * 3 - i * 0.76);
+    for (let r = 0; r < 14; r++) {
+      const size = 10 - Math.max(0, r - 4),
+        dx = Math.round(wave * r * 0.48);
+      ctx.fillStyle = '#492d42';
+      ctx.fillRect(px - size + dx - 1, py + r * 2, 2 * size + 2, 2);
+      ctx.fillStyle = r < 2 || r === 6 ? '#ffd989' : colors[i % colors.length];
+      ctx.fillRect(px - size + dx, py + r * 2, 2 * size, 2);
+      ctx.fillStyle = '#48173744';
+      ctx.fillRect(px - size + dx, py + r * 2, 3, 2);
+    }
+  }
+}
+function townSilk() {
+  const cx = runtime.camX,
+    cy = runtime.camY;
+  if (state.area === 'village') pennants(825 - cx, 345 - cy, 260, 8, ['#dc465f', '#27858d', '#dc9132']);
+  if (state.area === 'campos') pennants(1098 - cx, 476 - cy, 407, 11, ['#588d41', '#ec8c44']);
+  if (state.area === 'auralis') pennants(1011 - cx, 714 - cy, 291, 10, ['#6c478d', '#bf355f', '#d58f3e']);
+  if (state.area === 'porto') pennants(337 - cx, 354 - cy, 530, 13, ['#3f579e', '#28c5ad', '#aa3944']);
+}
+
+// Reflexos ondulados do céu e da margem sobre cada plano de água.
+function tideSurface(w, x, y, t) {
+  if (runtime.economy) return;
+  const night = isNight();
+  const stride = w.w < 200 ? 40 : 25;
+  const glow = night ? '#b7bcfe66' : '#e6fff855';
+  for (let i = 0; i < Math.floor(w.h / stride); i++) {
+    const v = i * stride + 5,
+      sy = y + v;
+    if (sy < 0 || sy > VH) continue;
+    const line = Math.floor(w.w * (0.45 + 0.12 * Math.sin(0.1 * v + t * 1.7)));
+    const span = Math.floor(w.w * (0.08 + 0.06 * Math.sin(0.36 * v + t * 1.9)));
+    ctx.fillStyle = glow;
+    ctx.fillRect(x + line, sy, span, 2);
+    ctx.fillStyle = '#85ecf035';
+    ctx.fillRect(x + line - 8, sy + 4, Math.round(span * 1.3), 3);
+  }
+  if (state.area === 'lago' && w.w >= 500) {
+    const px = w.x < 1000 ? x + 88 : x + w.w - 88,
+      py = y + 152,
+      willow = IMG['forest-willow'];
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(1, -1);
+    ctx.globalAlpha = 0.33;
+    for (let i = 0; i < 26; i++) {
+      const d = Math.round(6 * Math.sin(2 * t - 0.6 * i));
+      ctx.drawImage(
+        willow,
+        0,
+        (willow.height * (25 - i)) / 26,
+        willow.width,
+        willow.height / 26,
+        d - 96,
+        -i * 4 - 4,
+        192,
+        4,
+      );
+    }
+    ctx.restore();
+    drawSprite(IMG['m2-rocks'], px, py + 6, 114, 59);
+    drawSprite(willow, px, py, 192, 181);
+    for (const [dx, dy, kind] of [
+      [-21, 97, 'lily'],
+      [30, 143, 'lotus'],
+      [-12, 310, 'lily'],
+      [58, 465, 'lotus'],
+      [-20, 628, 'lotus'],
+    ]) {
+      drawSprite(IMG['forest-' + kind], px + dx, py + dy + Math.sin(t * 1.7 + dy) * 3, 72, 43);
+    }
+  }
+}
+
+function regionLight(a) {
+  if (runtime.economy) return;
+  const t = runtime.time,
+    night = isNight();
+  for (const p of a.props) {
+    const crystal = p.img.startsWith('crystal') || p.img === 'extra15' || p.img === 'land15';
+    if (!crystal && !p.img.includes('-lamp') && !p.img.startsWith('flantern')) continue;
+    const x = p.x + p.w / 2 - runtime.camX,
+      y = p.y + (crystal ? p.h * 0.45 : p.h * 0.23) - runtime.camY;
+    if (x < -100 || y < -100 || x > VW + 100 || y > VH + 100) continue;
+    const r = (crystal ? 90 : night ? 100 : 48) + 4 * Math.sin(t * 3 + p.x);
+    const l = ctx.createRadialGradient(x, y, 0, x, y, r);
+    l.addColorStop(0, crystal ? '#67d8ff70' : '#ffe391a0');
+    l.addColorStop(0.33, crystal ? '#5188f533' : '#ffbd4d33');
+    l.addColorStop(1, '#ffffad00');
+    ctx.fillStyle = l;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  if (!options.particles) return;
+  const rose = ['village', 'jardins', 'auralis', 'coracao'].includes(state.area);
+  const green = ['campos', 'forest', 'vale', 'lago', 'varzea'].includes(state.area);
+  if (!rose && !green) return;
+  for (let i = 0; i < 18; i++) {
+    const f = t * (0.85 + (i % 3) * 0.15) + i;
+    const x = Math.floor((17 * VW + i * 149 + t * 33 + Math.sin(f * 1.8) * 26 - runtime.camX * 0.5) % VW);
+    const y = Math.floor((12 * VH + i * 173 + t * 45 + Math.cos(f) * 12 - runtime.camY * 0.5) % VH);
+    const width = 2 + Math.floor(Math.abs(Math.cos(f)) * 5);
+    ctx.fillStyle = rose ? '#ad465f' : '#698243';
+    ctx.fillRect(x, y, width, 4);
+    ctx.fillStyle = rose ? '#ffc6b4' : '#ccdb68';
+    ctx.fillRect(x + 2, y - 2, width, 3);
   }
 }
