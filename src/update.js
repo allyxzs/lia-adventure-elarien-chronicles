@@ -3,17 +3,24 @@ let lastT = 0,
   animT = 0,
   animFrame = 0;
 function update(dt) {
+  if (runtime.hitstop > 0) {
+    const frozen = Math.min(dt, runtime.hitstop);
+    runtime.hitstop -= frozen;
+    dt -= frozen;
+    if (dt <= 0) return;
+  }
   runtime.time += dt;
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
   // regeneração de energia
   state.playSeconds += dt;
   tickSkills(dt);
   state.energy = Math.min(state.maxEnergy, state.energy + stats()[6] * dt);
-  runtime.atkCd = Math.max(0, runtime.atkCd - dt);
+
   runtime.hitCd = Math.max(0, runtime.hitCd - dt);
   runtime.slashT = Math.max(0, runtime.slashT - dt);
   runtime.owlT = Math.max(0, runtime.owlT - dt);
-  runtime.atkT = Math.max(0, runtime.atkT - dt);
+  tickAttack(dt);
+  if (runtime.dialogue || runtime.over) return;
   state.shake = Math.max(0, (state.shake || 0) - dt);
   // movimento do jogador
   let dx = 0,
@@ -31,7 +38,9 @@ function update(dt) {
     dx /= len;
     dy /= len;
     const run = keys.run && state.energy > 1;
-    const speed = ((run ? 265 : 166) + stats()[3]) * (runtime.slow > 0 ? 0.55 : 1);
+    const target = ((run ? 265 : 166) + stats()[3]) * (runtime.slow > 0 ? 0.55 : 1);
+    const v = runtime.pace || target * 0.7;
+    const speed = (runtime.pace = v + Math.sign(target - v) * Math.min(Math.abs(target - v), dt * 1640));
     if (run) state.energy = Math.max(0, state.energy - 8 * dt);
     moveEntity(state, dx * speed * dt, dy * speed * dt, PLAYER_BOX);
     animT += dt * (run ? 1.8 : 1);
@@ -47,6 +56,8 @@ function update(dt) {
     runtime.moving = true;
     runtime.running = run;
   } else {
+    runtime.pace = 0;
+    runtime.running = false;
     runtime.moving = false;
     animT += dt;
     if (animT > 0.4) {
@@ -170,19 +181,20 @@ function update(dt) {
       }
       continue;
     }
+    e.hitT = Math.max(0, e.hitT - dt);
+    if (e.phaseFlash > 0) e.phaseFlash -= dt;
     if (e.stun > 0) {
       e.stun -= dt;
       e.moving = false;
       continue;
     }
-    e.hitT = Math.max(0, e.hitT - dt);
     e.hurtT = Math.max(0, (e.hurtT || 0) - dt);
     e.atkT = Math.max(0, (e.atkT || 0) - dt);
     e.atkCd = Math.max(0, (e.atkCd || 0) - dt);
     think(e, dt);
     if (runtime.over) break;
   }
-  projectileTick(dt);
+  if (!runtime.over) projectileTick(dt);
   for (const p of [...runtime.particles]) {
     p.x += p.vx * dt;
     p.y += p.vy * dt;

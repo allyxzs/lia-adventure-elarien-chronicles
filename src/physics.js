@@ -16,16 +16,32 @@ function collides(x, y, b) {
   return false;
 }
 function moveEntity(e, dx, dy, b) {
-  const nx = e.x + dx;
-  if (!collides(nx, e.y, b)) e.x = nx;
-  const ny = e.y + dy;
-  if (!collides(e.x, ny, b)) e.y = ny;
+  const n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 7));
+  for (let i = 0; i < n; i++) {
+    if (dx && !collides(e.x + dx / n, e.y, b)) e.x += dx / n;
+    if (dy && !collides(e.x, e.y + dy / n, b)) e.y += dy / n;
+  }
 }
 
 function clearLine(a, b) {
-  const n = Math.ceil(Math.hypot(a.x - b.x, a.y - b.y) / 9);
-  for (let i = 1; i < n; i++)
-    if (collides(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n)) return false;
+  // Recorte do segmento nos dois eixos. Uma fresta de um pixel já bloqueia o disparo.
+  const dx = b.x - a.x,
+    dy = b.y - a.y;
+  const minX = Math.min(a.x, b.x),
+    maxX = Math.max(a.x, b.x),
+    minY = Math.min(a.y, b.y),
+    maxY = Math.max(a.y, b.y);
+  for (const o of areaDef().obstacles) {
+    if (maxX <= o.x || minX >= o.x + o.w || maxY <= o.y || minY >= o.y + o.h) continue;
+    if ((o.gate && state.doorOpen) || (o.gateFlag && state.side[o.gateFlag])) continue;
+    if (!dx || !dy) return false;
+    const x1 = (o.x - a.x) / dx,
+      x2 = (o.x + o.w - a.x) / dx;
+    const y1 = (o.y - a.y) / dy,
+      y2 = (o.y + o.h - a.y) / dy;
+    if (Math.max(Math.min(x1, x2), Math.min(y1, y2)) < Math.min(Math.max(x1, x2), Math.max(y1, y2)))
+      return false;
+  }
   return true;
 }
 function safePoint(x, y, box = PLAYER_BOX) {

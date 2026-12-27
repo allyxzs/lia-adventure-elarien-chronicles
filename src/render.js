@@ -579,7 +579,21 @@ function drawEnemy(e) {
     sy = e.y - runtime.camY;
   const spr = slimeSprite(e) || creatureSprite(e) || templeSprite(e);
   ctx.save();
-  if (options.flashes && e.hitT > 0) ctx.globalAlpha = 0.5;
+  if (options.flashes && e.hitT > 0) ctx.globalAlpha = 0.65;
+  const special = patterns[e.type];
+  const flipAim = e.mode === 'preparo' || e.mode === 'golpe' ? Math.cos(e.aim) > 0 : state.x > e.x;
+  if (special && !e.dead && (e.phaseFlash > 0 || runtime.bossIntro === e)) {
+    const progress = e.phaseFlash > 0 ? 1 - e.phaseFlash / 0.7 : 1 - e.wait / 1.25;
+    const sigil = IMG['icons' + (major.includes(e.type) ? major.indexOf(e.type) + 40 : 49)];
+    ctx.save();
+    ctx.globalAlpha = options.flashes ? 0.92 : 0.6;
+    for (let i = 0; i < 4; i++) {
+      const t = i * Math.PI * 0.5 + progress * 1.6;
+      const r = 60 + Math.round(40 * Math.sin(progress * Math.PI));
+      drawSprite(sigil, sx + Math.cos(t) * r, sy - 45 + Math.sin(t) * r * 0.64, 28, 28);
+    }
+    ctx.restore();
+  }
   let barY;
   if (spr) {
     // SLIMES COM SPRITE (folhas da criadora): sombrinha no chão e o corpo
@@ -617,7 +631,9 @@ function drawEnemy(e) {
     // olhando para um lado — andar/investida para a direita, parado e
     // derrotado para a esquerda
     const flipE = e.type === 'boar' ? !!e._cflip : false;
-    drawSprite(spr, sx, sy + e.r * 0.9, w, h, flipE);
+    const fall = e.dead && !CREATURE_SETS[e.type] && !special;
+    if (fall) ctx.globalAlpha = Math.min(1, e.deadT * 2);
+    drawSprite(spr, sx, sy + e.r * 0.9, w, fall ? h * Math.min(1, 0.25 + e.deadT) : h, flipE);
     barY = sy + e.r * 0.9 - h - 10;
   } else {
     const img = battlePose(e);
@@ -629,9 +645,11 @@ function drawEnemy(e) {
     if (e.mode === 'alerta') h *= 1 + 0.12 * Math.sin(e.wait * 6);
     groundShadow(sx, sy + e.r * 0.85, e.r * 1.22, 8, 0.34);
     ctx.translate(sx, sy + e.r * 0.9);
-    const flip = state.x > e.x;
-    if (e.dead) drawSprite(img, 0, 0, h, h, flip);
-    else if (e.hitT > 0 || e.stun > 0) {
+    const flip = flipAim;
+    if (e.dead) {
+      const fade = Math.max(0, e.deadT - 0.86);
+      drawSprite(img, 0, -Math.round(14 * Math.sin(9 * fade)), h, h, flip);
+    } else if (e.hitT > 0 || e.stun > 0) {
       const push = Math.round(Math.min(1, e.hitT / 0.15) * 9) * (flip ? -1 : 1);
       drawSprite(img, push, Math.round(2 * Math.sin(t * 28)), h, h, flip);
     } else if (e.mode === 'golpe' || e.mode === 'preparo') {
@@ -644,12 +662,41 @@ function drawEnemy(e) {
       e.type !== 'bordador'
     ) {
       stepped(img, 0, -bob * 0.3, h, Math.sin(t * 10), flip);
+    } else if (e.mode === 'recuperação' && e.wait > 0) {
+      const bend = Math.round(8 * Math.min(1, e.wait * 3));
+      drawSprite(img, 0, bend, h, h, flip);
+    } else if (e.moving && ['lumefish', 'misteel', 'ray'].includes(e.type)) {
+      // Nado em onda. Os cortes seguem a coluna da cabeça até a cauda.
+      ctx.save();
+      if (flip) ctx.scale(-1, 1);
+      for (let i = 0; i < 8; i++) {
+        const x = Math.round((h * i) / 8),
+          w = Math.round((h * (i + 1)) / 8) - x;
+        ctx.drawImage(
+          img,
+          (img.width * i) / 8,
+          0,
+          img.width / 8,
+          img.height,
+          x - Math.round(h / 2),
+          -h + Math.round(Math.sin(t * 12 - i * 0.6) * 4),
+          w,
+          h,
+        );
+      }
+      ctx.restore();
     } else drawSprite(img, 0, -bob, h, h, flip);
     barY = sy + e.r * 0.9 - h - 9;
   }
   ctx.restore();
   if (e.dead) return; // corpo derrotado no chão não tem barra de HP
-  if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
+  if (runtime.bossIntro === e) {
+    const affinity = ENEMY_DEFS[e.type].weak === 'lia' ? 'Aço' : 'Ouro';
+    label(affinity + ' • E para pular', Math.min(VW - 75, Math.max(75, sx)), Math.max(76, barY - 14));
+  } else if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
+  else if (special && e.mode === 'recuperação' && e.wait > 0)
+    label('Guarda aberta', sx, barY - 12, '#9bf9c7');
+  else if (e.mode === 'alerta') label(e.phaseFlash > 0 ? 'Fase ' + e.phaseNo : '!', sx, barY - 12);
   const bw = e.type === 'boss' || e.type === 'bossanc' ? 110 : 44; // barra de HP do chefe é maior, como ele
   ctx.fillStyle = '#111';
   ctx.fillRect(sx - bw / 2, barY, bw, 6);

@@ -475,7 +475,7 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0 • Edição Completa');
+  el('p', 'Lia Adventure 3.0.2 • Elarien Reforged');
   el(
     'p',
     'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',

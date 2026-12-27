@@ -5,12 +5,19 @@ function nearestInteractable() {
   const d = (x, y) => Math.hypot(state.x - x, state.y - y);
   const nearExit = a.exits?.findIndex((ex) => d(ex.x, ex.y) < 49);
   if (nearExit >= 0) return { kind: 'exit', i: nearExit };
-  for (const n of areaNPCs()) if (d(n.x, n.y) < 70) return { kind: 'npc', npc: n };
+  let pick=null, best=Infinity;
+  for(const npc of areaNPCs()){
+    const r=distance(npc,state);
+    if(r<70&&r<best){best=r;pick={kind:'npc',npc}}
+  }
+  for(const [i,chest] of (a.chests||[]).entries()){
+    const r=distance(chest,state);
+    if(r<65 && r<best && !flagList('chests').includes(i)){best=r;pick={kind:'chest',i}}
+  }
+  if(pick)return pick;
   for (let i = 0; i < (a.flowers || []).length; i++)
     if (!flagList('flowers').includes(i) && d(a.flowers[i].x, a.flowers[i].y) < 60)
       return { kind: 'flower', i };
-  for (let i = 0; i < (a.chests || []).length; i++)
-    if (!flagList('chests').includes(i) && d(a.chests[i].x, a.chests[i].y) < 65) return { kind: 'chest', i };
   if (a.campfire && d(a.campfire.x, a.campfire.y) < 75) return { kind: 'campfire' };
   if (a.torches)
     for (let i = 0; i < a.torches.length; i++)
@@ -60,6 +67,7 @@ function exitLockReason(ex) {
   return null;
 }
 function interact() {
+  if(skipBossIntro())return;
   if (runtime.dialogue) {
     advanceDialogue();
     return;

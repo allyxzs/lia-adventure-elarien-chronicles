@@ -100,7 +100,7 @@ $('btn-end-title').onclick = showTitle;
 loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
-    $('load').textContent = 'EDIÇÃO COMPLETA   ✦   3.0';
+    $('load').textContent = 'ELARIEN REFORGED   ✦   3.0.2';
     requestAnimationFrame(loop);
   })
   .catch((err) => {

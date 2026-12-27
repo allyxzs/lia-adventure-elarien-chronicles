@@ -102,10 +102,18 @@ function walkNPCs(dt) {
     if (d < 2) continue;
     const factor = Math.min(1, ((watch ? 28 : 17) * dt) / d);
     const q = { x: n.x + dx * factor, y: n.y + dy * factor };
+    if (areaDef().chests?.some(c=>distance(q,c)<104))continue;
     if (collides(q.x, q.y, PLAYER_BOX) || actors.some((o) => o !== n && distance(o, q) < 81)) continue;
     n.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
     Object.assign(n, q, { walk: true });
   }
+}
+function skipBossIntro() {
+  const b = runtime.bossIntro;
+  if (!b || b.dead || b !== runtime.boss || b.mode !== 'alerta' || b.wait <= 0) return false;
+  runtime.bossIntro = null;
+  b.wait = 0;
+  return true;
 }
 function ready(e) {
   if (e.type === 'bordador') return state.side.mirrorA && state.side.mirrorB;
@@ -117,6 +125,8 @@ function ready(e) {
 }
 function dodge() {
   if (runtime.dashCd > 0 || state.energy < 16) return toast('Esquiva • espere ou recupere energia.');
+  cancelSwing();
+  runtime.evade = 0.27;
   state.energy -= 16;
   sfx.dash();
   runtime.dashCd = 0.72;
@@ -124,7 +134,7 @@ function dodge() {
   if (state.activeChar === 'lia' && knows('raiz')) runtime.root = { x: state.x, y: state.y, life: 2 };
   if (state.activeChar === 'lari' && knows('reflexo'))
     for (let b of runtime.bullets)
-      if (distance(b, state) < 140) {
+      if (!b.ally && distance(b, state) < 140 && clearLine(state, b)) {
         b.ally = true;
         b.vx *= -1;
         b.vy *= -1;
@@ -132,8 +142,8 @@ function dodge() {
   const [x, y] = heading();
   runtime.dash = { x, y, life: 0.17 };
 }
-function heading() {
-  return { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[state.dir];
+function heading(dir = state.dir) {
+  return { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
 }
 function tickSkills(dt) {
   if (runtime.arena?.advance) {
@@ -143,12 +153,26 @@ function tickSkills(dt) {
       nextWave();
     }
   }
-  for (let k of ['duet', 'hurt', 'skillCd', 'dashCd', 'slow', 'fury', 'comboT', 'swapCd', 'gesture'])
+  for (let k of [
+    'counter',
+    'evade',
+    'ward',
+    'duet',
+    'hurt',
+    'skillCd',
+    'dashCd',
+    'slow',
+    'fury',
+    'comboT',
+    'swapCd',
+    'gesture',
+  ])
     runtime[k] = Math.max(0, (runtime[k] || 0) - dt);
   if (runtime.dash?.life > 0) {
     const d = runtime.dash;
+    const travel = 660 * Math.min(d.life, dt);
     d.life -= dt;
-    for (let i = 0; i < 4; i++) moveEntity(state, d.x * 165 * dt, d.y * 165 * dt, PLAYER_BOX);
+    moveEntity(state, d.x * travel, d.y * travel, PLAYER_BOX);
     burst(state.x, state.y - 8, '#cdeeee', 2);
   }
   if (runtime.root?.life > 0) {
@@ -175,22 +199,40 @@ function fire(source, angle, speed, dmg, ally = false, life = 2.6) {
     hit: new Set(),
     type: source.type,
   });
+  return runtime.bullets.at(-1);
 }
 function projectileTick(dt) {
   for (let b of runtime.bullets) {
-    for (let i = 0; i < 3 && b.life > 0; i++) {
-      b.x += (b.vx * dt) / 3;
-      b.y += (b.vy * dt) / 3;
-      b.life -= dt / 3;
-      if (collides(b.x, b.y)) {
+    if (runtime.over || !runtime.bullets.length) return;
+    const steps = Math.max(1, Math.ceil((Math.hypot(b.vx, b.vy) * dt) / 6));
+    const end = { x: b.x + b.vx * dt, y: b.y + b.vy * dt };
+    const touchesWall = !clearLine(b, end);
+    for (let i = 0; i < steps && b.life > 0; i++) {
+      const ox = b.x,
+        oy = b.y;
+      b.x += (b.vx * dt) / steps;
+      b.y += (b.vy * dt) / steps;
+      b.life -= dt / steps;
+      if (collides(b.x, b.y) || (touchesWall && !clearLine({ x: ox, y: oy }, b))) {
         b.life = 0;
         break;
       }
       if (b.ally) {
         for (let e of runtime.enemies)
-          if (!e.dead && !b.hit.has(e) && distance(e, b) < e.r + 10) {
+          if (!e.dead && ready(e) && !b.hit.has(e) && distance(e, b) < e.r + 10 && clearLine(b, e)) {
             damageEnemy(e, b.dmg);
             b.hit.add(e);
+            if (b.charged) {
+              burst(b.x, b.y - 20, '#ffbd4f', 14);
+              for (const other of runtime.enemies) {
+                if (other.dead || b.hit.has(other) || distance(b, other) > 100 || !clearLine(b, other))
+                  continue;
+                damageEnemy(other, b.dmg * 0.4);
+                b.hit.add(other);
+              }
+              b.life = 0;
+              break;
+            }
             if (!knows('eco')) {
               b.life = 0;
               break;
@@ -203,7 +245,7 @@ function projectileTick(dt) {
         a.hp--;
         if (!a.hp) a.life = 0.85;
         burst(a.x, a.y - 22, '#93ffff', 6);
-      } else if (distance(state, b) < 23) {
+      } else if (distance(state, b) < 23 && clearLine(state, b)) {
         hurtPlayer(b.dmg, true);
         b.life = 0;
       }
@@ -212,13 +254,30 @@ function projectileTick(dt) {
   runtime.bullets = runtime.bullets.filter((b) => b.life > 0);
 }
 function steer(e, x, y, speed, dt) {
+  if (!patterns[e.type]) {
+    // Repulsão local só afeta a navegação, nunca a mira de um ataque anunciado.
+    const scale = Math.max(1, Math.hypot(x, y));
+    x /= scale;
+    y /= scale;
+    for (const other of runtime.enemies) {
+      if (other === e || other.dead) continue;
+      const d = distance(e, other),
+        space = e.r + other.r + 10;
+      if (d >= space) continue;
+      const f = 1.55 * (1 - d / space);
+      x += f * (d ? (e.x - other.x) / d : Math.cos(e.phase));
+      y += f * (d ? (e.y - other.y) / d : Math.sin(e.phase));
+    }
+  }
   const angle = Math.atan2(y, x),
     v = dt * speed,
     box = enemyBox(e);
-  for (let off of [0, 0.6, -0.6, 1.25, -1.25, 1.6, -1.6]) {
+  for (let turn of [0, 0.65, -0.65, 1.25, -1.25, 1.6, -1.6]) {
+    const off = turn * (e.turnSide || 1);
     const dx = Math.cos(angle + off) * v,
       dy = Math.sin(angle + off) * v;
     if (!collides(e.x + dx, e.y + dy, box)) {
+      if (turn < 0) e.turnSide = -(e.turnSide || 1);
       e.x += dx;
       e.y += dy;
       e.moving = true;
@@ -239,6 +298,8 @@ function telegraph(e, kind) {
   e.prepT = e.wait;
   const { x, y } = state;
   e.aim = Math.atan2(y - e.y, x - e.x);
+  e.face = Math.abs(x - e.x) > Math.abs(y - e.y) ? (x > e.x ? 'right' : 'left') : y > e.y ? 'down' : 'up';
+  e.dir8 = dir8Of(x - e.x, y - e.y);
   e.zones = [];
   const z = (r, h = 0) => zone(e.x, e.y, r, h);
   switch (kind) {
@@ -306,8 +367,9 @@ function release(e) {
     }
     burst(z.x, z.y, '#ffab71', 10);
   }
-  if (k === 'bote' || k === 'carga')
+  if (!runtime.over && (k === 'bote' || k === 'carga'))
     for (let i = 0; i < 30; i++) moveEntity(e, Math.cos(e.aim) * 8, Math.sin(e.aim) * 8, enemyBox(e));
+  if (runtime.over) return;
   if (k === 'leque' || k === 'corrente') shoot(5, 0.25);
   if (k === 'raio') shoot(1, 0);
   if (k === 'cruz') shoot(4, Math.PI / 2, e.turn * 0.35);
@@ -333,10 +395,13 @@ function think(e, dt) {
   e.moving = false;
   if (!ready(e)) return;
   if (boss) {
+    if (runtime.bossIntro === e && (e.wait <= 0 || e.mode !== 'alerta')) runtime.bossIntro = null;
     const phase = 1 + Math.min(boss.length - 4, Math.floor((1 - e.hp / e.maxHp) * (boss.length - 3)));
     if (e.phaseNo !== phase) {
       e.phaseNo = phase;
       e.enraged = true;
+      e.phaseFlash = 0.7;
+      e.prepT = 0;
       e.mode = 'alerta';
       e.wait = 0.7;
       e.zones = [];
@@ -358,12 +423,24 @@ function think(e, dt) {
     return;
   }
   if (e.mode === 'recuperação' && e.wait > 0) return;
+  if (!boss && (distance(e, e.home) > 460 || (e.mode === 'retorno' && distance(e, e.home) > 90))) {
+    e.mode = 'retorno';
+    e.last = null;
+    e.seen = false;
+    steer(e, e.home.x - e.x, e.home.y - e.y, Math.max(78, e.speed), dt);
+    return;
+  }
   if (visible && d < (boss ? 540 : 335)) {
     e.last = { x: state.x, y: state.y };
     e.search = 2.2;
   } else e.search = (e.search || 0) - dt;
   if (!e.last || e.search <= 0) {
-    if (boss) return;
+    if (boss) {
+      e.mode = 'repouso';
+      if (distance(e, e.home) > 72) steer(e, e.home.x - e.x, e.home.y - e.y, e.speed, dt);
+      return;
+    }
+    e.seen = false;
     e.step += dt;
     e.mode = e.step % 6 < 2 ? 'repouso' : 'patrulha';
     if (e.mode === 'patrulha') {
@@ -379,7 +456,7 @@ function think(e, dt) {
     e.wait = boss ? 1.25 : 0.34;
     if (boss) {
       sfx.boss();
-      toast(e.name + ' • Vulnerável a ' + (ENEMY_DEFS[e.type].weak === 'lia' ? 'aço' : 'ouro'));
+      runtime.bossIntro = e;
     }
     return;
   }
@@ -425,6 +502,16 @@ function think(e, dt) {
     if (['teia', 'carga'].includes(e.style)) kind = e.style;
     if (boss && e.turn % 3 === 2) kind = boss[3];
     if (kind === 'escudo' && d > 165) kind = 'leque';
+    if (
+      !boss &&
+      runtime.enemies.some(
+        (o) => o !== e && !o.dead && o.mode === 'preparo' && o.wait > 0.16 && distance(e, o) < 98,
+      )
+    ) {
+      e.mode = 'alerta';
+      e.wait = 0.17;
+      return;
+    }
     telegraph(e, kind);
     return;
   }
