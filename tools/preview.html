@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <base href="../" />
+  <title>Elarien • Estudo de movimento</title>
+  <style>
+    body {
+      margin: auto;
+      max-width: 900px;
+      color: #f2ddb7;
+      background: #16142b;
+      font: 16px/1.5 system-ui;
+      padding: 1em;
+    }
+    h1 {
+      font: normal 30px Georgia;
+    }
+    label,
+    button {
+      display: inline-block;
+      margin: 4px 8px 8px 0;
+    }
+    select,
+    input,
+    button {
+      font: inherit;
+      background: #292441;
+      color: #fff;
+      padding: 6px;
+      border: 1px solid #98836b;
+    }
+    canvas {
+      image-rendering: pixelated;
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+    }
+    #stage {
+      max-width: 456px;
+      margin: auto;
+    }
+    canvas {
+      background: repeating-conic-gradient(#545365 0 25%, #424051 0 50%) 0 0/24px 24px;
+    }
+  </style>
+  <h1>Ateliê de Elarien</h1>
+  <label
+    >Sequência
+    <select id="clip"></select
+  ></label>
+  <label
+    >Fundo
+    <select id="bg">
+      <option value="">Quadriculado</option>
+      <option value="#fff">Claro</option>
+      <option value="#130d22">Escuro</option>
+    </select></label
+  >
+  <label
+    >Velocidade
+    <select id="speed">
+      <option value=".25">¼</option>
+      <option value=".5">½</option>
+      <option value="1" selected>1</option>
+      <option value="2">2</option>
+    </select></label
+  >
+  <button id="toggle">Pausar</button>
+  <canvas id="stage" width="160" height="152"></canvas>
+  <canvas id="strip" width="768" height="128"></canvas>
+  <label>Quadro <input type="range" min="0" max="5" step="1" id="scrub" value="0" /></label>
+  <output id="info">Abrindo as folhas…</output>
+  <script>
+    const $ = (k) => document.getElementById(k),
+      ctx = $('stage').getContext('2d');
+  </script>
+  <script src="data/atlas.js"></script>
+  <script src="data/assets.js"></script>
+  <script src="src/loader.js"></script>
+  <script src="src/animation.js"></script>
+  <script src="src/heroes.js"></script>
+  <script src="src/render.js"></script>
+  <script>
+    const clip = $('clip'),
+      scrub = $('scrub'),
+      toggle = $('toggle');
+    const names = { attack: 'Ataque', run: 'Corrida', fall: 'Queda', pick: 'Coleta' };
+    const directions = { up: 'costas', down: 'frente', left: 'esquerda', right: 'direita' };
+    let phase = 0,
+      last = 0,
+      paused = false,
+      track;
+    function pause(value) {
+      paused = value;
+      toggle.textContent = value ? 'Continuar' : 'Pausar';
+    }
+    function select() {
+      track = heroTracks[clip.value];
+      phase = 0;
+      pause(false);
+      const s = $('strip').getContext('2d');
+      s.clearRect(0, 0, 768, 128);
+      track.frames.forEach(({ id }, i) => {
+        s.save();
+        s.translate(i * 128 + (track.flip ? 128 : 0), 0);
+        s.scale(track.flip ? -1 : 1, 1);
+        s.drawImage(IMG[id], 0, 0);
+        s.restore();
+      });
+    }
+    function loop(t) {
+      if (!paused)
+        phase = (phase + (Math.min(100, t - last) * 0.001 * Number($('speed').value)) / track.duration) % 1;
+      last = t;
+      const frame = Math.floor(phase * 6);
+      ctx.clearRect(0, 0, 160, 152);
+      ctx.fillStyle = '#74d3a9';
+      ctx.fillRect(0, 139, 160, 1);
+      sequenceHero(track, 80, 139, phase);
+      scrub.value = frame;
+      $('info').textContent =
+        frame +
+        1 +
+        ' / 6 · ' +
+        track.sheet +
+        ' · ' +
+        (track.events[frame] || '') +
+        ' · ' +
+        track.duration * 1000 +
+        ' ms';
+      requestAnimationFrame(loop);
+    }
+    loadAssets()
+      .then(() => {
+        for (const [key, c] of Object.entries(heroTracks))
+          clip.add(
+            new Option(c.hero.toUpperCase() + ' · ' + names[c.action] + ' · ' + directions[c.dir], key),
+          );
+        select();
+        requestAnimationFrame(loop);
+        clip.onchange = select;
+        toggle.onclick = () => pause(!paused);
+        scrub.oninput = () => {
+          pause(true);
+          phase = (Number(scrub.value) + 0.01) / 6;
+        };
+        $('bg').onchange = () =>
+          document.querySelectorAll('canvas').forEach((c) => (c.style.background = $('bg').value));
+      })
+      .catch((e) => ($('info').textContent = String(e)));
+  </script>
+</html>

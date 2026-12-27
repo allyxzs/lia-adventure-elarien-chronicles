@@ -1,42 +1,10 @@
 'use strict';
-function frameFor(state, dir, frame) {
-  const key = `lia-${state}-${dir}-${frame % 4}`;
-  if (IMG[key]) return IMG[key];
-  // fallbacks: correr p/ cima usa andar p/ cima; parado p/ lados usa andar parado
-  if (state === 'run' && dir === 'up') return IMG[`lia-walk-up-${frame % 4}`] || IMG['lia-walk-down-0'];
-  if (state === 'idle' && (dir === 'left' || dir === 'right'))
-    return IMG[`lia-walk-${dir}-0`] || IMG['lia-idle-down-0'];
-  if (state === 'run' && dir === 'right') return IMG['lia-run-right-0'];
-  return IMG['lia-idle-down-0'];
-}
-/* Novos sprites da criadora: andar lateral em 8 quadros (walk2) e ataque
-   com a espada azul em 8 quadros por direção. Atacando para cima/baixo,
-   usa o conjunto do último lado para onde a Lia olhou. */
 const ATK_DUR = 0.42;
-function attackSprite() {
-  const side = state.dir === 'left' || state.dir === 'right' ? state.dir : runtime.lastSide || 'right';
-  const idx = Math.min(7, Math.floor(((ATK_DUR - runtime.atkT) / ATK_DUR) * 8));
-  return IMG[`lia-attack-${side}-${idx}`] || null;
-}
-/* Ataque da Lari (folha nova da criadora): 4 quadros em CADA direção —
-   ela lança a onda dourada virada para onde está olhando (frente,
-   costas, esquerda e direita), na ordem da folha: prepara, lança a
-   onda pequena, onda cheia com a estrela e recupera. */
-function lariAttackSprite() {
-  const idx = Math.min(3, Math.floor(((ATK_DUR - runtime.atkT) / ATK_DUR) * 4));
-  return IMG[`lari-attack-${state.dir}-${idx}`] || null;
-}
-function walkSideSprite() {
-  if (runtime.moving) return IMG[`lia-walk2-${state.dir}-${runtime.anim8 % 8}`] || null;
-  return IMG[`lia-walk2-${state.dir}-0`] || null;
-}
-/* Nova folha da criadora: andar para cima (costas) e para baixo (frente),
-   8 quadros cada — usados quando a coruja está VOANDO (sem coruja no sprite).
-   Com a coruja NA CABEÇA, valem os sprites antigos, que já têm a corujinha
-   desenhada na cabeça da Lia (folha original). */
-function walkUDSprite() {
-  if (runtime.moving) return IMG[`lia-walk3-${state.dir}-${runtime.anim8 % 8}`] || null;
-  return IMG[`lia-walk3-${state.dir}-0`] || null;
+function frameFor(mode, dir, frame) {
+  const track = heroTracks['lia-run-' + dir];
+  if (mode === 'run') return IMG[track.frames[frame % track.frames.length].id];
+  const set = dir === 'left' || dir === 'right' ? 'lia-walk2-' : 'lia-walk3-';
+  return IMG[set + dir + '-' + (mode === 'idle' ? 0 : frame % 8)];
 }
 /* Ataque da corujinha (folha nova): 5 quadros para cada lado. */
 const OWL_ATK_DUR = 0.55;
@@ -173,33 +141,6 @@ function creatureSprite(e) {
   e._cflip = e.type === 'boar' ? (BOAR_NATIVE_LEFT[kind] ? e.face === 'right' : e.face === 'left') : false;
   return IMG[`${e.type}-${kind}-${Math.max(i, 0)}`] || IMG[`${e.type}-idle-0`] || null;
 }
-/* Folha NOVA completa da dupla (criadora): Lia com a corujinha na cabeça em
-   TODOS os quadros — parada (frente/costas), andando nas 4 direções e
-   correndo (frente e lados; correr para cima usa o andar de costas). */
-function duoSprite() {
-  const dir = state.dir,
-    f = animFrame % 4;
-  if (runtime.moving) {
-    if (runtime.running) {
-      if (dir === 'down') return IMG[`lia-duo-run-down-${f}`] || null;
-      if (dir === 'right') return IMG[`lia-duo-run-right-${f}`] || null;
-      if (dir === 'left') return IMG[`lia-duo-run-left-${f}`] || null;
-      return IMG[`lia-duo-walk-up-${f}`] || null;
-    }
-    return IMG[`lia-duo-walk-${dir}-${f}`] || null;
-  }
-  if (dir === 'up') return IMG[`lia-duo-idle-up-${f}`] || null;
-  if (dir === 'down') return IMG[`lia-duo-idle-down-${f}`] || null;
-  return IMG[`lia-duo-walk-${dir}-0`] || null; // parada de lado: 1º quadro do andar lateral da dupla
-}
-/* TROCA DE PERSONAGEM (pedido da criadora: a Lari tem que ser JOGÁVEL —
-   a forma criativa é o REVEZAMENTO): depois que a Lari entra para o
-   grupo, a tecla T troca quem a jogadora controla. As duas trocam de
-   lugar na hora, com um brilho: quem assumiu vira a personagem jogável
-   (anda, corre, ataca e fala com os NPCs) e a outra vira a companheira
-   que segue de pertinho, com os sprites dela. A Lari ataca com a onda
-   dourada dela: a folha de ataque chegou e os 16 quadros (4 por
-   direção) são o golpe dela no Espaço (ver lariAttackSprite). */
 function swapChar() {
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting || !runtime.started) return;
   if (!state.lariMet) {
@@ -210,6 +151,7 @@ function swapChar() {
     return;
   }
   if (runtime.swapCd > 0) return;
+  cancelSwing();
   runtime.swapCd = 0.65;
   const m = runtime.mate || { x: state.x - 44, y: state.y + 6 };
   const px = state.x,
@@ -279,29 +221,44 @@ function toggleOwlMode() {
   updateObjective();
 }
 
-// Oito poses em cada linha dupla do atlas. O pé fica 6 px acima da borda.
 function actionPose(x, y) {
-  let pose = runtime.over
-    ? Number(performance.now() - runtime.fallStart > 270)
-    : runtime.hurt > 0
-      ? 0
-      : runtime.dash?.life > 0
-        ? 5
-        : runtime.charging != null && performance.now() - runtime.charging > 210
-          ? 4
-          : runtime.atkT > 0 && (runtime.chargedHit || runtime.combo === 3)
-            ? 6
-            : runtime.gesture > 0 && runtime.pickup
-              ? 3
-              : runtime.gesture > 0.35
-                ? 2
-                : null;
+  const hero = state.activeChar,
+    lia = hero === 'lia';
+  const fall = heroTracks[hero + '-fall-down'];
+  if (runtime.over || (runtime.hurt > 0 && !runtime.swing)) {
+    const age = runtime.over
+      ? (performance.now() - runtime.fallStart) / 1000
+      : Math.max(0, 0.24 - runtime.hurt);
+    sequenceHero(fall, x, y, runtime.over ? age / fall.duration : Math.min(0.32, age * 1.7));
+    if (lia) perchedOnLia(x, y, runtime.over ? Math.max(64, 100 - 60 * age) : 95);
+    return true;
+  }
+  if (runtime.dash?.life > 0) {
+    const track = heroTracks[hero + '-run-' + state.dir];
+    sequenceHero(track, x, y, 1 - runtime.dash.life / 0.17);
+    if (lia) perchedOnLia(x, y);
+    return true;
+  }
+  if (runtime.swing) {
+    drawSwing(x, y, runtime.swing);
+    return true;
+  }
+  if (runtime.gesture > 0 && runtime.pickup) {
+    const track = heroTracks[hero + '-pick-down'];
+    const t = 1 - runtime.gesture / track.duration;
+    sequenceHero(track, x, y, t);
+    if (lia) perchedOnLia(x, y, 104 - Math.round(17 * Math.sin(t * Math.PI)));
+    return true;
+  }
+  const pose =
+    runtime.charging != null && performance.now() - runtime.charging > 210
+      ? 4
+      : runtime.gesture > 0.35
+        ? 2
+        : null;
   if (pose == null) return false;
-  const lari = state.activeChar === 'lari',
-    frame = IMG['moves' + (pose + (lari ? 8 : 0))];
-  const flip = pose === 5 ? state.dir === 'right' : pose === 6 && state.dir === 'left';
-  groundShadow(x, y - 2, 24, 6, 0.33);
-  drawSprite(frame, x, y + 6, 118, 118, flip);
+  drawSprite(IMG['moves' + (pose + (lia ? 0 : 8))], x, y + 6, 118, 118);
+  if (lia) perchedOnLia(x, y);
   return true;
 }
 

@@ -34,6 +34,8 @@ function registerFrame(key, image, x, y, w, h) {
 }
 async function loadAssets() {
   const grids = {
+    heroes: [6, 6],
+    gestures: [6, 6],
     greet: [6, 6],
     down: [6, 6],
     cast: [6, 4],

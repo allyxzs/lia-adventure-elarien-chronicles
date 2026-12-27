@@ -339,176 +339,43 @@ function drawNPC(n) {
     sy - h - 5,
   );
 }
-function drawPlayerLari(px, py) {
-  groundShadow(px, py - 2, 20, 6, 0.3); // sombra embaixo dos pés da Lari
-  if (runtime.atkT > 0) {
-    const atkImg = lariAttackSprite();
-    if (atkImg) {
-      const h = 112,
-        w = (h * atkImg.width) / atkImg.height;
-      drawSprite(atkImg, px, py, w, h);
-      return;
-    }
-    // reserva: o antigo giro dourado (quadro lateral + arco de luz)
-    const p = 1 - runtime.atkT / ATK_DUR; // 0→1
-    const side = runtime.lastSide || 'right';
-    const img = IMG[`lari-walk-${side}-1`] || IMG['lari-walk-down-0'];
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,210,58,0.9)';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(px, py - 46, 44, -0.4 + p * 2.4, 0.9 + p * 2.4);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,138,198,0.7)';
-    ctx.beginPath();
-    ctx.arc(px, py - 46, 54, 2.6 - p * 2.4, 3.9 - p * 2.4);
-    ctx.stroke();
-    ctx.restore();
-    if (img) {
-      const h = 106,
-        w = (h * img.width) / img.height;
-      ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(Math.sin(p * Math.PI) * 0.5 * (side === 'left' ? -1 : 1));
-      ctx.drawImage(img, -w / 2, -h, w, h);
-      ctx.restore();
-    }
-    return;
-  }
-  const f = runtime.moving ? animFrame % 4 : 0;
-  const img = IMG[`lari-walk-${state.dir}-${f}`] || IMG['lari-walk-down-0'];
-  if (img) {
-    const h = 104,
-      w = (h * img.width) / img.height;
-    drawSprite(img, px, py, w, h);
-  } else drawSprite(frameFor('idle', state.dir, animFrame), px, py, 58, 104);
-}
-/* A COMPANHEIRA (quem não está sendo controlada): segue a jogadora e é
-   desenhada na fila de profundidade, pelos pés dela, com os sprites
-   dela — a Lari com a folha dela; a Lia com os sprites dela. */
 function drawMate() {
   const m = runtime.mate;
   if (!m || !state.lariMet) return;
-  const sx = m.x - runtime.camX,
-    sy = m.y - runtime.camY;
-  groundShadow(sx, sy - 2, 19, 6, 0.3); // sombra embaixo dos pés da companheira
-  if (state.activeChar === 'lia') {
-    const img = IMG[`lari-walk-${m.dir}-${m.moving ? m.frame % 4 : 0}`] || IMG['lari-big'];
-    if (img) {
-      const h = 100,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy, w, h);
-    }
-    ctx.fillStyle = '#ffd9ec';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Lari', sx, sy - 104);
-  } else {
-    // BUG DAS 2 CORUJINHAS (correção da criadora): a companheira Lia era
-    // desenhada com os sprites ANTIGOS (frameFor), que têm uma corujinha
-    // DESENHADA na cabeça dela — somando com a coruja de verdade voando
-    // ao lado, apareciam DUAS corujas na tela. Agora a companheira usa
-    // as folhas novas SEM coruja (walk2 nas laterais, walk3 cima/baixo),
-    // as mesmas da Lia jogável: só existe UMA coruja no jogo, a que voa
-    // (ou a do sprite da dupla, quando ela pousa na cabeça da Lia).
-    let img = null,
-      mateH = 104;
-    if (runtime.owlMode === 'head') {
-      // CORUJINHA DESCANSANDO NA CABEÇA DA LIA (pedido da criadora):
-      // quando quem joga é a LARI, a coruja fica POUSADA na cabeça da
-      // Lia companheira — por isso a companheira é desenhada com os
-      // sprites da DUPLA (que já trazem a corujinha na cabeça) e a
-      // coruja NÃO é desenhada voando: continua existindo UMA coruja
-      // só. É esse descanso que libera a Mel para seguir a Lari.
-      const f = m.frame % 4;
-      img = m.moving
-        ? IMG[`lia-duo-walk-${m.dir}-${f}`]
-        : m.dir === 'up' || m.dir === 'down'
-          ? IMG[`lia-duo-idle-${m.dir}-${f}`]
-          : IMG[`lia-duo-walk-${m.dir}-0`];
-      img = img || IMG['lia-duo-walk-down-0'];
-      mateH = 116; // a dupla desenha maior: o corpo fica igual, a coruja vai por cima da cabeça
-    } else {
-      const set = m.dir === 'left' || m.dir === 'right' ? 'lia-walk2-' : 'lia-walk3-';
-      const fr = m.moving ? (m.frame % 4) * 2 : 0;
-      img = IMG[set + m.dir + '-' + fr] || IMG['lia-walk3-down-0'];
-    }
-    if (img) {
-      const h = mateH,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy, w, h);
-    } else drawSprite(frameFor(m.moving ? 'walk' : 'idle', m.dir, m.frame % 4), sx, sy, 56, 100);
-    ctx.fillStyle = '#ffd9ec';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Lia', sx, sy - 108);
-  }
+  const x = m.x - runtime.camX,
+    y = m.y - runtime.camY;
+  const hero = state.activeChar === 'lia' ? 'lari' : 'lia';
+  groundShadow(x, y - 2, 19, 6, 0.3);
+  heroLocomotion(
+    hero,
+    x,
+    y,
+    m.dir,
+    m.moving,
+    runtime.running && runtime.moving,
+    hero === 'lia' ? m.frame * 2 : m.frame,
+  );
+  ctx.fillStyle = '#ffd9ec';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    hero === 'lia' ? 'Lia' : 'Lari',
+    x,
+    y - (hero === 'lia' && runtime.owlMode === 'head' ? 136 : 108),
+  );
 }
-/* A Lia, desenhada pela fila de profundidade na posição (px,py) = pés dela. */
-function drawLia(px, py) {
-  if (actionPose(px, py)) return;
-  if (state.activeChar === 'lari') {
-    drawPlayerLari(px, py);
-    return;
-  }
-  groundShadow(px, py - 2, 21, 6, 0.3); // sombra embaixo dos pés da Lia
-  const atkImg = runtime.atkT > 0 ? attackSprite() : null;
-  if (atkImg) {
-    // ataque com a espada azul: sprite próprio, proporção original preservada
-    const h = 118,
-      w = (h * atkImg.width) / atkImg.height;
-    drawSprite(atkImg, px, py, w, h);
-  } else if (runtime.owlMode === 'head') {
-    // CORUJA NA CABEÇA: folha NOVA completa da dupla — parada, andando e
-    // correndo com a corujinha na cabeça em todos os quadros (4 por direção).
-    // TAMANHO (correção da criadora, REMEDIDO): a conta antiga estava
-    // errada — o corpo da Lia NÃO é 73% do quadro da dupla: medindo os
-    // quadros de andar pixel a pixel (do topo do cabelo dela aos pés), o
-    // corpo é ~90% do quadro (a coruja acrescenta só ~10% acima da
-    // cabeça). Com h=136 o corpo desenhado ia para ~122, uns 20% MAIOR
-    // que o dela sozinha e o da Lari (99–104) — por isso ela parecia
-    // gigante ao lado das outras. Com h=116, o corpo da Lia andando em
-    // dupla desenha a ~104, o MESMO tamanho dela sozinha e dos demais
-    // personagens humanos, e só a corujinha passa um pouquinho acima.
-    const duo = duoSprite();
-    if (duo) {
-      const h = 116,
-        w = (h * duo.width) / duo.height;
-      drawSprite(duo, px, py, w, h);
-    } else {
-      const st = runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle';
-      drawSprite(frameFor(st, state.dir, animFrame), px, py, 58, 104);
-    }
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  } else if (state.dir === 'left' || state.dir === 'right') {
-    // andar lateral novo (8 quadros); parado usa o 1º quadro do mesmo conjunto
-    const img2 = walkSideSprite();
-    if (img2) {
-      const h = 104,
-        w = (h * img2.width) / img2.height;
-      drawSprite(img2, px, py, w, h);
-    } else
-      drawSprite(
-        frameFor(runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle', state.dir, animFrame),
-        px,
-        py,
-        58,
-        104,
-      );
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  } else {
-    // andar novo para cima/baixo (8 quadros, folha nova); reserva: sprites antigos
-    const img3 = walkUDSprite();
-    if (img3) {
-      const h = 104,
-        w = (h * img3.width) / img3.height;
-      drawSprite(img3, px, py, w, h);
-    } else {
-      const st = runtime.moving ? (runtime.running ? 'run' : 'walk') : 'idle';
-      drawSprite(frameFor(st, state.dir, animFrame), px, py, 58, 104);
-    }
-    if (runtime.slashT > 0) drawSlashFallback(px, py);
-  }
+function drawLia(x, y) {
+  groundShadow(x, y - 2, 21, 6, 0.3);
+  if (actionPose(x, y)) return;
+  heroLocomotion(
+    state.activeChar,
+    x,
+    y,
+    state.dir,
+    runtime.moving,
+    runtime.running,
+    state.activeChar === 'lia' ? runtime.anim8 : animFrame,
+  );
 }
 /* Âncora vertical compartilhada pela sombra e a ordenação. */
 function enemyBaseY(e) {
