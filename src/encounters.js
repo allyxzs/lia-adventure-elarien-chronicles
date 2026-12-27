@@ -20,7 +20,7 @@ function placeActors() {
         origin.x + Math.cos(j * 2.4) * 25 * Math.sqrt(j + 1),
         origin.y + Math.sin(j * 2.4) * 25 * Math.sqrt(j + 1),
       );
-    Object.assign(n, p, { baseX: p.x, baseY: p.y });
+    Object.assign(n, p, { baseX: p.x, baseY: p.y, dir: 'down', walk: false, busy: null });
     used.push(n);
   }
   for (let e of runtime.enemies) {
@@ -40,27 +40,71 @@ function placeActors() {
     });
   }
 }
-function walkNPCs() {
-  const night = isNight();
-  for (const n of areaNPCs()) {
+function walkNPCs(dt) {
+  const actors = areaNPCs(),
+    night = isNight();
+  for (const n of actors) {
+    const near = distance(n, state) < 112;
+    const t = runtime.time + (n.face ?? n.baseX % 23);
     n.walk = false;
-    if (
-      n.service ||
-      distance(state, n) < 112 ||
-      (n.face == null && !['yume', 'tatsuya', 'lari'].includes(n.id))
-    )
+    n.busy = null;
+    if (near) {
+      n.dir =
+        Math.abs(state.y - n.y) > Math.abs(state.x - n.x)
+          ? state.y > n.y
+            ? 'down'
+            : 'up'
+          : state.x > n.x
+            ? 'right'
+            : 'left';
       continue;
-    const dx = Math.round((night ? -1 : 1) * 30 * Math.sin(runtime.time * 0.85 + (n.face ?? n.baseX)));
-    const x = n.baseX + dx,
-      y = n.baseY;
-    if (
-      !collides(x, y, PLAYER_BOX) &&
-      !areaNPCs().some((o) => o !== n && Math.hypot(o.x - x, o.y - y) < 82)
-    ) {
-      if (x !== n.x) n.dir = x > n.x ? 'right' : 'left';
-      n.walk = Math.abs(Math.cos(runtime.time * 0.85 + (n.face ?? n.baseX))) > 0.16;
-      n.x = x;
     }
+    const watch = ['tatsuya', 'kael', 'guarda'].includes(n.id);
+    const shop = n.service || n.id === 'ferreiroM' || n.id === 'comercianteM';
+    const work =
+      n.service === 'forge' || n.id === 'ferreiroM'
+        ? 'forge'
+        : n.service === 'potions'
+          ? 'brew'
+          : shop || n.id === 'sylwen'
+            ? 'notes'
+            : n.id === 'lari' || n.id === 'yume'
+              ? 'garden'
+              : null;
+    if (night && !watch) {
+      n.busy = 'rest';
+      continue;
+    }
+    if (work && (shop || t % 13 > 8)) {
+      n.busy = work;
+      continue;
+    }
+    if (n.id === 'filhote' || (!watch && t % 11 > 8)) continue;
+    const phase = Math.floor(t / (watch ? 3.8 : 5)) % 4;
+    const offset = (
+      watch
+        ? [
+            [35, 0],
+            [20, 32],
+            [-35, 0],
+            [0, -30],
+          ]
+        : [
+            [20, -14],
+            [0, 19],
+            [-21, 9],
+            [0, 0],
+          ]
+    )[phase];
+    const dx = n.baseX + offset[0] - n.x,
+      dy = n.baseY + offset[1] - n.y;
+    const d = Math.hypot(dx, dy);
+    if (d < 2) continue;
+    const factor = Math.min(1, ((watch ? 28 : 17) * dt) / d);
+    const q = { x: n.x + dx * factor, y: n.y + dy * factor };
+    if (collides(q.x, q.y, PLAYER_BOX) || actors.some((o) => o !== n && distance(o, q) < 81)) continue;
+    n.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+    Object.assign(n, q, { walk: true });
   }
 }
 function ready(e) {
@@ -112,7 +156,7 @@ function tickSkills(dt) {
     r.life -= dt;
     for (let e of runtime.enemies) if (!e.dead && distance(e, r) < 78 && !patterns[e.type]) e.stun = 0.6;
   }
-  walkNPCs();
+  walkNPCs(dt);
   tickEcho(dt);
   if (state.playSeconds - lastSave >= 20) {
     lastSave = state.playSeconds;

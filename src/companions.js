@@ -44,7 +44,7 @@ function initSheep() {
   // outras, como uma ovelhinha qualquer.
   runtime.pet = {
     x: pen.x0 + 30,
-    y: pen.y0 + 58,
+    y: pen.y0 + 29,
     dir: 'left',
     mode: 'idle',
     t: 1.4,
@@ -92,7 +92,7 @@ function updateSheep(dt) {
   // um sprite bugado. Agora, se duas ovelhas (a Mel incluída, quando
   // está no cercado) chegam a menos de 38 px uma da outra, elas se
   // empurram gentilmente para lados opostos — nunca mais se sobrepõem.
-  const flock = runtime.pet ? [...runtime.sheep, runtime.pet] : runtime.sheep;
+  const flock = runtime.pet && !petActive() ? [...runtime.sheep, runtime.pet] : runtime.sheep;
   for (let i = 0; i < flock.length; i++)
     for (let j = i + 1; j < flock.length; j++) {
       const a1 = flock[i],
@@ -108,7 +108,7 @@ function updateSheep(dt) {
           a1.x -= ux * push;
           a1.y -= uy * push;
         }
-        if (!a2.atk) {
+        if (!a2.atk && (a2 !== runtime.pet || !collides(a2.x + ux * push, a2.y + uy * push, PLAYER_BOX))) {
           a2.x += ux * push;
           a2.y += uy * push;
         }
@@ -123,7 +123,7 @@ function updateSheep(dt) {
    que chegam perto) ou voltando ao cercado para pastar com as outras. */
 function startPetAtk(e) {
   const pet = runtime.pet;
-  if (!pet || pet.atk || e.dead || !clearLine(pet, e)) return;
+  if (!pet || pet.atk || e.dead || !footpath(pet, e) || !ready(e)) return;
   const dir =
     Math.abs(e.x - pet.x) > Math.abs(e.y - pet.y)
       ? e.x > pet.x
@@ -160,7 +160,7 @@ function updatePet(dt) {
     pet.x = a.fromX + (a.toX - a.fromX) * p;
     pet.y = a.fromY + (a.toY - a.fromY) * p;
     pet.dir = a.dir;
-    if (p >= 0.55 && !a.hitDone) {
+    if (p >= 0.64 && !a.hitDone && distance(pet, a.target) < a.target.r + 38 && clearLine(pet, a.target)) {
       a.hitDone = true;
       if (a.target && runtime.enemies.includes(a.target)) {
         if (knows('salto')) {
@@ -176,22 +176,17 @@ function updatePet(dt) {
     return;
   }
   if (petActive()) {
-    // SEGUE A LARI: fica atrás dela, no ritmo dela (corre se ficar longe)
-    const back = { down: [0, -1], up: [0, 1], left: [1, 0], right: [-1, 0] }[state.dir] || [0, -1];
-    const tx = state.x + back[0] * 64,
-      ty = state.y + back[1] * 64 + 12;
-    const dx = tx - pet.x,
-      dy = ty - pet.y,
-      d = Math.hypot(dx, dy);
-    if (d > 460) {
-      Object.assign(pet, safePoint(tx, ty));
-      pet.mode = 'idle';
-    } else if (d > 16) {
-      const sp = d > 200 ? 255 : 125;
-      moveEntity(pet, (dx / d) * sp * dt, (dy / d) * sp * dt, PLAYER_BOX);
-      pet.mode = 'walk';
-      pet.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
-    } else pet.mode = 'idle';
+    const [fx, fy] = heading();
+    const clue = echoes[state.area];
+    const sniff =
+      clue && !state.secrets[state.area] && Math.hypot(clue[0] - state.x, clue[1] - state.y) < 175;
+    const tx = sniff ? clue[0] : state.x - fx * 44 - fy * 53;
+    const ty = sniff ? clue[1] : state.y - fy * 52 + fx * 43 + 20;
+    followTrail(pet, tx, ty, dt, 158);
+    pet.mode = pet.moving ? 'walk' : 'idle';
+    pet.sniff = !!sniff;
+    pet.run = pet.moving && distance(pet, state) > 158;
+    if (pet.sniff && !pet.moving) pet.dir = 'down';
     // e DEFENDE a Lari: inimigo pertinho dela leva investida sozinho
     if (pet.atkCd <= 0)
       for (const e of runtime.enemies) {
@@ -201,25 +196,25 @@ function updatePet(dt) {
         }
       }
   } else {
-    // VOLTA AO CERCADO: se ficou muito longe (a Lari explorou os Campos
-    // inteiros), ela reaparece no portãozinho com um brilho; se está
-    // perto, volta andando e retoma o passeio com as outras ovelhas.
     const cx = (pen.x0 + pen.x1) / 2,
-      cy = (pen.y0 + pen.y1) / 2;
-    const inside = pet.x > pen.x0 - 24 && pet.x < pen.x1 + 24 && pet.y > pen.y0 - 24 && pet.y < pen.y1 + 24;
-    if (!inside && Math.hypot(pet.x - cx, pet.y - cy) > 300) {
-      burst(pet.x, pet.y, '#fff2c9', 10);
-      pet.x = cx;
-      pet.y = pen.y1 - 8;
-      pet.mode = 'idle';
-      pet.t = 1;
-      burst(pet.x, pet.y, '#fff2c9', 10);
+      cy = pen.y0 + 20;
+    const inside =
+      pet.x >= pen.x0 - 14 && pet.x <= pen.x1 + 14 && pet.y >= pen.y0 - 16 && pet.y <= pen.y0 + 42;
+    pet.sniff = false;
+    pet.run = false;
+    if (!inside) {
+      followTrail(pet, cx, cy, dt, 155);
+      pet.mode = pet.moving ? 'walk' : 'idle';
+      pet.t = 0.7;
+      pet.tx = cx;
+      pet.ty = cy;
+      return;
     }
     pet.t -= dt;
     if (pet.mode === 'idle') {
       if (pet.t <= 0) {
         pet.tx = inside ? pen.x0 + Math.random() * (pen.x1 - pen.x0) : cx;
-        pet.ty = inside ? pen.y0 + Math.random() * (pen.y1 - pen.y0) : cy;
+        pet.ty = pen.y0 + Math.random() * 37;
         pet.mode = 'walk';
       }
     } else {
@@ -252,7 +247,7 @@ function drawPet() {
     img = IMG[`sheep-atk-${s.atk.dir}-${f}`];
     h = 52;
   } else if (s.mode === 'walk') {
-    const f = Math.floor(runtime.time * 7 + s.phase) % 4;
+    const f = Math.floor(runtime.time * (s.run ? 11 : 7) + s.phase) % 4;
     img = IMG[`sheep-walk-${s.dir}-${f}`] || IMG[`sheep-walk-${s.dir}-0`];
   } else if (s.dir === 'left' || s.dir === 'right') {
     img = IMG['sheep-idle-' + s.dir];
@@ -261,8 +256,16 @@ function drawPet() {
   img = img || IMG[`sheep-walk-${s.dir}-0`] || IMG['sheep-walk-down-0'] || IMG['sheep-idle-right'];
   if (!img) return;
   const w = (h * img.width) / img.height;
-  drawSprite(img, sx, sy, w, h);
+  const grazing = !s.atk && s.mode === 'idle' && (s.sniff || runtime.time % 8 < 2);
+  if (grazing) {
+    ctx.save();
+    ctx.translate(Math.round(sx), Math.round(sy));
+    ctx.rotate((s.dir === 'left' ? -1 : 1) * (0.1 + 0.07 * Math.sin(runtime.time * 7)));
+    drawSprite(img, 0, 0, w, h);
+    ctx.restore();
+  } else drawSprite(img, sx, sy, w, h);
   if (petActive()) {
+    if (s.sniff) drawSprite(IMG.glowflower, sx, sy - 69, 19, 23);
     // o nomezinho dela, para saber qual é a Mel
     ctx.fillStyle = '#ffe9a8';
     ctx.font = 'bold 11px sans-serif';
@@ -285,7 +288,7 @@ function drawSheep(s) {
   let img = null,
     h = 54;
   if (s.mode === 'walk') {
-    const f = Math.floor(runtime.time * 7 + s.phase) % 4;
+    const f = Math.floor(runtime.time * (s.run ? 11 : 7) + s.phase) % 4;
     img = IMG[`sheep-walk-${s.dir}-${f}`] || IMG[`sheep-walk-${s.dir}-0`];
   } else if (s.dir === 'left' || s.dir === 'right') {
     img = IMG['sheep-idle-' + s.dir]; // parada de lado: o sprite parado da folha nova
@@ -319,8 +322,8 @@ function drawOwlSprite() {
   } else if (runtime.owlMode === 'fly') {
     // voo novo: 4 quadros por direção da folha nova, seguindo a direção
     // para onde a Lia está olhando, asas batendo sem parar
-    const dir = state.dir || 'down';
-    const fr = Math.floor(runtime.time * 9) % 4;
+    const dir = runtime.owl.dir || state.dir || 'down';
+    const fr = Math.floor(runtime.time * (runtime.owl.scouting ? 12 : 9)) % 4;
     const img = IMG[`owl-fly2-${dir}-${fr}`] || IMG['owl-fly'];
     if (img) {
       const h = 50,
@@ -338,3 +341,126 @@ function drawOwlSprite() {
 }
 
 /* ---------------- Objetivos / missões ---------------- */
+// Caminho local com folga para os pés. Usa segmentos curtos também nos cantos de portões.
+function footpath(from, to) {
+  const n = Math.max(1, Math.ceil(distance(from, to) / 6));
+  for (let i = 1; i <= n; i++)
+    if (collides(from.x + ((to.x - from.x) * i) / n, from.y + ((to.y - from.y) * i) / n, PLAYER_BOX))
+      return false;
+  return true;
+}
+function trailRoute(actor, goal) {
+  const open = [{ x: actor.x, y: actor.y, cost: 0, rank: 0 }],
+    visited = new Set();
+  const stride = 24;
+  // Busca local limitada. A rota persiste entre quadros e só é refeita quando necessário.
+  while (open.length && visited.size < 360) {
+    let best = 0;
+    for (let j = 1; j < open.length; j++) if (open[j].rank < open[best].rank) best = j;
+    let p = open.splice(best, 1)[0];
+    const id = Math.round(p.y) * 8192 + Math.round(p.x);
+    if (visited.has(id)) continue;
+    visited.add(id);
+    if (p.parent && footpath(p, goal)) {
+      const path = [goal];
+      while (p.parent) {
+        path.unshift(p);
+        p = p.parent;
+      }
+      return path;
+    }
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      const x = p.x + dx * stride,
+        y = p.y + dy * stride;
+      if (visited.has(Math.round(y) * 8192 + Math.round(x))) continue;
+      const q = { x, y, parent: p, cost: p.cost + stride };
+      if (!footpath(p, q)) continue;
+      q.rank = q.cost + distance(q, goal) * 1.3;
+      open.push(q);
+    }
+  }
+  return [];
+}
+function followTrail(actor, tx, ty, dt, speed) {
+  const goal = { x: tx, y: ty };
+  if (collides(tx, ty, PLAYER_BOX)) Object.assign(goal, safePoint(tx, ty));
+  const d = distance(actor, goal);
+  actor.moving = false;
+  if (d < 11) return;
+  let target = goal;
+  if (!footpath(actor, goal)) {
+    actor.reroute = (actor.reroute || 0) - dt;
+    if (actor.reroute <= 0 || !actor.route) {
+      actor.route = trailRoute(actor, goal);
+      actor.reroute = 0.58;
+    }
+    while (actor.route.length && distance(actor, actor.route[0]) < 3) actor.route.shift();
+    if (!actor.route.length) {
+      const off =
+        actor.x < runtime.camX - 80 ||
+        actor.x > runtime.camX + VW + 80 ||
+        actor.y < runtime.camY - 40 ||
+        actor.y > runtime.camY + VH + 130;
+      if (off && d > 550) Object.assign(actor, goal);
+      return;
+    }
+    target = actor.route[0];
+  } else actor.route = null;
+  const dx = target.x - actor.x,
+    dy = target.y - actor.y;
+  const stride = Math.min(1, (dt * (d > 192 ? 318 : speed)) / Math.max(1, Math.hypot(dx, dy)));
+  const prevX = actor.x,
+    prevY = actor.y;
+  moveEntity(actor, dx * stride, dy * stride, PLAYER_BOX);
+  actor.moving = actor.x !== prevX || actor.y !== prevY;
+  if (actor.moving)
+    actor.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+  else actor.reroute = 0;
+}
+function updateParty(dt) {
+  if (!state.lariMet || !runtime.mate) return;
+  const m = runtime.mate;
+  const [fx, fy] = heading();
+  followTrail(m, state.x + (fx ? -86 * fx : 79), state.y - fy * 38 + 14, dt, 196);
+  if (m.moving) {
+    m.animT = (m.animT || 0) + dt;
+    if (m.animT > (runtime.running ? 0.09 : 0.15)) {
+      m.animT = 0;
+      m.frame = (m.frame + 1) % 4;
+    }
+  }
+}
+function tickOwl(dt) {
+  const owl = (runtime.owl ??= { x: state.x - 44, y: state.y - 36 });
+  const { x, y } = owl;
+  if (runtime.owlAtk) {
+    const a = runtime.owlAtk;
+    a.t = Math.max(0, a.t - dt);
+    const p = 1 - a.t / a.dur;
+    owl.x = a.fromX + (a.toX - a.fromX) * p;
+    owl.y = a.fromY + (a.toY - a.fromY) * p - Math.sin(p * Math.PI) * 32;
+    if (a.t === 0) runtime.owlAtk = null;
+  } else if (runtime.owlMode === 'fly') {
+    const clue = echoes[state.area],
+      around = clue && !state.secrets[state.area] && Math.hypot(clue[0] - state.x, clue[1] - state.y) < 196;
+    const gain = 1 - Math.exp(-dt * 6);
+    const ox = around ? (state.x + clue[0]) / 2 : state.x + (state.dir === 'left' ? 54 : -54);
+    const oy = (around ? (state.y + clue[1]) / 2 - 59 : state.y - 45) + Math.sin(runtime.time * 3.6) * 6;
+    owl.x += (ox - x) * gain;
+    owl.y += (oy - y) * gain;
+    owl.scouting = !!around;
+  } else {
+    const carrier = state.activeChar === 'lari' ? runtime.mate : state;
+    owl.x = carrier.x;
+    owl.y = carrier.y - 100;
+  }
+  const dx = owl.x - x,
+    dy = owl.y - y;
+  if (Math.hypot(dx, dy) > 0.5)
+    owl.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+}

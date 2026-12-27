@@ -54,34 +54,7 @@ function update(dt) {
       animFrame = (animFrame + 1) % 4;
     }
   }
-  // COMPANHEIRA: a personagem que não está sendo controlada segue a
-  // jogadora de pertinho, andando com os sprites dela, sem atravessar
-  // casas (usa a mesma caixa de pés e a mesma colisão). Se ficar muito
-  // para trás (presa num canto), ela "alcança" a jogadora.
-  if (state.lariMet && runtime.mate) {
-    const m = runtime.mate;
-    const back = { down: [0, -1], up: [0, 1], left: [1, 0], right: [-1, 0] }[state.dir] || [0, -1];
-    const tx = state.x + (back[0] ? back[0] * 86 : 79),
-      ty = state.y + back[1] * 38 + 14;
-    const dx = tx - m.x,
-      dy = ty - m.y,
-      dist = Math.hypot(dx, dy);
-    if (dist > 420) {
-      Object.assign(m, safePoint(tx, ty));
-    } else if (dist > 12) {
-      const sp = dist > 240 ? 305 : 195,
-        vx = (dx / dist) * sp * dt,
-        vy = (dy / dist) * sp * dt;
-      moveEntity(m, vx, vy, PLAYER_BOX);
-      m.moving = true;
-      m.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
-      m.animT += dt;
-      if (m.animT > 0.16) {
-        m.animT = 0;
-        m.frame = (m.frame + 1) % 4;
-      }
-    } else m.moving = false;
-  }
+  updateParty(dt);
   // RAJADAS DA PONTE DOS VENTOS (expansão): em ciclos de 7s, o vento
   // sopra forte por ~2,6s empurrando a Lia para o oeste (de volta) —
   // nas janelas de calmaria, a travessia é livre. As bandeiras e a
@@ -108,31 +81,7 @@ function update(dt) {
   updateSheep(dt);
   // A MEL: segue a Lari (e ataca!) ou pasta no cercado (ver updatePet)
   updatePet(dt);
-  // coruja segue a Lia (voando) ou faz o mergulho de ataque
-  runtime.owl = runtime.owl || { x: state.x - 40, y: state.y - 30 };
-  if (runtime.owlAtk) {
-    const a = runtime.owlAtk;
-    a.t -= dt;
-    const p = 1 - Math.max(0, a.t) / a.dur; // 0→1
-    const arcH = Math.sin(p * Math.PI) * -26;
-    runtime.owl.x = a.fromX + (a.toX - a.fromX) * p;
-    runtime.owl.y = a.fromY + (a.toY - a.fromY) * p + arcH * p;
-    if (a.t <= 0) {
-      runtime.owlAtk = null;
-      if (runtime.owlMode === 'fly') {
-        runtime.owl.x = state.x - 44;
-        runtime.owl.y = state.y - 36;
-      }
-    }
-  } else if (runtime.owlMode === 'fly') {
-    const ox = state.x - 44,
-      oy = state.y - 36;
-    runtime.owl.x += (ox - runtime.owl.x) * Math.min(1, dt * 4);
-    runtime.owl.y += (oy - runtime.owl.y) * Math.min(1, dt * 4) + Math.sin(runtime.time * 3) * 4 * dt * 10;
-  } else {
-    runtime.owl.x = state.x;
-    runtime.owl.y = state.y - 100; // pousada (sprite já inclui a coruja)
-  }
+  tickOwl(dt);
   // folhas cortantes do ataque em dupla
   for (const lf of [...runtime.leaves]) {
     lf.x += lf.vx * dt;

@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='678dca02dac0283dab';
+const revision='e2e17a0160548f9829';
 const files=[
   "assets/boar-dead-3.png",
   "assets/boar-hit-1.png",

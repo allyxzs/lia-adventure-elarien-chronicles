@@ -296,12 +296,12 @@ function drawNPC(n) {
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
   const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
-  const near = distance(n, state) < 124,
+  const near = distance(n, state) < 112,
     left = n.dir === 'left';
   let img;
   if (n.face == null)
     img =
-      IMG[n.img + '-walk-' + (n.walk ? n.dir : 'down') + '-' + f] ||
+      IMG[n.img + '-walk-' + (n.walk || near ? n.dir : 'down') + '-' + f] ||
       IMG[n.img + '-walk-down-' + f] ||
       IMG[n.img];
   else if (n.face >= 36) img = IMG['tide' + (4 * (n.face - 36) + (n.walk ? [0, 1, 0, 2][f] : near ? 3 : 0))];
@@ -320,6 +320,13 @@ function drawNPC(n) {
       h,
       n.walk && n.face != null && left,
     );
+  if(n.busy){
+    const icon={forge:'icons1',brew:'icons57',notes:'land3',garden:'glowflower',rest:'icons50'}[n.busy];
+    const phase=Math.sin(runtime.time*(n.busy==='forge'?8:3));
+    if(n.busy==='rest'){
+      if(phase>.1)label('z Z',sx+25,sy-60-phase*8);
+    }else drawSprite(IMG[icon],sx+25,sy-15+phase*5,31,31);
+  }
   label(
     (n.job != null
       ? state.contracts[n.job] === 'feita'
@@ -1176,7 +1183,7 @@ function render() {
   // (correção da criadora). Na fila, ela respeita a mesma regra de todo
   // mundo: quem está ao sul fica na frente.
   if (runtime.owl && runtime.owlMode === 'fly' && !runtime.owlAtk) {
-    groundShadow(runtime.owl.x - runtime.camX, state.y - runtime.camY - 2, 13, 4, 0.16);
+    groundShadow(runtime.owl.x - runtime.camX, runtime.owl.y - runtime.camY + 32, 13, 4, 0.16);
   }
   // FILA ÚNICA DE PROFUNDIDADE (correção da criadora): peças do mapa, NPCs,
   // INIMIGOS e a Lia são desenhados numa fila só, ordenada pela base/pés de
