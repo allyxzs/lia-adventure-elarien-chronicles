@@ -130,6 +130,7 @@ function stopMusic() {
   }
 }
 function applyOptions() {
+  document.documentElement.classList.toggle('contrast',options.contrast);
   muted = options.mute;
   $('btn-mute').textContent = muted ? '🔇' : '🔊';
   document.documentElement.style.setProperty('--size', options.scale / 100);

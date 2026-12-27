@@ -182,6 +182,7 @@ function swapChar() {
 }
 function toggleOwlMode() {
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
+  runtime.landing = runtime.owlMode === 'fly' && !runtime.owlAtk ? 0.28 : 0;
   if (state.activeChar === 'lari') {
     // com a Lari no comando, o C alterna a corujinha entre DESCANSAR na
     // cabeça da Lia companheira e VOAR ao lado da Lari
@@ -195,8 +196,8 @@ function toggleOwlMode() {
     else {
       toast('🦉 A corujinha levantou voo e acompanha a Lari de pertinho!', 3000);
       if (runtime.owl) {
-        runtime.owl.x = state.x - 44;
-        runtime.owl.y = state.y - 36;
+        runtime.owl.x = (state.activeChar === 'lari' ? runtime.mate : state).x;
+        runtime.owl.y = (state.activeChar === 'lari' ? runtime.mate : state).y - 92;
       }
     }
     updateHUD();
@@ -213,8 +214,8 @@ function toggleOwlMode() {
   } else {
     toast('🦉 A corujinha levantou voo! Q = ela mergulha no inimigo com as folhas.', 3200);
     if (runtime.owl) {
-      runtime.owl.x = state.x - 44;
-      runtime.owl.y = state.y - 36;
+      runtime.owl.x = (state.activeChar === 'lari' ? runtime.mate : state).x;
+      runtime.owl.y = (state.activeChar === 'lari' ? runtime.mate : state).y - 92;
     }
   }
   updateHUD();

@@ -319,7 +319,7 @@ function drawOwlSprite() {
         w = (h * img.width) / img.height;
       drawSprite(img, sx, sy + 34, w, h);
     } else drawSprite(IMG['owl-fly'], sx, sy, 44, 40);
-  } else if (runtime.owlMode === 'fly') {
+  } else if (runtime.owlMode === 'fly' || runtime.landing) {
     // voo novo: 4 quadros por direção da folha nova, seguindo a direção
     // para onde a Lia está olhando, asas batendo sem parar
     const dir = runtime.owl.dir || state.dir || 'down';
@@ -456,8 +456,10 @@ function tickOwl(dt) {
     owl.scouting = !!around;
   } else {
     const carrier = state.activeChar === 'lari' ? runtime.mate : state;
-    owl.x = carrier.x;
-    owl.y = carrier.y - 100;
+    const gain = runtime.landing ? Math.min(1, dt / runtime.landing) : 1;
+    owl.x += (carrier.x - x) * gain;
+    owl.y += (carrier.y - 92 - y) * gain;
+    runtime.landing = Math.max(0, (runtime.landing || 0) - dt);
   }
   const dx = owl.x - x,
     dy = owl.y - y;

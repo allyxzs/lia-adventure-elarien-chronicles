@@ -50,11 +50,11 @@ function sequenceHero(track, x, y, phase, flip = track.flip) {
   drawSprite(img, x, y + 5, 128, 128, flip);
 }
 function perchedOnLia(x, y, h = 100) {
-  if (runtime.owlMode !== 'head' || runtime.owlAtk) return;
+  if (runtime.owlMode !== 'head' || runtime.landing || runtime.owlAtk) return;
   drawSprite(IMG.owl, x, y - h + 5, (34 * IMG.owl.width) / IMG.owl.height, 34);
 }
 function heroLocomotion(hero, x, y, dir, walking, running, frame) {
-  const perched = hero === 'lia' && runtime.owlMode === 'head' && !runtime.owlAtk;
+  const perched = hero === 'lia' && runtime.owlMode === 'head' && !runtime.landing && !runtime.owlAtk;
   if (walking && running) {
     const track = heroTracks[hero + '-run-' + dir];
     sequenceHero(track, x, y, (runtime.time % track.duration) / track.duration);

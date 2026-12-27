@@ -1,10 +1,36 @@
 'use strict';
 function updateHUD() {
+  let target,
+    reach = 272;
+  for (const e of runtime.enemies || []) {
+    if (e.dead || distance(e, state) >= reach) continue;
+    target = e;
+    reach = distance(e, state);
+  }
+  const response = runtime.counter > 0 ? '✧ Contra-ataque!' : runtime.ward > 0 ? '✧ Barreira ativa' : '';
+  const focus = target && ENEMY_DEFS[target.type];
+  const weakness =
+    target?.type === 'vael' && target.phaseNo > 1
+      ? target.phaseNo === 2 || (target.phaseNo === 4 && target.turn % 2 === 0)
+        ? 'lari'
+        : 'lia'
+      : focus?.weak;
+  const area =
+    response ||
+    (focus
+      ? focus.name +
+        ' • ' +
+        Math.ceil(target.hp) +
+        ' PV' +
+        (state.lariMet && weakness ? ' • Use ' + (weakness === 'lari' ? 'Lari' : 'Lia') : '')
+      : areaDef().name);
+  if ($('area-name').textContent !== area) $('area-name').textContent = area;
+  $('hud').classList.toggle('danger', !!target);
   $('timers').textContent =
     (runtime.skillCd > 0 ? 'Técnica ' + runtime.skillCd.toFixed(1) + ' s' : 'Técnica pronta') +
     '  •  ' +
     (runtime.dashCd > 0 ? 'Esquiva ' + runtime.dashCd.toFixed(1) + ' s' : 'Esquiva pronta') +
-    (state.lariMet?' • '+(runtime.bond===4?'T ✦ Dupla':('✦ '+(runtime.bond||0)+'/4')):'')+
+    (state.lariMet ? ' • ' + (runtime.bond === 4 ? 'T ✦ Dupla' : '✦ ' + (runtime.bond || 0) + '/4') : '') +
     (runtime.slow > 0 ? '  •  Lento' : '');
   const hc = $('hud-char');
   if (hc) hc.textContent = state.activeChar === 'lari' ? 'LARI' : 'LIA';

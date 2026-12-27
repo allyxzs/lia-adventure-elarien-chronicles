@@ -107,6 +107,7 @@ function pause() {
   }
 }
 function slotsMenu(mode = 'load') {
+  warmTerrain();
   panel(mode === 'new' ? 'Nova jornada' : mode === 'plus' ? 'Novo Jogo+' : 'Arquivos');
   if (mode === 'new') difficultyButtons();
   if (mode === 'plus')
@@ -510,11 +511,117 @@ function worldMap() {
         : 'Obtenha o mapa do Cartógrafo em Miralume para viajar.'),
   );
   const c = el('canvas', '', page, 'chart');
-  c.width = 704;
-  c.height = 80 * Math.ceil(ids.length / 8);
+  c.width = 852;
+  c.height = 462;
   const m = c.getContext('2d');
   m.imageSmoothingEnabled = false;
-  const xy = (i) => [46 + 87 * (Math.floor(i / 8) % 2 ? 7 - (i % 8) : i % 8), 45 + 75 * Math.floor(i / 8)];
+  const points = [
+    [63, 363],
+    [78, 430],
+    [133, 333],
+    [114, 268],
+    [180, 232],
+    [216, 298],
+    [293, 303],
+    [349, 354],
+    [420, 319],
+    [499, 342],
+    [545, 410],
+    [274, 393],
+    [408, 413],
+    [475, 262],
+    [395, 218],
+    [309, 215],
+    [258, 153],
+    [315, 86],
+    [408, 96],
+    [463, 155],
+    [511, 80],
+    [541, 175],
+    [596, 109],
+    [661, 68],
+    [735, 104],
+    [779, 180],
+    [697, 194],
+    [635, 248],
+    [592, 319],
+    [663, 358],
+    [731, 312],
+    [795, 380],
+    [564, 254],
+    [796, 264],
+  ];
+  const xy = (i) => points[i];
+  const region = (i) =>
+    i < 6 ? 0 : i < 13 || i === 32 ? 1 : i < 18 ? 2 : i < 23 ? 3 : i < 28 || i === 33 ? 4 : 5;
+  const colors = ['#85b052', '#4fa984', '#7282a8', '#c69762', '#ac7364', '#9874b3'];
+  // A mesma malha arredondada constrói as costas, os bancos de areia e a espuma.
+  for (let y = 0; y < c.height; y += 4)
+    for (let x = 0; x < c.width; x += 4) {
+      let d = 1e6,
+        zone = 0;
+      for (let i = 0; i < points.length; i++) {
+        const dx = x - points[i][0],
+          dy = y - points[i][1],
+          dist = dx * dx + dy * dy * 1.12;
+        if (dist < d) {
+          d = dist;
+          zone = region(i);
+        }
+      }
+      const wave =
+        Math.sin(x * 0.105 + y * 0.036) * 4 + Math.cos(y * 0.17) * 3 + Math.sin(x * 0.4 + y * 0.46) * 2;
+      const h = Math.sqrt(d) + wave;
+      m.fillStyle =
+        h < 40
+          ? colors[zone]
+          : h < 45
+            ? '#e5c490'
+            : h < 48
+              ? '#a2e1c8'
+              : h < 55
+                ? '#418d93'
+                : h < 65
+                  ? '#2b737f'
+                  : wave > 7
+                    ? '#2a6173'
+                    : '#184961';
+      m.fillRect(x, y, 4, 4);
+      if (h < 37 && wave < -4) {
+        m.fillStyle = '#10273744';
+        m.fillRect(x, y, 4, 4);
+      }
+    }
+  m.textAlign = 'center';
+  m.fillStyle = '#ffdc93';
+  m.font = 'bold 18px Georgia';
+  m.fillText('✧   E L A R I E N   ✧', 116, 47);
+  m.font = 'bold 13px sans-serif';
+  for (const [name, x, y] of [
+    ['PÔR DO SOL', 91, 193],
+    ['BRUMAS', 330, 445],
+    ['VENTOS', 231, 88],
+    ['AURALIS', 451, 26],
+    ['LUNAMAR', 747, 34],
+    ['AURORA', 700, 438],
+  ]) {
+    m.fillStyle = '#123343';
+    m.fillRect(x - 50, y - 15, 100, 21);
+    m.fillStyle = '#ffe4a6';
+    m.fillText(name, x, y);
+  }
+  const here = areaDef().room ? areaDef().exits[0].to : state.area;
+  function markers(k) {
+    if (!seen(k)) return '';
+    const job = AREAS[k].npcs?.some(
+      (n) => n.job != null && (!n.post || state.won) && !state.contracts[n.job],
+    );
+    const route = fieldRoutes.some(
+      (q) => fieldStage(q) < 3 && (fieldStage(q) === 1 ? q.target : q.origin).area === k,
+    );
+    return (job ? ' !' : '') + (route ? ' ◆' : '') + (state.secrets[k] ? ' ✦' : '');
+  }
+  m.setLineDash([5, 4]);
   for (let i = 0; i < ids.length; i++) {
     const k = ids[i],
       a = AREAS[k],
@@ -533,8 +640,8 @@ function worldMap() {
   ids.forEach((k, i) => {
     const [x, y] = xy(i),
       a = AREAS[k],
-      cur = k === (areaDef().room ? areaDef().exits[0].to : state.area);
-    m.fillStyle = cur ? '#ffc558' : '#463650';
+      cur = k === here;
+    m.fillStyle = cur ? '#ffcf4f' : seen(k) ? '#18303f' : '#18303f88';
     m.fillRect(x - 26, y - 27, 52, 54);
     if (seen(k)) {
       m.drawImage(IMG['tiles' + (a.tile ?? 0)], x - 22, y - 23, 44, 46);
@@ -574,7 +681,11 @@ function worldMap() {
         'flantern-0',
         'tide8',
       ][i];
-      m.drawImage(IMG[symbol], x - 19, y - 24, 38, 36);
+      const icon = IMG[symbol],
+        scale = 38 / Math.max(icon.width, icon.height);
+      const w = Math.round(icon.width * scale),
+        h = Math.round(icon.height * scale);
+      m.drawImage(icon, x - Math.round(w / 2), y - 6 - Math.round(h / 2), w, h);
     }
     m.fillStyle = '#191529';
     m.fillRect(x - 17, y + 7, 34, 19);
@@ -582,21 +693,75 @@ function worldMap() {
     m.font = 'bold 15px sans-serif';
     m.textAlign = 'center';
     m.fillText(seen(k) ? i + 1 : '?', x, y + 22);
+    const flag = markers(k).trim();
+    if (flag) {
+      const w = m.measureText(flag).width + 8;
+      m.fillStyle = '#281e33';
+      m.fillRect(x + 18 - w, y - 34, w, 17);
+      m.fillStyle = '#fff189';
+      m.fillText(flag, x + 18 - w / 2, y - 20);
+    }
   });
-  for (const [i, k] of ids.entries())
-    if (seen(k)) {
-      const a = AREAS[k],
-        hint = a.npcs?.some((n) => n.job != null && (!n.post || state.won) && !state.contracts[n.job]);
+  const hint = el('p', '◆ Rota de ofício  •  Selecione um local para consultar o trajeto.');
+  const detail = el('article', '');
+  const choices = el('div', '', page, 'destinations');
+  function select(k) {
+    detail.replaceChildren();
+    const a = AREAS[k],
+      near = runtime.enemies.some((e) => !e.dead && distance(e, state) < 280);
+    const neighbors = [a.portal, a.portal2, ...(a.exits || [])].filter(
+      (ex) => ex && ids.includes(ex.to) && seen(ex.to),
+    );
+    el('h3', a.name + markers(k) + (here === k ? ' • Você está aqui' : ''), detail);
+    el(
+      'small',
+      'Conexões conhecidas • ' +
+        (neighbors.map((e) => AREAS[e.to].name).join(' · ') || 'Explore os arredores'),
+      detail,
+    );
+    if (k !== here)
       button(
-        i + 1 + ' ' + a.name + (hint ? ' !' : '') + (state.secrets[k] ? ' ✦' : ''),
+        near ? 'Inimigo próximo' : state.hasMap ? 'Viajar' : 'Mapa necessário',
         () => {
+          if (
+            !state.hasMap ||
+            !seen(k) ||
+            runtime.arena ||
+            runtime.enemies.some((e) => !e.dead && distance(e, state) < 280)
+          )
+            return;
           closePanel();
           enterArea(k);
         },
-        page,
-        k === state.area || !state.hasMap || runtime.enemies.some((e) => !e.dead && distance(e, state) < 280),
+        detail,
+        near || !state.hasMap,
       );
+  }
+  select(here);
+  for (const [i, k] of ids.entries())
+    if (seen(k))
+      button(
+        i + 1 + ' ' + AREAS[k].name + markers(k),
+        () => {
+          select(k);
+          detail.scrollIntoView({ block: 'nearest' });
+        },
+        choices,
+      );
+  c.onclick = (ev) => {
+    const r = c.getBoundingClientRect(),
+      x = ((ev.clientX - r.left) * c.width) / r.width,
+      y = ((ev.clientY - r.top) * c.height) / r.height;
+    const i = points.findIndex(([u, v]) => Math.abs(x - u) < 28 && Math.abs(y - v) < 29);
+    if (i < 0) return;
+    if (!seen(ids[i])) {
+      hint.textContent = 'Região desconhecida • Visite a pé para registrar no mapa.';
+      return;
     }
+    hint.textContent = '◆ Rota de ofício  •  Selecione um local para consultar o trajeto.';
+    select(ids[i]);
+    detail.scrollIntoView({ block: 'nearest' });
+  };
 }
 function settings() {
   panel('Ajustes', true);
@@ -620,11 +785,13 @@ function settings() {
     };
     r.onchange = saveGame;
   }
-  for (let k of ['shake', 'particles', 'flashes'])
+  for (let k of ['contrast', 'shake', 'particles', 'flashes'])
     button(
-      { shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] + (options[k] ? ' ✓' : ' ×'),
+      { contrast: 'Alto contraste', shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] +
+        (options[k] ? ' ✓' : ' ×'),
       () => {
         options[k] = !options[k];
+        applyOptions();
         saveGame();
         settings();
       },

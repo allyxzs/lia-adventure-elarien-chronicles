@@ -26,6 +26,7 @@ function showTitle() {
   $('title-screen').classList.remove('hidden');
 }
 function startGame(load = false, carry = null) {
+  warmTerrain();
   const doc = load ? readSave() : null;
   if (load && !doc) return slotsMenu();
   clearInterval(runtime.typeTimer);

@@ -5,11 +5,21 @@ ctx.imageSmoothingEnabled = false;
 function loadImage(path) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => {
+    const timeout = setTimeout(() => {
+      img.src = '';
+      fail();
+    }, 25000);
+    function fail() {
+      clearTimeout(timeout);
+      img.onload = img.onerror = null;
       failedAssets.push(path);
       reject(Error('Imagem indisponível ' + path));
+    }
+    img.onload = () => {
+      clearTimeout(timeout);
+      resolve(img);
     };
+    img.onerror = fail;
     img.src = path;
   });
 }
@@ -31,6 +41,24 @@ function registerFrame(key, image, x, y, w, h) {
       return frame;
     },
   });
+}
+// Os demais fundos ficam fora do caminho crítico até a escolha do arquivo.
+const extraGround = (k) => k.endsWith('-ground') && k !== 'village-ground';
+const pendingGround = new Set();
+function warmTerrain() {
+  for (const [key, path] of ASSET_LIST) {
+    if (!extraGround(key) || IMG[key] || pendingGround.has(key)) continue;
+    pendingGround.add(key);
+    loadImage(path)
+      .then((img) => {
+        IMG[key] = img;
+      })
+      .catch((err) => {
+        console.warn(err.message);
+        if (runtime.started) toast('Terreno indisponível. Usando ladrilhos locais.', 2600);
+      })
+      .finally(() => pendingGround.delete(key));
+  }
 }
 async function loadAssets() {
   const grids = {
@@ -58,7 +86,9 @@ async function loadAssets() {
       const image = await loadImage('assets/v2/atlas' + i + '.webp');
       for (const [k, ...rect] of rows) registerFrame(k, image, ...rect);
     }),
-    ...ASSET_LIST.filter(([k]) => !atlas[k]).map(async ([k, path]) => (IMG[k] = await loadImage(path))),
+    ...ASSET_LIST.filter(([k]) => !atlas[k] && !extraGround(k)).map(
+      async ([k, path]) => (IMG[k] = await loadImage(path)),
+    ),
     ...Object.entries(grids).map(async ([k, grid]) => {
       const recent = Array.isArray(grid);
       const [n, m] = recent ? grid : [grid, grid];
