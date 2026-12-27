@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.2 — Elarien Reforged · 27/12/2026
+
+- Duas folhas com 72 poses em 12 sequências, ateliê com 14 trilhas de movimento, corridas direcionais e novos golpes verticais de Lia.
+- Golpes com preparação, impacto e recuperação. A esquiva precisa abre o contra-ataque de Lia. A técnica de Lari cria uma barreira. A apresentação de chefes pode ser pulada com a interação.
+- Rotinas de moradores, retorno gradual da coruja, navegação das companheiras, detalhes de água, luz e interiores.
+- Oito rotas de ofício, seis encontros com animais, dois mecanismos, dois atalhos e dez consumíveis. O diário conserva os 34 pedidos anteriores e contabiliza as rotas separadamente.
+- Mapa com seleção e confirmação de viagem, alertas de combate e opção de alto contraste. Pré-carregamento de quatro terrenos ao selecionar a partida.
+- Testes de navegador no CI e verificação de retomada de partidas históricas sem rede. [Resultados e limites](docs/3.0.2/RELATORIO-FINAL.md)
+
 ## 3.0.1 — Limpeza completa de sprites · 26/12/2026
 
 - Limpeza completa dos sprites de personagens, inimigos, árvores, casas, cercas, poço, moinho, loja e demais objetos: 979 arquivos auditados (assets/, sprites/, game/ e atlas em assets/v2/), 414 arquivos tratados.
