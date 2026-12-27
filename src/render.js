@@ -1203,6 +1203,7 @@ function render() {
   harborLights();
   hazards();
   const fila = [];
+  queueField(fila);
   for (const p of a.props || []) {
     if (
       p.flat ||

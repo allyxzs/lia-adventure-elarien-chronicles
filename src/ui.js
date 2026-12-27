@@ -347,6 +347,7 @@ function skills() {
 }
 function journal() {
   panel('Diário', true);
+  button('Rotas de ofício', fieldLog);
   button('Expedição • ' + completion() + '%', ledger);
   el('h2', 'A Semente de Elarien');
   el('p', goal());

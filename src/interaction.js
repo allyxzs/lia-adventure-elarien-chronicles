@@ -30,6 +30,8 @@ function nearestInteractable() {
       const ex = a.exits[i];
       if (d(ex.x, ex.y) < 72) return { kind: 'exit', i };
     }
+  const stop=fieldMarker();
+  if(stop&&distance(stop.p,state)<85&&clearLine(state,stop.p))return {kind:'field',route:stop.q};
   return null;
 }
 /* Requisitos das saídas da expansão: cada trava tem nome e explicação —
@@ -70,7 +72,9 @@ function interact() {
   runtime.pickup = ['flower', 'chest', 'site'].includes(t.kind);
   runtime.gesture = 0.35;
   sfx.torch();
+  if(t.kind==='field')return fieldSurvey(t.route);
   if (t.kind === 'npc') {
+    if(fieldReport(t.npc))return;
     plotTalk(t.npc);
     return;
   }

@@ -142,6 +142,9 @@ function tracker() {
     let [x, y] = echoes[state.area];
     dot({ x, y }, '#fe9ceb', 6);
   }
+  const marker=fieldMarker();
+  if(marker)dot(marker.p,'#ff994b',8);
+  for(const q of fieldRoutes)if(fieldStage(q)===2&&q.origin.area===state.area)dot(fieldOwner(q),'#ff994b',8);
   dot(state, '#171427', 10);
   dot(state, 'white', 7);
 }
