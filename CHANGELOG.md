@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.5 — The Living Canvas · candidata de 29/12/2026
+## 3.0.5 — The Living Canvas · 29/12/2026
 
 - Os 34 cenários de aventura e as dez salas receberam caminhos, acabamentos e composições próprios. O mapa regional ganhou relevo, cursos de água, vegetação e rosa dos ventos.
 - Novas folhas de Lia, Lari, coruja, Mel, moradores e criaturas. Pontos de pouso por pose de Lia, gestos de trabalho e conversa, avisos de ataque e selos dos 18 guardiões.
