@@ -33,6 +33,7 @@ function padOff() {
   padMenu = null;
 }
 function padScope() {
+  if (!$('opening').hidden) return $('opening');
   if (tab) return modal;
   if (runtime.resting) return $('rest-screen');
   for (let id of ['gallery-modal', 'how-modal', 'end-screen', 'title-screen']) {
@@ -50,7 +51,8 @@ function padNavigate(i, scope) {
     return;
   }
   if (i === 1 || i === 9) {
-    if(runtime.resting) $('btn-wake').click();
+    if(scope === $('opening')) opening.finish();
+    else if(runtime.resting) $('btn-wake').click();
     else if (tab) closePanel();
     else scope.querySelector('button[id$="-close"]')?.click();
     return;

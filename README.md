@@ -1,10 +1,24 @@
-# Lia Adventure 3.0.5 — The Living Canvas
+# Lia Adventure 3.0.6 — A aurora de Elarien
 
 [![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.5/interface/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#galeria-da-versão-305) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.5](docs/3.0.5/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#galeria-da-versão-305) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.6](docs/3.0.6/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
+
+## A aurora de Elarien
+
+| TOTTENHAM STUDIOS | Corrida ao amanhecer |
+|---|---|
+| ![Brasão da coruja](docs/3.0.6/estudio.png) | ![Mel, Lari, Lia e a coruja em movimento](docs/3.0.6/aurora.png) |
+
+Toque na tela ou aperte Enter, Espaço ou Esc para pular. Para assistir outra vez, abra **Como jogar e instalar → Rever abertura**. Com a preferência de movimento reduzido do sistema, o jogo exibe uma versão curta com o brasão.
+
+| Casa de Nara | Saída pelo sul |
+|---|---|
+| ![A porta com tapete vermelho](docs/3.0.6/nara.jpg) | ![A seta bordada indica o caminho de volta](docs/3.0.6/casa.jpg) |
+
+Nos dez edifícios com interior, alinhe-se ao tapete e caminhe **para cima**. Para voltar, siga **para baixo** pelo tapete da saída. A tecla **E**, o balão de interação e o botão A do controle também funcionam. Nas [trilhas](docs/3.0.6/trilha.jpg), [escadarias](docs/3.0.6/escada.jpg) e [passagens mágicas](docs/3.0.6/magia.jpg), aproxime-se e use a interação.
 
 ## Galeria da versão 3.0.5
 
@@ -84,7 +98,7 @@ Lia usa a espada azul. Com a coruja pousada, ataques também lançam folhas. Lar
 
 Ao acumular quatro acertos, troque perto de um inimigo para ativar **Convergência**. O golpe interrompe ataques e pode chamar um eco dos aliados que você conheceu. Cada eco dura até cinco segundos e absorve dois disparos.
 
-Comece na casa de Yume. Depois de colher três flores, fale com Tatsuya, use o portal leste e procure Lari nos Campos. Volte à vila e siga para o sul. O marcador dourado aponta na direção do objetivo, inclusive quando um rio ou uma parede exige um desvio.
+Comece na casa de Yume. Depois de colher três flores, fale com Tatsuya, siga a placa a leste e procure Lari nos Campos. Volte à vila e siga para o sul. O marcador dourado aponta na direção do objetivo, inclusive quando um rio ou uma parede exige um desvio.
 
 Em Miralume, o Cartógrafo quer uma descrição da vista do Vale das Brumas. Leia a placa no nordeste do vale e volte para receber a viagem rápida. O Grande Portão exige os três faróis e uma visita aos arquivos de Sylwen.
 
@@ -126,13 +140,13 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.5.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.6.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.5/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.6/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
 
 <details><summary>Galerias das edições anteriores</summary>
 

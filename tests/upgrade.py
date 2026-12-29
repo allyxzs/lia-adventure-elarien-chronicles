@@ -23,6 +23,10 @@ if '--from304' in sys.argv:
     RELEASES[-1] = ('3.0.4', 'eac6c71798425ace70cb79a3ebb34de9a3a4389b')
 
 
+if '--from305' in sys.argv:
+    RELEASES[-1] = ('3.0.5', '21c4088576c8c19d9a53a735155088a97baa6d70')
+
+
 class Handler(t.Handler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")

@@ -3,7 +3,8 @@ function nearestInteractable() {
   if (runtime.arena) return null;
   const a = areaDef();
   const d = (x, y) => Math.hypot(state.x - x, state.y - y);
-  const nearExit = a.exits?.findIndex((ex) => d(ex.x, ex.y) < 49);
+  const nearExit = a.exits?.findIndex(ex =>
+    doorLink(a,ex) ? closeToDoor(ex,false) : d(ex.x,ex.y)<49);
   if (nearExit >= 0) return { kind: 'exit', i: nearExit };
   let pick=null, best=Infinity;
   for(const npc of areaNPCs()){
@@ -35,7 +36,7 @@ function nearestInteractable() {
   if (a.exits)
     for (let i = 0; i < a.exits.length; i++) {
       const ex = a.exits[i];
-      if (d(ex.x, ex.y) < 72) return { kind: 'exit', i };
+      if (!doorLink(a,ex) && d(ex.x, ex.y) < 72) return { kind: 'exit', i };
     }
   const stop=fieldMarker();
   if(stop&&distance(stop.p,state)<85&&clearLine(state,stop.p))return {kind:'field',route:stop.q};
@@ -67,7 +68,7 @@ function exitLockReason(ex) {
   return null;
 }
 function interact() {
-  if(skipBossIntro())return;
+  if(runtime.passage || skipBossIntro())return;
   if (runtime.dialogue) {
     advanceDialogue();
     return;
@@ -77,6 +78,7 @@ function interact() {
   const t = nearestInteractable();
   if (!t) return;
   const a = areaDef();
+  if(t.kind==='exit' && doorLink(a,a.exits[t.i]))return crossDoor(a.exits[t.i]);
   runtime.pickup = ['flower', 'chest', 'site'].includes(t.kind);
   runtime.gestureKind = t.kind;
   runtime.gesture = 0.35;
@@ -296,11 +298,7 @@ function interact() {
   if (t.kind === 'portal') {
     if (
       state.area === 'village' &&
-      state.quest !== 'torches' &&
-      state.quest !== 'temple' &&
-      state.quest !== 'boss' &&
-      state.quest !== 'done' &&
-      state.quest !== 'beacons'
+      !villageReady()
     ) {
       openDialogue([
         {
@@ -386,7 +384,7 @@ function interact() {
   if (t.kind === 'portal2') {
     // TRILHA DO LESTE → MAPA 2: só abre com TODAS as missões do mapa 1
     // completas (as 3 flores da Yume + falar com o Tatsuya).
-    const unlocked = ['torches', 'temple', 'boss', 'done', 'beacons'].includes(state.quest) || state.lariMet;
+    const unlocked = villageReady() || state.lariMet;
     if (!unlocked) {
       openDialogue([
         {

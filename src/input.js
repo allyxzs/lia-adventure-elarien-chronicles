@@ -68,6 +68,7 @@ function action(k, up = false) {
     keys[k] = false;
     return;
   }
+  if (runtime.passage) return;
   if (tab) {
     if (['pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
     return;

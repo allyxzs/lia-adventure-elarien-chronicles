@@ -924,109 +924,6 @@ function render() {
   if (state.area === 'temple' && !state.doorOpen) {
     Landscape305.door();
   }
-  // portal
-  if (a.portal) {
-    const sx = a.portal.x - runtime.camX,
-      sy = a.portal.y - runtime.camY;
-    const open =
-      (state.area === 'village' &&
-        state.quest !== 'talk-yume' &&
-        state.quest !== 'flowers' &&
-        state.quest !== 'talk-tatsuya') ||
-      (state.area === 'forest' && state.quest !== 'torches') ||
-      state.area === 'templepath' ||
-      state.area === 'temple' ||
-      state.area === 'campos';
-    // PORTAIS ANIMADOS (folha nova da criadora): os 8 quadros da cor do
-    // portal giram em vai-e-volta sem parar enquanto ele está ativo;
-    // selado, ele fica parado no primeiro quadro, bem apagado. Perto
-    // dele, faíscas de energia sobem de vez em quando.
-    const pc = a.portal.pc || 'green';
-    const fr = open ? Math.floor(runtime.time * 5) % 8 : 0;
-    const pimg = IMG[`portal-${pc}-${fr}`];
-    if (pimg) {
-      ctx.save();
-      if (!open) ctx.globalAlpha = 0.4;
-      if (open && Math.hypot(state.x - a.portal.x, state.y - a.portal.y) < 110 && Math.random() < 0.12)
-        burst(a.portal.x + (Math.random() - 0.5) * 36, a.portal.y + 20, '#b388ff', 1);
-      drawSprite(pimg, sx, sy + 34, 74, 104, false);
-      ctx.restore();
-    } else {
-      ctx.fillStyle = open ? '#7CFC00' : '#888';
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, 26, 40, 0, 0, 7);
-      ctx.fill();
-    }
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(open ? '➜ ' + a.portal.label : '🔒 ' + a.portal.label, sx, sy + 58);
-  }
-  // portal 2 (trilha do leste da vila → Campos de Elarien)
-  if (a.portal2) {
-    const sx = a.portal2.x - runtime.camX,
-      sy = a.portal2.y - runtime.camY;
-    const open2 =
-      state.area === 'templepath' ||
-      ['torches', 'temple', 'boss', 'done'].includes(state.quest) ||
-      state.lariMet;
-    const pc2 = a.portal2.pc || 'orange';
-    const fr2 = open2 ? Math.floor(runtime.time * 5) % 8 : 0;
-    const pimg2 = IMG[`portal-${pc2}-${fr2}`];
-    if (pimg2) {
-      ctx.save();
-      if (!open2) ctx.globalAlpha = 0.4;
-      drawSprite(pimg2, sx, sy + 34, 74, 104, false);
-      ctx.restore();
-    } else {
-      ctx.fillStyle = open2 ? '#7CFC00' : '#888';
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, 26, 40, 0, 0, 7);
-      ctx.fill();
-    }
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      open2 ? '➜ ' + a.portal2.label : '🔒 ' + a.portal2.label + ' (missões da vila!)',
-      sx,
-      sy + 58,
-    );
-  }
-  // SAÍDAS DAS REGIÕES NOVAS (expansão): portais nomeados, cada um com
-  // sua cor e seu destino — trancados mostram o cadeado (o motivo está
-  // em exitLockReason, na interação)
-  if (a.exits)
-    for (const ex of a.exits) {
-      const sx = ex.x - runtime.camX,
-        sy = ex.y - runtime.camY;
-      if (sx < -90 || sy < -90 || sx > VW + 90 || sy > VH + 90) continue;
-      const locked = !!exitLockReason(ex);
-      // O portal da cripta coincide com os pés do Guardião no altar.
-      if (locked && ex.req === 'ancestral' && runtime.boss && distance(runtime.boss, ex) < 132) continue;
-      const pc = ex.pc || 'green';
-      const fr = locked ? 0 : Math.floor(runtime.time * 5) % 8;
-      const pimg = IMG[`portal-${pc}-${fr}`];
-      if (pimg) {
-        ctx.save();
-        if (locked) ctx.globalAlpha = 0.4;
-        drawSprite(pimg, sx, sy + 34, 74, 104, false);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = locked ? '#888' : '#7CFC00';
-        ctx.beginPath();
-        ctx.ellipse(sx, sy, 26, 40, 0, 0, 7);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#fff';
-      ctx.font = '11px sans-serif';
-      ctx.textAlign = 'center';
-      label(
-        (locked ? '× ' : '➜ ') + ex.label,
-        Math.min(VW - 114, Math.max(114, sx)),
-        Math.max(23, Math.min(VH - 16, sy + 58)),
-      );
-    }
   // (os inimigos NÃO são mais desenhados aqui: eles entram na FILA ÚNICA
   // de profundidade mais abaixo, junto com o cenário — ver drawEnemy)
   // coruja — SÓ A SOMBRINHA entra aqui (projetada no chão, embaixo de
@@ -1065,6 +962,7 @@ function render() {
   queueField(fila);
   queueOrnaments(fila);
   Landscape305.queue(a,fila);
+  drawPassages(a,fila);
   for (const p of a.props || []) {
     if (
       p.flat ||
@@ -1154,11 +1052,13 @@ function render() {
   atelier305.projectiles();
   drawFlow();
   const t = nearestInteractable();
-  if (t && t.kind!=='field' && !runtime.dialogue) {
+  if (t && t.kind!=='field' && !runtime.dialogue && !runtime.passage) {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';
-    label('Interagir', px, py - 112);
+    const caption=interactionLabel(a,t);
+    const pad=Math.min(VW/2,ctx.measureText(caption).width*.62+10);
+    label(caption,Math.max(pad,Math.min(VW-pad,px)),Math.max(25,py-112));
   }
   // BARRA DE VIDA DOS CHEFES (Ancestral e os três guardiões dos
   // Faróis): fixa no alto da tela enquanto o chefe estiver vivo
@@ -1191,4 +1091,5 @@ function render() {
   tracker();
   compass();
   drawMoment();
+  passageShade();
 }

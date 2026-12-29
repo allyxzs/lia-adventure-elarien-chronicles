@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.6 — A aurora de Elarien · 29/12/2026
+
+- Abertura em pixel art com brasão da TOTTENHAM STUDIOS, amanhecer em camadas e corrida de Lia, Lari, Mel e a coruja. Pode ser pulada ou revista pela ajuda.
+- As dez construções com interior têm portas animadas, tapetes direcionais e transição automática ao caminhar. O botão de interação continua disponível.
+- Placas e escadas substituem os círculos das rotas comuns. Dez saídas mágicas mantêm os portais. As exigências da campanha foram preservadas.
+- Ajustes de posição na vila e em Miralume liberam a frente das portas. Os nomes das rotas aparecem sobre a vegetação.
+- [Testes e capturas](docs/3.0.6/RELATORIO.md) com retorno de saves da 3.0.5 e execução sem conexão.
+
 ## 3.0.5 — The Living Canvas · 29/12/2026
 
 - Os 34 cenários de aventura e as dez salas receberam caminhos, acabamentos e composições próprios. O mapa regional ganhou relevo, cursos de água, vegetação e rosa dos ventos.

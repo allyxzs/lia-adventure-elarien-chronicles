@@ -14,6 +14,7 @@ function update(dt) {
   advanceMoment(dt);
   if(runtime.dialogue && !runtime.paused)frameCamera(dt);
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
+  if(runtime.passage)return advancePassage(dt);
   // regeneração de energia
   state.playSeconds += dt;
   tickSkills(dt);
@@ -46,6 +47,7 @@ function update(dt) {
     const speed = (runtime.pace = v + Math.sign(target - v) * Math.min(Math.abs(target - v), dt * 1640));
     if (run) state.energy = Math.max(0, state.energy - 8 * dt);
     moveEntity(state, dx * speed * dt, dy * speed * dt, PLAYER_BOX);
+    if(walkThroughDoor(dy))return;
     animT += dt * (run ? 1.8 : 1);
     if (animT > 0.14) {
       animT = 0;

@@ -338,9 +338,9 @@ const lands = {
 };
 for (const [k, v] of Object.entries(lands)) AREAS[k].tile = v;
 const rooms = [
-  ['village', 'Casa de Nara', 770, 795, 10, 7, 'inn', 'Nara', 9],
+  ['village', 'Casa de Nara', 850, 795, 10, 7, 'inn', 'Nara', 9],
   ['miralume', 'Botica de Lysera', 340, 915, 9, 7, 'potions', 'Lysera', 2],
-  ['miralume', 'Forja do Cobre', 1480, 935, 11, 3, 'forge', 'Ciro', 19],
+  ['miralume', 'Forja do Cobre', 1190, 935, 11, 3, 'forge', 'Ciro', 19],
   ['auralis', 'Guilda das Rotas', 430, 1150, 9, 13, 'gear', 'Elis', 23],
   ['auralis', 'Capela de Vidro', 1790, 1120, 15, 12, 'bless', 'Irmã Liv', 28],
   ['porto', 'Estalagem da Vela', 300, 430, 10, 7, 'inn', 'Benta', 30],
@@ -377,7 +377,8 @@ rooms.forEach(([parent, name, x, y, detail, tile, service, owner, face], i) => {
   prop(
     host,
     i === 2 ? 'm2-forge' : i === 4 ? 'extra12' : ['m2-house-red', 'm2-house-orange', 'm2-house-blue'][i % 3],
-    x,
+    // Deslocamento da porta na imagem original em relação ao centro da fachada.
+    x + [5,32,25,5,0,0,5,32,0,5][i],
     y - 30,
     228,
     185,

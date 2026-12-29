@@ -2057,7 +2057,7 @@ _place('miralume', 'map2-red-house', 90, 60, 262, 255, 'base'); // pousada
 _place('miralume', 'map2-orange-house', 470, 50, 196, 234, 'base'); // biblioteca
 _place('miralume', 'map2-blacksmith', 1290, 90, 272, 239, 'base'); // oficina do ferreiro
 _place('miralume', 'map-shop', 1560, 300, 241, 262, 'base'); // loja da Íris
-_place('miralume', 'map2-blue-house', 300, 830, 305, 276, 'base'); // casa de pedra e cerca
+_place('miralume', 'map2-blue-house', 500, 830, 305, 276, 'base'); // casa de pedra e cerca
 _place('miralume', 'map-house', 1420, 830, 453, 250, 'base'); // casa comprida
 _place('miralume', 'map-well', 900, 690, 132, 148, 'base'); // fonte da praça
 _place('miralume', 'map-wheat', 60, 430, 250, 140, 'base'); // plantações
