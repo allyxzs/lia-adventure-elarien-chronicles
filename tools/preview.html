@@ -1,153 +1,71 @@
 <!doctype html>
 <html lang="pt-BR">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <base href="../" />
-  <title>Elarien • Estudo de movimento</title>
-  <style>
-    body {
-      margin: auto;
-      max-width: 900px;
-      color: #f2ddb7;
-      background: #16142b;
-      font: 16px/1.5 system-ui;
-      padding: 1em;
-    }
-    h1 {
-      font: normal 30px Georgia;
-    }
-    label,
-    button {
-      display: inline-block;
-      margin: 4px 8px 8px 0;
-    }
-    select,
-    input,
-    button {
-      font: inherit;
-      background: #292441;
-      color: #fff;
-      padding: 6px;
-      border: 1px solid #98836b;
-    }
-    canvas {
-      image-rendering: pixelated;
-      display: block;
-      width: 100%;
-      margin: 12px 0;
-    }
-    #stage {
-      max-width: 456px;
-      margin: auto;
-    }
-    canvas {
-      background: repeating-conic-gradient(#545365 0 25%, #424051 0 50%) 0 0/24px 24px;
-    }
-  </style>
-  <h1>Ateliê de Elarien</h1>
-  <label
-    >Sequência
-    <select id="clip"></select
-  ></label>
-  <label
-    >Fundo
-    <select id="bg">
-      <option value="">Quadriculado</option>
-      <option value="#fff">Claro</option>
-      <option value="#130d22">Escuro</option>
-    </select></label
-  >
-  <label
-    >Velocidade
-    <select id="speed">
-      <option value=".25">¼</option>
-      <option value=".5">½</option>
-      <option value="1" selected>1</option>
-      <option value="2">2</option>
-    </select></label
-  >
-  <button id="toggle">Pausar</button>
-  <canvas id="stage" width="160" height="152"></canvas>
-  <canvas id="strip" width="768" height="128"></canvas>
-  <label>Quadro <input type="range" min="0" max="5" step="1" id="scrub" value="0" /></label>
-  <output id="info">Abrindo as folhas…</output>
-  <script>
-    const $ = (k) => document.getElementById(k),
-      ctx = $('stage').getContext('2d');
-  </script>
-  <script src="data/atlas.js"></script>
-  <script src="data/assets.js"></script>
-  <script src="src/loader.js"></script>
-  <script src="src/animation.js"></script>
-  <script src="src/heroes.js"></script>
-  <script src="src/render.js"></script>
-  <script>
-    const clip = $('clip'),
-      scrub = $('scrub'),
-      toggle = $('toggle');
-    const names = { attack: 'Ataque', run: 'Corrida', fall: 'Queda', pick: 'Coleta' };
-    const directions = { up: 'costas', down: 'frente', left: 'esquerda', right: 'direita' };
-    let phase = 0,
-      last = 0,
-      paused = false,
-      track;
-    function pause(value) {
-      paused = value;
-      toggle.textContent = value ? 'Continuar' : 'Pausar';
-    }
-    function select() {
-      track = heroTracks[clip.value];
-      phase = 0;
-      pause(false);
-      const s = $('strip').getContext('2d');
-      s.clearRect(0, 0, 768, 128);
-      track.frames.forEach(({ id }, i) => {
-        s.save();
-        s.translate(i * 128 + (track.flip ? 128 : 0), 0);
-        s.scale(track.flip ? -1 : 1, 1);
-        s.drawImage(IMG[id], 0, 0);
-        s.restore();
-      });
-    }
-    function loop(t) {
-      if (!paused)
-        phase = (phase + (Math.min(100, t - last) * 0.001 * Number($('speed').value)) / track.duration) % 1;
-      last = t;
-      const frame = trackFrame(track, phase);
-      ctx.clearRect(0, 0, 160, 152);
-      ctx.fillStyle = '#74d3a9';
-      ctx.fillRect(0, 139, 160, 1);
-      sequenceHero(track, 80, 139, phase);
-      scrub.value = frame;
-      $('info').textContent =
-        frame +
-        1 +
-        ' / 6 · ' +
-        track.sheet +
-        ' · ' +
-        (track.events[frame] || '') +
-        ' · ' +
-        track.duration * 1000 +
-        ' ms';
-      requestAnimationFrame(loop);
-    }
-    loadAssets()
-      .then(() => {
-        for (const [key, c] of Object.entries(heroTracks))
-          clip.add(
-            new Option(c.hero.toUpperCase() + ' · ' + names[c.action] + ' · ' + directions[c.dir], key),
-          );
-        select();
-        requestAnimationFrame(loop);
-        clip.onchange = select;
-        toggle.onclick = () => pause(!paused);
-        scrub.oninput = () => {
-          pause(true);
-          phase = track.frames.slice(0,Number(scrub.value)).reduce((t,f)=>t+f.duration,0)/track.duration;
-        };
-        $('bg').onchange = () =>
-          document.querySelectorAll('canvas').forEach((c) => (c.style.background = $('bg').value));
-      })
-      .catch((e) => ($('info').textContent = String(e)));
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>Ateliê de Elarien · 3.0.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:22px;background:#0b252e;color:#ffe9bd;font:16px/1.5 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b58752;margin-bottom:18px}
+h1{font:normal clamp(24px,4vw,36px) Georgia;margin:.15em 0 .5em}small{color:#ffad73;letter-spacing:2px}
+a{color:#90dfc5}section{display:flex;gap:12px;align-items:center;flex-wrap:wrap}label{display:flex;align-items:center;gap:7px;font-size:14px}
+input,select,button{accent-color:#eeb559;font:inherit}select,button{background:#153c42;color:#fff4d4;padding:7px 11px;border:1px solid #679695;border-radius:3px;max-width:100%}
+button{cursor:pointer}button:hover,#toggle{background:#ffc677;color:#1f2433}button:focus-visible,select:focus-visible{outline:3px solid #f79857}
+main{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;background:#071921;margin:18px 0;padding:10px;border:1px solid #437175}
+figure{margin:0;text-align:center;max-width:100%;overflow:auto}figcaption{padding:4px;color:#abd6c8}
+canvas{display:block;image-rendering:pixelated;background:repeating-conic-gradient(#344b54 0 25%,#2c424d 0 50%) 0 0/24px 24px}
+#strip{max-width:100%;margin:14px auto}#info{display:block;color:#95e4c8;margin:12px 0}#scrub{flex:1;min-width:130px}details{padding:10px 0;color:#dbb981}
+#note{color:#a4c4bd;font-size:.9rem}#subject{max-width:245px}#timeline{overflow-x:auto}label{max-width:100%}
+@media(max-width:600px){body{padding:10px}section{gap:8px}figure{width:100%}canvas:not(#strip){margin:auto}header a{font-size:13px}}
+</style>
+<header><div><small>THE LIVING CANVAS · 3.0.5</small><h1>Ateliê de Elarien</h1></div><a href="index.html">Abrir jogo</a></header>
+<section>
+<label>Grupo <select id="group"></select></label>
+<label>Modelo <select id="subject"></select></label>
+<label>Ação <select id="action"></select></label>
+<label>Direção <select id="direction"></select></label>
+</section>
+<main>
+<figure id="previous" hidden><figcaption>Referência 3.0.4</figcaption><canvas id="old" width="256" height="208"></canvas></figure>
+<figure><figcaption id="caption">3.0.5</figcaption><canvas id="stage" width="256" height="208"></canvas></figure>
+</main>
+<section>
+<label>Escala <select id="zoom"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+<label>Fundo <select id="bg"><option value="">Transparência</option><option value="#fff">Claro</option><option value="#140e23">Escuro</option></select></label>
+<label><input type="checkbox" id="anchor" checked>Âncora</label>
+<label><input type="checkbox" id="box">Colisão</label>
+<label><input type="checkbox" id="compare">Comparar</label>
+<label><input type="checkbox" id="loop" checked>Repetir</label>
+</section>
+<div id="timeline"><canvas id="strip" width="768" height="128"></canvas></div>
+<section>
+<button id="toggle">Pausar</button><button id="prev" aria-label="Quadro anterior">◀</button>
+<input type="range" min="0" max="5" step="1" id="scrub" value="0" aria-label="Quadro">
+<button id="next" aria-label="Próximo quadro">▶</button>
+<label>Velocidade <select id="speed"><option value=".25">¼</option><option value=".5">½</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+</section>
+<output id="info">Abrindo as folhas…</output><div id="note"></div>
+<details><summary>Arquivo de 3.0.4 · 14 sequências originais</summary><label>Sequência <select id="clip"></select></label></details>
+<script>
+const $=k=>document.getElementById(k),ctx=$('stage').getContext('2d'),options={motion:true,quality:'max',particles:true};
+</script>
+<script src="data/atlas.js"></script>
+<script src="data/assets.js"></script>
+<script src="src/state.js"></script>
+<script src="data/areas.js"></script>
+<script src="data/enemies.js"></script>
+<script src="data/awakening.js"></script>
+<script src="data/items.js"></script>
+<script src="data/contracts.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/loader.js"></script>
+<script src="src/animation.js"></script>
+<script src="src/heroes.js"></script>
+<script src="src/actors305.js"></script>
+<script src="data/folk305.js"></script>
+<script src="src/folk305.js"></script>
+<script src="src/creatures305.js"></script>
+<script src="src/landscape305.js"></script>
+<script src="src/render.js"></script>
+<script src="tools/studio305.js"></script>
 </html>
