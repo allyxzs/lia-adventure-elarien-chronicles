@@ -83,8 +83,8 @@ function enterArea(name, spawnPos) {
   Object.assign(state, safePoint(state.x, state.y));
   fitView();
   // câmera já nasce centrada na Lia (o update pausa durante diálogos)
-  runtime.camX = Math.max(0, Math.min(a.w - VW, state.x - VW / 2));
-  runtime.camY = Math.max(0, Math.min(a.h - VH, state.y - VH / 2));
+  runtime.camX = Math.round(Math.max(0, Math.min(a.w - VW, state.x - VW / 2)));
+  runtime.camY = Math.round(Math.max(0, Math.min(a.h - VH, state.y - VH / 2)));
   runtime.owl = { x: state.x - 44, y: state.y - 36 };
   // a companheira (a personagem que não está sendo controlada) nasce
   // juntinho da jogadora em cada área nova

@@ -84,6 +84,17 @@ async function loadAssets() {
   const pages = Array.from({ length: 1 + Math.max(...Object.values(atlas).map((a) => a[0])) }, () => []);
   for (const [k, [i, ...rect]] of Object.entries(atlas)) pages[i].push([k, ...rect]);
   await Promise.all([
+    loadActors305(),
+    folk305.load(),
+    loadImage('assets/v3.0.5/enemies/boar.webp').then(img=>{
+      if(img.width!==640||img.height!==640)throw Error('Folha do javali');
+      IMG.boar305=img;
+    }),
+    ...[0,1,2].map(async i => {
+      const img = await loadImage('assets/v3.0.5/enemies/poses'+i+'.webp');
+      if(img.width!==2048||img.height!==1920)throw Error('Folha de criaturas '+i);
+      IMG['poses305'+i] = img;
+    }),
     ...pages.map(async (rows, i) => {
       const image = await loadImage('assets/v2/atlas' + i + '.webp');
       for (const [k, ...rect] of rows) registerFrame(k, image, ...rect);

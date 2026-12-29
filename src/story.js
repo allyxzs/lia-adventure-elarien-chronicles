@@ -139,7 +139,7 @@ function showDlgLine() {
     };
     if (duoExpr[key]) key = duoExpr[key];
   }
-  const art = IMG[key] || IMG['lia-expr-normal'];
+  const art = folk305.portrait(line) || IMG[key] || IMG['lia-expr-normal'];
   img.src = art.src || (art.src = art.toDataURL());
   img.alt = line.name;
 }

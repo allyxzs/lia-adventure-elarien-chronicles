@@ -78,6 +78,7 @@ function interact() {
   if (!t) return;
   const a = areaDef();
   runtime.pickup = ['flower', 'chest', 'site'].includes(t.kind);
+  runtime.gestureKind = t.kind;
   runtime.gesture = 0.35;
   sfx.torch();
   if(t.kind==='field')return fieldSurvey(t.route);

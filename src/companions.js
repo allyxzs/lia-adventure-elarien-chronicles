@@ -190,6 +190,7 @@ function updatePet(dt) {
     pet.dir = a.dir;
     if (p >= 0.64 && !a.hitDone && distance(pet, a.target) < a.target.r + 38 && clearLine(pet, a.target)) {
       a.hitDone = true;
+      a.contact = a.dur - a.t;
       if (a.target && runtime.enemies.includes(a.target)) {
         if (knows('salto')) {
           a.target.mode = 'recuperação';
@@ -274,49 +275,49 @@ function drawPet() {
   const sx = s.x - runtime.camX,
     sy = s.y - runtime.camY;
   groundShadow(sx, sy - 1, 17, 5, 0.26); // sombrinha embaixo das patinhas da Mel
-  let img = null,
-    h = 54;
-  if (s.atk) {
-    // INVESTIDA: os quadros de ataque da folha nova da criadora
-    const f = Math.min(3, Math.floor((1 - s.atk.t / s.atk.dur) * 4));
-    img = IMG[`sheep-atk-${s.atk.dir}-${f}`];
-    h = 52;
-  } else if (s.mode === 'walk') {
-    const f = Math.floor(runtime.time * (s.run ? 11 : 7) + s.phase) % 4;
-    img = IMG[`sheep-walk-${s.dir}-${f}`] || IMG[`sheep-walk-${s.dir}-0`];
-  } else if (s.dir === 'left' || s.dir === 'right') {
-    img = IMG['sheep-idle-' + s.dir];
-    h = 49;
+  const attack=s.atk;
+  const motion=options.motion!==false;
+  const fear=runtime.hurt>0&&petActive();
+  const joy=runtime.ward>1.26&&petActive();
+  let action,age,dir=s.dir;
+  if(attack){
+    action='attack';
+    age=attack.dur-attack.t;
+    dir=attack.dir;
+  }else if(fear||joy){
+    action=fear?'fear':'joy';
+    age=fear?.24-runtime.hurt:1.6-runtime.ward;
+    dir='down';
+  }else if(s.mode==='walk'){
+    action=s.run?'run':'walk';
+    age=runtime.time+s.phase*.1;
+  }else{
+    action=s.sniff?'sniff':'idle';
+    age=motion?runtime.time+s.phase*.1:0;
+    if(s.sniff)dir='down';
   }
-  img = img || IMG[`sheep-walk-${s.dir}-0`] || IMG['sheep-walk-down-0'] || IMG['sheep-idle-right'];
-  if (!img) return;
-  const w = (h * img.width) / img.height;
-  const grazing =
-    options.motion !== false && !s.atk && s.mode === 'idle' && (s.sniff || runtime.time % 8 < 2);
-  if (grazing) {
-    ctx.save();
-    ctx.translate(Math.round(sx), Math.round(sy));
-    ctx.rotate((s.dir === 'left' ? -1 : 1) * (0.1 + 0.07 * Math.sin(runtime.time * 7)));
-    drawSprite(img, 0, 0, w, h);
-    ctx.restore();
-  } else {
-    const leap =
-      options.motion === false
-        ? 0
-        : s.atk
-          ? Math.sin((1 - s.atk.t / s.atk.dur) * Math.PI) * 9
-          : s.run
-            ? Math.abs(Math.sin(runtime.time * 16)) * 4
-            : 0;
-    drawSprite(img, sx, sy - leap, w, h);
+  const t=actorTrack305('mel',action,dir);
+  let i=actorPhase305(t,age);
+  if(attack){
+    // Sem contato não pintar as estrelas de impacto. Um acerto tardio
+    // precisa de um quadro de contato mesmo no último passo da investida.
+    if(!attack.hitDone)i=age<.415?Math.min(1,i):3;
+    else if(age-(attack.contact??.32)<.055)i=2;
   }
-  if (petActive()) {
-    if (s.sniff) drawSprite(IMG.glowflower, sx, sy - 69, 19, 23);
-    // o nomezinho dela, para saber qual é a Mel
-    ctx.fillStyle = '#ffe9a8';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🐑 Mel', sx, sy - h - 3);
+  let leap=0;
+  if(motion){
+    if(attack)leap=Math.sin(Math.min(1,age/.32)*Math.PI)*11;
+    else if(action==='run')leap=Math.abs(Math.sin(age/t.duration*Math.PI*2))*4;
+    else if(action==='joy')leap=Math.sin(age/t.duration*Math.PI)*8;
+  }
+  drawActor305(t,i,sx,sy-leap);
+  if(petActive()){
+    if(s.sniff)drawSprite(IMG.glowflower,sx,sy-64,17,21);
+    else if(fear||joy)companionSign305(sx,sy-79,joy);
+    ctx.fillStyle='#ffe9a8';
+    ctx.font='bold 11px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('🐑 Mel',sx,sy-57-leap);
   }
 }
 function drawSheep(s) {
@@ -358,24 +359,25 @@ function drawOwlSprite() {
   const sx = runtime.owl.x - runtime.camX,
     sy = runtime.owl.y - runtime.camY;
   if (runtime.owlAtk) {
-    // mergulho de ataque com os sprites novos dela (5 quadros)
-    const img = owlAtkSprite();
-    if (img) {
-      const h = 58,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy + 34, w, h);
-    } else drawSprite(IMG['owl-fly'], sx, sy, 44, 40);
-  } else if (runtime.owlMode === 'fly' || runtime.landing) {
-    // voo novo: 4 quadros por direção da folha nova, seguindo a direção
-    // para onde a Lia está olhando, asas batendo sem parar
-    const dir = runtime.owl.dir || state.dir || 'down';
-    const fr = Math.floor(runtime.owl.wing ?? 0) % 4;
-    const img = IMG[`owl-fly2-${dir}-${fr}`] || IMG['owl-fly'];
-    if (img) {
-      const h = runtime.landing ? 34 + 16 * Math.min(1, runtime.landing / 0.28) : 50,
-        w = (h * img.width) / img.height;
-      drawSprite(img, sx, sy + 6, w, h);
-    } else drawSprite(IMG['owl'], sx, sy, 44, 40);
+    // O centro da coruja coincide com o alvo no quadro de contato.
+    const img=owlAtkSprite();
+    drawSprite(img,sx,sy+41,112,112);
+  } else if(runtime.owlMode==='fly'||runtime.landing){
+    const bird=runtime.owl;
+    const landing=runtime.landing>0;
+    const lift=bird.takeoff>0;
+    const drift=runtime.time%4.8;
+    const glide=!runtime.moving&&!bird.scouting&&drift>4.1;
+    const action=landing?'landing':lift?'takeoff':glide?'glide':'fly';
+    const carrier=state.activeChar==='lari'?runtime.mate:state;
+    const dir=landing?carrier?.dir||'down':bird.dir||state.dir||'down';
+    const t=actorTrack305('owl',action,dir);
+    const age=landing?.28-runtime.landing:lift?.22-bird.takeoff:drift-4.1;
+    const i=action==='fly'?Math.floor(bird.wing||0)%4:actorPhase305(t,age);
+    const rising=lift&&options.motion!==false?Math.sin(Math.PI*age/.22)*8:0;
+    const onHead=landing&&i===3||lift&&i===0;
+    drawActor305(t,i,sx,onHead?sy-5:sy+6-rising);
+    if(bird.scouting||runtime.hurt>0)companionSign305(sx,sy-58,bird.scouting);
   }
   if (runtime.owlT > 0 && runtime.owlMode === 'fly') {
     ctx.strokeStyle = '#ffd23a';
@@ -484,7 +486,8 @@ function updateParty(dt) {
 function tickOwl(dt) {
   const owl = (runtime.owl ??= { x: state.x - 44, y: state.y - 36 });
   const { x, y } = owl;
-  const vigorous = runtime.landing || runtime.running || owl.scouting;
+  owl.takeoff=Math.max(0,(owl.takeoff||0)-dt);
+  const vigorous = runtime.landing || owl.takeoff || runtime.running || owl.scouting;
   owl.wing = ((owl.wing || 0) + dt * (vigorous ? 12 : 8)) % 4;
   owl.scouting = false;
   if (runtime.owlAtk) {
