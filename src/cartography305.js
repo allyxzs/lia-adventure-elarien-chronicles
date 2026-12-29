@@ -87,8 +87,8 @@ const cartography305=(()=>{
   p.drawImage(IMG.flora15,cx-14,cy-14,28,28);
   p.textAlign='center';p.font='bold 19px Georgia';p.fillStyle=cream;p.fillText('E L A R I E N',96,36);
   p.font='bold 11px Georgia';p.fillText('N',cx,63);
-  for(const [name,x,y] of [['PÔR DO SOL',89,190],['BRUMAS',334,443],['VENTOS',209,76],
-    ['AURALIS',451,28],['LUNAMAR',747,34],['AURORA',700,438]]){
+  for(const [name,x,y] of [[ptBR.cartography305_por_do_sol,89,190],[ptBR.cartography305_brumas,334,443],[ptBR.cartography305_ventos,209,76],
+    [ptBR.cartography305_auralis,451,28],[ptBR.cartography305_lunamar,747,34],[ptBR.cartography305_aurora,700,438]]){
    dot(x-58,y-14,116,18,ink);dot(x-52,y-16,104,22,honey);dot(x-50,y-14,100,18,'#173345');
    dot(x-56,y-8,4,6,honey);dot(x+52,y-8,4,6,honey);
    p.font='bold 12px Georgia';p.fillStyle=cream;p.fillText(name,x,y);

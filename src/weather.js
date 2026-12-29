@@ -96,22 +96,22 @@ function tickWeather(dt) {
 function weatherLabel() {
   const s = skyState();
   const period =
-    s.hour < 46 || s.hour > 451 ? 'Aurora' : s.hour < 228 ? 'Dia' : s.hour < 311 ? 'Entardecer' : 'Noite';
+    s.hour < 46 || s.hour > 451 ? ptBR.weather_aurora : s.hour < 228 ? ptBR.weather_dia : s.hour < 311 ? ptBR.weather_entardecer : ptBR.weather_noite;
   const condition = s.cave
-    ? 'Subsolo'
+    ? ptBR.weather_subsolo
     : s.inside
-      ? 'Interior'
+      ? ptBR.weather_interior
       : s.rain > 0.82
-        ? 'Tempestade'
+        ? ptBR.weather_tempestade
         : s.rain > 0.55
-          ? 'Chuva forte'
+          ? ptBR.weather_chuva_forte
           : s.rain > 0.11
-            ? 'Garoa'
+            ? ptBR.weather_garoa
             : s.fog > 0.25
-              ? 'Névoa'
+              ? ptBR.weather_nevoa
               : s.wind > 0.63
-                ? 'Vento forte'
-                : 'Céu aberto';
+                ? ptBR.weather_vento_forte
+                : ptBR.weather_ceu_aberto;
   return period + ' · ' + condition;
 }
 function weatherFrame(p) {

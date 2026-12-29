@@ -17,3 +17,14 @@ subprocess.run(['node','tests/data.cjs'],cwd=root,check=True)
 subprocess.run(['node','--check','sw.js'],cwd=root,check=True)
 subprocess.run(['node','tools/offline.cjs','--check'],cwd=root,check=True)
 print('HTML e scripts OK')
+# A camada de texto é compartilhada pelo jogo e pelo ateliê.
+import json
+table=(root/'data/ptBR.js').read_text().split('Object.freeze(',1)[1].split(');\nfunction',1)[0]
+keys=set(json.loads(table))
+refs=set(re.findall('data-msg="([^"]+)"',index))
+for f in root.glob('src/*.js'):
+    refs.update(re.findall(r'ptBR\.(\w+)', f.read_text()))
+assert keys==refs,(keys-refs,refs-keys)
+for plate in re.findall('data-plate="([^"]+)"',index):
+    assert (root/plate).is_file(), plate
+print(len(keys),'chaves pt-BR resolvidas')

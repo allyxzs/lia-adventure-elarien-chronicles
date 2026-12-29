@@ -3,36 +3,36 @@
 const travelers = {
   luccas: [
     'Luccas',
-    'Aço · Lança',
-    'Estocada longa. A técnica avança até seis passos e atordoa criaturas.',
+    ptBR.group_aco_lanca,
+    ptBR.group_estocada_longa_a_tecnica_avanca,
     '#85e0fb',
     'lia',
   ],
   dani: [
     'Dani',
-    'Ouro · Amora',
-    'Pulso ao redor do corpo. A técnica recupera 5 de vida por alvo, até 15.',
+    ptBR.group_ouro_amora,
+    ptBR.group_pulso_ao_redor_do_corpo,
     '#ef88d8',
     'lari',
   ],
   alice: [
     'Alice',
-    'Aço · Andorinha',
-    'Flecha de longo alcance. A técnica dispara uma salva de cinco flechas.',
+    ptBR.group_aco_andorinha,
+    ptBR.group_flecha_de_longo_alcance_a,
     '#ff9473',
     'lia',
   ],
   julia: [
     'Julia',
-    'Ouro · Hera',
-    'Corte em leque. A técnica protege e prende criaturas próximas nas raízes.',
+    ptBR.group_ouro_hera,
+    ptBR.group_corte_em_leque_a_tecnica,
     '#99efac',
     'lari',
   ],
 };
 const party = {
-  lia: ['Lia', 'Aço · Espada', 'A coruja mergulha, acende tochas e revela segredos.'],
-  lari: ['Lari', 'Ouro · Prisma', 'Mel investe junto com seus disparos de luz.'],
+  lia: ['Lia', ptBR.group_aco_espada, ptBR.group_a_coruja_mergulha_acende_tochas],
+  lari: ['Lari', ptBR.group_ouro_prisma, ptBR.group_mel_investe_junto_com_seus],
   ...travelers,
 };
 function heroName() {
@@ -40,19 +40,19 @@ function heroName() {
 }
 async function loadTravelers() {
   const atlas = await loadImage('assets/v307/grupo.webp');
-  if (atlas.width !== 384 || atlas.height !== 448) throw Error('Folha do grupo inválida');
+  if (atlas.width !== 384 || atlas.height !== 448) throw Error(ptBR.group_folha_do_grupo_invalida);
   Object.keys(travelers).forEach((k, row) => {
     for (let pose = 0; pose < 4; pose++) registerFrame(k + pose, atlas, pose * 96, row * 112, 96, 112);
-    registerFrame(k + 'Face', atlas, 15, row * 112, 66, 55);
+    registerFrame(k + ptBR.group_face, atlas, 15, row * 112, 66, 55);
   });
 }
 function groupMenu() {
-  panel('Grupo', !runtime.arena);
+  panel(ptBR.group_grupo, !runtime.arena);
   el(
     'p',
     state.lariMet
-      ? 'Vida, energia e equipamentos são do grupo. Use a troca rápida para alternar entre Lia e Lari ou voltar para Lia.'
-      : 'Converse com Lari nos Campos de Elarien para formar o grupo.',
+      ? ptBR.group_vida_energia_e_equipamentos_sao
+      : ptBR.group_converse_com_lari_nos_campos,
   );
   const list = el('div', '', page, 'team');
   for (const [id, [name, style, summary]] of Object.entries(party)) {
@@ -65,12 +65,12 @@ function groupMenu() {
     const current = id === state.activeChar;
     button(
       current
-        ? 'Em campo'
+        ? ptBR.group_em_campo
         : !state.lariMet
-          ? 'Nos Campos'
+          ? ptBR.group_nos_campos
           : runtime.swapCd > 0
-            ? 'Recuperando…'
-            : 'Jogar com ' + name,
+            ? ptBR.group_recuperando
+            : ptBR.group_jogar_com + name,
       () => {
         closePanel();
         swapChar(id);
@@ -79,7 +79,7 @@ function groupMenu() {
       current || !state.lariMet || runtime.swapCd > 0,
     );
   }
-  if (runtime.swapCd > 0) el('p', 'Retome a partida por um instante para concluir a troca.');
+  if (runtime.swapCd > 0) el('p', ptBR.group_retome_a_partida_por_um);
 }
 function travelerStrike(mult, hx, hy, skill, charged) {
   const id = state.activeChar,

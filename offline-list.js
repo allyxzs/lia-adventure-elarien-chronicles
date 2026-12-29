@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='01f3a5e5e5f8a69cb1';
+const revision='966ce0a491b6cf475b';
 const files=[
   "assets/forest-ground.jpg",
   "assets/lia-duo-rest.png",
@@ -64,6 +64,7 @@ const files=[
   "data/field.js",
   "data/folk305.js",
   "data/items.js",
+  "data/ptBR.js",
   "data/scenes.js",
   "index.html",
   "manifest.webmanifest",

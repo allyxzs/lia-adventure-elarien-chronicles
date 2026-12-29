@@ -317,7 +317,7 @@ function drawPet() {
     ctx.fillStyle='#ffe9a8';
     ctx.font='bold 11px sans-serif';
     ctx.textAlign='center';
-    ctx.fillText('🐑 Mel',sx,sy-57-leap);
+    ctx.fillText(ptBR.companions_mel,sx,sy-57-leap);
   }
 }
 function drawSheep(s) {

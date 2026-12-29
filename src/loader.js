@@ -15,11 +15,11 @@ function loadImage(path) {
       clearTimeout(timeout);
       img.onload = img.onerror = null;
       failedAssets.push(path);
-      reject(Error('Imagem indisponível ' + path));
+      reject(Error(ptBR.loader_imagem_indisponivel + path));
     }
     img.onload = () => {
       clearTimeout(timeout);
-      if(!titleReady && $('load'))$('load').textContent='Ilustrações • '+(++readyImages)+' / '+startedImages;
+      if(!titleReady && $('load'))$('load').textContent=ptBR.loader_ilustracoes+(++readyImages)+' / '+startedImages;
       resolve(img);
     };
     img.onerror = fail;
@@ -58,7 +58,7 @@ function warmTerrain() {
       })
       .catch((err) => {
         console.warn(err.message);
-        if (runtime.started) toast('Terreno indisponível. Usando ladrilhos locais.', 2600);
+        if (runtime.started) toast(ptBR.loader_terreno_indisponivel_usando_ladrilhos_locais, 2600);
       })
       .finally(() => pendingGround.delete(key));
   }
@@ -91,12 +91,12 @@ async function loadAssets() {
     loadActors305(),
     folk305.load(),
     loadImage('assets/v3.0.5/enemies/boar.webp').then(img=>{
-      if(img.width!==640||img.height!==640)throw Error('Folha do javali');
+      if(img.width!==640||img.height!==640)throw Error(ptBR.loader_folha_do_javali);
       IMG.boar305=img;
     }),
     ...[0,1,2].map(async i => {
       const img = await loadImage('assets/v3.0.5/enemies/poses'+i+'.webp');
-      if(img.width!==2048||img.height!==1920)throw Error('Folha de criaturas '+i);
+      if(img.width!==2048||img.height!==1920)throw Error(ptBR.loader_folha_de_criaturas+i);
       IMG['poses305'+i] = img;
     }),
     ...pages.map(async (rows, i) => {
@@ -112,7 +112,7 @@ async function loadAssets() {
       const path = (recent ? 'assets/v3/' : 'assets/v2/') + (k === 'tide' ? 'mare' : k) + '.webp';
       const img = await loadImage(path);
       const b = img.width / n;
-      if (!Number.isInteger(b) || img.height !== m * b) throw Error('Atlas inválido ' + path);
+      if (!Number.isInteger(b) || img.height !== m * b) throw Error(ptBR.loader_atlas_invalido + path);
       for (let i = 0; i < n * m; i++) {
         const x = (i % n) * b,
           y = Math.floor(i / n) * b;

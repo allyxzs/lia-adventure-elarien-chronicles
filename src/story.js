@@ -2,62 +2,62 @@
 function objectiveText() {
   // SAGA DOS TRÊS FARÓIS (expansão): objetivos por região + o contador de faróis
   const NB = {
-    cripta: 'Explore a Cripta das Raízes e saia pelo leste, rumo ao Vale das Brumas',
-    vale: 'Atravesse o Vale das Brumas — Miralume fica a leste',
-    miralume: 'Descanse em Miralume: fale com a Anciã e com o Cartógrafo (mapa regional!)',
-    rota: 'Cruze a Rota do Rio Prateado rumo ao Lago Espelhado',
-    lago: 'Derrote o Guardião das Marés no Santuário (nordeste do lago) e restaure o Farol das Águas',
-    bosque: 'Bosque das Lanternas: acenda as 3 lanternas e revele a clareira secreta',
-    mina: 'Mina de Cristal: abra a porta mecânica e derrote o Colosso de Quartzo (Farol da Rocha)',
-    galerias: 'Atravesse as Galerias Profundas rumo às Montanhas do Eco',
-    montanhas: 'Suba as Montanhas do Eco até a Ponte dos Ventos',
-    ponte: 'Atravesse a Ponte dos Ventos nas janelas de calmaria',
-    observatorio: 'Acenda os 3 cristais estelares e derrote o Grifo do Vendaval (Farol dos Ventos)',
-    auralis: 'Auralis: visite a cidade e, com os faróis acesos, procure o Grande Portão ao norte',
-    caverna: 'Caverna dos Sussurros: procure o filhote perdido da Pescadora',
-    ilha: 'Ilha do Reflexo: leia a inscrição antiga e encontre a recompensa rara',
+    cripta: ptBR.story_dialogo_explore_a_cripta_das_raizes_e_saia_pelo,
+    vale: ptBR.story_dialogo_atravesse_o_vale_das_brumas_miralume_fica_a,
+    miralume: ptBR.story_dialogo_descanse_em_miralume_fale_com_a_ancia_e,
+    rota: ptBR.story_dialogo_cruze_a_rota_do_rio_prateado_rumo_ao,
+    lago: ptBR.story_dialogo_derrote_o_guardiao_das_mares_no_santuario_nordeste,
+    bosque: ptBR.story_dialogo_bosque_das_lanternas_acenda_as_lanternas_e_revele,
+    mina: ptBR.story_dialogo_mina_de_cristal_abra_a_porta_mecanica_e,
+    galerias: ptBR.story_dialogo_atravesse_as_galerias_profundas_rumo_as_montanhas_do,
+    montanhas: ptBR.story_dialogo_suba_as_montanhas_do_eco_ate_a_ponte,
+    ponte: ptBR.story_dialogo_atravesse_a_ponte_dos_ventos_nas_janelas_de,
+    observatorio: ptBR.story_dialogo_acenda_os_cristais_estelares_e_derrote_o_grifo,
+    auralis: ptBR.story_dialogo_auralis_visite_a_cidade_e_com_os_farois,
+    caverna: ptBR.story_dialogo_caverna_dos_sussurros_procure_o_filhote_perdido_da,
+    ilha: ptBR.story_dialogo_ilha_do_reflexo_leia_a_inscricao_antiga_e,
   };
   if (NB[state.area]) {
     const lit = (state.beacons.water ? 1 : 0) + (state.beacons.rock ? 1 : 0) + (state.beacons.wind ? 1 : 0);
     if (state.area === 'auralis' && lit >= 3 && !state.side.greatGate)
-      return '🎯 Os três Faróis estão acesos! Vá ao Grande Portão, ao norte de Auralis';
+      return ptBR.story_dialogo_os_tres_farois_estao_acesos_va_ao_grande;
     if (state.area === 'lago' && state.beacons.water)
-      return '🎯 Farol das Águas restaurado! Siga pelo túnel nordeste do lago até a Mina de Cristal';
+      return ptBR.story_dialogo_farol_das_aguas_restaurado_siga_pelo_tunel_nordeste;
     if (state.area === 'mina' && state.beacons.rock)
-      return '🎯 Farol da Rocha restaurado! Continue pelas Galerias Profundas, a leste';
+      return ptBR.story_dialogo_farol_da_rocha_restaurado_continue_pelas_galerias_profundas;
     if (state.area === 'observatorio' && state.beacons.wind)
-      return '🎯 Farol dos Ventos restaurado! A passagem para Auralis, a leste, está aberta';
-    return '🎯 ' + NB[state.area] + (state.seed ? ` • Faróis: ${lit}/3` : '');
+      return ptBR.story_dialogo_farol_dos_ventos_restaurado_a_passagem_para_auralis;
+    return '🎯 ' + NB[state.area] + (state.seed ? tr307(ptBR.story_dialogo_farois, lit) : '');
   }
   if (state.quest === 'beacons') {
     const lit = (state.beacons.water ? 1 : 0) + (state.beacons.rock ? 1 : 0) + (state.beacons.wind ? 1 : 0);
-    if (lit >= 3) return '🎯 Os três Faróis brilham! Vá à Cidade de Auralis e procure o Grande Portão';
+    if (lit >= 3) return ptBR.story_dialogo_os_tres_farois_brilham_va_a_cidade_de;
     if (state.area === 'temple')
-      return '🎯 A Semente despertou! Passe pela porta atrás do altar, rumo à Cripta das Raízes';
-    return `🎯 O Despertar dos Três Faróis: restaure os faróis apagados (${lit}/3) — Águas no lago, Rocha na mina, Ventos no observatório`;
+      return ptBR.story_dialogo_a_semente_despertou_passe_pela_porta_atras_do;
+    return tr307(ptBR.story_dialogo_o_despertar_dos_tres_farois_restaure_os_farois, lit);
   }
   if (state.area === 'templepath')
     return state.runesLit >= 3
-      ? '🎯 O selo caiu! Entre no Templo de Elarien'
-      : '🎯 O Segredo de Elarien: acenda as pedras rúnicas do caminho (' + state.runesLit + '/3)';
+      ? ptBR.story_dialogo_o_selo_caiu_entre_no_templo_de_elarien
+      : ptBR.story_dialogo_o_segredo_de_elarien_acenda_as_pedras_runicas + state.runesLit + '/3)';
   if (state.area === 'temple') {
-    if (state.quest === 'done') return '✨ Elarien está em paz. Obrigada, Lia!';
-    if (!state.doorOpen) return '🎯 Resolva o Enigma dos Três Cristais (âmbar, azul, verde)';
-    return '🎯 Enfrente o Guardião Ancestral de Elarien!';
+    if (state.quest === 'done') return ptBR.story_dialogo_elarien_esta_em_paz_obrigada_lia;
+    if (!state.doorOpen) return ptBR.story_dialogo_resolva_o_enigma_dos_tres_cristais_ambar_azul;
+    return ptBR.story_dialogo_enfrente_o_guardiao_ancestral_de_elarien;
   }
   if (state.area === 'campos') {
-    if (!state.lariMet) return '🎯 Fale com a Lari, perto da barraca dos Campos';
+    if (!state.lariMet) return ptBR.story_dialogo_fale_com_a_lari_perto_da_barraca_dos;
     if (state.lariQuest === 'slimes')
-      return `🎯 Afaste os slimes roxos da fazenda da Lari (${state.lariSlimes}/3)`;
+      return tr307(ptBR.story_dialogo_afaste_os_slimes_roxos_da_fazenda_da_lari, state.lariSlimes);
   }
-  if (state.quest === 'talk-yume') return '🎯 Fale com Yume na vila';
-  if (state.quest === 'flowers') return `🎯 Colete as Flores de Elarien (${state.flowers}/3)`;
-  if (state.quest === 'talk-tatsuya') return '🎯 Fale com Tatsuya para abrir a floresta';
-  if (state.quest === 'torches') return `🎯 Acenda as tochas com a coruja — Q (${state.torches}/3)`;
-  if (state.quest === 'temple') return '🎯 Vá ao Templo de Elarien';
-  if (state.quest === 'boss') return '🎯 Explore o Templo e derrote o Guardião Ancestral!';
-  if (state.quest === 'done') return '✨ Elarien está em paz. Obrigada, Lia!';
-  return '🎯 Explore Elarien';
+  if (state.quest === 'talk-yume') return ptBR.story_dialogo_fale_com_yume_na_vila;
+  if (state.quest === 'flowers') return tr307(ptBR.story_dialogo_colete_as_flores_de_elarien, state.flowers);
+  if (state.quest === 'talk-tatsuya') return ptBR.story_dialogo_fale_com_tatsuya_para_abrir_a_floresta;
+  if (state.quest === 'torches') return tr307(ptBR.story_dialogo_acenda_as_tochas_com_a_coruja_q, state.torches);
+  if (state.quest === 'temple') return ptBR.story_dialogo_va_ao_templo_de_elarien;
+  if (state.quest === 'boss') return ptBR.story_dialogo_explore_o_templo_e_derrote_o_guardiao_ancestral;
+  if (state.quest === 'done') return ptBR.story_dialogo_elarien_esta_em_paz_obrigada_lia;
+  return ptBR.story_dialogo_explore_elarien;
 }
 function updateObjective() {
   $('objective').textContent = goal();
@@ -82,8 +82,8 @@ function gainXp(n) {
     state.energy = state.maxEnergy;
     sfx.level();
     const hero=heroName();
-    moment(hero+'   ·   Nível '+state.level,'+15 de vida   ·   +10 de energia   ·   +1 talento');
-    if(!options.moments)toast(hero+' subiu para o nível '+state.level+'!',2600);
+    moment(hero+ptBR.story_dialogo_nivel+state.level,ptBR.story_dialogo_de_vida_de_energia_talento);
+    if(!options.moments)toast(hero+ptBR.story_dialogo_subiu_para_o_nivel+state.level+'!',2600);
   }
   updateHUD();
 }
@@ -99,7 +99,7 @@ function openDialogue(lines) {
 function showDlgLine() {
   const line = runtime.dialogue[runtime.dlgIdx];
   $('dlg-name').textContent = line.name;
-  $('next-line').textContent = (runtime.dlgIdx+1)+' / '+runtime.dialogue.length+'   ·   '+(options.keys.interact || 'E')+' ou toque   ▸';
+  $('next-line').textContent = (runtime.dlgIdx+1)+' / '+runtime.dialogue.length+'   ·   '+(options.keys.interact || 'E')+ptBR.story_dialogo_ou_toque;
   $('dialogue').dataset.speaker=line.name;
   if(options.motion)$('dlg-portrait').animate?.([{transform:'translateY(5px)'},{transform:'none'}],{duration:170});
   clearInterval(runtime.typeTimer);
@@ -120,12 +120,12 @@ function showDlgLine() {
   }
   const img = $('dlg-portrait');
   let key = line.img || 'lia-expr-normal';
-  const portrait = ['Sylwen', 'Kael', 'Lysera', 'Nerion', 'Aelora', 'Vaelthar'].indexOf(line.name);
+  const portrait = [ptBR.story_dialogo_sylwen, ptBR.story_dialogo_kael, ptBR.story_dialogo_lysera, ptBR.story_dialogo_nerion, ptBR.story_dialogo_aelora, ptBR.story_dialogo_vaelthar].indexOf(line.name);
   if (portrait >= 0)
     key =
       'emotion' +
       (portrait +
-        (state.won && line.name !== 'Vaelthar' ? 6 : ['Kael', 'Vaelthar'].includes(line.name) ? 12 : 0));
+        (state.won && line.name !== 'Vaelthar' ? 6 : [ptBR.story_dialogo_kael, ptBR.story_dialogo_vaelthar].includes(line.name) ? 12 : 0));
   // com a corujinha na cabeça, o retrato da Lia usa as expressões da folha
   // nova da dupla (mesma emoção, com a corujinha junto no retrato)
   if (runtime.owlMode === 'head') {
@@ -175,35 +175,35 @@ function npcDialogue(npc) {
       {
         name: 'Lari',
         img: 'lari-expr-surprised',
-        text: 'Ué?! Uma aventureira com uma coruja?! Você veio da Vila do Pôr do Sol pela trilha do leste?',
+        text: ptBR.story_dialogo_ue_uma_aventureira_com_uma_coruja_voce_veio,
       },
       {
         name: 'Lia',
         img: 'lia-expr-happy',
-        text: 'Vim! Eu sou a Lia. Estou ajudando a vila a recuperar a luz de Elarien.',
+        text: ptBR.story_dialogo_vim_eu_sou_a_lia_estou_ajudando_a,
       },
       {
         name: 'Lari',
         img: 'lari-expr-happy',
-        text: 'Eu sou a Lari! Cuido da fazenda e das barracas aqui dos Campos. Prazer, Lia!',
+        text: ptBR.story_dialogo_eu_sou_a_lari_cuido_da_fazenda_e,
       },
       {
         name: 'Lari',
         img: 'lari-expr-angry',
-        text: 'Só tem um problema: os slimes roxos invadiram a fazenda e estão assustando minhas ovelhinhas!',
+        text: ptBR.story_dialogo_so_tem_um_problema_os_slimes_roxos_invadiram,
       },
       {
         name: 'Lari',
         img: 'lari-expr-smug',
-        text: 'Eu vou com você! Use T ou o botão de troca para jogar comigo. Em Jornada → Grupo, escolha também Luccas, Dani, Alice ou Julia.',
+        text: ptBR.story_dialogo_eu_vou_com_voce_use_t_ou_o,
       },
       {
         name: 'Lia',
         img: 'lia-expr-happy',
-        text: 'Fechado, parceira! Primeiro, vamos afastar 3 slimes roxos da fazenda!',
+        text: ptBR.story_dialogo_fechado_parceira_primeiro_vamos_afastar_slimes_roxos_da,
       },
     ]);
-    toast('🌟 A Lari entrou para o grupo! Aperte T para trocar de personagem e jogar com ela!', 4200);
+    toast(ptBR.story_dialogo_a_lari_entrou_para_o_grupo_aperte_t, 4200);
     updateObjective();
     updateHUD();
     return;
@@ -213,40 +213,40 @@ function npcDialogue(npc) {
     if (state.beacons.water && state.beacons.rock && state.beacons.wind) {
       openDialogue([
         {
-          name: 'Anciã de Miralume',
+          name: ptBR.story_dialogo_ancia_de_miralume,
           img: 'yume-expr-happy',
-          text: 'Três luzes no horizonte de novo, criança. Eu contei essa história por sessenta anos sem nunca ver… obrigada por torná-la verdade.',
+          text: ptBR.story_dialogo_tres_luzes_no_horizonte_de_novo_crianca_eu,
         },
       ]);
     } else if (state.seed) {
       openDialogue([
         {
-          name: 'Anciã de Miralume',
+          name: ptBR.story_dialogo_ancia_de_miralume,
           img: 'yume-expr-neutral',
-          text: 'Essa sementinha verde na sua mão… eu conheço. Minha avó desenhava ela nas margens dos cadernos: a Semente de Elarien.',
+          text: ptBR.story_dialogo_essa_sementinha_verde_na_sua_mao_eu_conheco,
         },
         {
-          name: 'Anciã de Miralume',
+          name: ptBR.story_dialogo_ancia_de_miralume,
           img: 'yume-expr-neutral',
-          text: 'Os Faróis foram erguidos por um povo que falava com a pedra e com a água. Águas no lago a leste, Rocha na mina além dele, Ventos no observatório sobre as montanhas. Restaure os três — e desconfie de quem lucra com a névoa.',
+          text: ptBR.story_dialogo_os_farois_foram_erguidos_por_um_povo_que,
         },
         {
           name: 'Lia',
           img: 'lia-expr-normal',
-          text: 'Lucra com a névoa? A senhora acha que alguém está causando isso?',
+          text: ptBR.story_dialogo_lucra_com_a_nevoa_a_senhora_acha_que,
         },
         {
-          name: 'Anciã de Miralume',
+          name: ptBR.story_dialogo_ancia_de_miralume,
           img: 'yume-expr-sad',
-          text: 'Névoa natural não apaga farol em ordem, criança. Só isso eu digo. O resto, as inscrições pelo caminho contam.',
+          text: ptBR.story_dialogo_nevoa_natural_nao_apaga_farol_em_ordem_crianca,
         },
       ]);
     } else {
       openDialogue([
         {
-          name: 'Anciã de Miralume',
+          name: ptBR.story_dialogo_ancia_de_miralume,
           img: 'yume-expr-smile',
-          text: 'Bem-vinda a Miralume, andarilha. Se veio do vale, viu a névoa… ela desce mais grossa a cada semana. Os antigos culpavam os Faróis apagados.',
+          text: ptBR.story_dialogo_bem_vinda_a_miralume_andarilha_se_veio_do,
         },
       ]);
     }
@@ -256,9 +256,9 @@ function npcDialogue(npc) {
     if (state.hasMap) {
       openDialogue([
         {
-          name: 'Cartógrafo',
+          name: ptBR.story_dialogo_cartografo,
           img: 'tatsuya-expr-smile',
-          text: 'O mapa está servindo? Aperte N quando se perder. Cada região nova que você visita, ele aprende sozinho — cartografia viva, coisa dos antigos.',
+          text: ptBR.story_dialogo_o_mapa_esta_servindo_aperte_n_quando_se,
         },
       ]);
     } else if (state.side.cartoVista) {
@@ -267,29 +267,29 @@ function npcDialogue(npc) {
       sfx.level();
       openDialogue([
         {
-          name: 'Cartógrafo',
+          name: ptBR.story_dialogo_cartografo,
           img: 'tatsuya-expr-surprised',
-          text: 'Você foi ao mirante do Vale?! E voltou para me contar! As três terras na vista, a torre ao fundo… exatamente o que faltava nas minhas notas!',
+          text: ptBR.story_dialogo_voce_foi_ao_mirante_do_vale_e_voltou,
         },
         {
-          name: 'Cartógrafo',
+          name: ptBR.story_dialogo_cartografo,
           img: 'tatsuya-expr-happy',
-          text: 'Promessa é promessa: tome o MAPA REGIONAL antigo. Aperte N (ou o botão 🗺️) para ver as regiões descobertas e a sua posição. Ele se atualiza conforme você explora!',
+          text: ptBR.story_dialogo_promessa_e_promessa_tome_o_mapa_regional_antigo,
         },
       ]);
-      toast('🗺️ Você recebeu o MAPA REGIONAL! Aperte N para abrir.', 4200);
+      toast(ptBR.story_dialogo_voce_recebeu_o_mapa_regional_aperte_n_para, 4200);
     } else {
       state.side.cartoQuest = true;
       openDialogue([
         {
-          name: 'Cartógrafo',
+          name: ptBR.story_dialogo_cartografo,
           img: 'tatsuya-expr-neutral',
-          text: 'Mapas? Tenho o melhor mapa regional destas terras… mas estou velho para conferir a vista do MIRANTE DO VALE DAS BRUMAS, a oeste daqui.',
+          text: ptBR.story_dialogo_mapas_tenho_o_melhor_mapa_regional_destas_terras,
         },
         {
-          name: 'Cartógrafo',
+          name: ptBR.story_dialogo_cartografo,
           img: 'tatsuya-expr-smile',
-          text: 'Vá até o mirante (a placa de pedra no alto do vale), olhe a paisagem por mim e volte. Se fizer isso, o mapa é seu.',
+          text: ptBR.story_dialogo_va_ate_o_mirante_a_placa_de_pedra,
         },
       ]);
     }
@@ -301,9 +301,9 @@ function npcDialogue(npc) {
     if (state.side.ferreiroDone) {
       openDialogue([
         {
-          name: 'Ferreiro Bram',
+          name: ptBR.story_dialogo_ferreiro_bram,
           img: 'tatsuya-expr-smile',
-          text: 'Sua lâmina canta diferente agora, não é? Cristal de mina na têmpera faz isso. Se achar meu xará mineiro nas galerias, diga que o Bram da vila mandou um abraço.',
+          text: ptBR.story_dialogo_sua_lamina_canta_diferente_agora_nao_e_cristal,
         },
       ]);
     } else if ((state.inv['Fragmento de Cristal'] || 0) >= 2) {
@@ -313,28 +313,28 @@ function npcDialogue(npc) {
       sfx.level();
       openDialogue([
         {
-          name: 'Ferreiro Bram',
+          name: ptBR.story_dialogo_ferreiro_bram,
           img: 'tatsuya-expr-surprised',
-          text: 'Fragmentos de Cristal de verdade! Da Cripta ou da Mina? Tanto faz — o brilho é o mesmo!',
+          text: ptBR.story_dialogo_fragmentos_de_cristal_de_verdade_da_cripta_ou,
         },
         {
-          name: 'Ferreiro Bram',
+          name: ptBR.story_dialogo_ferreiro_bram,
           img: 'tatsuya-expr-happy',
-          text: 'Pronto: retêmpera com pó de cristal. Sua espada agora bate MAIS FORTE (+4 de dano) para sempre. Volte vivo, ouviu?',
+          text: ptBR.story_dialogo_pronto_retempera_com_po_de_cristal_sua_espada,
         },
       ]);
-      toast('⚔️ Lâmina reforçada pelo Ferreiro! +4 de dano permanente!', 4000);
+      toast(ptBR.story_dialogo_lamina_reforcada_pelo_ferreiro_de_dano_permanente, 4000);
     } else {
       openDialogue([
         {
-          name: 'Ferreiro Bram',
+          name: ptBR.story_dialogo_ferreiro_bram,
           img: 'tatsuya-expr-neutral',
-          text: 'Eu forjo melhorias com Fragmentos de Cristal das cavernas — Cripta das Raízes, Mina de Cristal, baús antigos…',
+          text: ptBR.story_dialogo_eu_forjo_melhorias_com_fragmentos_de_cristal_das,
         },
         {
-          name: 'Ferreiro Bram',
+          name: ptBR.story_dialogo_ferreiro_bram,
           img: 'tatsuya-expr-smile',
-          text: `Me traga 2 Fragmentos de Cristal (você tem ${state.inv['Fragmento de Cristal'] || 0}) e sua espada sai daqui outra. Meu xará, o mineiro Bram, vive procurando os dele nas Galerias Profundas…`,
+          text: tr307(ptBR.story_dialogo_me_traga_fragmentos_de_cristal_voce_tem_e, state.inv['Fragmento de Cristal'] || 0),
         },
       ]);
     }
@@ -350,17 +350,17 @@ function npcDialogue(npc) {
       sfx.coin();
       openDialogue([
         {
-          name: 'Comerciante Íris',
+          name: ptBR.story_dialogo_comerciante_iris,
           img: 'yume-expr-happy',
-          text: 'Uma Poção de cura por 15 moedas — negócio fechado! Volte sempre: exploradora prevenida vale por duas.',
+          text: ptBR.story_dialogo_uma_pocao_de_cura_por_moedas_negocio_fechado,
         },
       ]);
     } else {
       openDialogue([
         {
-          name: 'Comerciante Íris',
+          name: ptBR.story_dialogo_comerciante_iris,
           img: 'yume-expr-smile',
-          text: 'Poções de cura a 15 moedas, o melhor preço entre o vale e o lago! Você está com poucas moedas agora — baús e criaturas pelo caminho resolvem isso.',
+          text: ptBR.story_dialogo_pocoes_de_cura_a_moedas_o_melhor_preco,
         },
       ]);
     }
@@ -370,14 +370,14 @@ function npcDialogue(npc) {
   if (npc.id === 'crianca') {
     openDialogue([
       {
-        name: 'Pim, a Curiosa',
+        name: ptBR.story_dialogo_pim_a_curiosa,
         img: 'lari-expr-surprised',
-        text: 'Você veio pelo VALE? Então me conta: é verdade que no vale tem uma passagem escondida que volta para a FLORESTA, lá do comecinho?',
+        text: ptBR.story_dialogo_voce_veio_pelo_vale_entao_me_conta_e,
       },
       {
-        name: 'Pim, a Curiosa',
+        name: ptBR.story_dialogo_pim_a_curiosa,
         img: 'lari-expr-happy',
-        text: 'Eu ouvi o Cartógrafo falando: quem desce pela CRIPTA e acende o cristal grande acha a passagem. E no Bosque das Lanternas tem um velho que só aparece para quem acende as três lanternas!',
+        text: ptBR.story_dialogo_eu_ouvi_o_cartografo_falando_quem_desce_pela,
       },
     ]);
     return;
@@ -386,29 +386,29 @@ function npcDialogue(npc) {
     if (state.beacons.water) {
       openDialogue([
         {
-          name: 'Guardião da Vila',
+          name: ptBR.story_dialogo_guardiao_da_vila,
           img: 'tatsuya-expr-happy',
-          text: 'O rio voltou a correr claro e cantando! A fonte da praça está viva de novo. Miralume inteira te deve uma, Lia.',
+          text: ptBR.story_dialogo_o_rio_voltou_a_correr_claro_e_cantando,
         },
       ]);
       if (!state.side.guardiaoReward) {
         state.side.guardiaoReward = true;
         state.coins += 25;
         state.inv['Moeda de Elarien'] += 25;
-        toast('🪙 O Guardião te deu 25 moedas em nome da vila!', 3200);
+        toast(ptBR.story_dialogo_o_guardiao_te_deu_moedas_em_nome_da, 3200);
         updateHUD();
       }
     } else {
       openDialogue([
         {
-          name: 'Guardião da Vila',
+          name: ptBR.story_dialogo_guardiao_da_vila,
           img: 'tatsuya-expr-neutral',
-          text: 'Vê a fonte? Ela vem do Rio Prateado, a leste. A água desce escura e fraca há meses — as plantações sentem, e a vila também.',
+          text: ptBR.story_dialogo_ve_a_fonte_ela_vem_do_rio_prateado,
         },
         {
-          name: 'Guardião da Vila',
+          name: ptBR.story_dialogo_guardiao_da_vila,
           img: 'tatsuya-expr-neutral',
-          text: 'Dizem que o coração do rio é o FAROL DAS ÁGUAS, no Lago Espelhado. Se ele voltasse a brilhar… Siga pela Rota do Rio, a leste da vila.',
+          text: ptBR.story_dialogo_dizem_que_o_coracao_do_rio_e_o,
         },
       ]);
     }
@@ -417,14 +417,14 @@ function npcDialogue(npc) {
   if (npc.id === 'viajante') {
     openDialogue([
       {
-        name: 'Viajante',
+        name: ptBR.story_dialogo_viajante,
         img: 'tatsuya-expr-neutral',
-        text: 'Cruzei o mundo por trilhas como esta. Um conselho: cidade é ponto de descanso — fogueira, loja e conversa boa. Rota é onde o mundo morde.',
+        text: ptBR.story_dialogo_cruzei_o_mundo_por_trilhas_como_esta_um,
       },
       {
-        name: 'Viajante',
+        name: ptBR.story_dialogo_viajante,
         img: 'tatsuya-expr-smile',
-        text: 'E outra: nem toda saída aparece no primeiro olhar. O Bosque das Lanternas fica ao norte do vale, e tem coisa escondida até debaixo da terra.',
+        text: ptBR.story_dialogo_e_outra_nem_toda_saida_aparece_no_primeiro,
       },
     ]);
     return;
@@ -433,9 +433,9 @@ function npcDialogue(npc) {
     if (state.side.lostEntregue) {
       openDialogue([
         {
-          name: 'Pescadora Nina',
+          name: ptBR.story_dialogo_pescadora_nina,
           img: 'lari-expr-happy',
-          text: 'O Pipoco não sai mais do meu lado desde que voltou da caverna. Você tem cheiro de gente boa, sabia?',
+          text: ptBR.story_dialogo_o_pipoco_nao_sai_mais_do_meu_lado,
         },
       ]);
     } else if (state.side.lostAchado) {
@@ -446,29 +446,29 @@ function npcDialogue(npc) {
       sfx.level();
       openDialogue([
         {
-          name: 'Pescadora Nina',
+          name: ptBR.story_dialogo_pescadora_nina,
           img: 'lari-expr-surprised',
-          text: 'Você achou o PIPOCO na Caverna dos Sussurros?! Ele fugiu atrás de um vagalume há três dias!',
+          text: ptBR.story_dialogo_voce_achou_o_pipoco_na_caverna_dos_sussurros,
         },
         {
-          name: 'Pescadora Nina',
+          name: ptBR.story_dialogo_pescadora_nina,
           img: 'lari-expr-happy',
-          text: 'Tome: a PÉROLA DO RIO, a maior que já pesquei, e 20 moedas. Quem devolve um amigo não sai daqui de mãos vazias.',
+          text: ptBR.story_dialogo_tome_a_perola_do_rio_a_maior_que,
         },
       ]);
-      toast('🦪 Missão completa: o filhote perdido! +Pérola do Rio e +20 moedas', 4000);
+      toast(ptBR.story_dialogo_missao_completa_o_filhote_perdido_perola_do_rio, 4000);
     } else {
       state.side.lostQuest = true;
       openDialogue([
         {
-          name: 'Pescadora Nina',
+          name: ptBR.story_dialogo_pescadora_nina,
           img: 'lari-expr-sad',
-          text: 'Meu filhotinho Pipoco sumiu… ele adorava perseguir vagalumes perto da abertura da CAVERNA DOS SUSSURROS, ao norte desta rota, na margem leste.',
+          text: ptBR.story_dialogo_meu_filhotinho_pipoco_sumiu_ele_adorava_perseguir_vagalumes,
         },
         {
-          name: 'Pescadora Nina',
+          name: ptBR.story_dialogo_pescadora_nina,
           img: 'lari-expr-neutral',
-          text: 'Se você entrar lá e achar ele, me avise. Eu recompenso — pescadora não esquece favor.',
+          text: ptBR.story_dialogo_se_voce_entrar_la_e_achar_ele_me,
         },
       ]);
     }
@@ -480,9 +480,9 @@ function npcDialogue(npc) {
     if (state.side.lostAchado) {
       openDialogue([
         {
-          name: 'Pipoco',
+          name: ptBR.story_dialogo_pipoco,
           img: 'lia-expr-happy',
-          text: '(O filhotinho reconhece você e abana o rabinho, feliz da vida.)',
+          text: ptBR.story_dialogo_o_filhotinho_reconhece_voce_e_abana_o_rabinho,
         },
       ]);
     } else {
@@ -490,17 +490,17 @@ function npcDialogue(npc) {
       sfx.flower();
       openDialogue([
         {
-          name: 'Pipoco',
+          name: ptBR.story_dialogo_pipoco,
           img: 'lia-expr-surprised',
-          text: '(Um filhotinho tremendo sai da sombra… é o Pipoco, o filhote da Pescadora Nina! Ele late feliz ao ver você.)',
+          text: ptBR.story_dialogo_um_filhotinho_tremendo_sai_da_sombra_e_o,
         },
         {
           name: 'Lia',
           img: 'lia-expr-happy',
-          text: 'Te achei! A Nina está preocupada na Rota do Rio. Volte para ela — é só me seguir pelo caminho… (Fale com a Nina na rota para completar a missão.)',
+          text: ptBR.story_dialogo_te_achei_a_nina_esta_preocupada_na_rota,
         },
       ]);
-      toast('🐾 Você encontrou o Pipoco! Volte à Pescadora Nina na Rota do Rio.', 3800);
+      toast(ptBR.story_dialogo_voce_encontrou_o_pipoco_volte_a_pescadora_nina, 3800);
     }
     updateObjective();
     return;
@@ -509,9 +509,9 @@ function npcDialogue(npc) {
     if (state.side.mineiroDone) {
       openDialogue([
         {
-          name: 'Bram, o Mineiro',
+          name: ptBR.story_dialogo_bram_o_mineiro,
           img: 'tatsuya-expr-smile',
-          text: 'Minhas ferramentas voltaram, a mina voltou a render. Se o Bram da vila perguntar, diga que o xará dele está inteiro!',
+          text: ptBR.story_dialogo_minhas_ferramentas_voltaram_a_mina_voltou_a_render,
         },
       ]);
     } else if ((state.inv['Caixa de Ferramentas'] || 0) > 0) {
@@ -523,29 +523,29 @@ function npcDialogue(npc) {
       sfx.level();
       openDialogue([
         {
-          name: 'Bram, o Mineiro',
+          name: ptBR.story_dialogo_bram_o_mineiro,
           img: 'tatsuya-expr-surprised',
-          text: 'MINHA CAIXA! Você achou no fundo da Mina de Cristal?! Era do meu avô, isso aqui…',
+          text: ptBR.story_dialogo_minha_caixa_voce_achou_no_fundo_da_mina,
         },
         {
-          name: 'Bram, o Mineiro',
+          name: ptBR.story_dialogo_bram_o_mineiro,
           img: 'tatsuya-expr-happy',
-          text: 'Tome 45 moedas e um Fragmento de Cristal dos meus — e se passar por Miralume, meu xará ferreiro faz milagre com esses fragmentos.',
+          text: ptBR.story_dialogo_tome_moedas_e_um_fragmento_de_cristal_dos,
         },
       ]);
-      toast('⛏️ Missão completa: as ferramentas do mineiro! +45 moedas e +1 Fragmento de Cristal', 4200);
+      toast(ptBR.story_dialogo_missao_completa_as_ferramentas_do_mineiro_moedas_e, 4200);
     } else {
       state.side.mineiroQuest = true;
       openDialogue([
         {
-          name: 'Bram, o Mineiro',
+          name: ptBR.story_dialogo_bram_o_mineiro,
           img: 'tatsuya-expr-sad',
-          text: 'Perdi minha Caixa de Ferramentas na Mina de Cristal, a oeste daqui, quando os besouros de cristal avançaram. Sem ela, não trabalho — e sem trabalho, não como.',
+          text: ptBR.story_dialogo_perdi_minha_caixa_de_ferramentas_na_mina_de,
         },
         {
-          name: 'Bram, o Mineiro',
+          name: ptBR.story_dialogo_bram_o_mineiro,
           img: 'tatsuya-expr-neutral',
-          text: 'Ela ficou no fundo leste da mina, perto de um cristal grande. Se você a trouxer, pago bem. E cuidado com o Colosso: ele guarda o Farol da Rocha como se fosse dele.',
+          text: ptBR.story_dialogo_ela_ficou_no_fundo_leste_da_mina_perto,
         },
       ]);
     }
@@ -556,14 +556,14 @@ function npcDialogue(npc) {
   if (npc.id === 'sabioBosque') {
     openDialogue([
       {
-        name: 'Sábio das Lanternas',
+        name: ptBR.story_dialogo_sabio_das_lanternas,
         img: 'yume-expr-smile',
-        text: 'Poucos acendem as três lanternas… e menos ainda percebem que elas acendem por dentro primeiro. Perdão — velhos falam por enigmas.',
+        text: ptBR.story_dialogo_poucos_acendem_as_tres_lanternas_e_menos_ainda,
       },
       {
-        name: 'Sábio das Lanternas',
+        name: ptBR.story_dialogo_sabio_das_lanternas,
         img: 'yume-expr-neutral',
-        text: 'Guarde isto: quem apaga farol, apaga memória. O povo dos Faróis não foi destruído — foi ESQUECIDO, um farol por vez. Pergunte em Auralis quem lucra com esquecimento.',
+        text: ptBR.story_dialogo_guarde_isto_quem_apaga_farol_apaga_memoria_o,
       },
     ]);
     return;
@@ -574,24 +574,24 @@ function npcDialogue(npc) {
       state.inv['Moeda Antiga'] = (state.inv['Moeda Antiga'] || 0) + 1;
       openDialogue([
         {
-          name: 'Explorador Tomé',
+          name: ptBR.story_dialogo_explorador_tome,
           img: 'tatsuya-expr-surprised',
-          text: 'Uma portadora da Semente, aqui no fim do mundo?! Eu escavo este observatório há anos e só achei poeira e esta Moeda Antiga. Tome — com você, ela tem mais futuro.',
+          text: ptBR.story_dialogo_uma_portadora_da_semente_aqui_no_fim_do,
         },
         {
-          name: 'Explorador Tomé',
+          name: ptBR.story_dialogo_explorador_tome,
           img: 'tatsuya-expr-neutral',
-          text: 'Os cristais estelares do pátio abrem o selo do Grifo. Acenda os três e prepare-se: ele mergulha como um raio e o vento dele empurra.',
+          text: ptBR.story_dialogo_os_cristais_estelares_do_patio_abrem_o_selo,
         },
       ]);
-      toast('🪙 O Explorador Tomé te deu uma Moeda Antiga!', 3200);
+      toast(ptBR.story_dialogo_o_explorador_tome_te_deu_uma_moeda_antiga, 3200);
       updateHUD();
     } else {
       openDialogue([
         {
-          name: 'Explorador Tomé',
+          name: ptBR.story_dialogo_explorador_tome,
           img: 'tatsuya-expr-smile',
-          text: 'Três cristais estelares, selo aberto, Grifo enfrentado. Simples de dizer, né? Boa sorte lá dentro.',
+          text: ptBR.story_dialogo_tres_cristais_estelares_selo_aberto_grifo_enfrentado_simples,
         },
       ]);
     }
@@ -600,14 +600,14 @@ function npcDialogue(npc) {
   if (npc.id === 'bibliotecaria') {
     openDialogue([
       {
-        name: 'Bibliotecária Sábia',
+        name: ptBR.story_dialogo_bibliotecaria_sabia,
         img: 'yume-expr-neutral',
-        text: 'A Biblioteca de Auralis guarda o que restou dos registros dos Construtores. Eles ergueram os Faróis para segurar o equilíbrio entre água, pedra e vento — e selaram algo embaixo DESTA cidade.',
+        text: ptBR.story_dialogo_a_biblioteca_de_auralis_guarda_o_que_restou,
       },
       {
-        name: 'Bibliotecária Sábia',
+        name: ptBR.story_dialogo_bibliotecaria_sabia,
         img: 'yume-expr-sad',
-        text: 'Os últimos registros param no meio de uma frase: “quando os faróis dormirem, o que está embaixo…” — o resto da página foi arrancado. Há muito tempo. Por alguém.',
+        text: ptBR.story_dialogo_os_ultimos_registros_param_no_meio_de_uma,
       },
     ]);
     return;
@@ -617,39 +617,39 @@ function npcDialogue(npc) {
     if (lit >= 3)
       openDialogue([
         {
-          name: 'Conselheiro Aurélio',
+          name: ptBR.story_dialogo_conselheiro_aurelio,
           img: 'tatsuya-expr-happy',
-          text: 'Os três Faróis acesos! A cidade inteira sente no peito. Vá ao Grande Portão, ao norte da praça — ele está… reagindo à sua Semente.',
+          text: ptBR.story_dialogo_os_tres_farois_acesos_a_cidade_inteira_sente,
         },
       ]);
     else
       openDialogue([
         {
-          name: 'Conselheiro Aurélio',
+          name: ptBR.story_dialogo_conselheiro_aurelio,
           img: 'tatsuya-expr-neutral',
-          text: `Bem-vinda à Torre do Conselho, portadora. Faróis restaurados: ${lit} de 3. Enquanto eles dormem, Auralis segura as pontas — mas a névoa já lambe nossas muralhas.`,
+          text: tr307(ptBR.story_dialogo_bem_vinda_a_torre_do_conselho_portadora_farois, lit),
         },
       ]);
     return;
   }
   if (npc.id === 'curadora') {
-    const raros = ['Coração do Lago', 'Pérola do Rio', 'Selo dos Sussurros'].filter(
+    const raros = [ptBR.story_dialogo_coracao_do_lago, ptBR.story_dialogo_perola_do_rio, ptBR.story_dialogo_selo_dos_sussurros].filter(
       (k) => (state.inv[k] || 0) > 0,
     );
     if (raros.length)
       openDialogue([
         {
-          name: 'Curadora do Museu',
+          name: ptBR.story_dialogo_curadora_do_museu,
           img: 'lari-expr-surprised',
-          text: `Isso na sua mochila… ${raros.join(', ')}?! Peças que o museu procura há décadas! Não venda por aí — quem carrega história, carrega responsabilidade.`,
+          text: tr307(ptBR.story_dialogo_isso_na_sua_mochila_pecas_que_o_museu, raros.join(', ')),
         },
       ]);
     else
       openDialogue([
         {
-          name: 'Curadora do Museu',
+          name: ptBR.story_dialogo_curadora_do_museu,
           img: 'lari-expr-smile',
-          text: 'O Museu de Relíquias aceita doações de artefatos antigos: corações de lago, pérolas de rio, selos de caverna… O mundo guarda tesouros em lugares que ninguém olha duas vezes.',
+          text: ptBR.story_dialogo_o_museu_de_reliquias_aceita_doacoes_de_artefatos,
         },
       ]);
     return;
@@ -657,9 +657,9 @@ function npcDialogue(npc) {
   if (npc.id === 'viajanteA') {
     openDialogue([
       {
-        name: 'Viajante de Auralis',
+        name: ptBR.story_dialogo_viajante_de_auralis,
         img: 'tatsuya-expr-smile',
-        text: 'Vim de Miralume a pé: vale, rio, lago, mina, galerias, montanhas, a ponte do vento… O mundo ficou GRANDE, reparou? E dizem que ainda tem ilha que só aparece para quem resolve o mecanismo do lago.',
+        text: ptBR.story_dialogo_vim_de_miralume_a_pe_vale_rio_lago,
       },
     ]);
     return;
@@ -672,22 +672,22 @@ function npcDialogue(npc) {
         {
           name: 'Yume',
           img: 'yume-expr-sad',
-          text: 'Lia! Que bom que você chegou. As Flores de Elarien sumiram da praça... sem elas, a vila perde a luz do pôr do sol.',
+          text: ptBR.story_dialogo_lia_que_bom_que_voce_chegou_as_flores,
         },
-        { name: 'Lia', img: 'lia-expr-surprised', text: 'Sumiram? Eu vou procurar! Quantas são?' },
+        { name: 'Lia', img: 'lia-expr-surprised', text: ptBR.story_dialogo_sumiram_eu_vou_procurar_quantas_sao },
         {
           name: 'Yume',
           img: 'yume-expr-neutral',
-          text: 'São 3 flores cor-de-rosa, escondidas pela vila. Aperte E perto delas para colher. Cuidado com os slimes!',
+          text: ptBR.story_dialogo_sao_flores_cor_de_rosa_escondidas_pela_vila,
         },
-        { name: 'Lia', img: 'lia-expr-happy', text: 'Pode deixar! A coruja e eu vamos achar todas.' },
+        { name: 'Lia', img: 'lia-expr-happy', text: ptBR.story_dialogo_pode_deixar_a_coruja_e_eu_vamos_achar },
       ]);
     } else if (state.quest === 'flowers') {
       openDialogue([
         {
           name: 'Yume',
           img: 'yume-expr-smile',
-          text: `Você já achou ${state.flowers} de 3 flores. Elas brilham cor-de-rosa — procure perto do trigo, do ferreiro e das casas!`,
+          text: tr307(ptBR.story_dialogo_voce_ja_achou_de_flores_elas_brilham_cor, state.flowers),
         },
       ]);
     } else if (state.quest === 'talk-tatsuya') {
@@ -695,7 +695,7 @@ function npcDialogue(npc) {
         {
           name: 'Yume',
           img: 'yume-expr-happy',
-          text: 'Você conseguiu! Agora fale com o Tatsuya, perto da casa da direita. Ele guarda o caminho da floresta.',
+          text: ptBR.story_dialogo_voce_conseguiu_agora_fale_com_o_tatsuya_perto,
         },
       ]);
     } else {
@@ -703,7 +703,7 @@ function npcDialogue(npc) {
         {
           name: 'Yume',
           img: 'yume-expr-smile',
-          text: 'A vila voltou a brilhar graças a você, Lia. Boa sorte no templo!',
+          text: ptBR.story_dialogo_a_vila_voltou_a_brilhar_gracas_a_voce,
         },
       ]);
     }
@@ -717,22 +717,22 @@ function npcDialogue(npc) {
         {
           name: 'Tatsuya',
           img: 'tatsuya-expr-smug',
-          text: 'Então você trouxe as 3 flores. Impressionante, Lia.',
+          text: ptBR.story_dialogo_entao_voce_trouxe_as_flores_impressionante_lia,
         },
         {
           name: 'Tatsuya',
           img: 'tatsuya-expr-neutral',
-          text: 'O caminho da floresta está aberto, mas as tochas se apagaram. Só o pio da sua coruja acende elas — aperte Q perto de cada tocha.',
+          text: ptBR.story_dialogo_o_caminho_da_floresta_esta_aberto_mas_as,
         },
-        { name: 'Lia', img: 'lia-expr-happy', text: 'A coruja adora isso! Vamos acender as 3 tochas.' },
+        { name: 'Lia', img: 'lia-expr-happy', text: ptBR.story_dialogo_a_coruja_adora_isso_vamos_acender_as_tochas },
       ]);
-      toast('🌲 Caminho para a Floresta Sussurrante aberto!');
+      toast(ptBR.story_dialogo_caminho_para_a_floresta_sussurrante_aberto);
     } else if (state.quest === 'flowers' || state.quest === 'talk-yume') {
       openDialogue([
         {
           name: 'Tatsuya',
           img: 'tatsuya-expr-neutral',
-          text: 'Fale primeiro com a Yume. Ela está preocupada com as flores.',
+          text: ptBR.story_dialogo_fale_primeiro_com_a_yume_ela_esta_preocupada,
         },
       ]);
     } else {
@@ -740,7 +740,7 @@ function npcDialogue(npc) {
         {
           name: 'Tatsuya',
           img: 'tatsuya-expr-neutral',
-          text: 'As tochas da floresta precisam da sua coruja. E no templo... procure os cristais do Guardião Ancestral.',
+          text: ptBR.story_dialogo_as_tochas_da_floresta_precisam_da_sua_coruja,
         },
       ]);
     }

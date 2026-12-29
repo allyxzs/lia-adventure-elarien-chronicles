@@ -15,23 +15,23 @@
 <div id="app">
   <div id="opening" role="region" aria-label="Abertura de Lia Adventure">
     <canvas id="dawn" width="384" height="216" role="img" aria-label="TOTTENHAM STUDIOS apresenta Lia, Lari, a coruja e Mel nos campos de Elarien ao amanhecer"></canvas>
-    <button id="sound-opening" type="button">♪ Ouvir tema</button>
-    <button id="skip-opening" type="button">Pular abertura ›</button>
+    <button id="sound-opening" type="button" data-msg="html_sound_opening">♪ Ouvir tema</button>
+    <button id="skip-opening" type="button" data-msg="html_skip_opening">Pular abertura ›</button>
   </div>
   <!-- TELA DE TÍTULO -->
   <div id="title-screen">
     <div class="embers" aria-hidden="true"></div>
-    <p id="load" role="status" class="title-sub">Carregando Elarien…</p>
+    <p id="load" role="status" class="title-sub" data-msg="html_load">Carregando Elarien…</p>
     <div class="title-overlay">
       <h1 aria-label="Lia Adventure • Elarien Chronicles"><canvas id="wordmark" width="181" height="76" aria-hidden="true"></canvas>
-        <span>ELARIEN CHRONICLES</span></h1>
+        <span data-msg="html_elarien_chronicles">ELARIEN CHRONICLES</span></h1>
       <div class="title-buttons">
-        <button disabled id="btn-start" class="btn-primary">Começar aventura</button>
-        <button disabled id="btn-continue" class="btn">Arquivos e continuar</button>
-        <button id="btn-how" class="btn">Como jogar e instalar</button>
-        <button id="btn-gallery" class="btn">Galeria de personagens</button>
+        <button disabled id="btn-start" class="btn-primary" data-msg="html_btn_start">Começar aventura</button>
+        <button disabled id="btn-continue" class="btn" data-msg="html_btn_continue">Arquivos e continuar</button>
+        <button id="btn-how" class="btn" data-msg="html_btn_how">Como jogar e instalar</button>
+        <button id="btn-gallery" class="btn" data-msg="html_btn_gallery">Galeria de personagens</button>
       </div>
-      <p class="title-note">Allyson Santos Lima · TOTTENHAM STUDIOS</p>
+      <p class="title-note" data-msg="html_allyson_santos_lima_tottenham_studios">Allyson Santos Lima · TOTTENHAM STUDIOS</p>
     </div>
   </div>
 
@@ -39,20 +39,20 @@
   <!-- COMO JOGAR -->
   <div id="how-modal" class="modal hidden">
     <div class="modal-box">
-      <h2>Como jogar</h2>
-      <p>Em Jornada, faça carinho na coruja ou em Mel para recuperar energia fora do combate. Depois de conhecer Lari, examine sementes nas fogueiras dos Campos, da Floresta e do Lago. Veja as pistas em Diário → Um jardim de bolso.</p>
-      <p>Qualquer movimento dispensa as faixas de descoberta. Em Ajustes, desative Câmera suave para manter o foco fixo. Escolha Economia para reduzir efeitos. No controle, o botão A confirma e B volta.</p>
-      <p>Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e saídas em azul.</p>
-      <p>WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e seguir placas ou portais. Para entrar, caminhe para cima diante da porta com tapete. Para sair, desça pelo tapete ao sul. A interação também funciona. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
-      <p>Solte Espaço para atacar. Segure meio segundo para carregar. Use X para esquivar, H para curar, Q para a técnica ou explorar flores brilhantes e C para a coruja pousar. Os chefes ficam vulneráveis logo após o golpe.</p>
-      <p>P abre Jornada. G abre Grupo para escolher entre seis personagens depois de conhecer Lari. F abre o modo foto. Veja suas conquistas no Diário. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
-      <p>Esquive com Lia no instante do impacto e ataque em até um segundo para revidar. A técnica de Lari forma uma barreira contra um golpe. Use a interação para pular a apresentação de um chefe.</p>
-      <p>Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
-<p>Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
-<p id="offline-hint" aria-live="polite">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve 55 MB. As folhas da galeria completa ficam online.</p>
-<button id="replay-opening" class="btn">Rever abertura</button>
-<button id="download" class="btn">Preparar jogo offline</button>
-<button id="btn-how-close"  class="btn-primary">Entendi, vamos jogar!</button>
+      <h2 data-msg="html_como_jogar">Como jogar</h2>
+      <p data-msg="html_em_jornada_faca_carinho_na_coruja">Em Jornada, faça carinho na coruja ou em Mel para recuperar energia fora do combate. Depois de conhecer Lari, examine sementes nas fogueiras dos Campos, da Floresta e do Lago. Veja as pistas em Diário → Um jardim de bolso.</p>
+      <p data-msg="html_qualquer_movimento_dispensa_as_faixas_de">Qualquer movimento dispensa as faixas de descoberta. Em Ajustes, desative Câmera suave para manter o foco fixo. Escolha Economia para reduzir efeitos. No controle, o botão A confirma e B volta.</p>
+      <p data-msg="html_encontre_yume_a_noroeste_da_praca">Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e saídas em azul.</p>
+      <p data-msg="html_wasd_ou_setas_movem_shift_corre">WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e seguir placas ou portais. Para entrar, caminhe para cima diante da porta com tapete. Para sair, desça pelo tapete ao sul. A interação também funciona. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
+      <p data-msg="html_solte_espaco_para_atacar_segure_meio">Solte Espaço para atacar. Segure meio segundo para carregar. Use X para esquivar, H para curar, Q para a técnica ou explorar flores brilhantes e C para a coruja pousar. Os chefes ficam vulneráveis logo após o golpe.</p>
+      <p data-msg="html_p_abre_jornada_g_abre_grupo">P abre Jornada. G abre Grupo para escolher entre seis personagens depois de conhecer Lari. F abre o modo foto. Veja suas conquistas no Diário. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
+      <p data-msg="html_esquive_com_lia_no_instante_do">Esquive com Lia no instante do impacto e ataque em até um segundo para revidar. A técnica de Lari forma uma barreira contra um golpe. Use a interação para pular a apresentação de um chefe.</p>
+      <p data-msg="html_apos_quatro_acertos_troque_de_heroina">Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
+<p data-msg="html_controle_padrao_analogico_ou_cruz_para">Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
+<p id="offline-hint" aria-live="polite" data-msg="html_offline_hint">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve 55 MB. As folhas da galeria completa ficam online.</p>
+<button id="replay-opening" class="btn" data-msg="html_replay_opening">Rever abertura</button>
+<button id="download" class="btn" data-msg="html_download">Preparar jogo offline</button>
+<button id="btn-how-close"  class="btn-primary" data-msg="html_btn_how_close">Entendi, vamos jogar!</button>
     </div>
   </div>
 
@@ -294,29 +294,29 @@
         <figure><img loading="lazy" data-plate="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Colecionáveis</b> — os itens novos entram na mesma mochila: cristais, moedas antigas, flores raras e relíquias das regiões secretas.</figcaption></figure>
       </div>
       </div>
-      <button id="btn-gallery-close" class="btn-primary">Fechar galeria</button>
+      <button id="btn-gallery-close" class="btn-primary" data-msg="html_btn_gallery_close">Fechar galeria</button>
     </div>
   </div>
 
   <!-- MAPA REGIONAL (O Despertar dos Três Faróis) -->
-  <div class="modal hidden" id="panel"><section role="dialog" aria-labelledby="panel-name"><header><h2 id="panel-name"></h2><button id="close">Fechar ×</button></header><nav id="tabs"></nav><main id="page"></main></section></div>
+  <div class="modal hidden" id="panel"><section role="dialog" aria-labelledby="panel-name"><header><h2 id="panel-name"></h2><button id="close" data-msg="html_close">Fechar ×</button></header><nav id="tabs"></nav><main id="page"></main></section></div>
   <div id="game-screen" class="hidden">
     <div id="hud">
       <div class="hud-left">
         <canvas id="hero-badge" width="68" height="68" aria-hidden="true"></canvas>
-        <div class="hud-name"><span id="hud-char">LIA</span> <span id="hud-level">Nv 1</span></div>
+        <div class="hud-name"><span id="hud-char" data-msg="html_hud_char">LIA</span> <span id="hud-level" data-msg="html_hud_level">Nv 1</span></div>
         <div class="bar hp"><i id="hp-trail"></i><div id="hp-fill"></div><span id="hp-text"></span></div>
         <div class="bar energy"><div id="energy-fill"></div><span id="energy-text"></span></div>
         <div class="bar xp"><div id="xp-fill"></div><span id="xp-text"></span></div>
       </div>
       <div class="hud-mid">
-        <div id="objective">🎯 Fale com Yume na vila</div>
-        <div id="area-name">🌇 Vila do Pôr do Sol</div>
+        <div id="objective" data-msg="html_objective">🎯 Fale com Yume na vila</div>
+        <div id="area-name" data-msg="html_area_name">🌇 Vila do Pôr do Sol</div>
         <div id="timers"></div>
       </div>
       <div class="hud-right">
         <div class="treasures"><span aria-label="Moedas" id="coins">0</span><span aria-label="Flores" id="flowers">0/3</span><span aria-label="Fragmentos" id="fragments">0/3</span></div>
-        <div id="owl-mode" style="font-size:12px;color:#ffe9a8;margin-top:2px">🦉 Coruja: voando (C = pousar na cabeça)</div>
+        <div id="owl-mode" style="font-size:12px;color:#ffe9a8;margin-top:2px" data-msg="html_owl_mode">🦉 Coruja: voando (C = pousar na cabeça)</div>
         <canvas id="minimap" width="170" height="110"></canvas>
         <div class="hud-buttons">
           <button id="btn-mute" title="Som (M)">🔊</button>
@@ -334,26 +334,26 @@
     <div id="dialogue" class="hidden">
       <img loading="lazy" id="dlg-portrait" src="assets/lia-expr-normal.png" alt="">
       <div class="dlg-body">
-        <div id="dlg-name">Lia</div>
+        <div id="dlg-name" data-msg="html_dlg_name">Lia</div>
         <div id="dlg-text"></div>
-        <div class="dlg-hint"><span id="next-line"></span> <button id="skip-scene">Pular cena</button></div>
+        <div class="dlg-hint"><span id="next-line"></span> <button id="skip-scene" data-msg="html_skip_scene">Pular cena</button></div>
       </div>
     </div>
 
     <!-- DESCANSO NA FOGUEIRA: Lia e a corujinha deitadas juntinhas -->
     <div id="rest-screen" class="overlay hidden">
-      <h2>💤 Descansando…</h2>
+      <h2 data-msg="html_descansando">💤 Descansando…</h2>
       <img id="rest-art" loading="lazy" src="assets/lia-duo-rest.png" alt="Descanso junto à fogueira" style="width:min(520px,88vw);image-rendering:pixelated">
-      <p>A fogueira devolveu toda a vida e energia ao grupo.</p>
-      <button hidden id="garden-rest" class="btn">Examinar semente</button>
-      <button id="btn-wake"  class="btn-primary">☀️ Acordar</button>
+      <p data-msg="html_a_fogueira_devolveu_toda_a_vida">A fogueira devolveu toda a vida e energia ao grupo.</p>
+      <button hidden id="garden-rest" class="btn" data-msg="html_garden_rest">Examinar semente</button>
+      <button id="btn-wake"  class="btn-primary" data-msg="html_btn_wake">☀️ Acordar</button>
     </div>
     <div id="end-screen" class="overlay hidden">
-      <h2 id="end-title">✨ Vitória!</h2>
+      <h2 id="end-title" data-msg="html_end_title">✨ Vitória!</h2>
       <p id="end-text"></p>
       <div id="end-stats"></div>
-      <button id="btn-end-restart" class="btn-primary">Voltar à entrada</button>
-      <button id="btn-end-title" class="btn">Voltar ao título</button>
+      <button id="btn-end-restart" class="btn-primary" data-msg="html_btn_end_restart">Voltar à entrada</button>
+      <button id="btn-end-title" class="btn" data-msg="html_btn_end_title">Voltar ao título</button>
     </div>
 
     <!-- CONTROLES MÓVEIS -->
@@ -368,9 +368,10 @@
         <button data-k="dodge" aria-label="Esquiva">➤</button><button data-k="heal" aria-label="Poção">✚</button><button data-k="run">🏃</button>
       </div>
     </div>
-    <div id="hint-bar">Espaço • golpe / carregar　 X • esquiva　 E • interagir　 Q • técnica　 T • trocar　 H • curar　 J • diário　 P • menu</div>
+    <div id="hint-bar" data-msg="html_hint_bar">Espaço • golpe / carregar　 X • esquiva　 E • interagir　 Q • técnica　 T • trocar　 H • curar　 J • diário　 P • menu</div>
   </div>
 </div>
+<script src="data/ptBR.js"></script>
 <script src="src/core.js"></script>
 <script src="data/assets.js"></script>
 <script src="data/atlas.js"></script>

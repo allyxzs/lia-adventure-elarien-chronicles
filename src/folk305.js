@@ -6,10 +6,10 @@ const folk305 = (() => {
   const byName = new Map(roster.map(n=>[n.name,n]));
   const dirs = ['down','right','up','left'];
   async function load() {
-    if(roster.some(n=>!index.has(n.id)))throw Error('Morador sem linha no atlas');
+    if(roster.some(n=>!index.has(n.id)))throw Error(ptBR.folk305_morador_sem_linha_no_atlas);
     await Promise.all([0,1,2,3].map(async i=>{
       const img=await loadImage('assets/v3.0.5/npcs/folk'+i+'.webp');
-      if(img.width!==1664||img.height!==104*Math.min(18,index.size-18*i))throw Error('Folha de moradores '+i);
+      if(img.width!==1664||img.height!==104*Math.min(18,index.size-18*i))throw Error(ptBR.folk305_folha_de_moradores+i);
       IMG['moradores'+i]=img;
     }));
   }

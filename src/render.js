@@ -544,12 +544,12 @@ function drawEnemy(e) {
   if (e.mode === 'preparo' && e.type === 'bossanc') {
     label('! ' + e.kind, sx, Math.max(18, barY - 12));
   } else if (runtime.bossIntro === e) {
-    const affinity = ENEMY_DEFS[e.type].weak === 'lia' ? 'Aço' : 'Ouro';
-    label(affinity + ' • E para pular', Math.min(VW - 75, Math.max(75, sx)), Math.max(76, barY - 14));
+    const affinity = ENEMY_DEFS[e.type].weak === 'lia' ? ptBR.render_aco : ptBR.render_ouro;
+    label(affinity + ptBR.render_e_para_pular, Math.min(VW - 75, Math.max(75, sx)), Math.max(76, barY - 14));
   } else if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
   else if (special && e.mode === 'recuperação' && e.wait > 0)
-    label('Guarda aberta', sx, barY - 12, '#9bf9c7');
-  else if (e.mode === 'alerta') label(e.phaseFlash > 0 ? 'Fase ' + e.phaseNo : '!', sx, barY - 12);
+    label(ptBR.render_guarda_aberta, sx, barY - 12, '#9bf9c7');
+  else if (e.mode === 'alerta') label(e.phaseFlash > 0 ? ptBR.render_fase + e.phaseNo : '!', sx, barY - 12);
   const bw = e.type === 'boss' || e.type === 'bossanc' ? 110 : 44; // barra de HP do chefe é maior, como ele
   ctx.fillStyle = '#111';
   ctx.fillRect(sx - bw / 2, barY, bw, 6);
@@ -774,7 +774,7 @@ function render() {
     ctx.fillStyle = '#ffd23a';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🔥 Recuperar e salvar', sx, sy + 32);
+    ctx.fillText(ptBR.render_recuperar_e_salvar, sx, sy + 32);
   }
   // flores
   (a.flowers || []).forEach((f, i) => {
@@ -798,7 +798,7 @@ function render() {
       ctx.fillStyle = '#fff';
       ctx.font = '11px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Lia · acender com a coruja', sx, sy + 16);
+      ctx.fillText(ptBR.render_lia_acender_com_a_coruja, sx, sy + 16);
     }
   });
   // baús
@@ -872,7 +872,7 @@ function render() {
         ctx.fillStyle = '#fff';
         ctx.font = '11px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(done ? '✓ aceso' : '✦ ' + (s.label || 'lanterna'), sx, sy + 34);
+        ctx.fillText(done ? ptBR.render_aceso : '✦ ' + (s.label || 'lanterna'), sx, sy + 34);
       } else if (s.kind === 'mech') {
         const im = IMG['crystal-blue-on'];
         if (!im) return;
@@ -885,7 +885,7 @@ function render() {
         ctx.fillStyle = '#fff';
         ctx.font = '11px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('✦ mecanismo', sx, sy + 36);
+        ctx.fillText(ptBR.render_mecanismo, sx, sy + 36);
       } else if (s.kind === 'seedgift') {
         if (done) return;
         const im = IMG['relic'];
@@ -902,7 +902,7 @@ function render() {
         ctx.fillStyle = '#dfffc9';
         ctx.font = '11px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(state.bossDead ? '🌱 a Semente de Elarien' : '🌱 algo pulsa no altar…', sx, sy + 30);
+        ctx.fillText(state.bossDead ? ptBR.render_a_semente_de_elarien : ptBR.render_algo_pulsa_no_altar, sx, sy + 30);
       } else if (s.kind === 'sign') {
         ctx.fillStyle = '#8a7a5f';
         ctx.fillRect(sx - 16, sy - 8, 32, 20);
@@ -995,7 +995,7 @@ function render() {
       drawLia(0, 0);
       ctx.restore();
       if (runtime.charging != null)
-        label(performance.now() - runtime.charging > 500 ? '✦ Pronto' : '✧', px, py - 120);
+        label(performance.now() - runtime.charging > 500 ? ptBR.render_pronto : '✧', px, py - 120);
     },
   });
   // a CORUJINHA também entra na fila (correção da criadora): voando ao
@@ -1080,8 +1080,8 @@ function render() {
         b.phaseNo +
         (b.type === 'vael' && b.phaseNo > 1
           ? b.phaseNo === 2 || (b.phaseNo === 4 && b.turn % 2 === 0)
-            ? ' • Ouro'
-            : ' • Aço'
+            ? ptBR.render_ouro_2
+            : ptBR.render_aco_2
           : ''),
       VW / 2,
       24,

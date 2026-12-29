@@ -1,24 +1,24 @@
 'use strict';
 // Memórias de combate do pós-jogo. Não reutilizam as recompensas da campanha.
 const circuits = [
-  ['Julgamento do rio', 'ilha', ['glassfrog', 'misteel', 'tideboss'], 7],
-  ['Fornalha de vidro', 'mina', ['crystalbeetle', 'fraggolem', 'quartzboss'], 15],
-  ['Coroa dos ventos', 'observatorio', ['stormcrow', 'heightserpent', 'griffinboss'], 23],
-  ['Última vigília', 'noctel', ['spectre', 'empress', 'vael'], 31],
+  [ptBR.trials_julgamento_do_rio, 'ilha', ['glassfrog', 'misteel', 'tideboss'], 7],
+  [ptBR.trials_fornalha_de_vidro, 'mina', ['crystalbeetle', 'fraggolem', 'quartzboss'], 15],
+  [ptBR.trials_coroa_dos_ventos, 'observatorio', ['stormcrow', 'heightserpent', 'griffinboss'], 23],
+  [ptBR.trials_ultima_vigilia, 'noctel', ['spectre', 'empress', 'vael'], 31],
 ];
 function arenaMenu() {
-  panel('Arenas • Guilda de Auralis');
+  panel(ptBR.trials_arenas_guilda_de_auralis);
   el(
     'p',
-    'Três ondas sem fogueira. Nenhuma morte nestas memórias conta para os pedidos. A primeira vitória concede o equipamento lendário indicado. Depois, tente superar seu tempo.',
+    ptBR.trials_tres_ondas_sem_fogueira_nenhuma,
   );
   for (let [i, [name, k, waves, prize]] of circuits.entries()) {
     const row = el('article', '');
     el('h3', name + ' • ' + AREAS[k].name, row);
     el('p', waves.map((a) => ENEMY_DEFS[a].name).join(' → ') + ' • ' + gear[prize], row);
-    if (state.side['trial' + i]) el('p', 'Recorde • ' + state.side['trial' + i] + ' s', row);
+    if (state.side['trial' + i]) el('p', ptBR.trials_recorde + state.side['trial' + i] + ' s', row);
     button(
-      'Entrar',
+      ptBR.trials_entrar,
       () => {
         closePanel();
         saveGame();
@@ -41,7 +41,7 @@ function nextWave() {
     if (!state.side[key]) grant(gear[circuits[a.i][3]]);
     state.side[key] = Math.min(t, state.side[key] || Infinity);
     finishTrial();
-    toast('Circuito vencido em ' + t + ' s!');
+    toast(ptBR.trials_circuito_vencido_em + t + ' s!');
     return;
   }
   const type = circuits[a.i][2][a.wave++],

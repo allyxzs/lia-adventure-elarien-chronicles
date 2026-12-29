@@ -247,16 +247,16 @@ const opening = (() => {
     event.stopPropagation();
     preferences();
     if(sound.hidden)return;
-    if(!music.paused){music.pause();sound.textContent='♪ Ouvir tema';return}
+    if(!music.paused){music.pause();sound.textContent=ptBR.opening_ouvir_tema;return}
     const path='assets/v307/aurora.mp3';
     if(!music.src)music.src=typeof portable==='undefined'?path:portable[path];
     music.volume=volume/100;music.currentTime=0;start=undefined;
-    sound.textContent='♪ Silenciar';
-    music.play().catch(()=>sound.textContent='Tentar áudio');
+    sound.textContent=ptBR.opening_silenciar;
+    music.play().catch(()=>sound.textContent=ptBR.opening_tentar_audio);
   };
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();sound.textContent='♪ Ouvir tema'}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();sound.textContent=ptBR.opening_ouvir_tema}});
   function finish() {
-    music.pause();sound.textContent='♪ Ouvir tema';
+    music.pause();sound.textContent=ptBR.opening_ouvir_tema;
     if (stage.hidden) return;
     stage.hidden = true;
     stage.style.opacity = 1;

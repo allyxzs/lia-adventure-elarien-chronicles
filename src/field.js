@@ -13,10 +13,10 @@ function fieldStep(route) {
   return step === 1 ? route.target : route.origin;
 }
 function fieldLog() {
-  panel('Rotas de ofício', true);
+  panel(ptBR.field_rotas_de_oficio, true);
   el(
     'p',
-    'Procure as marcas de cobre no minimapa. Interaja com E ou toque no balão. No fim, procure a pessoa indicada para entregar a descoberta.',
+    ptBR.field_procure_as_marcas_de_cobre,
   );
   for (const q of fieldRoutes) {
     const s = fieldStage(q),
@@ -29,11 +29,11 @@ function fieldLog() {
       const place = AREAS[a];
       const where =
         (site.y < place.h * 0.38 ? 'norte' : site.y > place.h * 0.62 ? 'sul' : 'centro') +
-        (site.x < place.w * 0.41 ? ' a oeste' : site.x > place.w * 0.59 ? ' a leste' : '');
+        (site.x < place.w * 0.41 ? ptBR.field_a_oeste : site.x > place.w * 0.59 ? ptBR.field_a_leste : '');
       el('p', s + 1 + '/3 • ' + place.name + ' • ' + where + ' • ' + (site.title || site.name), box);
       if (s === 1) el('small', q.clue, box);
     }
-    el('p', q.rewards.join(' + ') + (q.shortcut ? ' • Atalho entre as paradas' : ''), box);
+    el('p', q.rewards.join(' + ') + (q.shortcut ? ptBR.field_atalho_entre_as_paradas : ''), box);
   }
 }
 
@@ -53,14 +53,14 @@ function fieldReport(n) {
   if (!q) return false;
   fieldFinish(q, 3);
   panel(q.title);
-  el('h2', n.name + ' • Entrega concluída');
+  el('h2', n.name + ptBR.field_entrega_concluida);
   el('p', q.end);
-  el('p', q.rewards.join(' + ') + (q.shortcut ? ' • Volte ao primeiro objeto para usar o atalho.' : ''));
-  button('Conversar', () => {
+  el('p', q.rewards.join(' + ') + (q.shortcut ? ptBR.field_volte_ao_primeiro_objeto_para : ''));
+  button(ptBR.field_conversar, () => {
     closePanel();
     plotTalk(n);
   });
-  button('Continuar', closePanel);
+  button(ptBR.field_continuar, closePanel);
   return true;
 }
 function fieldSurvey(q) {
@@ -68,10 +68,10 @@ function fieldSurvey(q) {
   panel(q.title);
   if (stage === 3) {
     const to = state.area === q.origin.area ? q.target : q.origin;
-    el('p', 'Travessia • ' + AREAS[to.area].name);
+    el('p', ptBR.field_travessia + AREAS[to.area].name);
     const unsafe = runtime.enemies.some((e) => !e.dead && distance(e, state) < 280);
     button(
-      unsafe ? 'Afaste os inimigos primeiro' : 'Usar atalho',
+      unsafe ? ptBR.field_afaste_os_inimigos_primeiro : ptBR.field_usar_atalho,
       () => {
         if (!state.discovered.includes(to.area)) return;
         closePanel();
@@ -85,10 +85,10 @@ function fieldSurvey(q) {
   if (stage === 0) {
     el('p', q.note);
     el('h3', q.target.title + ' • ' + AREAS[q.target.area].name);
-    button('Seguir pista', () => {
+    button(ptBR.field_seguir_pista, () => {
       fieldFinish(q, 1);
       closePanel();
-      toast('Pista anotada em Diário • Rotas de ofício');
+      toast(ptBR.field_pista_anotada_em_diario_rotas);
     });
     return;
   }
@@ -117,22 +117,22 @@ function fieldSurvey(q) {
     (q.hero && q.hero !== state.activeChar) ||
     (q.perched != null && q.perched !== (runtime.owlMode === 'head'))
   ) {
-    el('p', 'Volte ao mapa para ajustar sua dupla. Use T para trocar e C para pousar ou levantar voo.');
-    button('Voltar', closePanel);
+    el('p', ptBR.field_volte_ao_mapa_para_ajustar);
+    button(ptBR.field_voltar, closePanel);
     return;
   }
   function solved() {
     fieldFinish(q, 2);
     panel(q.title);
     el('p', q.end);
-    el('h3', 'Procure ' + fieldOwner(q).name + ' • ' + AREAS[q.origin.area].name);
-    button('Voltar', closePanel);
+    el('h3', ptBR.field_procure + fieldOwner(q).name + ' • ' + AREAS[q.origin.area].name);
+    button(ptBR.field_voltar, closePanel);
   }
   const status = el('h3', ''),
     controls = el('div', '');
   if (q.puzzle) {
     const drums = q.puzzle === 'drums',
-      names = drums ? ['Lua', 'Estrela', 'Sol'] : ['Apagada', 'Acesa'];
+      names = drums ? [ptBR.field_lua, ptBR.field_estrela, ptBR.field_sol] : [ptBR.field_apagada, ptBR.field_acesa];
     const board = [0, 0, 0];
     function draw() {
       art.clearRect(0, 0, 240, 86);
@@ -148,7 +148,7 @@ function fieldSurvey(q) {
       status.textContent = board.map((i) => names[i]).join(' • ');
       if (board.join('') === (drums ? '222' : '101')) solved();
     }
-    for (const [i, label] of ['Esquerda', 'Centro', 'Direita'].entries())
+    for (const [i, label] of [ptBR.field_esquerda, ptBR.field_centro, ptBR.field_direita].entries())
       button(
         label,
         () => {
@@ -160,8 +160,8 @@ function fieldSurvey(q) {
         },
         controls,
       );
-    el('p', 'A vizinha é a próxima à direita. A última se liga à primeira.');
-    button('Recomeçar', () => {
+    el('p', ptBR.field_a_vizinha_e_a_proxima);
+    button(ptBR.field_recomecar, () => {
       board.fill(0);
       draw();
     });
@@ -175,13 +175,13 @@ function fieldSurvey(q) {
       () => {
         if (q.solution[progress] !== i) {
           progress = 0;
-          status.textContent = 'A criatura recuou. Tente de novo.';
+          status.textContent = ptBR.field_a_criatura_recuou_tente_de;
           return;
         }
         sfx.water();
         progress++;
         if (progress === q.solution.length) solved();
-        else status.textContent = 'Acertou • ' + progress + ' / ' + q.solution.length;
+        else status.textContent = ptBR.field_acertou + progress + ' / ' + q.solution.length;
       },
       controls,
     );
@@ -217,7 +217,7 @@ function queueField(fila) {
       drawSprite(frame, x, y - float, (frame.width * h) / frame.height, h);
       const near = distance(state, p) < 85;
       label(
-        near ? 'E • ' + (s === 3 ? 'Atalho' : p.title) : s === 3 ? '↔' : '◆',
+        near ? 'E • ' + (s === 3 ? ptBR.field_atalho : p.title) : s === 3 ? '↔' : '◆',
         x,
         y - h - 19 - float,
         '#ffcc86',

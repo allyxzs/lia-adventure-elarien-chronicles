@@ -67,16 +67,16 @@ function startGame(load = false, carry = null) {
       {
         name: 'Lia',
         img: 'lia-expr-normal',
-        text: 'Todo ano, Yume deixa uma flor vermelha na minha janela. Hoje só encontrei o talo.',
+        text: ptBR.main_todo_ano_yume_deixa_uma,
       },
-      { name: 'Coruja', img: 'owl', text: 'Huu! A corujinha aponta para a casa a noroeste da praça.' },
+      { name: 'Coruja', img: 'owl', text: ptBR.main_huu_a_corujinha_aponta_para },
       {
         name: 'Lia',
         img: 'lia-expr-happy',
-        text: 'Vamos até o marcador verde! Use as setas ou o direcional. Para conversar, use E ou o balão.',
+        text: ptBR.main_vamos_ate_o_marcador_verde,
       },
     ]);
-  if(doc && !doc.state.medals)toast('Arquivo atualizado. As conquistas foram recuperadas a partir do seu progresso.',4100);
+  if(doc && !doc.state.medals)toast(ptBR.main_arquivo_atualizado_as_conquistas_foram,4100);
   collectMedals();
   if (state.side.credits) credits();
 }
@@ -128,7 +128,7 @@ loadAssets()
     opening.loaded();
   })
   .catch((err) => {
-    $('load').textContent = 'Falha no carregamento. Recarregue a página. ' + err.message;
+    $('load').textContent = ptBR.main_falha_no_carregamento_recarregue_a + err.message;
     opening.finish();
     console.error(err);
   });

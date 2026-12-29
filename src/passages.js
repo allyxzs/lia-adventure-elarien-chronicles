@@ -243,9 +243,9 @@ function interactionLabel(a, t) {
         : t.kind === 'portal2'
           ? a.portal2
           : null;
-  if(t.kind==='campfire')return 'Descansar e salvar';
-  if(t.kind==='torch')return 'Lia · Técnica da coruja';
-  if (!ex) return 'Interagir';
-  if (doorLink(a, ex)) return a.room ? '↓ Sair · ' + ex.label : '↑ Entrar · ' + ex.label;
-  return (passageLocked(a, ex) ? 'Fechado · ' : 'E ou balão · ') + ex.label;
+  if(t.kind==='campfire')return ptBR.passages_descansar_e_salvar;
+  if(t.kind==='torch')return ptBR.passages_lia_tecnica_da_coruja;
+  if (!ex) return ptBR.passages_interagir;
+  if (doorLink(a, ex)) return a.room ? ptBR.passages_sair + ex.label : ptBR.passages_entrar + ex.label;
+  return (passageLocked(a, ex) ? ptBR.passages_fechado : ptBR.passages_e_ou_balao) + ex.label;
 }

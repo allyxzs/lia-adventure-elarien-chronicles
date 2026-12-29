@@ -155,7 +155,7 @@ function swapChar(id) {
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting || !runtime.started) return;
   if (!state.lariMet) {
     toast(
-      '🔀 Ainda não há ninguém para revezar... Dizem que mora alguém nos Campos de Elarien, a leste da vila!',
+      ptBR.animation_ainda_nao_ha_ninguem_para,
       3400,
     );
     return;
@@ -184,8 +184,8 @@ function swapChar(id) {
   burst(px, py - 40, '#ff8ac6', 10);
   toast(
     travelers[state.activeChar]?heroName()+' • '+travelers[state.activeChar][2]:state.activeChar === 'lari'
-      ? '🌟 Agora você joga com a LARI! A corujinha descansa na cabeça da Lia e a ovelhinha Mel segue você — e ataca junto (Espaço)! (T = trocar de volta)'
-      : '🌟 Agora você joga com a LIA! A Lari acompanha você de pertinho e a Mel volta ao cercado. (T = trocar de volta)',
+      ? ptBR.animation_agora_voce_joga_com_a
+      : ptBR.animation_agora_voce_joga_com_a_2,
     3800,
   );
   updateHUD();
@@ -202,11 +202,11 @@ function toggleOwlMode() {
     sfx.torch();
     if (runtime.owlMode === 'head')
       toast(
-        'A corujinha descansou na cabeça da Lia.',
+        ptBR.animation_a_corujinha_descansou_na_cabeca,
         3200,
       );
     else {
-      toast('A corujinha levantou voo e acompanha '+heroName()+'!', 3000);
+      toast(ptBR.animation_a_corujinha_levantou_voo_e+heroName()+'!', 3000);
       if (runtime.owl) {
         runtime.owl.x = (state.activeChar !== 'lia' ? runtime.mate : state).x;
         runtime.owl.y = (state.activeChar !== 'lia' ? runtime.mate : state).y - 92;
@@ -220,11 +220,11 @@ function toggleOwlMode() {
   sfx.torch();
   if (runtime.owlMode === 'head') {
     toast(
-      '🦉 A corujinha pousou na cabeça da Lia! Agora elas lutam JUNTAS: Espaço = espada + folhas cortantes!',
+      ptBR.animation_a_corujinha_pousou_na_cabeca,
       3600,
     );
   } else {
-    toast('🦉 A corujinha levantou voo! Q = ela mergulha no inimigo com as folhas.', 3200);
+    toast(ptBR.animation_a_corujinha_levantou_voo_q, 3200);
     if (runtime.owl) {
       runtime.owl.x = (state.activeChar !== 'lia' ? runtime.mate : state).x;
       runtime.owl.y = (state.activeChar !== 'lia' ? runtime.mate : state).y - 92;

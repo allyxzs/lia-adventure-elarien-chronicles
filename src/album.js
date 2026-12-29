@@ -1,22 +1,22 @@
 'use strict';
 const medals = {
-  act1: 'I · As flores desaparecidas',
-  act2: 'II · Os segredos da floresta',
-  act3: 'III · Os três faróis',
-  act4: 'IV · O mistério de Auralis',
-  act5: 'V · A queda da aurora',
-  act6: 'VI · O coração de Elarien',
-  mesa: 'Um lugar à mesa · final do resgate',
-  janelas: 'Janelas acesas · final da luz',
-  half: 'Colecionador · 25 baús',
-  all: 'Chave mestra · 51 baús',
-  seals: 'De porta em porta · todos os selos',
-  routes: 'Mãos de mestre · todas as rotas de ofício',
-  atlas: 'Cartografia · 100% da expedição',
-  trials: 'Última volta · todos os circuitos',
-  plus: 'Recomeço · Novo Jogo+',
-  garden: 'Raízes · um jardim de bolso',
-  photo: 'Primeira luz · exporte uma foto',
+  act1: ptBR.album_i_as_flores_desaparecidas,
+  act2: ptBR.album_ii_os_segredos_da_floresta,
+  act3: ptBR.album_iii_os_tres_farois,
+  act4: ptBR.album_iv_o_misterio_de_auralis,
+  act5: ptBR.album_v_a_queda_da_aurora,
+  act6: ptBR.album_vi_o_coracao_de_elarien,
+  mesa: ptBR.album_um_lugar_a_mesa_final,
+  janelas: ptBR.album_janelas_acesas_final_da_luz,
+  half: ptBR.album_colecionador_baus,
+  all: ptBR.album_chave_mestra_baus,
+  seals: ptBR.album_de_porta_em_porta_todos,
+  routes: ptBR.album_maos_de_mestre_todas_as,
+  atlas: ptBR.album_cartografia_da_expedicao,
+  trials: ptBR.album_ultima_volta_todos_os_circuitos,
+  plus: ptBR.album_recomeco_novo_jogo,
+  garden: ptBR.album_raizes_um_jardim_de_bolso,
+  photo: ptBR.album_primeira_luz_exporte_uma_foto,
 };
 function collectMedals() {
   const result = new Set(state.medals);
@@ -46,13 +46,13 @@ function collectMedals() {
 }
 function medalPage() {
   const got = collectMedals();
-  panel('Conquistas', true);
+  panel(ptBR.album_conquistas, true);
   el('h2', got.size + ' / ' + Object.keys(medals).length);
   el(
     'p',
     got.has('photo')
-      ? 'Moldura Flor de Elarien liberada.'
-      : 'Exporte sua primeira foto para liberar a moldura Flor de Elarien.',
+      ? ptBR.album_moldura_flor_de_elarien_liberada
+      : ptBR.album_exporte_sua_primeira_foto_para,
   );
   for (const [id, name] of Object.entries(medals)) {
     const row = el('article', (got.has(id) ? '✦  ' : '◇  ') + name);
@@ -61,7 +61,7 @@ function medalPage() {
 }
 function photoMenu() {
   if (!runtime.started || runtime.over || runtime.dialogue || runtime.passage || runtime.resting) return;
-  panel('Modo foto');
+  panel(ptBR.album_modo_foto);
   // Um único quadro sem letreiros. O enquadramento não move a câmera de jogo.
   const text = ctx.fillText;
   let source;
@@ -168,11 +168,11 @@ function photoMenu() {
     return row;
   }
   buttons(['1×', '1,25×', '1,5×'], 0, (i) => (zoom = 1 + i * 0.25));
-  buttons(['Natural', 'Pôr do sol', 'Aurora', 'Herbário'], 0, (i) => (tone = i));
-  const frames = buttons(['Sem moldura', 'Farol', 'Flor de Elarien'], 1, (i) => (border = i));
+  buttons([ptBR.album_natural, ptBR.album_por_do_sol, ptBR.album_aurora, ptBR.album_herbario], 0, (i) => (tone = i));
+  const frames = buttons([ptBR.album_sem_moldura, ptBR.album_farol, 'Flor de Elarien'], 1, (i) => (border = i));
   frames.lastChild.disabled = !got.has('photo');
   button(
-    'Salvar PNG',
+    ptBR.album_salvar_png,
     () => {
       const a = document.createElement('a');
       a.href = preview.toDataURL('image/png');
@@ -183,12 +183,12 @@ function photoMenu() {
         state.medals = [...got];
         frames.lastChild.disabled = false;
         const stored = saveGame();
-        note.textContent = '✦ Flor de Elarien liberada.' + (stored ? '' : ' Salve a jornada ao sair.');
+        note.textContent = ptBR.album_flor_de_elarien_liberada + (stored ? '' : ptBR.album_salve_a_jornada_ao_sair);
       }
     },
     tools,
   );
-  button('Retomar', closePanel, tools);
-  const note = el('p', got.has('photo') ? '' : 'A primeira foto libera a moldura Flor de Elarien.');
+  button(ptBR.album_retomar, closePanel, tools);
+  const note = el('p', got.has('photo') ? '' : ptBR.album_a_primeira_foto_libera_a);
   paint();
 }

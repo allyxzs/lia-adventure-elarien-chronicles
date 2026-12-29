@@ -45,26 +45,26 @@ function nearestInteractable() {
 /* Requisitos das saídas da expansão: cada trava tem nome e explicação —
    nada de transição aleatória ou porta que abre sem motivo. */
 function exitLockReason(ex) {
-  if(ex.req==='waterRoad'&&!state.beacons.water)return 'Restaure o Farol das Águas.';
-  if(ex.req==='bells'&&!(state.side.lowBell&&state.side.highBell))return 'Toque os sinos da cheia e da vazante.';
-  if(ex.req==='reflection'&&!(state.choices.tide&&state.side.lowBell&&state.side.highBell))return 'Resolva a maré na Várzea dos Sinos, a sudoeste do Lago, e decida o destino dos barcos.';
+  if(ex.req==='waterRoad'&&!state.beacons.water)return ptBR.interaction_restaure_o_farol_das_aguas;
+  if(ex.req==='bells'&&!(state.side.lowBell&&state.side.highBell))return ptBR.interaction_toque_os_sinos_da_cheia;
+  if(ex.req==='reflection'&&!(state.choices.tide&&state.side.lowBell&&state.side.highBell))return ptBR.interaction_resolva_a_mare_na_varzea;
   if (ex.req === 'plot' || ex.req === 'archive' || ex.req === 'garden') return barrier();
   if (ex.req === 'beaconWind' && !Object.values(state.beacons).every(Boolean))
-    return 'Acenda os três faróis do lago, da mina e do observatório.';
+    return ptBR.interaction_acenda_os_tres_farois_do;
   if (ex.req === 'vault' && (!state.side.sylwen || !state.seed || !Object.values(state.beacons).every(Boolean)))
-    return 'Restaure os faróis e consulte Sylwen na Biblioteca, além dos Jardins.';
-  if (ex.to === 'cripta' && runtime.pendingAncestral) return 'Escute o Guardião antes de sair.';
+    return ptBR.interaction_restaure_os_farois_e_consulte;
+  if (ex.to === 'cripta' && runtime.pendingAncestral) return ptBR.interaction_escute_o_guardiao_antes_de;
   if (!ex.req) return null;
   if (ex.req === 'seed' && !state.seed)
-    return 'Uma barreira de raízes antigas bloqueia o caminho. A Semente de Elarien — entregue pelo Guardião Ancestral — faria as raízes se abrirem…';
+    return ptBR.interaction_uma_barreira_de_raizes_antigas;
   if (ex.req === 'ancestral' && !state.bossDead)
-    return 'A porta atrás do altar está selada pelo próprio Guardião Ancestral. Ele precisa cair primeiro.';
+    return ptBR.interaction_a_porta_atras_do_altar;
   if (ex.req === 'criptaSecret' && !(state.side && state.side.criptaSecret))
-    return 'A parede aqui é lisa demais… mas há um cristal antigo brilhando na cripta. A Semente reage a cristais assim.';
+    return ptBR.interaction_a_parede_aqui_e_lisa;
   if (ex.req === 'ilhaOpen' && !(state.side && state.side.ilhaOpen))
-    return 'A água cobre os degraus da ilha. O mecanismo antigo da ilha central do lago deve baixar o nível da água…';
+    return ptBR.interaction_a_agua_cobre_os_degraus;
   if (ex.req === 'beaconWind' && !(state.beacons && state.beacons.wind))
-    return 'O caminho para Auralis é guardado pelo vento do Observatório. Enquanto o Farol dos Ventos estiver apagado, as rajadas fecham a passagem.';
+    return ptBR.interaction_o_caminho_para_auralis_e;
   return null;
 }
 function interact() {
@@ -90,16 +90,16 @@ function interact() {
     return;
   }
   if (t.kind === 'flower') {
-    if (state.quest === 'talk-yume') return toast('Fale com Yume antes de colher as flores.');
+    if (state.quest === 'talk-yume') return toast(ptBR.interaction_fale_com_yume_antes_de);
     flagList('flowers').push(t.i);
     state.flowers++;
     state.inv['Flor de Elarien']++;
     sfx.flower();
-    toast(`🌸 Flor de Elarien coletada! (${state.flowers}/3)`);
+    toast(tr307(ptBR.interaction_flor_de_elarien_coletada, state.flowers));
     if (state.flowers >= 3) {
       state.quest = 'talk-tatsuya';
       scene('fio');
-      toast('🌸 Todas as flores! Fale com Tatsuya para abrir a floresta.', 3500);
+      toast(ptBR.interaction_todas_as_flores_fale_com, 3500);
     }
     updateObjective();
     updateHUD();
@@ -116,8 +116,8 @@ function interact() {
     sfx.coin();
     if (c.item) {
       state.inv[c.item] = (state.inv[c.item] || 0) + 1;
-      toast(`🧰 Baú aberto! +${c.coins} moedas, +1 poção e ✦ ${c.item}!`, 3400);
-    } else toast(`🧰 Baú aberto! +${c.coins} moedas e +1 poção de cura!`);
+      toast(tr307(ptBR.interaction_bau_aberto_moedas_pocao_e, c.coins, c.item), 3400);
+    } else toast(tr307(ptBR.interaction_bau_aberto_moedas_e_pocao, c.coins));
     updateHUD();
     saveGame();
     return;
@@ -133,13 +133,13 @@ function interact() {
     $('garden-rest').hidden = !(state.lariMet && camps[state.area] && !planted(state.area));
     $('rest-art').src = travelers[state.activeChar]?IMG[state.activeChar+0].toDataURL():state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
     $('rest-screen').classList.remove('hidden');
-    toast(saved ? 'Vida e energia restauradas. Jornada salva.' : 'Descanso sem gravação. Exporte pelo menu.');
+    toast(saved ? ptBR.interaction_vida_e_energia_restauradas_jornada : ptBR.interaction_descanso_sem_gravacao_exporte_pelo);
     updateHUD();
     saveGame();
     return;
   }
   if (t.kind === 'torch') {
-    toast('Com Lia, use Q ou o botão da coruja junto à tocha.');
+    toast(ptBR.interaction_com_lia_use_q_ou);
     return;
   }
   if (t.kind === 'site') {
@@ -150,7 +150,7 @@ function interact() {
         burst(s.x, s.y - 16, '#a8f07a', 16);
         sfx.torch();
       }
-      openDialogue([{ name: 'Inscrição antiga', img: 'lia-expr-normal', text: s.text }]);
+      openDialogue([{ name: ptBR.interaction_inscricao_antiga, img: 'lia-expr-normal', text: s.text }]);
       return;
     }
     if (s.kind === 'lantern') {
@@ -162,13 +162,13 @@ function interact() {
       sfx.torch();
       burst(s.x, s.y - 20, '#ffe98a', 18);
       burst(s.x, s.y - 20, '#7ee7ff', 8);
-      const nome = s.label || 'Lanterna antiga';
+      const nome = s.label || ptBR.interaction_lanterna_antiga;
       if (state.side[key] >= s.need) {
         state.side[s.openFlag] = true;
         sfx.level();
         state.shake = Math.max(state.shake, 0.3);
-        toast(`✨ ${nome} acesa (${s.need}/${s.need}) — um caminho secreto se revelou!`, 3800);
-      } else toast(`🏮 ${nome} acesa! (${state.side[key]}/${s.need})`);
+        toast(tr307(ptBR.interaction_acesa_um_caminho_secreto_se, nome, s.need, s.need), 3800);
+      } else toast(tr307(ptBR.interaction_acesa, nome, state.side[key], s.need));
       updateObjective();
       updateHUD();
       return;
@@ -179,7 +179,7 @@ function interact() {
       sfx.level();
       burst(s.x, s.y - 18, '#7ee7ff', 20);
       burst(s.x, s.y - 18, '#ffd23a', 10);
-      openDialogue([{ name: 'Mecanismo antigo', img: 'lia-expr-surprised', text: s.text }]);
+      openDialogue([{ name: ptBR.interaction_mecanismo_antigo, img: 'lia-expr-surprised', text: s.text }]);
       updateObjective();
       updateHUD();
       return;
@@ -190,7 +190,7 @@ function interact() {
           {
             name: 'Lia',
             img: 'lia-expr-confused',
-            text: 'O altar do sol… algo pequeno e verde pulsa embaixo do cristal do Guardião. Ele ainda guarda este lugar.',
+            text: ptBR.interaction_o_altar_do_sol_algo,
           },
         ]);
         return;
@@ -206,15 +206,15 @@ function interact() {
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'A Semente de Elarien! O Guardião a deixou no altar, junto da inscrição dos Três Faróis: das Águas, da Rocha e dos Ventos.',
+            text: ptBR.interaction_a_semente_de_elarien_o,
           },
           {
             name: 'Lia',
             img: 'lia-expr-happy',
-            text: 'Nova missão: O Despertar dos Três Faróis. E a porta atrás do altar se abriu — uma cripta, sob as raízes!',
+            text: ptBR.interaction_nova_missao_o_despertar_dos,
           },
         ]);
-      } else toast('🌱 A Semente de Elarien pulsa, apontando para os faróis apagados.');
+      } else toast(ptBR.interaction_a_semente_de_elarien_pulsa);
       updateObjective();
       updateHUD();
       return;
@@ -227,8 +227,8 @@ function interact() {
       burst(s.x, s.y - 20, '#7ee7ff', 18);
       burst(s.x, s.y - 20, '#ffd23a', 10);
       if (state.runesLit >= 3)
-        toast('🔆 Pedra rúnica acesa! (3/3) — o selo da porta do templo se desfez!', 3600);
-      else toast(`🔆 Pedra rúnica acesa! (${state.runesLit}/3)`);
+        toast(ptBR.interaction_pedra_runica_acesa_o_selo, 3600);
+      else toast(tr307(ptBR.interaction_pedra_runica_acesa, state.runesLit));
       updateObjective();
       updateHUD();
       return;
@@ -240,11 +240,11 @@ function interact() {
       if (s.item) {
         // colecionáveis da expansão: entram na MESMA mochila
         state.inv[s.item] = (state.inv[s.item] || 0) + 1;
-        toast('✦ ' + (s.msg || 'Você encontrou: ' + s.item), 3800);
+        toast('✦ ' + (s.msg || ptBR.interaction_voce_encontrou + s.item), 3800);
       } else {
         state.fragments++;
         state.inv['Fragmento de Elarien']++;
-        toast('💠 Fragmento da Relíquia Solar encontrado! Um pedaço do sol antigo de Elarien.', 3600);
+        toast(ptBR.interaction_fragmento_da_reliquia_solar_encontrado, 3600);
       }
       updateObjective();
       updateHUD();
@@ -254,7 +254,7 @@ function interact() {
       const order = ['amber', 'blue', 'green'];
       const on = flagList('crystalsOn');
       if (on.includes(s.color)) {
-        toast('🔮 Este cristal já está aceso.');
+        toast(ptBR.interaction_este_cristal_ja_esta_aceso);
         return;
       }
       const expect = order[state.crystalSeq.length];
@@ -265,7 +265,7 @@ function interact() {
         burst(s.x, s.y - 26, '#ffffff', 14);
         burst(s.x, s.y - 26, s.color === 'amber' ? '#ffb43c' : s.color === 'blue' ? '#5aa0ff' : '#50e68c', 16);
         toast(
-          `🔮 Cristal ${s.color === 'amber' ? 'âmbar' : s.color === 'blue' ? 'azul' : 'verde'} aceso! (${state.crystalSeq.length}/3)`,
+          tr307(ptBR.interaction_cristal_aceso, s.color === 'amber' ? 'âmbar' : s.color === 'blue' ? 'azul' : 'verde', state.crystalSeq.length),
         );
         if (state.crystalSeq.length >= 3) {
           state.doorOpen = true;
@@ -276,10 +276,10 @@ function interact() {
             {
               name: 'Lia',
               img: 'lia-expr-surprised',
-              text: 'As runas do chão acenderam... a Porta Ancestral se abriu! Algo enorme dorme além dela.',
+              text: ptBR.interaction_as_runas_do_chao_acenderam,
             },
           ]);
-          toast('🏛️ O Enigma dos Três Cristais foi resolvido! A Porta Ancestral se abriu!', 4000);
+          toast(ptBR.interaction_o_enigma_dos_tres_cristais, 4000);
         }
       } else {
         state.crystalSeq = [];
@@ -287,7 +287,7 @@ function interact() {
         if (f) f.crystalsOn = [];
         state.shake = 0.35;
         sfx.hurt();
-        toast('💥 Ordem errada! Os cristais se apagaram. A inscrição da porta guarda a ordem certa.', 3600);
+        toast(ptBR.interaction_ordem_errada_os_cristais_se, 3600);
       }
       updateObjective();
       updateHUD();
@@ -304,13 +304,13 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-confused',
-          text: 'O caminho está fechado por uma barreira mágica... Preciso resolver a missão da vila primeiro.',
+          text: ptBR.interaction_o_caminho_esta_fechado_por,
         },
       ]);
       return;
     }
     if (state.area === 'village' && !state.lariMet)
-      return toast('Encontre Lari nos Campos, a leste, primeiro.');
+      return toast(ptBR.interaction_encontre_lari_nos_campos_a);
     if (
       state.area === 'forest' &&
       a.portal.to === 'templepath' &&
@@ -320,7 +320,7 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-confused',
-          text: 'O portal do templo ainda está selado. Acenda as 3 tochas da floresta com a coruja (Q).',
+          text: ptBR.interaction_o_portal_do_templo_ainda,
         },
       ]);
       return;
@@ -330,7 +330,7 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-confused',
-          text: 'A porta do templo está selada por runas antigas. Acenda as 3 pedras rúnicas do caminho (E) para desfazer o selo.',
+          text: ptBR.interaction_a_porta_do_templo_esta,
         },
       ]);
       return;
@@ -339,37 +339,37 @@ function interact() {
     if (a.portal.to === 'village') {
       enterArea('village', { x: 1800, y: 540 });
       if(state.lariMet)scene('sino');
-      toast('🌇 De volta à Vila do Pôr do Sol!');
+      toast(ptBR.interaction_de_volta_a_vila_do);
     } else if (a.portal.to === 'forest') {
       enterArea('forest');
-      toast('🌲 Você entrou na Floresta Sussurrante!');
+      toast(ptBR.interaction_voce_entrou_na_floresta_sussurrante);
     } else if (a.portal.to === 'templepath') {
       enterArea('templepath');
-      toast('🏛️ Você chegou ao Caminho do Templo!');
+      toast(ptBR.interaction_voce_chegou_ao_caminho_do);
       if (state.quest === 'temple') {
         openDialogue([
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'Olha só... um templo antigo escondido além da floresta! As pedras do caminho têm runas apagadas.',
+            text: ptBR.interaction_olha_so_um_templo_antigo,
           },
           {
             name: 'Lia',
             img: 'lia-expr-normal',
-            text: 'Missão: O Segredo de Elarien. Vou explorar o caminho, acender as pedras rúnicas e descobrir o que o templo guarda.',
+            text: ptBR.interaction_missao_o_segredo_de_elarien,
           },
         ]);
       }
     } else if (a.portal.to === 'temple') {
       if (state.quest !== 'done' && state.quest !== 'beacons') state.quest = 'boss';
       enterArea('temple');
-      toast('⛩️ Você entrou no Interior do Templo de Elarien...');
+      toast(ptBR.interaction_voce_entrou_no_interior_do);
       sfx.boss();
       openDialogue([
         {
           name: 'Lia',
           img: 'lia-expr-surprised',
-          text: 'O salão do sol antigo... Três cristais dormem nos pedestais, e uma porta ancestral guarda o alto do templo.',
+          text: ptBR.interaction_o_salao_do_sol_antigo,
         },
       ]);
     }
@@ -378,7 +378,7 @@ function interact() {
   if (t.kind === 'portal2' && a.portal2.to === 'forest') {
     saveGame();
     enterArea('forest', { x: 1643, y: 430 });
-    toast('🌲 De volta à Floresta Sussurrante!');
+    toast(ptBR.interaction_de_volta_a_floresta_sussurrante);
     return;
   }
   if (t.kind === 'portal2') {
@@ -390,20 +390,20 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-confused',
-          text: 'A trilha do leste está fechada por uma barreira mágica... Ela só se abre quando eu terminar as missões da vila: colher as 3 Flores de Elarien e falar com o Tatsuya.',
+          text: ptBR.interaction_a_trilha_do_leste_esta,
         },
       ]);
       return;
     }
     saveGame();
     enterArea('campos');
-    toast('🌻 Você chegou aos Campos de Elarien!');
+    toast(ptBR.interaction_voce_chegou_aos_campos_de);
     if (!state.lariMet)
       openDialogue([
         {
           name: 'Lia',
           img: 'lia-expr-surprised',
-          text: 'Que lugar lindo! Um rio com ponte, barracas, uma fazenda com ovelhinhas... e tem alguém perto da barraca vermelha!',
+          text: ptBR.interaction_que_lugar_lindo_um_rio,
         },
       ]);
     return;
@@ -420,19 +420,19 @@ function interact() {
     if (ex.req === 'vault') state.side.greatGate = true;
     saveGame();
     enterArea(ex.to, { x: ex.sx, y: ex.sy });
-    toast('🗺️ Você chegou: ' + areaDef().name, 3000);
+    toast(ptBR.interaction_voce_chegou + areaDef().name, 3000);
     if (ex.req === 'vault' && !state.side.firstGate) {
       state.side.firstGate = true;
       openDialogue([
         {
-          name: 'Sylwen',
+          name: ptBR.interaction_sylwen,
           img: 'face0',
-          text: 'Água, rocha, vento. A quarta chave sempre foi uma testemunha. Quando você leu os nomes em voz alta, a cidade se lembrou.',
+          text: ptBR.interaction_agua_rocha_vento_a_quarta,
         },
         {
           name: 'Lia',
           img: 'lia-expr-surprised',
-          text: 'O Portão abriu! Consigo ouvir as engrenagens debaixo dos nossos pés.',
+          text: ptBR.interaction_o_portao_abriu_consigo_ouvir,
         },
       ]);
     }
@@ -442,7 +442,7 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-surprised',
-          text: 'A névoa cobre tudo… mas olha: trilhas, um rio, ruínas antigas — e fumaça de vila a leste. O mundo é muito maior do que eu imaginava!',
+          text: ptBR.interaction_a_nevoa_cobre_tudo_mas,
         },
       ]);
     }
@@ -452,7 +452,7 @@ function interact() {
         {
           name: 'Lia',
           img: 'lia-expr-surprised',
-          text: 'Auralis… torres de pedra sobre ruínas de uma civilização inteira. Dizem que aqui embaixo dorme algo maior que os três Faróis.',
+          text: ptBR.interaction_auralis_torres_de_pedra_sobre,
         },
       ]);
     }

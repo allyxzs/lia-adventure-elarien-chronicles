@@ -64,16 +64,16 @@ function panel(title, menu = false) {
 }
 function pause() {
   if (runtime.arena) {
-    panel('Arena');
-    button('Retomar', closePanel);button('Grupo',groupMenu);button('Modo foto',photoMenu);
-    button('Abandonar o circuito', () => {
+    panel(ptBR.ui_arena);
+    button(ptBR.ui_retomar, closePanel);button(ptBR.ui_grupo,groupMenu);button(ptBR.ui_modo_foto,photoMenu);
+    button(ptBR.ui_abandonar_o_circuito, () => {
       closePanel();
       finishTrial();
     });
     return;
   }
-  panel('Jornada', true);
-  button('Grupo',groupMenu);button('Modo foto',photoMenu);
+  panel(ptBR.ui_jornada, true);
+  button(ptBR.ui_grupo,groupMenu);button(ptBR.ui_modo_foto,photoMenu);
   const ribbon = el('div', '', page, 'journey-banner');
   for(const who of state.lariMet ? ['lia-expr-happy','lari-expr-smile'] : ['lia-expr-happy','owl']) {
     const portrait=IMG[who];
@@ -83,49 +83,49 @@ function pause() {
   el('p', goal());
   el(
     'p',
-    'Arquivo ' +
+    ptBR.ui_arquivo +
       slot +
       ' • ' +
       Math.floor(state.playSeconds / 60) +
-      ' min • ' +
+      ptBR.ui_min +
       state.coins +
-      ' moedas • ' +
+      ptBR.ui_moedas +
       weatherLabel(),
   );
-  button('Expedição • ' + completion() + '%', ledger);
-  const ally=state.activeChar==='lari'?'Mel':'a coruja';
+  button(ptBR.ui_expedicao + completion() + '%', ledger);
+  const ally=state.activeChar==='lari'?'Mel':ptBR.ui_a_coruja;
   const recovery=Math.max(0,Math.ceil((state.side.bondReady||0)-state.playSeconds));
   const danger=runtime.enemies.some(e=>!e.dead&&distance(state,e)<275);
-  button(danger?'Carinho • afaste-se dos inimigos':'Acariciar '+ally+(recovery?' · energia em '+recovery+' s':''),bondAction,page,danger||runtime.affection>0);
-  button('Salvar agora', () => {
-    el('p', saveGame() ? 'Jornada gravada.' : 'Armazenamento indisponível. Exporte o arquivo.');
+  button(danger?ptBR.ui_carinho_afaste_se_dos_inimigos:ptBR.ui_acariciar+ally+(recovery?ptBR.ui_energia_em+recovery+' s':''),bondAction,page,danger||runtime.affection>0);
+  button(ptBR.ui_salvar_agora, () => {
+    el('p', saveGame() ? ptBR.ui_jornada_gravada : ptBR.ui_armazenamento_indisponivel_exporte_o_arquivo);
   });
-  button('Exportar JSON', exportSave);
-  button('Retomar', closePanel);
-  button('Voltar à entrada', () => {
+  button(ptBR.ui_exportar_json, exportSave);
+  button(ptBR.ui_retomar, closePanel);
+  button(ptBR.ui_voltar_a_entrada, () => {
     closePanel();
     enterArea(state.area);
   });
-  button('Título', () => {
-    if (saveGame() || confirm('Falha ao salvar. Sair mesmo assim?')) {
+  button(ptBR.ui_titulo, () => {
+    if (saveGame() || confirm(ptBR.ui_falha_ao_salvar_sair_mesmo)) {
       closePanel();
       showTitle();
     }
   });
   if (state.won) {
-    button('Arenas', arenaMenu);
-    button('Rever créditos', credits);
-    button('Novo Jogo +' + (state.cycle + 1), () => slotsMenu('plus'));
+    button(ptBR.ui_arenas, arenaMenu);
+    button(ptBR.ui_rever_creditos, credits);
+    button(ptBR.ui_novo_jogo + (state.cycle + 1), () => slotsMenu('plus'));
   }
 }
 function slotsMenu(mode = 'load') {
   warmTerrain();
-  panel(mode === 'new' ? 'Nova jornada' : mode === 'plus' ? 'Novo Jogo+' : 'Arquivos');
+  panel(mode === 'new' ? ptBR.ui_nova_jornada : mode === 'plus' ? ptBR.ui_novo_jogo_2 : ptBR.ui_arquivos);
   if (mode === 'new') difficultyButtons();
   if (mode === 'plus')
     el(
       'p',
-      'Os níveis, talentos e equipamentos seguem com você. Escolha outro arquivo. Os inimigos ganham 32% de vida e poder por ciclo.',
+      ptBR.ui_os_niveis_talentos_e_equipamentos,
     );
   for (let n = 1; n <= 3; n++) {
     const d = readSave(n),
@@ -133,26 +133,26 @@ function slotsMenu(mode = 'load') {
       back = recovered;
     page.className = 'folios';
     let row = el('article', '', page, 'folio');
-    const stamp = p ? IMG[p.activeChar+'Face']||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
+    const stamp = p ? IMG[p.activeChar+ptBR.ui_face]||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
     if (stamp) row.append(crop(stamp, 0, 0, stamp.width, stamp.height));
-    el('h3', 'Arquivo ' + n + (back ? ' • cópia recuperada' : ''), row);
+    el('h3', ptBR.ui_arquivo + n + (back ? ptBR.ui_copia_recuperada : ''), row);
     el(
       'p',
       p
         ? AREAS[p.area].name +
-            ' • Nv ' +
+            ptBR.ui_nv +
             p.level +
             ' • ' +
             Math.floor(p.playSeconds / 60) +
-            ' min' +
-            (p.won ? ' • Epílogo' : '')
-        : 'Espaço livre',
+            ptBR.ui_min_2 +
+            (p.won ? ptBR.ui_epilogo : '')
+        : ptBR.ui_espaco_livre,
       row,
     );
     button(
-      mode === 'load' ? 'Continuar' : 'Começar',
+      mode === 'load' ? ptBR.ui_continuar : ptBR.ui_comecar,
       () => {
-        if (p && mode !== 'load' && !confirm('Substituir o arquivo ' + n + '?')) return;
+        if (p && mode !== 'load' && !confirm(ptBR.ui_substituir_o_arquivo + n + '?')) return;
         const carry = mode === 'plus' ? state : null;
         closePanel();
         slot = n;
@@ -164,7 +164,7 @@ function slotsMenu(mode = 'load') {
     if (!runtime.started) {
       if (p)
         button(
-          'Exportar',
+          ptBR.ui_exportar,
           () => {
             slot = n;
             exportSave();
@@ -172,7 +172,7 @@ function slotsMenu(mode = 'load') {
           row,
         );
       button(
-        'Importar',
+        ptBR.ui_importar,
         () => {
           let f = document.createElement('input');
           f.type = 'file';
@@ -182,12 +182,12 @@ function slotsMenu(mode = 'load') {
               if (f.files[0].size > 1500000) throw Error();
               const raw = await f.files[0].text();
               validateSave(raw);
-              if (p && !confirm('Substituir o arquivo ' + n + '?')) return;
+              if (p && !confirm(ptBR.ui_substituir_o_arquivo + n + '?')) return;
               slot = n;
               commitSave(raw);
               slotsMenu();
             } catch {
-              el('p', 'Importação recusada. Confira o JSON ou o espaço disponível.', row);
+              el('p', ptBR.ui_importacao_recusada_confira_o_json, row);
             }
           };
           f.click();
@@ -198,21 +198,21 @@ function slotsMenu(mode = 'load') {
   }
 }
 function inventory() {
-  panel('Mochila', true);
-  el('p', state.coins + ' moedas • ' + effects.map((k, i) => k + ' ' + stats()[i]).join('  ·  '));
+  panel(ptBR.ui_mochila, true);
+  el('p', state.coins + ptBR.ui_moedas + effects.map((k, i) => k + ' ' + stats()[i]).join('  ·  '));
   const search=el('input','',page,'lookup');
-  search.type='search';search.placeholder='Buscar na mochila…';
-  search.setAttribute('aria-label','Buscar na mochila');
-  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  search.type='search';search.placeholder=ptBR.ui_buscar_na_mochila;
+  search.setAttribute('aria-label',ptBR.ui_buscar_na_mochila_2);
+  const fold=s=>s.normalize(ptBR.ui_nfd).replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let list = Object.keys(ITEMS).filter((k) => state.inv[k] > 0);
-  if (sortMode) list.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (sortMode) list.sort((a, b) => a.localeCompare(b, ptBR.ui_pt_br));
   if (!list.some((k) => ITEMS[k].category === category)) category = '';
   for (let c of new Set(['', ...list.map((k) => ITEMS[k].category)]))
-    button(c || 'Tudo', () => {
+    button(c || ptBR.ui_tudo, () => {
       category = c;
       inventory();
     }).classList.toggle('on', c === category);
-  button(sortMode ? 'Por tipo' : 'A–Z', () => {
+  button(sortMode ? ptBR.ui_por_tipo : 'A–Z', () => {
     sortMode = !sortMode;
     inventory();
   });
@@ -224,7 +224,7 @@ function inventory() {
       card.hidden=!fold(card.textContent).includes(fold(search.value.trim()));
       if(!card.hidden)visible++;
     }
-    count.textContent=visible?visible+(visible===1?' item':' itens'):'Nenhum item encontrado.';
+    count.textContent=visible?visible+(visible===1?ptBR.ui_item:ptBR.ui_itens):ptBR.ui_nenhum_item_encontrado;
   };
   for (const k of list) {
     const d = ITEMS[k],
@@ -234,14 +234,14 @@ function inventory() {
     if (d.effect) {
       const active = state.equip[cat] === k;
       const change=d.power+(state.upgrades[k]||0)-bonus(cat);
-      if (!active) el('small',(state.equip[cat]||'Sem equipamento')+'  →  '+(change>=0?'+':'')+change+' '+d.effect,card,change>0?'better':'');
-      else el('small','◆ Em uso',card,'better');
+      if (!active) el('small',(state.equip[cat]||ptBR.ui_sem_equipamento)+'  →  '+(change>=0?'+':'')+change+' '+d.effect,card,change>0?'better':'');
+      else el('small',ptBR.ui_em_uso,card,'better');
       if (runtime.newGear?.has(k)){
-        card.querySelector('h4').prepend('Novo · ');
+        card.querySelector('h4').prepend(ptBR.ui_novo);
         runtime.newGear.delete(k);
       }
       button(
-        active ? 'Retirar' : 'Equipar',
+        active ? ptBR.ui_retirar : ptBR.ui_equipar,
         () => {
           if (active) delete state.equip[cat];
           else state.equip[cat] = k;
@@ -252,7 +252,7 @@ function inventory() {
       );
     } else if (cat === 'Consumo')
       button(
-        'Usar',
+        ptBR.ui_usar,
         () => {
           consume(k);
           inventory();
@@ -276,18 +276,18 @@ function service(n) {
     state.side.solar = true;
     return speak(
       n,
-      'Noctel era o jardim do reino. A rainha escondia mudas no forro do vestido para atravessar as muralhas.',
+      ptBR.ui_noctel_era_o_jardim_do,
     );
   }
   if (n.service === 'bless') {
     runtime.hitCd = 12;
-    return speak(n, 'Leve esta proteção de vidro. Por doze segundos, a dor se esquecerá de você.');
+    return speak(n, ptBR.ui_leve_esta_protecao_de_vidro);
   }
-  panel(n.name + ' • ' + state.coins + ' moedas');
+  panel(n.name + ' • ' + state.coins + ptBR.ui_moedas_2);
   if (n.service === 'inn') {
-    el('p', 'Um quarto quentinho para as duas e um canto de palha para Mel.');
+    el('p', ptBR.ui_um_quarto_quentinho_para_as);
     button(
-      'Dormir até de manhã • 8 moedas',
+      ptBR.ui_dormir_ate_de_manha_moedas,
       () => {
         money(-8);
         state.playSeconds += 480 - (state.playSeconds % 480);
@@ -301,12 +301,12 @@ function service(n) {
     );
     return;
   }
-  if (n.id === 'room3' && state.won) button('Arenas da Guilda', arenaMenu);
+  if (n.id === 'room3' && state.won) button(ptBR.ui_arenas_da_guilda, arenaMenu);
   if (n.service === 'potions') page.append(crop(IMG.emotion2, 0, 0, 115, 115));
   if (n.service === 'potions')
     el(
       'p',
-      'Lysera • A névoa anda entrando nos pulmões dos meninos. Leve chá para o brejo. Preparei um frasco com as últimas folhas.',
+      ptBR.ui_lysera_a_nevoa_anda_entrando,
     );
   if (n.service === 'potions') brew();
   const forge = n.service === 'forge',
@@ -318,7 +318,7 @@ function service(n) {
           ? d.category === 'Consumo'
           : d.effect && d.tier < 7;
     });
-  if (forge) el('p', 'Aprimore cada modelo até três vezes. O reforço vale para todas as cópias.');
+  if (forge) el('p', ptBR.ui_aprimore_cada_modelo_ate_tres);
   const grid = el('div', '', page, 'grid');
   for (const k of stock) {
     const d = ITEMS[k],
@@ -326,7 +326,7 @@ function service(n) {
       lv = state.upgrades[k] || 0,
       price = forge ? 40 * (lv + 1) : d.price;
     button(
-      (forge ? 'Reforçar ' : 'Comprar ') + price,
+      (forge ? ptBR.ui_reforcar : ptBR.ui_comprar) + price,
       () => {
         if (state.coins < price) return;
         if (forge) state.upgrades[k] = lv + 1;
@@ -343,7 +343,7 @@ function service(n) {
       sell = Math.floor(d.price * 0.32);
     if (!forge && qty > (state.equip[d.category] === k ? 1 : 0))
       button(
-        'Vender +' + sell,
+        ptBR.ui_vender + sell,
         () => {
           grant(k, -1);
           money(sell);
@@ -355,16 +355,16 @@ function service(n) {
   }
 }
 function skills() {
-  panel('Talentos', true);
-  el('h3', state.points + ' pontos • um por nível e por guardião');
+  panel(ptBR.ui_talentos, true);
+  el('h3', state.points + ptBR.ui_pontos_um_por_nivel_e);
   el(
     'p',
-    'Convergência • acerte quatro golpes, depois troque de heroína com T para unir Mel e a coruja. A marca dura enquanto você estiver na área.',
+    ptBR.ui_convergencia_acerte_quatro_golpes_depois,
   );
   const grid = el('div', '', page, 'grid');
   for (let [i, [id, [name, effect, need]]] of Object.entries(SKILLS).entries()) {
-    if (i === 0) el('h3', 'Lia • Espada e natureza', grid).style.gridColumn = '1 / -1';
-    if (i === 6) el('h3', 'Lari • Feiticeira Dourada', grid).style.gridColumn = '1 / -1';
+    if (i === 0) el('h3', ptBR.ui_lia_espada_e_natureza, grid).style.gridColumn = '1 / -1';
+    if (i === 6) el('h3', ptBR.ui_lari_feiticeira_dourada, grid).style.gridColumn = '1 / -1';
     const card = el('article', '', grid);
     card.append(atelier305.icon(id,null,i));
     el('h4', (i < 6 ? 'Lia' : 'Lari') + ' · ' + name, card);
@@ -372,7 +372,7 @@ function skills() {
     const lock = need && !knows(need);
     if(knows(id))card.classList.add('learned');
     button(
-      knows(id) ? 'Aprendido' : lock ? 'Requer ' + need : 'Aprender • 1',
+      knows(id) ? ptBR.ui_aprendido : lock ? ptBR.ui_requer + need : ptBR.ui_aprender,
       () => {
         state.points--;
         state.skills.push(id);
@@ -385,20 +385,20 @@ function skills() {
   }
 }
 function journal() {
-  panel('Diário', true);
-  button('Conquistas',medalPage);
-  button('Rotas de ofício', fieldLog);
-  button('Um jardim de bolso · '+(state.side.gardenDone?'✓':gardenCount()+'/3'),gardenJournal);
-  button('Expedição • ' + completion() + '%', ledger);
-  el('h2', 'A Semente de Elarien');
+  panel(ptBR.ui_diario, true);
+  button(ptBR.ui_conquistas,medalPage);
+  button(ptBR.ui_rotas_de_oficio, fieldLog);
+  button(ptBR.ui_um_jardim_de_bolso+(state.side.gardenDone?'✓':gardenCount()+'/3'),gardenJournal);
+  button(ptBR.ui_expedicao + completion() + '%', ledger);
+  el('h2', ptBR.ui_a_semente_de_elarien);
   el('p', goal());
   const acts = [
-    'As flores desaparecidas',
-    'Os segredos da floresta',
-    'Os três faróis',
-    'O mistério de Auralis',
-    'A queda da aurora',
-    'O coração de Elarien',
+    ptBR.ui_as_flores_desaparecidas,
+    ptBR.ui_os_segredos_da_floresta,
+    ptBR.ui_os_tres_farois,
+    ptBR.ui_o_misterio_de_auralis,
+    ptBR.ui_a_queda_da_aurora,
+    ptBR.ui_o_coracao_de_elarien,
   ];
   const done = [
     state.talkedTatsuya,
@@ -411,42 +411,42 @@ function journal() {
   acts.forEach((name, i) => el('span', (done[i] ? '✓ ' : '◇ ') + (i + 1) + ' · ' + name + '   '));
   for (const [title, visible, complete, prize] of [
     [
-      'Ovelhas em perigo • afaste os três slimes roxos nos Campos',
+      ptBR.ui_ovelhas_em_perigo_afaste_os,
       state.lariMet,
       state.lariQuest === 'done',
-      '30 moedas',
+      ptBR.ui_moedas_3,
     ],
     [
-      'Mirante do Vale • leia a placa a nordeste e volte a Miralume',
+      ptBR.ui_mirante_do_vale_leia_a,
       state.side.cartoQuest || state.hasMap,
       state.hasMap,
-      'Mapa Regional',
+      ptBR.ui_mapa_regional,
     ],
     [
-      'A lâmina de Bram • leve dois fragmentos à forja de Miralume',
+      ptBR.ui_a_lamina_de_bram_leve,
       state.discovered.includes('miralume'),
       state.side.ferreiroDone,
-      '+4 força',
+      ptBR.ui_forca,
     ],
     [
-      'Filhote perdido • na caverna ao norte da Rota do Rio',
+      ptBR.ui_filhote_perdido_na_caverna_ao,
       state.side.lostQuest || state.side.lostAchado,
       state.side.lostEntregue,
-      'Pérola do Rio',
+      ptBR.ui_perola_do_rio,
     ],
     [
-      'Ferramentas • traga a caixa do sudeste da mina às Galerias',
+      ptBR.ui_ferramentas_traga_a_caixa_do,
       state.side.mineiroQuest || state.side.mineiroDone,
       state.side.mineiroDone,
-      '45 moedas',
+      ptBR.ui_moedas_4,
     ],
   ])
     if (visible) el('p', (complete ? '✓ ' : '◆ ') + title + ' • ' + prize);
   el(
     'p',
-    'Ecos ' +
+    ptBR.ui_ecos +
       Object.keys(state.secrets).length +
-      '/32 • Procure a flor luminosa com Q. Minimapa verde para objetivos, azul para saídas, laranja para baús e fogueiras.',
+      ptBR.ui_procure_a_flor_luminosa_com,
   );
   for (const [i, [area, , name, title, hint, test, end]] of jobs.entries()) {
     if (i >= 31 && !state.won) continue;
@@ -454,7 +454,7 @@ function journal() {
       card = el('article', '');
     el(
       'h4',
-      (s === 'feita' ? '✓ ' : s ? '◆ ' : '◇ ') + title + ' • ' + name + ' em ' + AREAS[area].name,
+      (s === 'feita' ? '✓ ' : s ? '◆ ' : '◇ ') + title + ' • ' + name + ptBR.ui_em + AREAS[area].name,
       card,
     );
     el(
@@ -462,27 +462,27 @@ function journal() {
       (s === 'feita'
         ? end
         : s && test(state)
-          ? 'Volte para receber sua recompensa.'
+          ? ptBR.ui_volte_para_receber_sua_recompensa
           : s
             ? hint
-            : 'Fale com ' + name + '.') +
+            : ptBR.ui_fale_com + name + '.') +
         ' • ' +
         gift(i) +
         ' + ' +
         (18 + i) +
-        ' moedas',
+        ptBR.ui_moedas_2,
       card,
     );
   }
 }
 function bestiary() {
-  panel('Bestiário', true);
+  panel(ptBR.ui_bestiario, true);
   const goals = [
-    ['Duas guardiãs', state.lariMet],
-    ['Luz do reino', state.side.greatGate],
-    ['Aurora', state.won],
-    ['Todas as vozes', Object.keys(state.secrets).length === 32],
-    ['O último pedido', jobs.every((_, i) => state.contracts[i] === 'feita')],
+    [ptBR.ui_duas_guardias, state.lariMet],
+    [ptBR.ui_luz_do_reino, state.side.greatGate],
+    [ptBR.ui_aurora, state.won],
+    [ptBR.ui_todas_as_vozes, Object.keys(state.secrets).length === 32],
+    [ptBR.ui_o_ultimo_pedido, jobs.every((_, i) => state.contracts[i] === 'feita')],
   ];
   for (const [n, v] of goals) el('p', (v ? '★ ' : '☆ ') + n);
   const grid = el('div', '', page, 'grid');
@@ -492,16 +492,16 @@ function bestiary() {
     const c = el('article','',grid);
     c.append(creatures305.card(k));
     el('h4', e.name + ' ×' + v, c);
-    el('p', e.style + ' • Vulnerável a ' + (e.weak === 'lia' ? 'aço' : 'ouro'), c);
+    el('p', e.style + ptBR.ui_vulneravel_a + (e.weak === 'lia' ? 'aço' : 'ouro'), c);
   }
 }
 function choice() {
-  panel('A maré de Nerion');
+  panel(ptBR.ui_a_mare_de_nerion);
   page.append(crop(IMG.emotion3, 0, 0, 115, 115));
   el('p', cast.nerion[3]);
   for (const [k, v] of [
-    ['resgate', 'Guiar os barcos • receber bálsamos'],
-    ['luz', 'Guardar a luz • reforçar a espada'],
+    ['resgate', ptBR.ui_guiar_os_barcos_receber_balsamos],
+    ['luz', ptBR.ui_guardar_a_luz_reforcar_a],
   ])
     button(v, () => {
       if (state.choices.tide) return;
@@ -513,30 +513,30 @@ function choice() {
     });
 }
 function credits() {
-  panel('Créditos');
-  el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0.7 • Elarien Chronicles');
+  panel(ptBR.ui_creditos);
+  el('h2', state.choices.tide === 'resgate' ? ptBR.ui_a_mesa_comprida : ptBR.ui_sete_janelas);
+  el('p', ptBR.ui_lia_adventure_elarien_chronicles);
   el(
     'p',
-    'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
+    ptBR.ui_a_costura_da_manha_roteiro,
   );
   el(
     'p',
-    'Criação, arte, personagens e história original de Allyson Santos Lima (allyxzs) • © TOTTENHAM STUDIOS',
+    ptBR.ui_criacao_arte_personagens_e_historia,
   );
   el(
     'p',
-    'Você abriu o pós-jogo. Procure Nina Luz na vila, Azim em Auralis e Nuno no porto. Novos guardiões aguardam na ilha e na caverna.',
+    ptBR.ui_voce_abriu_o_pos_jogo,
   );
-  button('Voltar à vila', () => {
+  button(ptBR.ui_voltar_a_vila, () => {
     closePanel();
     enterArea('village');
   });
-  button('Ficar aqui', closePanel);
+  button(ptBR.ui_ficar_aqui, closePanel);
 }
 function worldMap() {
   if (runtime.arena) return pause();
-  panel('Mapa', true);
+  panel(ptBR.ui_mapa, true);
   const ids = [...Object.keys(echoes), ...Object.keys(AREAS).filter((k) => AREAS[k].expedition)],
     seen = (k) => state.discovered.includes(k);
   el(
@@ -544,10 +544,10 @@ function worldMap() {
     ids.filter(seen).length +
       '/' +
       ids.length +
-      ' • Sua região em dourado. ! indica pedidos. ✦ marca ecos encontrados. ' +
+      ptBR.ui_sua_regiao_em_dourado_indica +
       (state.hasMap
-        ? 'Viaje para uma região visitada fora de combate.'
-        : 'Obtenha o mapa do Cartógrafo em Miralume para viajar.'),
+        ? ptBR.ui_viaje_para_uma_regiao_visitada
+        : ptBR.ui_obtenha_o_mapa_do_cartografo),
   );
   const c = el('canvas', '', page, 'chart');
   c.width = 852;
@@ -627,7 +627,7 @@ function worldMap() {
       cur = k === here;
     cartography305.marker(m,i,x,y,cur,seen(k),markers(k).trim());
   });
-  const hint = el('p', '◆ Rota de ofício  •  Cadeado indica um local a descobrir. Selecione um destino para consultar a rota.');
+  const hint = el('p', ptBR.ui_rota_de_oficio_cadeado_indica);
   const detail = el('article', '');
   const choices = el('div', '', page, 'destinations');
   function select(k) {
@@ -637,23 +637,23 @@ function worldMap() {
     const neighbors = [a.portal, a.portal2, ...(a.exits || [])].filter(
       (ex) => ex && ids.includes(ex.to) && seen(ex.to),
     );
-    el('h3', a.name + markers(k) + (here === k ? ' • Você está aqui' : ''), detail);
+    el('h3', a.name + markers(k) + (here === k ? ptBR.ui_voce_esta_aqui : ''), detail);
     el(
       'small',
-      'Conexões conhecidas • ' +
-        (neighbors.map((e) => AREAS[e.to].name).join(' · ') || 'Explore os arredores'),
+      ptBR.ui_conexoes_conhecidas +
+        (neighbors.map((e) => AREAS[e.to].name).join(' · ') || ptBR.ui_explore_os_arredores),
       detail,
     );
     const info=[];
-    if(a.campfire)info.push('Fogueira');
-    if(camps[k] && state.lariMet) info.push(planted(k)?'Canteiro florido':'Semente de Yume');
-    if(a.npcs?.some(n=>n.service))info.push('Serviços');
+    if(a.campfire)info.push(ptBR.ui_fogueira);
+    if(camps[k] && state.lariMet) info.push(planted(k)?ptBR.ui_canteiro_florido:ptBR.ui_semente_de_yume);
+    if(a.npcs?.some(n=>n.service))info.push(ptBR.ui_servicos);
     const boss = k==='temple' ? {type:'bossanc'} : a.trial && state.won ? {type:a.trial} : a.bossSpawn;
-    if(boss)info.push((state.defeated[boss.type]||k==='temple'&&state.bossDead)?'Guardião vencido':'Guardião');
+    if(boss)info.push((state.defeated[boss.type]||k==='temple'&&state.bossDead)?ptBR.ui_guardiao_vencido:ptBR.ui_guardiao);
     if(info.length)el('small',info.join('  ·  '),detail);
     if (k !== here)
       button(
-        near ? 'Inimigo próximo' : state.hasMap ? 'Viajar' : 'Mapa necessário',
+        near ? ptBR.ui_inimigo_proximo : state.hasMap ? ptBR.ui_viajar : ptBR.ui_mapa_necessario,
         () => {
           if (
             !state.hasMap ||
@@ -687,31 +687,31 @@ function worldMap() {
     const i = points.findIndex(([u, v]) => Math.abs(x - u) < 28 && Math.abs(y - v) < 29);
     if (i < 0) return;
     if (!seen(ids[i])) {
-      hint.textContent = 'Região desconhecida • Visite a pé para registrar no mapa.';
+      hint.textContent = ptBR.ui_regiao_desconhecida_visite_a_pe;
       return;
     }
-    hint.textContent = '◆ Rota de ofício  •  Selecione um local para consultar o trajeto.';
+    hint.textContent = ptBR.ui_rota_de_oficio_selecione_um;
     select(ids[i]);
     detail.scrollIntoView({ block: 'nearest' });
   };
 }
 function settings() {
-  panel('Ajustes', true);
+  panel(ptBR.ui_ajustes, true);
   difficultyButtons();
-  el('h3','Detalhes do cenário');
-  for(const [value,label] of [['eco','Economia'],['balanced','Equilibrado'],['max','Máximo']]){
+  el('h3',ptBR.ui_detalhes_do_cenario);
+  for(const [value,label] of [['eco',ptBR.ui_economia],['balanced',ptBR.ui_equilibrado],['max',ptBR.ui_maximo]]){
     const b=button(label,()=>{options.quality=value;saveGame();settings()});
     b.classList.toggle('on',value===options.quality);
     b.setAttribute('aria-pressed',String(value===options.quality));
   }
-  el('small',{eco:'Reduz efeitos opcionais e partículas.',balanced:'Adapta os efeitos à duração dos quadros.',max:'Mantém os efeitos habilitados mesmo nas cenas mais pesadas.'}[options.quality]);
-  el('h3','Som e leitura');
+  el('small',{eco:ptBR.ui_reduz_efeitos_opcionais_e_particulas,balanced:ptBR.ui_adapta_os_efeitos_a_duracao,max:ptBR.ui_mantem_os_efeitos_habilitados_mesmo}[options.quality]);
+  el('h3',ptBR.ui_som_e_leitura);
   for (let [k, name, max, min] of [
-    ['music', 'Música', 100, 0],
-    ['fx', 'Efeitos', 100, 0],
-    ['ambient', 'Ambiente', 100, 0],
-    ['scale', 'Escala', 145, 85],
-    ['speed', 'Diálogo • intervalo em ms', 60, 0],
+    ['music', ptBR.ui_musica, 100, 0],
+    ['fx', ptBR.ui_efeitos, 100, 0],
+    ['ambient', ptBR.ui_ambiente, 100, 0],
+    ['scale', ptBR.ui_escala, 145, 85],
+    ['speed', ptBR.ui_dialogo_intervalo_em_ms, 60, 0],
   ]) {
     let label = el('label', name),
       r = el('input', '', label);
@@ -725,12 +725,12 @@ function settings() {
     };
     r.onchange = saveGame;
   }
-  el('h3','Acessibilidade e efeitos');
+  el('h3',ptBR.ui_acessibilidade_e_efeitos);
   const toggles=['contrast','motion','shake','particles','flashes','weather','moments','hitstop'];
   if(navigator.vibrate)toggles.push('touchPulse');
   for (let k of toggles)
     button(
-      { motion:'Câmera suave e movimento',weather:'Clima',moments:'Faixas de descoberta',hitstop:'Pausa de impacto',touchPulse:'Vibração ao tocar', contrast: 'Alto contraste', shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] +
+      { motion:ptBR.ui_camera_suave_e_movimento,weather:ptBR.ui_clima,moments:ptBR.ui_faixas_de_descoberta,hitstop:ptBR.ui_pausa_de_impacto,touchPulse:ptBR.ui_vibracao_ao_tocar, contrast: 'Alto contraste', shake: ptBR.ui_tremor, particles: ptBR.ui_particulas, flashes: ptBR.ui_flashes }[k] +
         (options[k] ? ' ✓' : ' ×'),
       () => {
         options[k] = !options[k];
@@ -739,13 +739,13 @@ function settings() {
         settings();
       },
     );
-  el('p', 'Selecione uma ação e pressione uma tecla livre. Esc cancela.');
+  el('p', ptBR.ui_selecione_uma_acao_e_pressione);
   for (let [code, action] of Object.entries(bindings))
     button(commands[action] + ' · ' + (options.keys[action] || code), (ev) => {
       remap = action;
-      ev.currentTarget.textContent = 'Aguardando tecla…';
+      ev.currentTarget.textContent = ptBR.ui_aguardando_tecla;
     });
-  button('Restaurar teclas', () => {
+  button(ptBR.ui_restaurar_teclas, () => {
     options.keys = {};
     settings();
     saveGame();
