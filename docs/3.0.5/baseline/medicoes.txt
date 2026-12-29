@@ -1,0 +1,9 @@
+Chromium 158.0.8127.0
+Abertura {'ready_ms': 387, 'end_image_ms': 242, 'requests': 26}
+1920 1080 village balanced {'fps': 59.3, 'p95_ms': 16.8}
+1366 768 forest max {'fps': 59.7, 'p95_ms': 16.8}
+768 1024 lago balanced {'fps': 60.0, 'p95_ms': 16.7}
+390 844 village eco {'fps': 60.0, 'p95_ms': 16.7}
+844 390 porto max {'fps': 59.7, 'p95_ms': 16.7}
+Heap JS pré 5810032
+132 passagens aceleradas [748.3830999998704, 0, 0, True] Heap JS pós 9762540
