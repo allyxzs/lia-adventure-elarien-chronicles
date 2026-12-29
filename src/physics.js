@@ -58,5 +58,5 @@ function safePoint(x, y, box = PLAYER_BOX) {
         [-r, t],
       ])
         if (!collides(x + u, y + v, box)) return { x: x + u, y: y + v };
-  throw Error('Área sem entrada ' + a.name);
+  throw Error(ptBR.physics_area_sem_entrada + a.name);
 }

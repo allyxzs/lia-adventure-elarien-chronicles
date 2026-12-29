@@ -96,6 +96,7 @@ function heroAction() {
 }
 function tickHeroMotion(dt) {
   const hero = state.activeChar;
+  const cadence=travelers[hero]?'lia':hero;
   let m = runtime.heroMotion;
   if (!m || m.hero !== hero || m.area !== state.area || m.mate !== runtime.mate)
     m = runtime.heroMotion = {
@@ -123,7 +124,7 @@ function tickHeroMotion(dt) {
   m.event = null;
   const run = name === 'run';
   if (run || name === 'walk') {
-    const track = actorTrack305(hero, name, state.dir);
+    const track = actorTrack305(cadence, name, state.dir);
     // O percurso controla o apoio. Raízes desaceleram até os passos, paredes os silenciam.
     const cycle = run ? track.duration * 265 : 106;
     const before = m.time;
@@ -144,7 +145,7 @@ function tickHeroMotion(dt) {
       else if (old < 4 && m.frame >= 4) m.event = 'recuperação';
       else if (entering) m.event = 'preparo';
     } else if (name === 'pick') {
-      const track = actorTrack305(hero, runtime.gestureKind === 'chest' ? 'open' : 'pick');
+      const track = actorTrack305(cadence, runtime.gestureKind === 'chest' ? 'open' : 'pick');
       const old = m.frame;
       m.frame = trackFrame(track, 1 - runtime.gesture / track.duration);
       if (old < 3 && m.frame >= 3) m.event = track.events[3];

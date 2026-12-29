@@ -229,7 +229,34 @@ const opening = (() => {
       c.globalAlpha = 1;
     }
   }
+  const music=new Audio();
+  const sound=$('sound-opening');
+  let volume=options.music,quiet=false;
+  function preferences(){
+    let prefs;
+    try{prefs=JSON.parse(localStorage.getItem('elarien.intro'))}catch{}
+    const [muted,value,motion]=Array.isArray(prefs)?prefs:[options.mute,options.music,options.motion];
+    volume=Number.isFinite(value)?Math.min(100,Math.max(0,value)):0;
+    quiet=reduced.matches||!motion;
+    sound.hidden=!!muted||!volume||quiet;
+    if(sound.hidden)music.pause();
+  }
+  preferences();
+  reduced.addEventListener('change',preferences);
+  sound.onclick=(event)=>{
+    event.stopPropagation();
+    preferences();
+    if(sound.hidden)return;
+    if(!music.paused){music.pause();sound.textContent=ptBR.opening_ouvir_tema;return}
+    const path='assets/v307/aurora.mp3';
+    if(!music.src)music.src=typeof portable==='undefined'?path:portable[path];
+    music.volume=volume/100;music.currentTime=0;start=undefined;
+    sound.textContent=ptBR.opening_silenciar;
+    music.play().catch(()=>sound.textContent=ptBR.opening_tentar_audio);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){music.pause();sound.textContent=ptBR.opening_ouvir_tema}});
   function finish() {
+    music.pause();sound.textContent=ptBR.opening_ouvir_tema;
     if (stage.hidden) return;
     stage.hidden = true;
     stage.style.opacity = 1;
@@ -238,6 +265,7 @@ const opening = (() => {
     if (replay) $('btn-how').focus();
   }
   function play() {
+    preferences();
     replay = true;
     $('how-modal').classList.add('hidden');
     start = undefined;
@@ -252,7 +280,7 @@ const opening = (() => {
     last = now;
     start ??= now;
     const t = (now - start) / 1000;
-    const simple = reduced.matches || options.motion === false;
+    const simple = quiet || options.motion === false;
     if (simple) {
       logo(1.8);
       if (ready && t > 1.4) finish();
@@ -273,6 +301,7 @@ const opening = (() => {
   addEventListener(
     'keydown',
     (e) => {
+      if(e.target===sound&&['Enter','Space'].includes(e.code))return;
       if (!stage.hidden && ['Escape', 'Space', 'Enter', 'KeyE'].includes(e.code)) {
         e.preventDefault();
         e.stopImmediatePropagation();

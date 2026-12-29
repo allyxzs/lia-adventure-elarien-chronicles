@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.7 — Retratos de Elarien · 29/12/2026
+
+- Luccas, Dani, Alice e Julia entram no grupo após o encontro com Lari. Seis opções em Jornada, ataques leves e carregados, quatro novas técnicas, retratos e seleção gravada por arquivo.
+- Modo foto com três ampliações, três filtros, PNG local e moldura desbloqueável. O diário registra 17 conquistas, inclusive os dois desfechos em ciclos diferentes.
+- Tema original da abertura ativado por gesto. Mudo e redução de movimento também valem ao rever a introdução.
+- O minimapa destaca o próximo objetivo. Portas, placas e fogueiras indicam a ação e o encontro nos Campos explica a troca.
+- Pacote offline reduzido de 79.418.575 para 30.748.657 bytes. Galeria original sob demanda e completa no portátil. Cinco imagens históricas recompactadas sem alterar pixels.
+- Catálogo com 857 chaves em português, validação de referências e testes de grupo, câmera, migração e toque. Mantidos os 44 ambientes, as 90 passagens e o formato de save v2.
+
 ## 3.0.6 — A aurora de Elarien · 29/12/2026
 
 - Abertura em pixel art com brasão da TOTTENHAM STUDIOS, amanhecer em camadas e corrida de Lia, Lari, Mel e a coruja. Pode ser pulada ou revista pela ajuda.

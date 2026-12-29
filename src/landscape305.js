@@ -178,10 +178,10 @@ const Landscape305 = (() => {
     }};
   }
   const objects={
-    sail:'Vela da enseada', cress:'Taboa', ore:'Quartzo do eco', torch:'Candeia do bosque',
-    rose:'Heráldica de Auralis', grain:'Espigas', moon:'Astrolábio', pennant:'Flâmula coral',
-    falls:'Cascata', flag:'Estandarte da guarda', fountain:'Chafariz da rainha',
-    roots:'Raízes antigas', star:'Brasa da fenda', moth:'Mariposa de vidro',
+    sail:ptBR.landscape305_vela_da_enseada, cress:ptBR.landscape305_taboa, ore:ptBR.landscape305_quartzo_do_eco, torch:ptBR.landscape305_candeia_do_bosque,
+    rose:ptBR.landscape305_heraldica_de_auralis, grain:ptBR.landscape305_espigas, moon:ptBR.landscape305_astrolabio, pennant:ptBR.landscape305_flamula_coral,
+    falls:ptBR.landscape305_cascata, flag:ptBR.landscape305_estandarte_da_guarda, fountain:ptBR.landscape305_chafariz_da_rainha,
+    roots:ptBR.landscape305_raizes_antigas, star:ptBR.landscape305_brasa_da_fenda, moth:ptBR.landscape305_mariposa_de_vidro,
   };
   function gem(x,y,w,h,bright) {
     shape('#222041',x-w-4,y-h*.68,x-2,y-h-5,x+w+3,y-h*.8,x+w,y-6,x,y,x-w-4,y-6);
@@ -1149,7 +1149,7 @@ const Landscape305 = (() => {
     }
     if(a.chasm) {
       const gust=runtime.time%7<2.6;
-      label(gust?'RAJADA! O vento empurra para trás…':'Calmaria — hora de atravessar!',VW/2,36,gust?'#ff8a78':'#ffe38a');
+      label(gust?ptBR.landscape305_rajada_o_vento_empurra_para:ptBR.landscape305_calmaria_hora_de_atravessar,VW/2,36,gust?'#ff8a78':'#ffe38a');
     }
   }
   function queue(a,fila) {

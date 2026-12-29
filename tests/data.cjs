@@ -2,6 +2,7 @@ const fs = require('node:fs'),
   vm = require('node:vm'),
   assert = require('node:assert/strict');
 let src = [
+  'data/ptBR',
   'data/assets',
   'data/atlas',
   'src/state',

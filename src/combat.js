@@ -7,13 +7,13 @@ function owlSkill() {
     explore()
   )
     return;
-  if (runtime.skillCd > 0) return toast('Técnica em recarga • ' + Math.ceil(runtime.skillCd) + ' s');
+  if (runtime.skillCd > 0) return toast(ptBR.combat_tecnica_em_recarga + Math.ceil(runtime.skillCd) + ' s');
   if (state.energy < 20) {
-    toast('🦉 Sem energia! Descanse na fogueira ou espere recuperar.');
+    toast(ptBR.combat_sem_energia_descanse_na_fogueira);
     return;
   }
   runtime.skillCd = 3.5;
-  if (state.activeChar === 'lari') {
+  if (state.activeChar !== 'lia') {
     state.energy -= 20;
     sfx.torch();
     cancelSwing();
@@ -34,10 +34,10 @@ function owlSkill() {
       ) {
         flagList('torches').push(i);
         state.torches++;
-        toast(`🔥 Tocha acesa! (${state.torches}/3)`);
+        toast(tr307(ptBR.combat_tocha_acesa, state.torches));
         if (state.torches >= 3) {
           state.quest = 'temple';
-          toast('🔥 Todas as tochas acesas! O portal do Templo de Elarien se abriu!', 3500);
+          toast(ptBR.combat_todas_as_tochas_acesas_o, 3500);
         }
         updateObjective();
       }
@@ -77,18 +77,18 @@ function diveImpact(a) {
 }
 function usePotion() {
   if (state.potions <= 0) {
-    toast('🧪 Você não tem poções. Procure baús!');
+    toast(ptBR.combat_voce_nao_tem_pocoes_procure);
     return;
   }
   if (state.hp >= state.maxHp) {
-    toast('💚 Seu HP já está cheio!');
+    toast(ptBR.combat_seu_hp_ja_esta_cheio);
     return;
   }
   state.potions--;
   state.inv['Poção de cura']--;
   state.hp = Math.min(state.maxHp, state.hp + 40);
   sfx.heal();
-  toast('🧪 Poção usada! +40 HP');
+  toast(ptBR.combat_pocao_usada_hp);
   updateHUD();
   saveGame();
 }
@@ -160,6 +160,7 @@ function tickAttack(dt) {
 function resolveSwing({ charged, combo, dir, skill, counter }) {
   const mult = counter ? 2.7 : charged ? 2.45 : combo === 3 ? 1.65 : combo === 2 ? 1.12 : 1;
   const [hx, hy] = heading(dir);
+  if(travelers[state.activeChar])return travelerStrike(mult,hx,hy,skill,charged);
   if (state.activeChar === 'lari') {
     const aim = Math.atan2(hy, hx);
     const fan = skill
@@ -242,7 +243,7 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
     }
   }
   if (!connected && (missed || blocked))
-    flowEffect('erro', state, missed ? 'Fora do arco' : 'Obstáculo', 0.45);
+    flowEffect('erro', state, missed ? ptBR.combat_fora_do_arco : ptBR.combat_obstaculo, 0.45);
   if (connected) beep(counter ? 700 : combo === 3 ? 560 : 330, 0.06, 'triangle', 0.065);
   if (together) {
     // ATAQUE EM DUPLA: a corujinha sai da cabeça junto do golpe e lança
@@ -271,7 +272,8 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
 function damageEnemy(e, dmg, source = state) {
   // Um disparo conserva a afinidade no lançamento, inclusive após uma troca.
   if (e.dead || !ready(e) || !clearLine(source, e) || runtime.over) return;
-  const hero = source.hero || state.activeChar;
+  const id = source.hero || state.activeChar;
+  const hero=travelers[id]?.[4]||id;
   const phaseWard = e.type === 'vael' && e.phaseNo > 1;
   const gold = e.phaseNo === 2 || (e.phaseNo === 4 && e.turn % 2 === 0);
   const weak = phaseWard ? gold === (hero === 'lari') : ENEMY_DEFS[e.type].weak === hero;
@@ -289,7 +291,7 @@ function damageEnemy(e, dmg, source = state) {
     ),
   );
   const guarded = e.type === 'sentinel' && e.mode === 'preparo';
-  e.label = (guarded ? 'Defesa · ' : weak ? 'Fraco · ' : 'Resiste · ') + (critical ? '✦ ' : '') + dmg;
+  e.label = (guarded ? ptBR.combat_defesa : weak ? ptBR.combat_fraco : ptBR.combat_resiste) + (critical ? '✦ ' : '') + dmg;
   if (e.stun > 0 && patterns[e.type]) e.stun = Math.min(0.2, e.stun);
   // corpo já derrotado não leva dano de novo
   if (state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
@@ -348,7 +350,7 @@ function damageEnemy(e, dmg, source = state) {
     state.inv['Moeda de Elarien'] += e.coins;
     sfx.coin();
     burst(e.x, e.y, '#ffd23a', 16);
-    toast(`💥 ${e.name} derrotado! +${e.xp} XP, +${e.coins} moedas`);
+    toast(tr307(ptBR.combat_derrotado_xp_moedas, e.name, e.xp, e.coins));
     // MISSÃO DA LARI (Campos): afastar 3 slimes roxos da fazenda dela
     if (state.area === 'campos' && state.lariQuest === 'slimes' && e.type === 'slimeRoxo') {
       state.lariSlimes++;
@@ -360,15 +362,15 @@ function damageEnemy(e, dmg, source = state) {
           {
             name: 'Lari',
             img: 'lari-expr-happy',
-            text: 'Você conseguiu! Os slimes roxos fugiram da fazenda! Minhas ovelhinhas estão a salvo!',
+            text: ptBR.combat_voce_conseguiu_os_slimes_roxos,
           },
           {
             name: 'Lari',
             img: 'lari-expr-smug',
-            text: 'Viu só? Juntas a gente resolve tudo. Aperte T quando quiser trocar — eu ADORO explorar no seu lugar! Toma 30 moedas da barraca, parceira!',
+            text: ptBR.combat_viu_so_juntas_a_gente,
           },
         ]);
-      } else toast(`💥 Slime roxo afastado da fazenda! (${state.lariSlimes}/3)`, 3000);
+      } else toast(tr307(ptBR.combat_slime_roxo_afastado_da_fazenda, state.lariSlimes), 3000);
       updateObjective();
     }
     if (e.type === 'bossanc') {
@@ -401,18 +403,18 @@ function damageEnemy(e, dmg, source = state) {
       burst(e.x, e.y - 20, '#7ee7ff', 18);
       const fname =
         e.beacon === 'water'
-          ? 'Farol das Águas'
+          ? ptBR.combat_farol_das_aguas
           : e.beacon === 'rock'
-            ? 'Farol da Rocha'
-            : 'Farol dos Ventos';
+            ? ptBR.combat_farol_da_rocha
+            : ptBR.combat_farol_dos_ventos;
       const lit = (state.beacons.water ? 1 : 0) + (state.beacons.rock ? 1 : 0) + (state.beacons.wind ? 1 : 0);
-      toast(`🗼 O ${fname} FOI RESTAURADO! A Semente de Elarien pulsa em resposta. (${lit}/3 faróis)`, 4600);
+      toast(tr307(ptBR.combat_o_foi_restaurado_a_semente, fname, lit), 4600);
       if (e.beacon === 'water')
         openDialogue([
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'A água do lago ficou límpida de repente... e o rio, lá longe, voltou a correr brilhando. O Farol das Águas acordou!',
+            text: ptBR.combat_a_agua_do_lago_ficou,
           },
         ]);
       if (e.beacon === 'rock')
@@ -420,7 +422,7 @@ function damageEnemy(e, dmg, source = state) {
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'Um feixe de luz de pedra e cristal subiu da mina até o céu. O Farol da Rocha está aceso de novo!',
+            text: ptBR.combat_um_feixe_de_luz_de,
           },
         ]);
       if (e.beacon === 'wind')
@@ -428,13 +430,13 @@ function damageEnemy(e, dmg, source = state) {
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'O vento mudou — agora ele canta em vez de uivar. O Farol dos Ventos voltou a girar sobre o mundo!',
+            text: ptBR.combat_o_vento_mudou_agora_ele,
           },
         ]);
       if (lit === 3) scene('lista');
       if (lit >= 3)
         toast(
-          '✨ OS TRÊS FARÓIS ESTÃO ACESOS! Algo antigo despertou sob a Cidade de Auralis… volte lá e procure o Grande Portão!',
+          ptBR.combat_os_tres_farois_estao_acesos,
           5200,
         );
       gainXp(e.xp);
@@ -442,14 +444,14 @@ function damageEnemy(e, dmg, source = state) {
     } else if (patterns[e.type]) {
       gainXp(e.xp);
       if (e.type === 'vael') epilogue();
-      else toast(e.name + ' caiu • +1 ponto e equipamento recebido!');
+      else toast(e.name + ptBR.combat_caiu_ponto_e_equipamento_recebido);
     } else {
       // fragmentos caem dos slimes roxos no templo/floresta (eles
       // guardam os pontos onde ficavam as Sombras)
       if (e.type === 'slimeRoxo' && state.fragments < 3 && Math.random() < 0.5) {
         state.fragments++;
         state.inv['Fragmento de Elarien']++;
-        toast(`💎 Fragmento de Elarien encontrado! (${state.fragments}/3)`, 3000);
+        toast(tr307(ptBR.combat_fragmento_de_elarien_encontrado, state.fragments), 3000);
       }
       gainXp(e.xp);
     }
@@ -482,7 +484,7 @@ function hurtPlayer(dmg, magic = false) {
       flowEffect('proteção', state, '#87ffd4', 0.31);
       beep(530, 0.11, 'triangle', 0.09);
       burst(state.x, state.y - 34, '#b7e9ff', 9);
-      toast('Esquiva perfeita • contra-ataque!', 1050);
+      toast(ptBR.combat_esquiva_perfeita_contra_ataque, 1050);
     }
     return;
   }
@@ -492,7 +494,7 @@ function hurtPlayer(dmg, magic = false) {
     beep(860, 0.14, 'triangle', 0.09);
     runtime.hitCd = 0.35;
     burst(state.x, state.y - 50, '#ffdc68', 12);
-    toast('Proteção de Lari • golpe absorvido');
+    toast(ptBR.combat_protecao_de_lari_golpe_absorvido);
     return;
   }
   runtime.hitCd = 0.9;
@@ -516,7 +518,7 @@ function endGame(won) {
   runtime.dive = runtime.owlAtk = runtime.echo = null;
   runtime.over = true;
   runtime.fallStart = performance.now();
-  const portrait = crop(
+  const portrait = travelers[state.activeChar]?crop(IMG[state.activeChar+0],0,0,96,112):crop(
     IMG['moves' + (state.activeChar === 'lia' ? 1 : 9)],
     0,
     0,
@@ -527,17 +529,17 @@ function endGame(won) {
   $('end-screen').prepend(portrait);
   resetKeys();
   stopMusic();
-  $('end-title').textContent = (state.activeChar === 'lia' ? 'Lia' : 'Lari') + ' caiu em batalha';
+  $('end-title').textContent = heroName() + ptBR.combat_caiu_em_batalha;
   $('end-text').textContent =
-    'A Semente guarda o caminho. Você pode voltar à entrada desta área com vida cheia.';
-  $('end-stats').textContent = areaDef().name + ' • Nível ' + state.level;
+    ptBR.combat_a_semente_guarda_o_caminho;
+  $('end-stats').textContent = areaDef().name + ptBR.combat_nivel + state.level;
   $('end-screen').classList.remove('hidden');
 }
 
 const modes = {
-  historia: { label: 'História', hp: 0.8, damage: 0.55, warning: 1.4, xp: 1.15 },
-  normal: { label: 'Normal', hp: 1, damage: 1, warning: 1, xp: 1 },
-  desafio: { label: 'Desafio', hp: 1.28, damage: 1.34, warning: 0.83, xp: 1 },
+  historia: { label: ptBR.combat_historia, hp: 0.8, damage: 0.55, warning: 1.4, xp: 1.15 },
+  normal: { label: ptBR.combat_normal, hp: 1, damage: 1, warning: 1, xp: 1 },
+  desafio: { label: ptBR.combat_desafio, hp: 1.28, damage: 1.34, warning: 0.83, xp: 1 },
 };
 function difficulty() {
   return modes[options.difficulty] || modes.normal;
@@ -570,9 +572,9 @@ function difficultyButtons() {
     el(
       'p',
       {
-        historia: 'Mais tempo para esquivar, menos dano e mais experiência.',
-        normal: 'Perigos e recompensas clássicos de Elarien.',
-        desafio: 'Criaturas mais resistentes e menos tempo para reagir.',
+        historia: ptBR.combat_mais_tempo_para_esquivar_menos,
+        normal: ptBR.combat_perigos_e_recompensas_classicos_de,
+        desafio: ptBR.combat_criaturas_mais_resistentes_e_menos,
       }[options.difficulty],
       box,
     );
@@ -601,5 +603,5 @@ function convergence() {
   }
   if (knows('cura')) state.hp = Math.min(state.maxHp, state.hp + 15);
   sfx.level();
-  toast('Convergência • Mel e a coruja romperam a guarda!');
+  toast(ptBR.combat_convergencia_mel_e_a_coruja);
 }

@@ -27,29 +27,30 @@ const record = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const natural = (n) => Number.isSafeInteger(n) && n >= 0 && n < 1e8;
 function validateSave(raw) {
   const doc = JSON.parse(raw, (k, v) => {
-    if (['__proto__', 'prototype', 'constructor'].includes(k)) throw Error('Campo inválido');
+    if (['__proto__', 'prototype', 'constructor'].includes(k)) throw Error(ptBR.save_campo_invalido);
     return v;
   });
   if (![undefined, 1, 2].includes(doc.version) || !record(doc.flags) || !record(doc.state))
-    throw Error('Versão incompatível');
+    throw Error(ptBR.save_versao_incompativel);
   const s = doc.state,
     base = freshState();
   if (
     !Object.hasOwn(AREAS, s.area) ||
-    !['lia', 'lari'].includes(s.activeChar) ||
+    !Object.hasOwn(party,s.activeChar) ||
     !['up', 'down', 'left', 'right'].includes(s.dir) ||
     !['talk-yume', 'flowers', 'talk-tatsuya', 'torches', 'temple', 'boss', 'beacons', 'done'].includes(s.quest)
   )
-    throw Error('Posição ou etapa inválida');
+    throw Error(ptBR.save_posicao_ou_etapa_invalida);
   for (const [k, v] of Object.entries(base)) {
     if (s[k] === undefined && doc.version !== 2) continue;
     if (typeof v === 'number' && (!Number.isFinite(s[k]) || s[k] < 0 || s[k] > 1e8))
-      throw Error('Valor inválido em ' + k);
+      throw Error(ptBR.save_valor_invalido_em + k);
     if (typeof v === 'boolean' && typeof s[k] !== 'boolean') throw Error(k);
     if (Array.isArray(v) && !Array.isArray(s[k])) throw Error(k);
     if (record(v) && !record(s[k])) throw Error(k);
   }
   const p = { ...base, ...s };
+  if ('medals' in s && (!Array.isArray(s.medals) || s.medals.some(id=>typeof id!=='string'||!Object.hasOwn(medals,id))||new Set(s.medals).size!==s.medals.length))throw Error(ptBR.save_conquistas_invalidas);
   if (
     p.level < 1 ||
     !natural(p.level) ||
@@ -66,7 +67,7 @@ function validateSave(raw) {
     !Object.values(p.beacons).every((x) => typeof x === 'boolean') ||
     Object.values(p.side).some((x) => !['string', 'boolean', 'number'].includes(typeof x))
   )
-    throw Error('Conteúdo inconsistente');
+    throw Error(ptBR.save_conteudo_inconsistente);
   p.inv = { ...base.inv, ...s.inv };
   p.beacons = { ...base.beacons, ...s.beacons };
   if (p.bossDead && !p.seed) {
@@ -76,7 +77,7 @@ function validateSave(raw) {
   }
   if (
     !['none', 'slimes', 'done'].includes(p.lariQuest) ||
-    (p.activeChar === 'lari' && !p.lariMet) ||
+    (p.activeChar !== 'lia' && !p.lariMet) ||
     [p.points, p.potions, p.cycle, p.coins, p.torches, p.runesLit, p.flowers].some((v) => !natural(v)) ||
     p.skills.length !== new Set(p.skills).size ||
     Object.entries(p.equip).some(([k, v]) => ITEMS[v]?.category !== k) ||
@@ -87,12 +88,12 @@ function validateSave(raw) {
     Object.entries(p.upgrades).some(([k, v]) => !ITEMS[k]?.effect || v > 3) ||
     !['water', 'rock', 'wind'].every((k) => typeof p.beacons[k] === 'boolean')
   )
-    throw Error('Dados de jornada inválidos');
+    throw Error(ptBR.save_dados_de_jornada_invalidos);
   if (
     doc.version === 2 &&
     (!doc.flags[p.area] || !p.discovered.includes(p.area) || (p.won && !p.defeated.vael))
   )
-    throw Error('Progresso inconsistente');
+    throw Error(ptBR.save_progresso_inconsistente);
   if (p.bossDead) p.defeated.bossanc = true;
   for (const [key, name] of Object.entries({ water: 'tideboss', rock: 'quartzboss', wind: 'griffinboss' }))
     if (p.beacons[key]) p.defeated[name] = true;
@@ -119,8 +120,8 @@ function validateSave(raw) {
   if (doc.version===2 && (p.flowers!==flags.village.flowers.length ||
       p.torches!==flags.forest.torches.length || p.runesLit!==count('templepath','rune') ||
       (p.quest==='flowers' && p.flowers===3) || (p.quest==='torches' && p.torches===3) ||
-      (p.quest==='talk-yume' && p.flowers>0))) throw Error('Coletas incompatíveis com a missão');
-  if (p.crystalSeq.some((c,i)=>c!==['amber','blue','green'][i])) throw Error('Sequência de cristais inválida');
+      (p.quest==='talk-yume' && p.flowers>0))) throw Error(ptBR.save_coletas_incompativeis_com_a_missao);
+  if (p.crystalSeq.some((c,i)=>c!==['amber','blue','green'][i])) throw Error(ptBR.save_sequencia_de_cristais_invalida);
   flags.temple.crystalsOn=[...p.crystalSeq];
   if(p.crystalSeq.length===3) p.doorOpen=true;
   for(const id of ['bosque','observatorio']){
@@ -135,13 +136,13 @@ function validateSave(raw) {
   }
   if (p.defeated.vael && !p.won) { p.won=true; p.side.credits=true; }
   if(!Number.isFinite(p.side.bondReady)||p.side.bondReady<0||p.side.bondReady>p.playSeconds+36)delete p.side.bondReady;
-  if (p.choices.tide && !['resgate','luz'].includes(p.choices.tide)) throw Error('Escolha inválida');
+  if (p.choices.tide && !['resgate','luz'].includes(p.choices.tide)) throw Error(ptBR.save_escolha_invalida);
   let prefs = { ...defaults, keys: {}, ...doc.options };
   if (
     !record(prefs.keys) ||
     Object.values(prefs.keys).some((v) => typeof v !== 'string' || !/^\w{1,30}$/.test(v))
   )
-    throw Error('Teclas inválidas');
+    throw Error(ptBR.save_teclas_invalidas);
   for (let k in defaults)
     if (typeof defaults[k] === 'number' && (!natural(prefs[k]) || prefs[k] > (k === 'scale' ? 145 : 100)))
       prefs[k] = defaults[k];
@@ -168,6 +169,7 @@ function readSave(n = slot) {
   return null;
 }
 function encodeSave() {
+  collectMedals();
   state.inv['Moeda de Elarien'] = state.coins;
   state.inv['Poção de cura'] = state.potions;
   state.perched = runtime.owlMode === 'head';
@@ -188,7 +190,7 @@ function saveGame() {
     return true;
   } catch (e) {
     console.warn(e);
-    toast('Falha ao salvar. Exporte sua jornada pelo menu.');
+    toast(ptBR.save_falha_ao_salvar_exporte_sua);
     return false;
   }
 }

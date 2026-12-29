@@ -1,7 +1,7 @@
 'use strict';
 function heroBadge(){
   const art=$('hero-badge');
-  const key=(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
+  const key=travelers[state.activeChar]?state.activeChar+ptBR.hud_face:(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
   if(art.dataset.key===key || !IMG[key])return;
   const pen=art.getContext('2d'),im=IMG[key];
   pen.imageSmoothingEnabled=false;
@@ -33,7 +33,7 @@ function updateHUD() {
     target = e;
     reach = distance(e, state);
   }
-  const response = runtime.counter > 0 ? '✧ Contra-ataque!' : runtime.ward > 0 ? '✧ Barreira ativa' : '';
+  const response = runtime.counter > 0 ? ptBR.hud_contra_ataque : runtime.ward > 0 ? ptBR.hud_barreira_ativa : '';
   const focus = target && ENEMY_DEFS[target.type];
   const weakness =
     target?.type === 'vael' && target.phaseNo > 1
@@ -47,36 +47,36 @@ function updateHUD() {
       ? focus.name +
         ' • ' +
         Math.ceil(target.hp) +
-        ' PV' +
-        (state.lariMet && weakness ? ' • Use ' + (weakness === 'lari' ? 'Lari' : 'Lia') : '')
+        ptBR.hud_pv +
+        (state.lariMet && weakness ? ptBR.hud_use + (weakness === 'lari' ? 'Lari' : 'Lia') : '')
       : areaDef().name);
   if ($('area-name').textContent !== area) $('area-name').textContent = area;
   $('hud').classList.toggle('danger', !!target);
   $('timers').textContent =
-    (runtime.skillCd > 0 ? 'Técnica ' + runtime.skillCd.toFixed(1) + ' s' : 'Técnica pronta') +
+    (runtime.skillCd > 0 ? ptBR.hud_tecnica + runtime.skillCd.toFixed(1) + ' s' : ptBR.hud_tecnica_pronta) +
     '  •  ' +
-    (runtime.dashCd > 0 ? 'Esquiva ' + runtime.dashCd.toFixed(1) + ' s' : 'Esquiva pronta') +
-    (state.lariMet ? ' • ' + (runtime.bond === 4 ? 'T ✦ Dupla' : '✦ ' + (runtime.bond || 0) + '/4') : '') +
-    (runtime.slow > 0 ? '  •  Lento' : '');
+    (runtime.dashCd > 0 ? ptBR.hud_esquiva + runtime.dashCd.toFixed(1) + ' s' : ptBR.hud_esquiva_pronta) +
+    (state.lariMet ? ' • ' + (runtime.bond === 4 ? ptBR.hud_t_dupla : '✦ ' + (runtime.bond || 0) + '/4') : '') +
+    (runtime.slow > 0 ? ptBR.hud_lento : '');
   const hc = $('hud-char');
-  if (hc) hc.textContent = state.activeChar === 'lari' ? 'LARI' : 'LIA';
+  if (hc) hc.textContent = heroName().toUpperCase();
   $('hp-fill').style.width = (100 * state.hp) / state.maxHp + '%';
-  $('hp-text').textContent = `HP ${Math.ceil(state.hp)}/${state.maxHp}`;
+  $('hp-text').textContent = tr307(ptBR.hud_hp, Math.ceil(state.hp), state.maxHp);
   $('energy-fill').style.width = (100 * state.energy) / state.maxEnergy + '%';
-  $('energy-text').textContent = `Energia ${Math.ceil(state.energy)}`;
+  $('energy-text').textContent = tr307(ptBR.hud_energia, Math.ceil(state.energy));
   $('xp-fill').style.width = (100 * state.xp) / (state.level * 50) + '%';
-  $('xp-text').textContent = `Nv ${state.level} • XP ${state.xp}/${state.level * 50}`;
-  $('hud-level').textContent = 'Nv ' + state.level;
+  $('xp-text').textContent = tr307(ptBR.hud_nv_xp, state.level, state.xp, state.level * 50);
+  $('hud-level').textContent = ptBR.hud_nv + state.level;
   const om = $('owl-mode');
   if (om)
-    om.textContent =
+    om.textContent = travelers[state.activeChar]?travelers[state.activeChar][1]:
       state.activeChar === 'lari'
         ? runtime.owlMode === 'head'
-          ? '🦉 Coruja: descansando na cabeça da Lia • 🐑 Mel segue a Lari!'
-          : '🦉 Coruja: voando com a Lari (C = ela descansa na cabeça da Lia)'
+          ? ptBR.hud_coruja_descansando_na_cabeca_da
+          : ptBR.hud_coruja_voando_com_a_lari
         : runtime.owlMode === 'head'
-          ? '🦉 Coruja: NA CABEÇA — ataque em dupla! (C = soltar)'
-          : '🦉 Coruja: voando (C = pousar na cabeça)';
+          ? ptBR.hud_coruja_na_cabeca_ataque_em
+          : ptBR.hud_coruja_voando_c_pousar_na;
   $('coins').textContent = state.coins;
   $('flowers').textContent = state.flowers + '/3';
   $('fragments').textContent = state.fragments + '/3';

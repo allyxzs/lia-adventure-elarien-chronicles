@@ -42,6 +42,7 @@ function atmosphere() {
   }
 }
 function label(text, x, y, color = '#fff1ba') {
+  if(runtime.cleanPhoto)return;
   ctx.save();
   ctx.font = 'bold 15px Trebuchet MS, sans-serif';
   ctx.textAlign = 'center';
@@ -128,6 +129,8 @@ function tracker() {
       if (!flagList(k).includes(i) && p.kind !== 'sign') dot(p, k === 'chests' ? '#ff9d66' : '#d3ff7b');
     });
   dot(a.campfire, '#ffaa55', 5);
+  const next=waypoint();
+  if(next){dot(next,'#172738',9);dot(next,'#87ff91',7);dot(next,'#183427',3);}
   if (knows('faro') && echoes[state.area] && !state.secrets[state.area]) {
     let [x, y] = echoes[state.area];
     dot({ x, y }, '#fe9ceb', 6);

@@ -135,33 +135,33 @@ function update(dt) {
         sfx.level();
         openDialogue([
           {
-            name: 'Guardião Ancestral',
+            name: ptBR.update_guardiao_ancestral,
             img: 'lia-expr-normal',
-            text: '…chega. Você venceu, pequena luz. Eu não guardava um tesouro — guardava um AVISO.',
+            text: ptBR.update_chega_voce_venceu_pequena_luz,
           },
           {
-            name: 'Guardião Ancestral',
+            name: ptBR.update_guardiao_ancestral,
             img: 'lia-expr-normal',
-            text: 'O cristal do meu peito era uma das chaves do selo que protege o mundo. Atrás de mim, a inscrição conta: três Faróis Ancestrais — das ÁGUAS, da ROCHA e dos VENTOS — mantinham o equilíbrio das terras.',
+            text: ptBR.update_o_cristal_do_meu_peito,
           },
           {
-            name: 'Guardião Ancestral',
+            name: ptBR.update_guardiao_ancestral,
             img: 'lia-expr-normal',
-            text: 'Eles estão apagando. A névoa que já cobre os vales é só o primeiro sinal. Tome a SEMENTE DE ELARIEN: ela reage à presença dos faróis e vai guiar você.',
+            text: ptBR.update_eles_estao_apagando_a_nevoa,
           },
           {
             name: 'Lia',
             img: 'lia-expr-surprised',
-            text: 'Três faróis… um mundo inteiro além do templo?! A porta atrás do altar se abriu — tem uma cripta lá embaixo!',
+            text: ptBR.update_tres_farois_um_mundo_inteiro,
           },
           {
             name: 'Lia',
             img: 'lia-expr-happy',
-            text: 'Nova missão: O Despertar dos Três Faróis. Explorar as novas terras, restaurar os três faróis e descobrir quem está causando o desequilíbrio!',
+            text: ptBR.update_nova_missao_o_despertar_dos,
           },
         ]);
         toast(
-          '🌱 Você recebeu a SEMENTE DE ELARIEN! A porta atrás do altar se abriu para a Cripta das Raízes.',
+          ptBR.update_voce_recebeu_a_semente_de,
           4600,
         );
         updateObjective();

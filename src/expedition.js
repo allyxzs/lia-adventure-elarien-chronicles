@@ -1,15 +1,15 @@
 'use strict';
 const seals = [
-  'Linha de Nara',
-  'Folha lunar',
-  'Punção de Ciro',
-  'Rosa dos ventos',
-  'Vidro votivo',
-  'Chave do cais',
-  'Cravo naval',
-  'Moeda de Zahir',
-  'Pétala real',
-  'Pena da serra',
+  ptBR.expedition_linha_de_nara,
+  ptBR.expedition_folha_lunar,
+  ptBR.expedition_puncao_de_ciro,
+  ptBR.expedition_rosa_dos_ventos,
+  ptBR.expedition_vidro_votivo,
+  ptBR.expedition_chave_do_cais,
+  ptBR.expedition_cravo_naval,
+  ptBR.expedition_moeda_de_zahir,
+  ptBR.expedition_petala_real,
+  ptBR.expedition_pena_da_serra,
 ];
 const roomPoints = [
   [252, 280],
@@ -23,22 +23,22 @@ const roomPoints = [
   [270, 215],
   [211, 350],
 ];
-const fish = ['Lambari de Prata', 'Dourado do Espelho', 'Carpa da Lua'];
+const fish = [ptBR.expedition_lambari_de_prata, ptBR.expedition_dourado_do_espelho, ptBR.expedition_carpa_da_lua];
 function records() {
   const areas = Object.keys(AREAS),
     extra = state.side;
   return [
-    ['Locais visitados', areas.filter((k) => state.discovered.includes(k)).length, areas.length],
-    ['Ecos', Object.keys(state.secrets).length, Object.keys(echoes).length],
-    ['Selos das casas', seals.filter((_, i) => extra['sealRoom' + i]).length, seals.length],
-    ['Pedidos', jobs.filter((_, i) => state.contracts[i] === 'feita').length, jobs.length],
-    ['Guardiões', Object.keys(state.defeated).length, Object.keys(patterns).length],
-    ['Circuitos', circuits.filter((_, i) => extra['trial' + i]).length, circuits.length],
-    ['Pesca', fish.filter((_, i) => extra['fish' + i]).length, 3],
-    ['Botica e acervo', ['brew', 'museum1', 'museum2', 'museum3'].filter((k) => extra[k]).length, 4],
-    ['Trilhas de maré', ['lowBell', 'highBell', 'mirrorA', 'mirrorB'].filter((k) => extra[k]).length, 4],
+    [ptBR.expedition_locais_visitados, areas.filter((k) => state.discovered.includes(k)).length, areas.length],
+    [ptBR.expedition_ecos, Object.keys(state.secrets).length, Object.keys(echoes).length],
+    [ptBR.expedition_selos_das_casas, seals.filter((_, i) => extra['sealRoom' + i]).length, seals.length],
+    [ptBR.expedition_pedidos, jobs.filter((_, i) => state.contracts[i] === 'feita').length, jobs.length],
+    [ptBR.expedition_guardioes, Object.keys(state.defeated).length, Object.keys(patterns).length],
+    [ptBR.expedition_circuitos, circuits.filter((_, i) => extra['trial' + i]).length, circuits.length],
+    [ptBR.expedition_pesca, fish.filter((_, i) => extra['fish' + i]).length, 3],
+    [ptBR.expedition_botica_e_acervo, ['brew', 'museum1', 'museum2', 'museum3'].filter((k) => extra[k]).length, 4],
+    [ptBR.expedition_trilhas_de_mare, ['lowBell', 'highBell', 'mirrorA', 'mirrorB'].filter((k) => extra[k]).length, 4],
     [
-      'Encontros',
+      ptBR.expedition_encontros,
       [
         state.lariQuest === 'done',
         state.hasMap,
@@ -49,12 +49,12 @@ function records() {
       5,
     ],
     [
-      'Baús',
+      ptBR.expedition_baus,
       areas.reduce((n, k) => n + (runtime.flags[k]?.chests?.length || 0), 0),
       areas.reduce((n, k) => n + (AREAS[k].chests?.length || 0), 0),
     ],
-    ['Rotas de ofício', fieldRoutes.filter(q=>fieldStage(q)===3).length,fieldRoutes.length],
-    ['Campanha', Number(state.won), 1],
+    [ptBR.expedition_rotas_de_oficio, fieldRoutes.filter(q=>fieldStage(q)===3).length,fieldRoutes.length],
+    [ptBR.expedition_campanha, Number(state.won), 1],
   ];
 }
 function completion() {
@@ -62,26 +62,26 @@ function completion() {
   return Math.floor((100 * a.reduce((n, x) => n + x[1], 0)) / a.reduce((n, x) => n + x[2], 0));
 }
 function ledger() {
-  panel('Expedição', true);
-  el('h2', completion() + '% de Elarien');
+  panel(ptBR.expedition_expedicao, true);
+  el('h2', completion() + ptBR.expedition_de_elarien);
   for (const [name, n, t] of records()) {
-    let p = el('label', name + ' · ' + n + ' de ' + t);
+    let p = el('label', name + ' · ' + n + ptBR.expedition_de + t);
     let meter = el('progress', '', p);
     meter.max = t;
     meter.value = n;
   }
-  button('Consultar rotas de ofício',fieldLog);
-  el('h3', 'A coleção da Curadora');
+  button(ptBR.expedition_consultar_rotas_de_oficio,fieldLog);
+  el('h3', ptBR.expedition_a_colecao_da_curadora);
   el(
     'p',
-    'Use Q no brilho dentro das casas. Procure a Curadora em Auralis a cada nova coleção de 3, 6 e 10 selos.',
+    ptBR.expedition_use_q_no_brilho_dentro,
   );
   for (const [i, k] of seals.entries())
     el('p', state.side['sealRoom' + i] ? '✓ ' + k : '◇ ' + AREAS['room' + i].name);
-  el('h3', 'Da margem à botica');
-  el('p', 'Pesque no píer oeste do Lago. Leve uma escama e um Orvalho a Lysera para preparar mel solar.');
+  el('h3', ptBR.expedition_da_margem_a_botica);
+  el('p', ptBR.expedition_pesque_no_pier_oeste_do);
   for (const [i, k] of fish.entries()) el('p', (state.side['fish' + i] ? '✓ ' : '◇ ') + k);
-  el('h3', 'Guia de retorno');
+  el('h3', ptBR.expedition_guia_de_retorno);
   for (const [k, a] of Object.entries(AREAS))
     if (state.discovered.includes(k)) {
       const n = a.chests?.length || 0;
@@ -91,26 +91,26 @@ function ledger() {
           ' · ' +
           (a.room
             ? state.side['sealRoom' + k.slice(4)]
-              ? 'Selo ✓'
-              : 'Selo oculto'
+              ? ptBR.expedition_selo
+              : ptBR.expedition_selo_oculto
             : a.expedition
-              ? 'Trilha de maré'
+              ? ptBR.expedition_trilha_de_mare
               : state.secrets[k]
-                ? 'Eco ✓'
-                : 'Eco oculto') +
-          (n ? ' · Baús ' + runtime.flags[k].chests.length + '/' + n : ''),
+                ? ptBR.expedition_eco
+                : ptBR.expedition_eco_oculto) +
+          (n ? ptBR.expedition_baus_2 + runtime.flags[k].chests.length + '/' + n : ''),
       );
     }
 }
 function museum() {
-  panel('Museu de Auralis');
+  panel(ptBR.expedition_museu_de_auralis);
   const n = seals.filter((_, i) => state.side['sealRoom' + i]).length;
-  el('h2', n + ' / 10 selos encontrados');
+  el('h2', n + ptBR.expedition_selos_encontrados);
   for (const [i, t] of [3, 6, 10].entries()) {
     const k = 'museum' + (i + 1),
-      prize = ['Gelo eterno', 'Bálsamo rosa', 'Lira da Aurora'][i];
+      prize = [ptBR.expedition_gelo_eterno, ptBR.expedition_balsamo_rosa, ptBR.expedition_lira_da_aurora][i];
     button(
-      (state.side[k] ? '✓ ' : '') + t + ' selos • ' + prize,
+      (state.side[k] ? '✓ ' : '') + t + ptBR.expedition_selos + prize,
       () => {
         if (n < t || state.side[k]) return;
         state.side[k] = true;
@@ -124,17 +124,17 @@ function museum() {
       n < t || state.side[k],
     );
   }
-  button('Consultar a Curadora', () => {
+  button(ptBR.expedition_consultar_a_curadora, () => {
     closePanel();
     npcDialogue(areaDef().npcs.find((n) => n.id === 'curadora'));
   });
-  button('Ver coleção', ledger);
+  button(ptBR.expedition_ver_colecao, ledger);
 }
 function brew() {
   const s = state.side;
-  el('p', 'Escamas de prata · ' + (s.scales || 0) + '   Orvalho · ' + (state.inv.Orvalho || 0));
+  el('p', ptBR.expedition_escamas_de_prata + (s.scales || 0) + ptBR.expedition_orvalho + (state.inv.Orvalho || 0));
   button(
-    'Preparar Mel solar • 1 escama + 1 Orvalho',
+    ptBR.expedition_preparar_mel_solar_escama_orvalho,
     () => {
       if (!s.scales || !state.inv.Orvalho) return;
       s.scales--;
@@ -151,10 +151,10 @@ function brew() {
 }
 function fishing() {
   sfx.water();
-  panel('Pesca • Lago Espelhado');
+  panel(ptBR.expedition_pesca_lago_espelhado);
   el(
     'p',
-    'Recolha a linha quando a boia tocar a faixa listrada. Cada peixe solto deixa uma escama para Lysera.',
+    ptBR.expedition_recolha_a_linha_quando_a,
   );
   const channel = el('div', '', page, 'river'),
     float = el('span', '◆', channel);
@@ -167,7 +167,7 @@ function fishing() {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  const b = button('Recolher linha', () => {
+  const b = button(ptBR.expedition_recolher_linha, () => {
     const n = pos(performance.now());
     b.disabled = true;
     float.remove();
@@ -176,11 +176,11 @@ function fishing() {
       const id = i < 0 ? Math.floor(Math.random() * 3) : i;
       state.side['fish' + id] = true;
       state.side.scales = (state.side.scales || 0) + 1;
-      el('h3', fish[id] + ' • +1 escama');
+      el('h3', fish[id] + ptBR.expedition_escama);
       sfx.coin();
       saveGame();
-    } else el('p', 'A boia passou fora da faixa.');
-    button('Lançar novamente', fishing).focus();
+    } else el('p', ptBR.expedition_a_boia_passou_fora_da);
+    button(ptBR.expedition_lancar_novamente, fishing).focus();
   });
   b.focus();
 }
@@ -194,7 +194,7 @@ function localSecret() {
   sfx.coin();
   burst(x, y, '#ffe78b', 15);
   saveGame();
-  toast(seals[i] + ' • +1 Orvalho • Museu de Auralis', 3500);
+  toast(seals[i] + ptBR.expedition_orvalho_museu_de_auralis, 3500);
   return true;
 }
 function expeditionDecor() {
@@ -216,18 +216,18 @@ function expeditionDecor() {
   }
   if (state.area === 'lago') {
     drawSprite(IMG['m2-barrel'], 411 - runtime.camX, 1053 - runtime.camY, 59, 68);
-    label('E • Pescar', 411 - runtime.camX, 971 - runtime.camY);
+    label(ptBR.expedition_e_pescar, 411 - runtime.camX, 971 - runtime.camY);
   }
 }
 const shore = {
   varzea: [
-    { x: 704, y: 712, key: 'sluice', label: 'E • Comporta' },
-    { x: 760, y: 1045, key: 'lowBell', label: 'Q • Mel' },
-    { x: 1480, y: 395, key: 'highBell', label: 'Q • Coruja' },
+    { x: 704, y: 712, key: 'sluice', label: ptBR.expedition_e_comporta },
+    { x: 760, y: 1045, key: 'lowBell', label: ptBR.expedition_q_mel },
+    { x: 1480, y: 395, key: 'highBell', label: ptBR.expedition_q_coruja },
   ],
   avesso: [
-    { x: 688, y: 283, key: 'mirrorA', label: 'Q • Coruja' },
-    { x: 889, y: 1010, key: 'mirrorB', label: 'Q • Mel' },
+    { x: 688, y: 283, key: 'mirrorA', label: ptBR.expedition_q_coruja },
+    { x: 889, y: 1010, key: 'mirrorB', label: ptBR.expedition_q_mel },
   ],
 };
 function tideTarget() {
@@ -246,17 +246,17 @@ function tideTarget() {
 function tideGoal() {
   const t = tideTarget();
   return t?.key === 'sluice'
-    ? 'Inverta a maré na comporta central com E.'
+    ? ptBR.expedition_inverta_a_mare_na_comporta
     : t?.key
-      ? 'Ative ' +
+      ? ptBR.expedition_ative +
         t.label +
         ' • ' +
-        (state.area === 'varzea' ? (state.side.highTide ? 'Cheia' : 'Vazante') : 'Reflexos do cais')
+        (state.area === 'varzea' ? (state.side.highTide ? ptBR.expedition_cheia : ptBR.expedition_vazante) : ptBR.expedition_reflexos_do_cais)
       : state.area === 'varzea'
-        ? 'Atalho ao Vale aberto • Ilhas pelo Porto.'
+        ? ptBR.expedition_atalho_ao_vale_aberto_ilhas
         : state.defeated.bordador
-          ? 'Mar livre • volte ao Porto.'
-          : 'Bordador de Sal • saia da linha dos pontos!';
+          ? ptBR.expedition_mar_livre_volte_ao_porto
+          : ptBR.expedition_bordador_de_sal_saia_da;
 }
 function useTide(animal) {
   const s = state.side,
@@ -265,15 +265,15 @@ function useTide(animal) {
   if (!animal) s.highTide = !s.highTide;
   else {
     if (s[p.key]) {
-      toast('Já está aceso.');
+      toast(ptBR.expedition_ja_esta_aceso);
       return true;
     }
     if ((p.key === 'lowBell' && s.highTide) || (p.key === 'highBell' && !s.highTide)) {
-      toast('Inverta a maré na comporta.');
+      toast(ptBR.expedition_inverta_a_mare_na_comporta_2);
       return true;
     }
     if ((p.key === 'lowBell' || p.key === 'mirrorB') !== (state.activeChar === 'lari')) {
-      toast('Troque de companheiro • T');
+      toast(ptBR.expedition_troque_de_companheiro_t);
       return true;
     }
     s[p.key] = true;

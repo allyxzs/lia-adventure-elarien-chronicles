@@ -1,4 +1,5 @@
 'use strict';
+for(const node of document.querySelectorAll("[data-msg]"))node.textContent=ptBR[node.dataset.msg];
 const $ = (id) => document.getElementById(id);
 const canvas = $('game'),
   ctx = canvas.getContext('2d');

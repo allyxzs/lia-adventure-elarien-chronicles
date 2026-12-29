@@ -10,6 +10,7 @@ const keys = {},
     KeyE: 'interact',
     KeyQ: 'owl',
     KeyC: 'perch',
+    KeyG:'group', KeyF:'photo',
     KeyT: 'swap',
     KeyH: 'heal',
     KeyI: 'pack',
@@ -21,24 +22,25 @@ const keys = {},
     KeyX: 'dodge',
   };
 const commands = {
-  up: 'Cima',
-  left: 'Esquerda',
-  down: 'Baixo',
-  right: 'Direita',
-  run: 'Correr',
-  attack: 'Ataque',
-  interact: 'Interação',
-  owl: 'Técnica',
-  perch: 'Pousar',
-  swap: 'Trocar',
-  heal: 'Poção',
-  pack: 'Mochila',
-  map: 'Mapa',
-  journal: 'Diário',
-  pause: 'Pausa',
-  mute: 'Som',
-  skills: 'Talentos',
-  dodge: 'Esquiva',
+  up: ptBR.input_cima,
+  left: ptBR.input_esquerda,
+  down: ptBR.input_baixo,
+  right: ptBR.input_direita,
+  run: ptBR.input_correr,
+  attack: ptBR.input_ataque,
+  interact: ptBR.input_interacao,
+  owl: ptBR.input_tecnica,
+  perch: ptBR.input_pousar,
+  group:ptBR.input_grupo,photo:ptBR.input_modo_foto,
+  swap: ptBR.input_trocar,
+  heal: ptBR.input_pocao,
+  pack: ptBR.input_mochila,
+  map: ptBR.input_mapa,
+  journal: ptBR.input_diario,
+  pause: ptBR.input_pausa,
+  mute: ptBR.input_som,
+  skills: ptBR.input_talentos,
+  dodge: ptBR.input_esquiva,
 };
 const joy = $('joystick'),
   stick = $('stick'),
@@ -70,7 +72,7 @@ function action(k, up = false) {
   }
   if (runtime.passage) return;
   if (tab) {
-    if (['pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
+    if (['group','photo','pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
     return;
   }
   if (!runtime.started || runtime.over) return;
@@ -92,6 +94,7 @@ function action(k, up = false) {
   const f = {
     interact,
     owl: owlSkill,
+    group:groupMenu,photo:photoMenu,
     swap: swapChar,
     perch: toggleOwlMode,
     heal: usePotion,

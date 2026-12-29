@@ -136,8 +136,9 @@ function applyOptions() {
   document.documentElement.classList.toggle('contrast', options.contrast);
   document.documentElement.classList.toggle('still',!options.motion);
   muted = options.mute;
+  try {localStorage.setItem('elarien.intro',JSON.stringify([muted,options.music,options.motion]))} catch {}
   $('btn-mute').setAttribute('aria-pressed', String(muted));
-  $('btn-mute').setAttribute('aria-label', muted ? 'Ativar som' : 'Silenciar');
+  $('btn-mute').setAttribute('aria-label', muted ? ptBR.audio_ativar_som : ptBR.audio_silenciar);
   document.documentElement.style.setProperty('--size', options.scale / 100);
   mix();
 }

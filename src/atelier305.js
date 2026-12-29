@@ -90,6 +90,11 @@ const atelier305=(()=>{
    const x=Math.round(b.x-runtime.camX),y=Math.round(b.y-runtime.camY-28);
    if(x< -35||y< -35||x>VW+35||y>VH+35)continue;
    const ally=!!b.ally;
+   if(b.hero==='alice'){
+     ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b.vy,b.vx));ctx.fillStyle='#a52942';ctx.fillRect(-17,-3,10,6);
+     ctx.fillStyle='#fff3be';ctx.fillRect(-15,-1,25,2);for(let i=0;i<5;i++)ctx.fillRect(7+2*i,-5+i,2,10-2*i);
+     ctx.restore();continue;
+   }
    if(!runtime.economy&&options.particles){
     const angle=Math.atan2(b.vy,b.vx);
     for(let i=1;i<=4;i++){

@@ -2,55 +2,55 @@
 // Um canteiro nasce em cada acampamento. Só a visita à Yume encerra o pedido.
 const camps = {
   campos: {
-    name: 'Campos de Elarien',
-    way: 'junto à cerejeira',
-    token: 'Lã',
-    note: 'Lari vira o bolso do avental. Há três sementes, tão pequenas que o vento já levou uma até a brasa. Mel encosta a lã no joelho dela.',
-    choices: ['Cobrir com cinza quente', 'Fazer um ninho de lã', 'Jogar ao vento'],
+    name: ptBR.moments_campos_de_elarien,
+    way: ptBR.moments_junto_a_cerejeira,
+    token: ptBR.moments_la,
+    note: ptBR.moments_lari_vira_o_bolso_do,
+    choices: [ptBR.moments_cobrir_com_cinza_quente, ptBR.moments_fazer_um_ninho_de_la, ptBR.moments_jogar_ao_vento],
     answer: 1,
-    retry: 'A casca é fina demais. O que segura a semente sem abafar o broto?',
-    ending: 'Mel deixou um fiapo de lã em cada volta. Pela manhã, a primeira raiz já se enrolava nele.',
+    retry: ptBR.moments_a_casca_e_fina_demais,
+    ending: ptBR.moments_mel_deixou_um_fiapo_de,
   },
   forest: {
-    name: 'Floresta Sussurrante',
-    way: 'na clareira a leste',
+    name: ptBR.moments_floresta_sussurrante,
+    way: ptBR.moments_na_clareira_a_leste,
     token: 'Orvalho',
-    note: 'A terra está seca. No alto, a coruja balança uma folha cheia de orvalho. A água do riacho cheira a ferro.',
-    choices: ['Sacudir a folha sobre a terra', 'Buscar água no riacho', 'Aquecer a raiz'],
+    note: ptBR.moments_a_terra_esta_seca_no,
+    choices: [ptBR.moments_sacudir_a_folha_sobre_a, ptBR.moments_buscar_agua_no_riacho, ptBR.moments_aquecer_a_raiz],
     answer: 0,
-    retry: 'Lia sente uma gota fria na nuca. A coruja sacode o galho de novo.',
-    ending: 'A coruja agora dorme neste galho. Toda manhã, faz chover só no canteiro.',
+    retry: ptBR.moments_lia_sente_uma_gota_fria,
+    ending: ptBR.moments_a_coruja_agora_dorme_neste,
   },
   lago: {
-    name: 'Lago Espelhado',
-    way: 'na margem oeste',
-    token: 'Luz',
-    note: 'Uma pétala só abre quando vê o céu duas vezes. Nas ondas pequenas, o reflexo das estrelas se desfaz. Mel segue a coruja até uma poça imóvel.',
-    choices: ['Plantar perto das ondas', 'Cobrir a água de folhas', 'Plantar ao lado da poça'],
+    name: ptBR.moments_lago_espelhado,
+    way: ptBR.moments_na_margem_oeste,
+    token: ptBR.moments_luz,
+    note: ptBR.moments_uma_petala_so_abre_quando,
+    choices: [ptBR.moments_plantar_perto_das_ondas, ptBR.moments_cobrir_a_agua_de_folhas, ptBR.moments_plantar_ao_lado_da_poca],
     answer: 2,
-    retry: 'Mesmo de dia, o céu aparece inteiro na água parada.',
-    ending: 'Dois céus, uma flor. Lari prende a pétala que caiu entre as páginas do diário.',
+    retry: ptBR.moments_mesmo_de_dia_o_ceu,
+    ending: ptBR.moments_dois_ceus_uma_flor_lari,
   },
 };
 const planted = (k) => state.side['garden_' + k] === true;
 const gardenCount = () => Object.keys(camps).filter(planted).length;
 function gardenJournal() {
-  panel('Um jardim de bolso', true);
-  el('h3', 'As sementes de Yume  ·  ' + gardenCount() + '/3');
+  panel(ptBR.moments_um_jardim_de_bolso, true);
+  el('h3', ptBR.moments_as_sementes_de_yume + gardenCount() + '/3');
   el(
     'p',
     state.side.gardenDone
-      ? 'A janela de Yume voltou a florescer. Cada carinho agora recupera 25 de energia.'
+      ? ptBR.moments_a_janela_de_yume_voltou
       : !state.lariMet
-        ? 'Conheça Lari nos Campos para descobrir o que há no bolso do avental.'
+        ? ptBR.moments_conheca_lari_nos_campos_para
         : gardenCount() === 3
-          ? 'Volte à Vila e conte a Yume como as três sementes brotaram.'
-          : 'Descanse nas três fogueiras. Antes de acordar, examine a semente e observe a pista de Mel ou da coruja. Você pode voltar em qualquer ordem.',
+          ? ptBR.moments_volte_a_vila_e_conte
+          : ptBR.moments_descanse_nas_tres_fogueiras_antes,
   );
   for (const [k, site] of Object.entries(camps)) {
     const card = el('article', '');
     el('h4', (planted(k) ? '✓ ' : '◇ ') + site.name, card);
-    el('p', planted(k) ? site.ending : 'Fogueira ' + site.way + '.', card);
+    el('p', planted(k) ? site.ending : ptBR.moments_fogueira + site.way + '.', card);
     if (
       k === state.area &&
       state.lariMet &&
@@ -58,10 +58,10 @@ function gardenJournal() {
       !runtime.arena &&
       distance(state, areaDef().campfire) < 75
     )
-      button('Examinar semente', () => gardenPage(k), card);
+      button(ptBR.moments_examinar_semente, () => gardenPage(k), card);
   }
-  el('p', 'Recompensa de Yume • 1 ponto de talento, 2 poções e carinho fortalecido.');
-  button('Voltar ao diário', journal);
+  el('p', ptBR.moments_recompensa_de_yume_ponto_de);
+  button(ptBR.moments_voltar_ao_diario, journal);
 }
 function gardenPage(k) {
   const site = camps[k];
@@ -75,7 +75,7 @@ function gardenPage(k) {
   )
     return;
   if (runtime.resting) $('btn-wake').click();
-  panel('Um jardim de bolso');
+  panel(ptBR.moments_um_jardim_de_bolso);
   el('h3', site.name);
   el('p', site.note);
   const reply = el('p', '');
@@ -92,40 +92,40 @@ function gardenPage(k) {
       runtime.affection = 2;
       burst(state.x, state.y - 45, '#fedd82', 14);
       sfx.flower();
-      moment('Semente de ' + site.token, 'Um jardim de bolso  ·  ' + gardenCount() + '/3');
+      moment(ptBR.moments_semente_de + site.token, ptBR.moments_um_jardim_de_bolso_2 + gardenCount() + '/3');
       openDialogue([
         {
           name: k === 'forest' ? 'Lia' : 'Lari',
           img: k === 'forest' ? 'lia-expr-happy' : 'lari-expr-happy',
-          text: site.ending + (gardenCount() === 3 ? ' Vamos contar à Yume!' : ''),
+          text: site.ending + (gardenCount() === 3 ? ptBR.moments_vamos_contar_a_yume : ''),
         },
       ]);
       saveGame();
     }),
   );
-  button('Escolher depois', closePanel);
+  button(ptBR.moments_escolher_depois, closePanel);
 }
 function gardenReward(npc) {
   if (npc.id !== 'yume' || !state.lariMet || gardenCount() !== 3 || state.side.gardenDone) return false;
   state.side.gardenDone = true;
   state.points++;
   grant('Poção de cura', 2);
-  moment('Um jardim de bolso', '+1 talento   ·   +2 poções');
+  moment(ptBR.moments_um_jardim_de_bolso, ptBR.moments_talento_pocoes);
   openDialogue([
     {
       name: 'Yume',
       img: 'yume-expr-happy',
-      text: 'Vocês levaram o jardim daqui até o lago? Eu só queria enfeitar uma janela.',
+      text: ptBR.moments_voces_levaram_o_jardim_daqui,
     },
     {
       name: 'Lari',
       img: 'lari-expr-happy',
-      text: 'Na volta, Mel parava em cada fogueira. Acho que agora temos três casas a mais.',
+      text: ptBR.moments_na_volta_mel_parava_em,
     },
     {
       name: 'Yume',
       img: 'yume-expr-happy',
-      text: 'Então levem estas poções. E quando eu viajar, guardem um lugar perto do fogo pra mim.',
+      text: ptBR.moments_entao_levem_estas_pocoes_e,
     },
   ]);
   sfx.level();
@@ -155,7 +155,7 @@ function drawGarden(a) {
 function bondAction() {
   if (runtime.arena || runtime.resting || runtime.over || runtime.dialogue || runtime.affection > 0) return;
   if (runtime.enemies.some((e) => !e.dead && distance(state, e) < 275))
-    return toast('Afaste-se dos inimigos para descansar.');
+    return toast(ptBR.moments_afaste_se_dos_inimigos_para);
   if (tab) closePanel();
   resetKeys();
   runtime.affection = 2;
@@ -167,9 +167,9 @@ function bondAction() {
   }
   const mel = state.activeChar === 'lari';
   const message = mel
-    ? 'Mel encostou o focinho na sua mão.'
-    : 'A coruja fechou os olhos e arrepiou as penas.';
-  toast(message + (gain > 0 ? '  +' + Math.ceil(gain) + ' de energia' : ''), 2100);
+    ? ptBR.moments_mel_encostou_o_focinho_na
+    : ptBR.moments_a_coruja_fechou_os_olhos;
+  toast(message + (gain > 0 ? '  +' + Math.ceil(gain) + ptBR.moments_de_energia : ''), 2100);
   sfx.flower();
   updateHUD();
   saveGame();

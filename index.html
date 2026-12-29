@@ -8,29 +8,30 @@
 <link rel="apple-touch-icon" href="assets/v3/192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#082431">
-<title>Lia Adventure 3.0.6 — A aurora de Elarien</title>
+<title>Lia Adventure 3.0.7 — A aurora de Elarien</title>
 <link rel="stylesheet" href="src/game.css">
 </head>
 <body>
 <div id="app">
   <div id="opening" role="region" aria-label="Abertura de Lia Adventure">
     <canvas id="dawn" width="384" height="216" role="img" aria-label="TOTTENHAM STUDIOS apresenta Lia, Lari, a coruja e Mel nos campos de Elarien ao amanhecer"></canvas>
-    <button id="skip-opening" type="button">Pular abertura ›</button>
+    <button id="sound-opening" type="button" data-msg="html_sound_opening">♪ Ouvir tema</button>
+    <button id="skip-opening" type="button" data-msg="html_skip_opening">Pular abertura ›</button>
   </div>
   <!-- TELA DE TÍTULO -->
   <div id="title-screen">
     <div class="embers" aria-hidden="true"></div>
-    <p id="load" role="status" class="title-sub">Carregando Elarien…</p>
+    <p id="load" role="status" class="title-sub" data-msg="html_load">Carregando Elarien…</p>
     <div class="title-overlay">
       <h1 aria-label="Lia Adventure • Elarien Chronicles"><canvas id="wordmark" width="181" height="76" aria-hidden="true"></canvas>
-        <span>ELARIEN CHRONICLES</span></h1>
+        <span data-msg="html_elarien_chronicles">ELARIEN CHRONICLES</span></h1>
       <div class="title-buttons">
-        <button disabled id="btn-start" class="btn-primary">Começar aventura</button>
-        <button disabled id="btn-continue" class="btn">Arquivos e continuar</button>
-        <button id="btn-how" class="btn">Como jogar e instalar</button>
-        <button id="btn-gallery" class="btn">Galeria de personagens</button>
+        <button disabled id="btn-start" class="btn-primary" data-msg="html_btn_start">Começar aventura</button>
+        <button disabled id="btn-continue" class="btn" data-msg="html_btn_continue">Arquivos e continuar</button>
+        <button id="btn-how" class="btn" data-msg="html_btn_how">Como jogar e instalar</button>
+        <button id="btn-gallery" class="btn" data-msg="html_btn_gallery">Galeria de personagens</button>
       </div>
-      <p class="title-note">Allyson Santos Lima · TOTTENHAM STUDIOS</p>
+      <p class="title-note" data-msg="html_allyson_santos_lima_tottenham_studios">Allyson Santos Lima · TOTTENHAM STUDIOS</p>
     </div>
   </div>
 
@@ -38,20 +39,20 @@
   <!-- COMO JOGAR -->
   <div id="how-modal" class="modal hidden">
     <div class="modal-box">
-      <h2>Como jogar</h2>
-      <p>Em Jornada, faça carinho na coruja ou em Mel para recuperar energia fora do combate. Depois de conhecer Lari, examine sementes nas fogueiras dos Campos, da Floresta e do Lago. Veja as pistas em Diário → Um jardim de bolso.</p>
-      <p>Qualquer movimento dispensa as faixas de descoberta. Em Ajustes, desative Câmera suave para manter o foco fixo. Escolha Economia para reduzir efeitos. No controle, o botão A confirma e B volta.</p>
-      <p>Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e saídas em azul.</p>
-      <p>WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e seguir placas ou portais. Para entrar, caminhe para cima diante da porta com tapete. Para sair, desça pelo tapete ao sul. A interação também funciona. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
-      <p>Solte Espaço para atacar. Segure meio segundo para carregar. Use X para esquivar, H para curar, Q para a técnica ou explorar flores brilhantes e C para a coruja pousar. Os chefes ficam vulneráveis logo após o golpe.</p>
-      <p>P abre o menu. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
-      <p>Esquive com Lia no instante do impacto e ataque em até um segundo para revidar. A técnica de Lari forma uma barreira contra um golpe. Use a interação para pular a apresentação de um chefe.</p>
-      <p>Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
-<p>Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
-<p id="offline-hint" aria-live="polite">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve pelo menos 80 MB.</p>
-<button id="replay-opening" class="btn">Rever abertura</button>
-<button id="download" class="btn">Preparar jogo offline</button>
-<button id="btn-how-close"  class="btn-primary">Entendi, vamos jogar!</button>
+      <h2 data-msg="html_como_jogar">Como jogar</h2>
+      <p data-msg="html_em_jornada_faca_carinho_na_coruja">Em Jornada, faça carinho na coruja ou em Mel para recuperar energia fora do combate. Depois de conhecer Lari, examine sementes nas fogueiras dos Campos, da Floresta e do Lago. Veja as pistas em Diário → Um jardim de bolso.</p>
+      <p data-msg="html_qualquer_movimento_dispensa_as_faixas_de">Qualquer movimento dispensa as faixas de descoberta. Em Ajustes, desative Câmera suave para manter o foco fixo. Escolha Economia para reduzir efeitos. No controle, o botão A confirma e B volta.</p>
+      <p data-msg="html_encontre_yume_a_noroeste_da_praca">Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e saídas em azul.</p>
+      <p data-msg="html_wasd_ou_setas_movem_shift_corre">WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e seguir placas ou portais. Para entrar, caminhe para cima diante da porta com tapete. Para sair, desça pelo tapete ao sul. A interação também funciona. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
+      <p data-msg="html_solte_espaco_para_atacar_segure_meio">Solte Espaço para atacar. Segure meio segundo para carregar. Use X para esquivar, H para curar, Q para a técnica ou explorar flores brilhantes e C para a coruja pousar. Os chefes ficam vulneráveis logo após o golpe.</p>
+      <p data-msg="html_p_abre_jornada_g_abre_grupo">P abre Jornada. G abre Grupo para escolher entre seis personagens depois de conhecer Lari. F abre o modo foto. Veja suas conquistas no Diário. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
+      <p data-msg="html_esquive_com_lia_no_instante_do">Esquive com Lia no instante do impacto e ataque em até um segundo para revidar. A técnica de Lari forma uma barreira contra um golpe. Use a interação para pular a apresentação de um chefe.</p>
+      <p data-msg="html_apos_quatro_acertos_troque_de_heroina">Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
+<p data-msg="html_controle_padrao_analogico_ou_cruz_para">Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
+<p id="offline-hint" aria-live="polite" data-msg="html_offline_hint">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve 55 MB. As folhas da galeria completa ficam online.</p>
+<button id="replay-opening" class="btn" data-msg="html_replay_opening">Rever abertura</button>
+<button id="download" class="btn" data-msg="html_download">Preparar jogo offline</button>
+<button id="btn-how-close"  class="btn-primary" data-msg="html_btn_how_close">Entendi, vamos jogar!</button>
     </div>
   </div>
 
@@ -59,260 +60,263 @@
   <div id="gallery-modal" class="modal hidden">
     <div class="modal-box">
       <h2>Galeria de personagens</h2>
+      <p id="plate-note" hidden>Conecte-se para consultar as folhas originais ou abra a edição portátil. A aventura inteira funciona offline.</p>
+      <div id="plates">
       <p>Artes originais enviadas pela criadora do jogo. Os fundos foram removidos só nas cópias usadas durante o jogo — as artes completas estão na folha de sprites abaixo.</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/lia-transparent.png" alt="Lia"><figcaption><b>Lia</b> — a heroína, cabelo vermelho, vestido preto e uma coruja na cabeça.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-transparent.png" alt="Yume"><figcaption><b>Yume</b> — moradora da vila, roupa tática preta. Dá a missão das flores.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-transparent.png" alt="Tatsuya"><figcaption><b>Tatsuya</b> — guardião da vila. Libera o caminho para a floresta.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/owl-transparent.png" alt="Coruja"><figcaption><b>Coruja</b> — companheira da Lia. Segue você, atordoa inimigos e acende tochas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-transparent.png" alt="Lia"><figcaption><b>Lia</b> — a heroína, cabelo vermelho, vestido preto e uma coruja na cabeça.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-transparent.png" alt="Yume"><figcaption><b>Yume</b> — moradora da vila, roupa tática preta. Dá a missão das flores.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-transparent.png" alt="Tatsuya"><figcaption><b>Tatsuya</b> — guardião da vila. Libera o caminho para a floresta.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/owl-transparent.png" alt="Coruja"><figcaption><b>Coruja</b> — companheira da Lia. Segue você, atordoa inimigos e acende tochas.</figcaption></figure>
       </div>
       <p class="gallery-sheet">Folha de sprites da Lia (idle / andar / correr / expressões):</p>
-      <img loading="lazy" class="sheet-img" src="assets/spritesheet.png" alt="Folha de sprites da Lia">
+      <img loading="lazy" class="sheet-img" data-plate="assets/spritesheet.png" alt="Folha de sprites da Lia">
       <p class="gallery-sheet">Novos sprites de andar lateral (8 quadros para cada lado) — já usados no jogo:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lia-walk-sheet2.png" alt="Folha de sprites de andar lateral da Lia">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lia-walk-sheet2.png" alt="Folha de sprites de andar lateral da Lia">
       <p class="gallery-sheet">Novos sprites de ataque com a espada azul (8 quadros para cada lado) — já usados no jogo:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lia-attack-sheet.png" alt="Folha de sprites de ataque da Lia com a espada azul">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lia-attack-sheet.png" alt="Folha de sprites de ataque da Lia com a espada azul">
       <p class="gallery-sheet">Novos sprites de andar para cima (costas) e para baixo (frente), 8 quadros cada — usados quando a coruja está voando:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lia-walk-ud-sheet.png" alt="Folha de sprites da Lia andando para cima e para baixo">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lia-walk-ud-sheet.png" alt="Folha de sprites da Lia andando para cima e para baixo">
       <p class="gallery-sheet">Sprites de ataque da corujinha (5 quadros para cada lado) — ela mergulha cortando com as folhas no Q e no ataque em dupla:</p>
-      <img loading="lazy" class="sheet-img" src="assets/owl-attack-sheet.png" alt="Folha de sprites de ataque da corujinha">
+      <img loading="lazy" class="sheet-img" data-plate="assets/owl-attack-sheet.png" alt="Folha de sprites de ataque da corujinha">
       <p class="gallery-sheet">Folha nova de voo da corujinha (4 quadros em cada direção) — é a animação dela voando ao seu lado, virando para onde a Lia olha:</p>
-      <img loading="lazy" class="sheet-img" src="assets/owl-fly-sheet.png" alt="Folha de sprites da corujinha voando nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/owl-fly-sheet.png" alt="Folha de sprites da corujinha voando nas 4 direções">
       <p class="gallery-sheet">Folha nova da Yume (antes chamada de Luna): andando nas 4 direções, 4 quadros cada — é a animação dela na vila:</p>
-      <img loading="lazy" class="sheet-img" src="assets/yume-sheet.png" alt="Folha de sprites da Yume andando nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/yume-sheet.png" alt="Folha de sprites da Yume andando nas 4 direções">
       <p class="gallery-sheet">Folha nova do Tatsuya (antes chamado de Ren): andando nas 4 direções, 4 quadros cada — é a animação dele na vila:</p>
-      <img loading="lazy" class="sheet-img" src="assets/tatsuya-sheet.png" alt="Folha de sprites do Tatsuya andando nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/tatsuya-sheet.png" alt="Folha de sprites do Tatsuya andando nas 4 direções">
       <p class="gallery-sheet">Folhas novas de expressões da Yume e do Tatsuya (8 retratos de cada) — feitas para os blocos de fala: são esses retratos que aparecem nas conversas com eles na vila:</p>
-      <img loading="lazy" class="sheet-img" src="assets/yume-expr-sheet.png" alt="Folha de expressões da Yume para os blocos de fala">
-      <img loading="lazy" class="sheet-img" src="assets/tatsuya-expr-sheet.png" alt="Folha de expressões do Tatsuya para os blocos de fala">
+      <img loading="lazy" class="sheet-img" data-plate="assets/yume-expr-sheet.png" alt="Folha de expressões da Yume para os blocos de fala">
+      <img loading="lazy" class="sheet-img" data-plate="assets/tatsuya-expr-sheet.png" alt="Folha de expressões do Tatsuya para os blocos de fala">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/yume-expr-happy.png" alt="Yume feliz"><figcaption><b>Yume feliz</b> — comemorando…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-smile.png" alt="Yume sorrindo"><figcaption>…sorrindo…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-neutral.png" alt="Yume séria"><figcaption>…séria…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-angry.png" alt="Yume brava"><figcaption>…brava…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-surprised.png" alt="Yume surpresa"><figcaption>…surpresa…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-sad.png" alt="Yume triste"><figcaption>…triste…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-smug.png" alt="Yume confiante"><figcaption>…confiante…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/yume-expr-sleepy.png" alt="Yume sonolenta"><figcaption>…e sonolenta. É com essas carinhas que ela fala com você!</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-happy.png" alt="Tatsuya feliz"><figcaption><b>Tatsuya feliz</b> — comemorando…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-smile.png" alt="Tatsuya sorrindo"><figcaption>…sorrindo…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-neutral.png" alt="Tatsuya sério"><figcaption>…sério…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-angry.png" alt="Tatsuya bravo"><figcaption>…bravo…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-surprised.png" alt="Tatsuya surpreso"><figcaption>…surpreso…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-sad.png" alt="Tatsuya triste"><figcaption>…triste…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-smug.png" alt="Tatsuya confiante"><figcaption>…confiante…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/tatsuya-expr-sleepy.png" alt="Tatsuya sonolento"><figcaption>…e sonolento. É com essas carinhas que ele fala com você!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-happy.png" alt="Yume feliz"><figcaption><b>Yume feliz</b> — comemorando…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-smile.png" alt="Yume sorrindo"><figcaption>…sorrindo…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-neutral.png" alt="Yume séria"><figcaption>…séria…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-angry.png" alt="Yume brava"><figcaption>…brava…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-surprised.png" alt="Yume surpresa"><figcaption>…surpresa…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-sad.png" alt="Yume triste"><figcaption>…triste…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-smug.png" alt="Yume confiante"><figcaption>…confiante…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/yume-expr-sleepy.png" alt="Yume sonolenta"><figcaption>…e sonolenta. É com essas carinhas que ela fala com você!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-happy.png" alt="Tatsuya feliz"><figcaption><b>Tatsuya feliz</b> — comemorando…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-smile.png" alt="Tatsuya sorrindo"><figcaption>…sorrindo…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-neutral.png" alt="Tatsuya sério"><figcaption>…sério…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-angry.png" alt="Tatsuya bravo"><figcaption>…bravo…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-surprised.png" alt="Tatsuya surpreso"><figcaption>…surpreso…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-sad.png" alt="Tatsuya triste"><figcaption>…triste…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-smug.png" alt="Tatsuya confiante"><figcaption>…confiante…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/tatsuya-expr-sleepy.png" alt="Tatsuya sonolento"><figcaption>…e sonolento. É com essas carinhas que ele fala com você!</figcaption></figure>
       </div>
       <p class="gallery-sheet">Folha COMPLETA da dupla (nova!): parada, andando e correndo nas 4 direções, expressões, sentada e deitada — com a corujinha na cabeça em todos os quadros. É ela que o jogo usa no modo juntas (C):</p>
-      <img loading="lazy" class="sheet-img" src="assets/lia-duo-sheet.png" alt="Folha completa de sprites da Lia com a corujinha na cabeça">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lia-duo-sheet.png" alt="Folha completa de sprites da Lia com a corujinha na cabeça">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/lia-duo-big.png" alt="Lia com a corujinha na cabeça"><figcaption><b>Lia + corujinha</b> — retrato grande da folha nova da dupla.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-sit.png" alt="Lia sentada com a corujinha"><figcaption><b>Sentadinha</b> — a dupla descansando sentada.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-rest-mini.png" alt="Lia e corujinha deitadas"><figcaption><b>Soninho</b> — deitadas juntinhas, direto da folha da dupla.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-0.png" alt="Expressão normal da dupla"><figcaption><b>Expressões da dupla</b> — normal…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-1.png" alt="Expressão feliz da dupla"><figcaption>…feliz…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-2.png" alt="Expressão envergonhada da dupla"><figcaption>…envergonhada…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-3.png" alt="Expressão cansada da dupla"><figcaption>…cansadinha…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-4.png" alt="Expressão surpresa da dupla"><figcaption>…surpresa…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lia-duo-expr-5.png" alt="Expressão pensativa da dupla"><figcaption>…e pensativa. Com a corujinha na cabeça (C), são esses retratos que aparecem nas conversas!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-big.png" alt="Lia com a corujinha na cabeça"><figcaption><b>Lia + corujinha</b> — retrato grande da folha nova da dupla.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-sit.png" alt="Lia sentada com a corujinha"><figcaption><b>Sentadinha</b> — a dupla descansando sentada.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-rest-mini.png" alt="Lia e corujinha deitadas"><figcaption><b>Soninho</b> — deitadas juntinhas, direto da folha da dupla.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-0.png" alt="Expressão normal da dupla"><figcaption><b>Expressões da dupla</b> — normal…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-1.png" alt="Expressão feliz da dupla"><figcaption>…feliz…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-2.png" alt="Expressão envergonhada da dupla"><figcaption>…envergonhada…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-3.png" alt="Expressão cansada da dupla"><figcaption>…cansadinha…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-4.png" alt="Expressão surpresa da dupla"><figcaption>…surpresa…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lia-duo-expr-5.png" alt="Expressão pensativa da dupla"><figcaption>…e pensativa. Com a corujinha na cabeça (C), são esses retratos que aparecem nas conversas!</figcaption></figure>
       </div>
       <p class="gallery-sheet">Descanso da dupla (arte nova): Lia e a corujinha deitadas dormindo — aparece quando você descansa numa fogueira (E):</p>
-      <img loading="lazy" class="sheet-img" src="assets/lia-duo-rest.png" alt="Lia e a corujinha deitadas descansando juntas">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lia-duo-rest.png" alt="Lia e a corujinha deitadas descansando juntas">
       <p class="gallery-sheet"><b>Chão da vila (arte nova):</b> a grama com as trilhas de terra que a criadora desenhou — é o chão da Vila do Pôr do Sol, sob todas as peças do mapa:</p>
-      <img loading="lazy" class="sheet-img" src="assets/village-ground.jpg" alt="Grama e trilhas de terra da Vila do Pôr do Sol">
+      <img loading="lazy" class="sheet-img" data-plate="assets/village-ground.jpg" alt="Grama e trilhas de terra da Vila do Pôr do Sol">
       <p class="gallery-sheet"><b>Peças do mapa — lote 1:</b> a criadora desenhou cada pedaço da vila separado. Agora a vila é feita SÓ dessas peças sobre o chão de grama e trilhas: a arte pintada do mapa saiu, ficaram só os objetos que têm sprite — e a física da Lia segue a base de cada peça, sem parede invisível:</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/map-house.png" alt="Casa marrom comprida"><figcaption><b>Casa marrom</b> — a casa comprida do canto da vila.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-well.png" alt="Poço de pedra"><figcaption><b>Poço</b> — o poço de pedra da praça central.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-wheat.png" alt="Plantação de trigo cercada"><figcaption><b>Trigo</b> — a plantação cercada ao lado do moinho.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-shop.png" alt="Loja do toldo listrado"><figcaption><b>Loja</b> — a casinha do toldo listrado.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-windmill.png" alt="Moinho de vento"><figcaption><b>Moinho</b> — com a física remedida na torre de pedra.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-guild.png" alt="Casa da guilda"><figcaption><b>Casa da guilda</b> — telhado azul e bandeiras.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-fence.png" alt="Trecho de cerca de madeira"><figcaption><b>Cerca</b> — trecho reto, na frente do galinheiro.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-cherry.png" alt="Cerejeira rosa"><figcaption><b>Cerejeira</b> — as três cerejeiras rosas da vila.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-fence-corner.png" alt="Canto de cerca de madeira"><figcaption><b>Canto de cerca</b> — o canto do cercado das galinhas.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-bench.png" alt="Plataforma de madeira"><figcaption><b>Plataforma</b> — o deck de madeira do lote 1 (saiu do mapa junto com a fogueira da praça).</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-house.png" alt="Casa marrom comprida"><figcaption><b>Casa marrom</b> — a casa comprida do canto da vila.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-well.png" alt="Poço de pedra"><figcaption><b>Poço</b> — o poço de pedra da praça central.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-wheat.png" alt="Plantação de trigo cercada"><figcaption><b>Trigo</b> — a plantação cercada ao lado do moinho.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-shop.png" alt="Loja do toldo listrado"><figcaption><b>Loja</b> — a casinha do toldo listrado.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-windmill.png" alt="Moinho de vento"><figcaption><b>Moinho</b> — com a física remedida na torre de pedra.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-guild.png" alt="Casa da guilda"><figcaption><b>Casa da guilda</b> — telhado azul e bandeiras.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-fence.png" alt="Trecho de cerca de madeira"><figcaption><b>Cerca</b> — trecho reto, na frente do galinheiro.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-cherry.png" alt="Cerejeira rosa"><figcaption><b>Cerejeira</b> — as três cerejeiras rosas da vila.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-fence-corner.png" alt="Canto de cerca de madeira"><figcaption><b>Canto de cerca</b> — o canto do cercado das galinhas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-bench.png" alt="Plataforma de madeira"><figcaption><b>Plataforma</b> — o deck de madeira do lote 1 (saiu do mapa junto com a fogueira da praça).</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>Peças do mapa — lote 2:</b> mais 10 peças da criadora, também objetos próprios da vila limpa, com a profundidade e a física pela base de cada uma:</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/map2-red-house.png" alt="Casa vermelha de duas chaminés"><figcaption><b>Casa vermelha</b> — duas chaminés e floreiras, no topo da vila.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-orange-house.png" alt="Casa de telhado laranja"><figcaption><b>Casa laranja</b> — telhado laranja e lanterninha na porta.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-blacksmith.png" alt="Casa do ferreiro"><figcaption><b>Ferreiro</b> — a casa dele, com lenha e a tina de água.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-sign.png" alt="Placa do ferreiro com picaretas cruzadas"><figcaption><b>Placa do ferreiro</b> — as picaretas cruzadas, peça própria ao lado da casa.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-blue-house.png" alt="Casa azul com cerca"><figcaption><b>Casa azul com cerca</b> — telhado azul e cerquinha dos dois lados.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-tree.png" alt="Árvore grande verde"><figcaption><b>Árvore grande</b> — copa cheia e tronco grosso, em três pontos da vila.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-bush.png" alt="Arbusto verde"><figcaption><b>Arbusto</b> — enfeite verdinho espalhado pela vila.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-planter.png" alt="Floreira de madeira com flores"><figcaption><b>Floreira</b> — os canteiros floridos da praça central.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-lamp.png" alt="Lampião de rua aceso"><figcaption><b>Lampião</b> — os postes acesos da praça e das ruas.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-rocks.png" alt="Pedras com musgo"><figcaption><b>Pedras</b> — pedrinhas com musgo perto da lagoa e da trilha.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-red-house.png" alt="Casa vermelha de duas chaminés"><figcaption><b>Casa vermelha</b> — duas chaminés e floreiras, no topo da vila.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-orange-house.png" alt="Casa de telhado laranja"><figcaption><b>Casa laranja</b> — telhado laranja e lanterninha na porta.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-blacksmith.png" alt="Casa do ferreiro"><figcaption><b>Ferreiro</b> — a casa dele, com lenha e a tina de água.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-sign.png" alt="Placa do ferreiro com picaretas cruzadas"><figcaption><b>Placa do ferreiro</b> — as picaretas cruzadas, peça própria ao lado da casa.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-blue-house.png" alt="Casa azul com cerca"><figcaption><b>Casa azul com cerca</b> — telhado azul e cerquinha dos dois lados.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-tree.png" alt="Árvore grande verde"><figcaption><b>Árvore grande</b> — copa cheia e tronco grosso, em três pontos da vila.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-bush.png" alt="Arbusto verde"><figcaption><b>Arbusto</b> — enfeite verdinho espalhado pela vila.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-planter.png" alt="Floreira de madeira com flores"><figcaption><b>Floreira</b> — os canteiros floridos da praça central.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-lamp.png" alt="Lampião de rua aceso"><figcaption><b>Lampião</b> — os postes acesos da praça e das ruas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map2-rocks.png" alt="Pedras com musgo"><figcaption><b>Pedras</b> — pedrinhas com musgo perto da lagoa e da trilha.</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>Últimas peças:</b> o banco e a casa vermelha de baixo completam o conjunto — com elas, todas as casas e objetos da vila têm sprite próprio:</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/map3-bench.png" alt="Banco de madeira"><figcaption><b>Banco</b> — o último sprite do lote: agora são os dois bancos da praça, um de cada lado do poço.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map-red-house-bottom.png" alt="Casa vermelha com girassol e cerca"><figcaption><b>Casa vermelha de baixo</b> — recortada da folha de todos juntos; era a única casa sem sprite próprio.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map3-bench.png" alt="Banco de madeira"><figcaption><b>Banco</b> — o último sprite do lote: agora são os dois bancos da praça, um de cada lado do poço.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/map-red-house-bottom.png" alt="Casa vermelha com girassol e cerca"><figcaption><b>Casa vermelha de baixo</b> — recortada da folha de todos juntos; era a única casa sem sprite próprio.</figcaption></figure>
       </div>
       <p class="gallery-sheet">Folha de referência da criadora, com todos os sprites do mapa juntos — é o conjunto completo de peças que forma a vila:</p>
-      <img loading="lazy" class="sheet-img" src="assets/map-sheet-all.jpg" alt="Folha com todos os sprites do mapa juntos">
+      <img loading="lazy" class="sheet-img" data-plate="assets/map-sheet-all.jpg" alt="Folha com todos os sprites do mapa juntos">
       <p class="gallery-sheet"><b>Slimes novos da criadora:</b> o slime verde e o slime roxo ganharam folhas completas — parados, andando e atacando nas 4 direções. Parado, o slime fica com a carinha brava da arte grande; andando, ele se move virado para a direção certa; e ao chegar perto da Lia, ataca com os quadros de ataque (enruga, avança esticado e volta). A pedido da criadora, a bolinha preta (a Sombra desenhada) SAIU do jogo: agora o <b>slime verde</b> é o inimigo mais comum, em maior número em todas as áreas, e o <b>slime roxo</b> — maior e mais forte — guarda os pontos onde ficavam as Sombras. E o chefe do templo virou o <b>Rei Slime Roxo</b>, um slime roxo gigante com esses mesmos sprites:</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/slimeg-idle.png" alt="Slime verde parado"><figcaption><b>Slime Verde</b> — o inimigo mais comum de Elarien: está em maior número na vila, na floresta, no templo e nos Campos.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/slimep-idle.png" alt="Slime roxo parado"><figcaption><b>Slime Roxo</b> — maior e mais forte que o verde; guarda os pontos onde ficavam as Sombras. O chefe, Rei Slime Roxo, é um slime roxo gigante!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/slimeg-idle.png" alt="Slime verde parado"><figcaption><b>Slime Verde</b> — o inimigo mais comum de Elarien: está em maior número na vila, na floresta, no templo e nos Campos.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/slimep-idle.png" alt="Slime roxo parado"><figcaption><b>Slime Roxo</b> — maior e mais forte que o verde; guarda os pontos onde ficavam as Sombras. O chefe, Rei Slime Roxo, é um slime roxo gigante!</figcaption></figure>
       </div>
       <p class="gallery-sheet">Slime verde parado:</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimeg-sheet-idle.png" alt="Arte do slime verde parado">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimeg-sheet-idle.png" alt="Arte do slime verde parado">
       <p class="gallery-sheet">Folha de ataque do slime verde (frente, esquerda, direita e costas):</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimeg-sheet-atk.png" alt="Folha de sprites de ataque do slime verde">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimeg-sheet-atk.png" alt="Folha de sprites de ataque do slime verde">
       <p class="gallery-sheet">Folha do slime verde andando (frente, esquerda, direita e costas):</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimeg-sheet-walk.png" alt="Folha de sprites do slime verde andando">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimeg-sheet-walk.png" alt="Folha de sprites do slime verde andando">
       <p class="gallery-sheet">Slime roxo parado:</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimep-sheet-idle.png" alt="Arte do slime roxo parado">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimep-sheet-idle.png" alt="Arte do slime roxo parado">
       <p class="gallery-sheet">Folha de ataque do slime roxo (frente, esquerda, direita e costas):</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimep-sheet-atk.png" alt="Folha de sprites de ataque do slime roxo">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimep-sheet-atk.png" alt="Folha de sprites de ataque do slime roxo">
       <p class="gallery-sheet">Folha do slime roxo andando (frente, esquerda, direita e costas):</p>
-      <img loading="lazy" class="sheet-img" src="assets/slimep-sheet-walk.png" alt="Folha de sprites do slime roxo andando">
+      <img loading="lazy" class="sheet-img" data-plate="assets/slimep-sheet-walk.png" alt="Folha de sprites do slime roxo andando">
       <p class="gallery-sheet"><b>PERSONAGEM NOVA — Lari (Mapa 2):</b> a fazendeira dos Campos de Elarien, de cabelo castanho comprido, blusa creme e shortinho marrom. Ela mora no mapa novo, a leste da vila — e é <b>jogável</b>: depois de conversar com ela, aperte <b>T</b> para revezar o controle entre a Lia e a Lari (a outra acompanha como companheira). Os 16 quadros de andar dela, os 8 retratos de fala e os 16 quadros de ATAQUE dela (a onda dourada, nas 4 direções!) entraram no jogo com a revisão clean máxima de sempre:</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/lari-big.png" alt="Lari"><figcaption><b>Lari</b> — a arte completa dela, direto da folha da criadora.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-happy.png" alt="Lari feliz"><figcaption><b>Lari feliz</b> — comemorando…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-smile.png" alt="Lari sorrindo"><figcaption>…sorrindo…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-neutral.png" alt="Lari séria"><figcaption>…séria…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-angry.png" alt="Lari brava"><figcaption>…brava com os slimes…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-surprised.png" alt="Lari surpresa"><figcaption>…surpresa…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-sad.png" alt="Lari triste"><figcaption>…triste…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-smug.png" alt="Lari confiante"><figcaption>…confiante…</figcaption></figure>
-        <figure><img loading="lazy" src="assets/lari-expr-sleepy.png" alt="Lari sonolenta"><figcaption>…e sonolenta. É com essas carinhas que ela fala com você nos Campos!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-big.png" alt="Lari"><figcaption><b>Lari</b> — a arte completa dela, direto da folha da criadora.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-happy.png" alt="Lari feliz"><figcaption><b>Lari feliz</b> — comemorando…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-smile.png" alt="Lari sorrindo"><figcaption>…sorrindo…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-neutral.png" alt="Lari séria"><figcaption>…séria…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-angry.png" alt="Lari brava"><figcaption>…brava com os slimes…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-surprised.png" alt="Lari surpresa"><figcaption>…surpresa…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-sad.png" alt="Lari triste"><figcaption>…triste…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-smug.png" alt="Lari confiante"><figcaption>…confiante…</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/lari-expr-sleepy.png" alt="Lari sonolenta"><figcaption>…e sonolenta. É com essas carinhas que ela fala com você nos Campos!</figcaption></figure>
       </div>
       <p class="gallery-sheet">Folha de andar da Lari (4 direções × 4 quadros) — é a animação dela no jogo, como NPC, companheira e personagem jogável:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lari-walk-sheet.png" alt="Folha de sprites da Lari andando nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lari-walk-sheet.png" alt="Folha de sprites da Lari andando nas 4 direções">
       <p class="gallery-sheet">Folha de ATAQUE da Lari (4 direções × 4 quadros) — é o golpe dela quando você joga com ela (Espaço): a onda dourada com a estrelinha, virada para cada direção:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lari-attack-sheet.png" alt="Folha de sprites de ataque da Lari com a onda dourada">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lari-attack-sheet.png" alt="Folha de sprites de ataque da Lari com a onda dourada">
       <p class="gallery-sheet">Folha de expressões da Lari (8 retratos) — os blocos de fala dela nos Campos:</p>
-      <img loading="lazy" class="sheet-img" src="assets/lari-expr-sheet.png" alt="Folha de expressões da Lari para os blocos de fala">
+      <img loading="lazy" class="sheet-img" data-plate="assets/lari-expr-sheet.png" alt="Folha de expressões da Lari para os blocos de fala">
       <p class="gallery-sheet"><b>MAPA 2 — Campos de Elarien:</b> o chão novo da criadora (grama, trilhas e o rio com a ponte) e a folha completa com todos os sprites do mapa — as peças foram recortadas uma a uma dessa folha, com a revisão clean máxima, e montam o mapa inteiro: casas, celeiro, ferreiro, barracas, horta, cercado das ovelhas, ponte, cachoeira, árvores, lampiões e flores:</p>
-      <img loading="lazy" class="sheet-img" src="assets/map2-ground.jpg" alt="Chão dos Campos de Elarien: grama, trilhas e o rio">
-      <img loading="lazy" class="sheet-img" src="assets/map2-sheet-all.png" alt="Folha completa com todos os sprites do Mapa 2">
+      <img loading="lazy" class="sheet-img" data-plate="assets/map2-ground.jpg" alt="Chão dos Campos de Elarien: grama, trilhas e o rio">
+      <img loading="lazy" class="sheet-img" data-plate="assets/map2-sheet-all.png" alt="Folha completa com todos os sprites do Mapa 2">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/m2-barn.png" alt="Celeiro vermelho"><figcaption><b>Celeiro</b> — o celeiro vermelho da fazenda da Lari.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/m2-bridge.png" alt="Ponte de pedra"><figcaption><b>Ponte</b> — a ponte de pedra sobre o rio dos Campos.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/m2-stall.png" alt="Barraca vermelha do mercado"><figcaption><b>Barraca</b> — a barraca vermelha onde a Lari fica.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/m2-sheep.png" alt="Ovelha"><figcaption><b>Ovelhinha</b> — uma das ovelhas que os slimes assustaram!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/m2-barn.png" alt="Celeiro vermelho"><figcaption><b>Celeiro</b> — o celeiro vermelho da fazenda da Lari.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/m2-bridge.png" alt="Ponte de pedra"><figcaption><b>Ponte</b> — a ponte de pedra sobre o rio dos Campos.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/m2-stall.png" alt="Barraca vermelha do mercado"><figcaption><b>Barraca</b> — a barraca vermelha onde a Lari fica.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/m2-sheep.png" alt="Ovelha"><figcaption><b>Ovelhinha</b> — uma das ovelhas que os slimes assustaram!</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>OVELHAS NOVAS (folhas da criadora):</b> os sprites parados de lado e a folha de andar com 16 quadros (4 por direção). As ovelhas antigas, que eram peças fixas do cercado, saíram do mapa: agora 3 ovelhinhas de verdade PASSEIAM pelo cercado dos Campos como NPCs, andando com a animação nova e parando para pastar:</p>
-      <img loading="lazy" class="sheet-img" src="assets/sheep-sheet.png" alt="Folha de sprites das ovelhas andando, com quadros nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/sheep-sheet.png" alt="Folha de sprites das ovelhas andando, com quadros nas 4 direções">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/sheep-idle-right.png" alt="Ovelha parada olhando para a direita"><figcaption><b>Paradinha</b> — o sprite parado de lado, direto da folha nova.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/sheep-walk-down-0.png" alt="Ovelha andando de frente"><figcaption><b>Andando</b> — um dos 16 quadros de andar das ovelhinhas do cercado.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/sheep-idle-right.png" alt="Ovelha parada olhando para a direita"><figcaption><b>Paradinha</b> — o sprite parado de lado, direto da folha nova.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/sheep-walk-down-0.png" alt="Ovelha andando de frente"><figcaption><b>Andando</b> — um dos 16 quadros de andar das ovelhinhas do cercado.</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>FOGUEIRA NOVA (folha da criadora):</b> 6 quadros da fogueira — os troncos cruzados e a chama dançando. É o sprite que agora acende nas fogueiras da Floresta, do Templo e dos Campos, animado sem parar:</p>
-      <img loading="lazy" class="sheet-img" src="assets/campfire-sheet.jpg" alt="Folha de sprites da fogueira com 6 quadros de chama">
+      <img loading="lazy" class="sheet-img" data-plate="assets/campfire-sheet.jpg" alt="Folha de sprites da fogueira com 6 quadros de chama">
       <p class="gallery-sheet"><b>MOINHO DO MAPA 1 — AGORA GIRANDO:</b> a folha nova do moinho tem o moinho com as pás em X e em +, e o jogo alterna os quadros: as pás do moinho da vila agora giram de verdade, sem mudar a física da torre:</p>
-      <img loading="lazy" class="sheet-img" src="assets/windmill-sheet.jpg" alt="Folha de sprites do moinho do mapa 1 com as pás girando">
+      <img loading="lazy" class="sheet-img" data-plate="assets/windmill-sheet.jpg" alt="Folha de sprites do moinho do mapa 1 com as pás girando">
       <p class="gallery-sheet"><b>ANIMAÇÕES DO MAPA 2 (folha nova da criadora):</b> 4 quadros de cada — a cachoeira caindo, a chaminé soltando fumaça, a lanterna acesa tremulando e as árvores verde e rosa balançando (a rosa solta até pétalas!). Nos Campos de Elarien, a cachoeira se mexe, as lanternas dos lampiões tremulam e as árvores balançam; as corredeiras que ficavam sobre o rio SAÍRAM (a água do rio e da lagoa agora é só a da arte do chão, sem sprite solto por cima). E a chaminé da folha virou a chaminé de TODAS as casas com chaminé, na vila e nos Campos: a chaminé desenhada de cada casa foi apagada do sprite dela e substituída pela chaminé animada, com a fumaça subindo em 4 quadros. A mesma leva trouxe a revisão de espaçamento e física dos Campos: as ovelhinhas ganharam a lã de volta (uma limpeza antiga tinha comido pedaços dela), o portão do cercado virou o portão da frente, o canto de cerca encostou na cerca da horta e a ovelha que nascia metade para fora do cercado voltou para dentro:</p>
-      <img loading="lazy" class="sheet-img" src="assets/map2-anim-sheet.jpg" alt="Folha de animações do mapa 2: água, cachoeira, chaminés, lanternas e árvores">
+      <img loading="lazy" class="sheet-img" data-plate="assets/map2-anim-sheet.jpg" alt="Folha de animações do mapa 2: água, cachoeira, chaminés, lanternas e árvores">
       <p><b>Modo juntas:</b> aperte C e a corujinha pousa na cabeça da Lia — aí o jogo usa os sprites da folha nova da dupla (parada, andando e correndo com ela na cabeça) e os ataques viram golpes em dupla.</p>
 
-      <img loading="lazy" class="sheet-img" src="assets/forest-anim-a.jpg" alt="Folha de animações com árvores, lanternas e fogueiras">
-      <img loading="lazy" class="sheet-img" src="assets/forest-anim-b.jpg" alt="Folha de árvores animadas: redonda, salgueiro, cerejeira rosa, pinheiro e árvore retorcida">
+      <img loading="lazy" class="sheet-img" data-plate="assets/forest-anim-a.jpg" alt="Folha de animações com árvores, lanternas e fogueiras">
+      <img loading="lazy" class="sheet-img" data-plate="assets/forest-anim-b.jpg" alt="Folha de árvores animadas: redonda, salgueiro, cerejeira rosa, pinheiro e árvore retorcida">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/ftree-0.png" alt="Árvore redonda animada da floresta"><figcaption><b>Árvore da floresta</b> — um dos 6 quadros de balanço, agora registrados na base do tronco: a árvore não sai mais do lugar.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/flantern-0.png" alt="Lanterna animada da floresta"><figcaption><b>Lanterna da floresta</b> — um dos 6 quadros: o poste fica fixo e só a chama tremula.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/ftree-0.png" alt="Árvore redonda animada da floresta"><figcaption><b>Árvore da floresta</b> — um dos 6 quadros de balanço, agora registrados na base do tronco: a árvore não sai mais do lugar.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/flantern-0.png" alt="Lanterna animada da floresta"><figcaption><b>Lanterna da floresta</b> — um dos 6 quadros: o poste fica fixo e só a chama tremula.</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>A MEL SEGUE A LARI:</b> uma das ovelhinhas dos Campos — a Mel — agora segue a Lari quando você joga com ela (tecla T). Para isso, a corujinha fica DESCANSANDO na cabeça da Lia companheira. E a Mel não é só enfeite: com a folha de ATAQUE das ovelhas (a investida com estrelinhas, nas 4 direções), ela cabeceia os inimigos que chegam perto e avança junto quando a Lari ataca (Espaço). O cercado também foi corrigido: ele agora desenha em duas camadas (a cerca do fundo atrás das ovelhas, a da frente na frente delas) e as ovelhas se empurram gentilmente em vez de ficarem uma em cima da outra:</p>
-      <img loading="lazy" class="sheet-img" src="assets/sheep-attack-sheet.jpg" alt="Folha de sprites de ataque das ovelhas: a investida nas 4 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/sheep-attack-sheet.jpg" alt="Folha de sprites de ataque das ovelhas: a investida nas 4 direções">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/sheep-atk-down-2.png" alt="Ovelhinha investindo para baixo"><figcaption><b>Investida da Mel</b> — o quadro do impacto, com as estrelinhas da folha nova.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/sheep-atk-right-2.png" alt="Ovelhinha investindo para a direita"><figcaption><b>Corrida da Mel</b> — ela avança no inimigo mais perto da Lari.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/sheep-atk-down-2.png" alt="Ovelhinha investindo para baixo"><figcaption><b>Investida da Mel</b> — o quadro do impacto, com as estrelinhas da folha nova.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/sheep-atk-right-2.png" alt="Ovelhinha investindo para a direita"><figcaption><b>Corrida da Mel</b> — ela avança no inimigo mais perto da Lari.</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>MAPA DA FLORESTA — O MAIOR MAPA DO JOGO:</b> a Floresta Sussurrante foi refeita com a arte nova da criadora: o chão dela (a cachoeira e a lagoa do noroeste, o lago do sudoeste, o rio do nordeste com a ponte e o acampamento) e a folha completa de peças da floresta, recortadas uma a uma com a revisão clean máxima e colocadas onde os rótulos do mapa indicam — árvores de 7 tipos, troncos, tocos, rochas com musgo, cogumelos, arbustos floridos, a ponte, as vitórias-régias e as lanternas animadas (são elas as 3 "tochas" que a coruja acende com Q):</p>
-      <img loading="lazy" class="sheet-img" src="assets/forest-ground.jpg" alt="Mapa de fundo novo da Floresta, sem textos: cachoeira, lago, rio com ponte e acampamento">
-      <img loading="lazy" class="sheet-img" src="assets/forest-tileset.jpg" alt="Folha completa de sprites da floresta">
+      <img loading="lazy" class="sheet-img" data-plate="assets/forest-ground.jpg" alt="Mapa de fundo novo da Floresta, sem textos: cachoeira, lago, rio com ponte e acampamento">
+      <img loading="lazy" class="sheet-img" data-plate="assets/forest-tileset.jpg" alt="Folha completa de sprites da floresta">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/forest-tree-0.png" alt="Árvore da floresta"><figcaption><b>Árvore da floresta</b> — uma das peças da folha nova, com o tronco como colisão e a copa na profundidade.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/forest-bridge.png" alt="Ponte da floresta"><figcaption><b>Ponte</b> — a ponte de madeira sobre o rio do nordeste: a única travessia.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/forest-lanternpost.png" alt="Lanterna da floresta"><figcaption><b>Lanterna</b> — as lanternas da floresta tremulam com 6 quadros de animação.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/forest-tree-0.png" alt="Árvore da floresta"><figcaption><b>Árvore da floresta</b> — uma das peças da folha nova, com o tronco como colisão e a copa na profundidade.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/forest-bridge.png" alt="Ponte da floresta"><figcaption><b>Ponte</b> — a ponte de madeira sobre o rio do nordeste: a única travessia.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/forest-lanternpost.png" alt="Lanterna da floresta"><figcaption><b>Lanterna</b> — as lanternas da floresta tremulam com 6 quadros de animação.</figcaption></figure>
       </div>
 
 
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/forest-twisted.png" alt="Árvore retorcida da floresta com a copa completa"><figcaption><b>Árvore retorcida</b> — a copa estava fatiada no topo; foi re-extraída inteira da folha da floresta.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/forest-pine.png" alt="Pinheiro da floresta com a ponta completa"><figcaption><b>Pinheiro</b> — a ponta estava cortada; agora a copa termina na pontinha da folha original.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/sheep-atk-right-3.png" alt="Ovelhinha Mel completa no quadro final da investida"><figcaption><b>Mel inteira</b> — o quadro final da investida cortava o corpo dela na borda; foi recortado de novo, completo.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/forest-twisted.png" alt="Árvore retorcida da floresta com a copa completa"><figcaption><b>Árvore retorcida</b> — a copa estava fatiada no topo; foi re-extraída inteira da folha da floresta.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/forest-pine.png" alt="Pinheiro da floresta com a ponta completa"><figcaption><b>Pinheiro</b> — a ponta estava cortada; agora a copa termina na pontinha da folha original.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/sheep-atk-right-3.png" alt="Ovelhinha Mel completa no quadro final da investida"><figcaption><b>Mel inteira</b> — o quadro final da investida cortava o corpo dela na borda; foi recortado de novo, completo.</figcaption></figure>
       </div>
 
 
             <p class="gallery-sheet"><b>TEMPLO DE ELARIEN — MAPAS 4 E 5, INIMIGOS NOVOS E O ENIGMA DOS TRÊS CRISTAIS:</b> chegaram as folhas do templo e dos portais, e a atualização inteira entrou no jogo. <b>Mapas adicionados:</b> o MAPA 4, Caminho do Templo (2304×1536), entra pelo portal da Floresta depois das tochas: o chão é a arte nova dela e por cima vão as peças recortadas da folha do mapa 4 — a fachada do templo, a porta dourada, arcos, colunas, escadarias, o disco solar e as rochas — mais MUITAS árvores da floresta até a entrada, pedras rúnicas que acendem com E, flores luminosas e uma clareira secreta no noroeste com baú e fragmento da Relíquia Solar. O MAPA 5, Interior do Templo (2304×1536), usa o chão do salão dela com as peças da folha do interior: colunas, braseiros acesos, ruínas, entulho e o altar do sol. <b>Limpeza:</b> todas as peças das duas folhas foram separadas por componentes e passaram pela revisão profunda — flood-fill do branco a partir das bordas, bolsões brancos fechados removidos, defringe do contorno esbranquiçado e color bleed nos pixels transparentes, conferidas em montagem sem franja branca. <b>Portais animados:</b> os 32 quadros da folha de portais (azul, roxo, verde e laranja, 8 quadros cada) foram registrados numa tela comum por cor e giram em animação contínua; cada portal tem a sua cor e o seu destino nomeados no código — Floresta→Caminho (roxo), Caminho→Floresta (verde) e Interior→Cripta (azul). <b>Inimigos novos, criados em pixel art para o templo:</b> o Guardião de Pedra (lento, golpe pesado com onda de impacto que treme a câmera), o Espírito Rúnico (flutua mantendo distância e dispara esferas de energia) e a Aranha das Ruínas (rápida, com avanços repentinos). <b>Chefe:</b> o Guardião Ancestral de Elarien — pedra e raízes, símbolos dourados e o cristal no peito — espera numa arena própria além da Porta Ancestral, com barra de vida no alto da tela, golpes físicos, onda de impacto, raízes que irrompem do chão, esferas de energia e fúria com ataques em leque quando a vida dele cai; ao cair, deixa a Relíquia Solar. <b>Missão e enigma:</b> “O Segredo de Elarien” costura os dois mapas — inscrições contam a história sem encher de diálogo — e o Enigma dos Três Cristais funciona de verdade: âmbar, azul e verde, na ordem da inscrição (o sol nasce, cruza o céu e se deita na floresta); errar apaga os cristais e treme a tela, acertar acende as runas do chão e abre a Porta Ancestral. <b>Testes:</b> a conferência foi por código, medição e montagem das peças e simulação das rotas e do enigma; a travessia completa jogando — da floresta ao chefe — fica para a criadora testar ao vivo.</p>
-      <img loading="lazy" class="sheet-img" src="assets/templepath-ground.jpg" alt="Mapa 4: o Caminho do Templo, com o templo entre cachoeiras e a trilha dourada">
-      <img loading="lazy" class="sheet-img" src="assets/temple-sheet4.png" alt="Folha de sprites do mapa 4: templo, porta dourada, arcos, colunas, escadarias e rochas">
-      <img loading="lazy" class="sheet-img" src="assets/temple-ground.jpg" alt="Mapa 5: o Interior do Templo de Elarien, o salão do altar do sol">
-      <img loading="lazy" class="sheet-img" src="assets/temple-sheet5.png" alt="Folha de sprites do interior do templo: altares, colunas, braseiros, portas do sol e ruínas">
-      <img loading="lazy" class="sheet-img" src="assets/portal-sheet.png" alt="Folha dos portais animados: 4 cores, 8 quadros de animação cada">
+      <img loading="lazy" class="sheet-img" data-plate="assets/templepath-ground.jpg" alt="Mapa 4: o Caminho do Templo, com o templo entre cachoeiras e a trilha dourada">
+      <img loading="lazy" class="sheet-img" data-plate="assets/temple-sheet4.png" alt="Folha de sprites do mapa 4: templo, porta dourada, arcos, colunas, escadarias e rochas">
+      <img loading="lazy" class="sheet-img" data-plate="assets/temple-ground.jpg" alt="Mapa 5: o Interior do Templo de Elarien, o salão do altar do sol">
+      <img loading="lazy" class="sheet-img" data-plate="assets/temple-sheet5.png" alt="Folha de sprites do interior do templo: altares, colunas, braseiros, portas do sol e ruínas">
+      <img loading="lazy" class="sheet-img" data-plate="assets/portal-sheet.png" alt="Folha dos portais animados: 4 cores, 8 quadros de animação cada">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/t4-temple.png" alt="Fachada do templo recortada da folha do mapa 4"><figcaption><b>Fachada do templo</b> — a maior peça da folha do mapa 4, recortada por componentes e limpa, cobre a fachada pintada no chão do Caminho.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/t5-altar.png" alt="Altar do sol do interior do templo"><figcaption><b>Altar do sol</b> — peça da folha do interior, com os braseiros acesos.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/guardian-atk.png" alt="Guardião de Pedra com o braço levantado para o golpe"><figcaption><b>Guardião de Pedra</b> — inimigo novo criado em pixel art: golpe pesado com onda de impacto.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/spirit-shoot.png" alt="Espírito Rúnico disparando uma esfera de energia"><figcaption><b>Espírito Rúnico</b> — flutua, mantém distância e dispara esferas de energia.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/spider-walk.png" alt="Aranha das Ruínas andando"><figcaption><b>Aranha das Ruínas</b> — rápida, de olhos vermelhos e avanços repentinos.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/bossanc-roots.png" alt="Guardião Ancestral com as raízes irrompendo do chão"><figcaption><b>Guardião Ancestral</b> — o chefe do templo, na pose do ataque de raízes; tem poses de golpe, dano e fúria.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/guardian-dir-se-2.png" alt="Guardião de Pedra erguendo o braço para o golpe, virado para sudeste"><figcaption><b>Guardião em 8 direções</b> — o quadro do braço erguido da fileira sudeste do conjunto direcional novo.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/spider-dir-s-3.png" alt="Aranha das Ruínas avançando para baixo"><figcaption><b>Aranha em 8 direções</b> — o quadro do avanço da fileira sul: o corpo dispara para onde ela está virada.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/spirit-dir-e-3.png" alt="Espírito Rúnico soltando a esfera de energia para a direita"><figcaption><b>Espírito em 8 direções</b> — o quadro de soltar a esfera da fileira leste.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/bossanc-dead-2.png" alt="Guardião Ancestral desmoronando, com rachaduras douradas"><figcaption><b>A derrota do chefe</b> — quadro 3 da animação nova: rachado, vazando luz dourada, afundando no entulho.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/bossanc-dead-4.png" alt="Monte de entulho com o cristal do Guardião Ancestral brilhando em cima"><figcaption><b>O fim do Guardião</b> — o último quadro da derrota: só o entulho e o cristal do peito, brilhando quieto.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/portal-purple-4.png" alt="Portal roxo no quadro de maior brilho"><figcaption><b>Portal roxo</b> — um dos 8 quadros da animação contínua dos portais do templo.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/crystal-amber-on.png" alt="Cristal âmbar aceso no pedestal"><figcaption><b>Cristal âmbar aceso</b> — o primeiro do Enigma dos Três Cristais: âmbar, azul e verde.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/runestone-on.png" alt="Pedra rúnica acesa"><figcaption><b>Pedra rúnica acesa</b> — três delas, no Caminho, desfazem o selo da porta do templo.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Relíquia Solar</b> — a recompensa especial: fragmentos no caminho e na câmara secreta, e a relíquia inteira com o chefe.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/t4-temple.png" alt="Fachada do templo recortada da folha do mapa 4"><figcaption><b>Fachada do templo</b> — a maior peça da folha do mapa 4, recortada por componentes e limpa, cobre a fachada pintada no chão do Caminho.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/t5-altar.png" alt="Altar do sol do interior do templo"><figcaption><b>Altar do sol</b> — peça da folha do interior, com os braseiros acesos.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/guardian-atk.png" alt="Guardião de Pedra com o braço levantado para o golpe"><figcaption><b>Guardião de Pedra</b> — inimigo novo criado em pixel art: golpe pesado com onda de impacto.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/spirit-shoot.png" alt="Espírito Rúnico disparando uma esfera de energia"><figcaption><b>Espírito Rúnico</b> — flutua, mantém distância e dispara esferas de energia.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/spider-walk.png" alt="Aranha das Ruínas andando"><figcaption><b>Aranha das Ruínas</b> — rápida, de olhos vermelhos e avanços repentinos.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/bossanc-roots.png" alt="Guardião Ancestral com as raízes irrompendo do chão"><figcaption><b>Guardião Ancestral</b> — o chefe do templo, na pose do ataque de raízes; tem poses de golpe, dano e fúria.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/guardian-dir-se-2.png" alt="Guardião de Pedra erguendo o braço para o golpe, virado para sudeste"><figcaption><b>Guardião em 8 direções</b> — o quadro do braço erguido da fileira sudeste do conjunto direcional novo.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/spider-dir-s-3.png" alt="Aranha das Ruínas avançando para baixo"><figcaption><b>Aranha em 8 direções</b> — o quadro do avanço da fileira sul: o corpo dispara para onde ela está virada.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/spirit-dir-e-3.png" alt="Espírito Rúnico soltando a esfera de energia para a direita"><figcaption><b>Espírito em 8 direções</b> — o quadro de soltar a esfera da fileira leste.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/bossanc-dead-2.png" alt="Guardião Ancestral desmoronando, com rachaduras douradas"><figcaption><b>A derrota do chefe</b> — quadro 3 da animação nova: rachado, vazando luz dourada, afundando no entulho.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/bossanc-dead-4.png" alt="Monte de entulho com o cristal do Guardião Ancestral brilhando em cima"><figcaption><b>O fim do Guardião</b> — o último quadro da derrota: só o entulho e o cristal do peito, brilhando quieto.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/portal-purple-4.png" alt="Portal roxo no quadro de maior brilho"><figcaption><b>Portal roxo</b> — um dos 8 quadros da animação contínua dos portais do templo.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/crystal-amber-on.png" alt="Cristal âmbar aceso no pedestal"><figcaption><b>Cristal âmbar aceso</b> — o primeiro do Enigma dos Três Cristais: âmbar, azul e verde.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/runestone-on.png" alt="Pedra rúnica acesa"><figcaption><b>Pedra rúnica acesa</b> — três delas, no Caminho, desfazem o selo da porta do templo.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Relíquia Solar</b> — a recompensa especial: fragmentos no caminho e na câmara secreta, e a relíquia inteira com o chefe.</figcaption></figure>
       </div>
 
       <p class="gallery-sheet"><b>CRIATURAS DA FLORESTA — FOLHAS COMPLETAS NO JOGO:</b> todos os quadros das duas folhas estão aplicados — o JAVALI DE MUSGO usa parado (4), andando (4), preparando a investida (4), a investida correndo (4), atingido (4) e derrotado (5); e o TRONCO VIVO usa atingido (5) e derrotado (5) desta folha — o andar e os ataques dele agora vêm da folha direcional nova, logo abaixo. Eles moram na floresta nova: o javali raspa o casco no chão preparando a investida e dispara correndo o dobro, na direção em que mirou; o tronco é lento, mas bate forte — de perto, com o golpe de braço, e de mais longe, fazendo as raízes irromperem do chão. Ao serem atingidos, os dois mostram os quadros de dano da folha, e ao cair, o corpo fica no chão tocando a animação de derrota inteira:</p>
-      <img loading="lazy" class="sheet-img" src="assets/boar-sheet.jpg" alt="Folha de sprites do Javali de Musgo">
-      <img loading="lazy" class="sheet-img" src="assets/trunk-sheet.jpg" alt="Folha de sprites do Tronco Vivo">
+      <img loading="lazy" class="sheet-img" data-plate="assets/boar-sheet.jpg" alt="Folha de sprites do Javali de Musgo">
+      <img loading="lazy" class="sheet-img" data-plate="assets/trunk-sheet.jpg" alt="Folha de sprites do Tronco Vivo">
       <p class="gallery-sheet"><b>TRONCO VIVO EM TODAS AS DIREÇÕES (folha nova da criadora):</b> agora ele anda e ataca virado para os 8 rumos — norte, nordeste, leste, sudeste, sul, sudoeste, oeste e noroeste — com 5 quadros por direção: postura, passo, o golpe (o corte crescente nas fileiras de lado; os braços erguidos nas de frente e de costas), as raízes irrompendo nas fileiras de norte, sudeste, sul e sudoeste, e a recuperação. No jogo, ele mira a Lia em 8 direções de verdade: andando, alterna os quadros de passo da fileira do rumo; atacando de perto ou de longe, toca a fileira inteira daquele rumo. Recorte com a limpeza máxima sobre o fundo preto: flood-fill a partir das bordas (o oco escuro do rosto, que é fechado, fica intacto), as linhas e bordas dos rótulos da folha removidas quadro a quadro e os 40 quadros registrados na mesma âncora — o centro e o fundo do corpo — para ele não pular de lugar ao virar ou atacar. A mesma leva fez a LIMPEZA MÁXIMA em todos os sprites da floresta: cada peça, árvore, lanterna e criatura foi medida componente a componente e as partículas isoladas restantes saíram (206 pixels de poeira em 52 arquivos, incluindo 24 px só no último quadro do golpe antigo do tronco) — a franja branca semi-transparente, medida em volta de todos, já estava em zero:</p>
-      <img loading="lazy" class="sheet-img" src="assets/trunk-dir-sheet.jpg" alt="Folha direcional do Tronco Vivo: andando e atacando nas 8 direções">
+      <img loading="lazy" class="sheet-img" data-plate="assets/trunk-dir-sheet.jpg" alt="Folha direcional do Tronco Vivo: andando e atacando nas 8 direções">
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/trunk-dir-e-2.png" alt="Tronco Vivo atacando para a direita"><figcaption><b>Golpe para a direita</b> — o quadro do corte crescente da fileira leste da folha direcional.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-dir-s-3.png" alt="Tronco Vivo atacando com raízes para baixo"><figcaption><b>Raízes para baixo</b> — o quadro das raízes irrompendo da fileira sul da folha direcional.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-dir-nw-2.png" alt="Tronco Vivo atacando para cima-esquerda"><figcaption><b>Golpe noroeste</b> — o corte para cima-esquerda, uma das 8 direções novas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-dir-e-2.png" alt="Tronco Vivo atacando para a direita"><figcaption><b>Golpe para a direita</b> — o quadro do corte crescente da fileira leste da folha direcional.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-dir-s-3.png" alt="Tronco Vivo atacando com raízes para baixo"><figcaption><b>Raízes para baixo</b> — o quadro das raízes irrompendo da fileira sul da folha direcional.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-dir-nw-2.png" alt="Tronco Vivo atacando para cima-esquerda"><figcaption><b>Golpe noroeste</b> — o corte para cima-esquerda, uma das 8 direções novas.</figcaption></figure>
       </div>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/boar-idle-0.png" alt="Javali de Musgo parado"><figcaption><b>Javali de Musgo</b> — musgo e cogumelinhos nas costas. Cuidado com a investida!</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-idle-0.png" alt="Tronco Vivo parado"><figcaption><b>Tronco Vivo</b> — os olhinhos amarelos brilham no oco do tronco.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/boar-prep-2.png" alt="Javali de Musgo preparando a investida"><figcaption><b>Preparando a investida</b> — o javali raspa o casco no chão e baixa a cabeça antes de disparar.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/boar-hit-1.png" alt="Javali de Musgo atingido"><figcaption><b>Javali atingido</b> — o quadro de dano da folha, quando a espada da Lia acerta.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-dir-se-3.png" alt="Tronco Vivo atacando com raízes"><figcaption><b>Ataque de raízes</b> — o segundo ataque do Tronco Vivo: as raízes irrompem do chão (fileira sudeste da folha direcional).</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-hit-2.png" alt="Tronco Vivo atingido"><figcaption><b>Tronco atingido</b> — ele se encolhe inteiro quando leva o golpe.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/boar-dead-3.png" alt="Javali de Musgo derrotado"><figcaption><b>Javali derrotado</b> — deitado no chão da floresta, no fim da animação de derrota.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/trunk-dead-4.png" alt="Tronco Vivo derrotado"><figcaption><b>Tronco derrotado</b> — vira um montinho de terra e musgo, com a alminha subindo.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/boar-idle-0.png" alt="Javali de Musgo parado"><figcaption><b>Javali de Musgo</b> — musgo e cogumelinhos nas costas. Cuidado com a investida!</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-idle-0.png" alt="Tronco Vivo parado"><figcaption><b>Tronco Vivo</b> — os olhinhos amarelos brilham no oco do tronco.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/boar-prep-2.png" alt="Javali de Musgo preparando a investida"><figcaption><b>Preparando a investida</b> — o javali raspa o casco no chão e baixa a cabeça antes de disparar.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/boar-hit-1.png" alt="Javali de Musgo atingido"><figcaption><b>Javali atingido</b> — o quadro de dano da folha, quando a espada da Lia acerta.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-dir-se-3.png" alt="Tronco Vivo atacando com raízes"><figcaption><b>Ataque de raízes</b> — o segundo ataque do Tronco Vivo: as raízes irrompem do chão (fileira sudeste da folha direcional).</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-hit-2.png" alt="Tronco Vivo atingido"><figcaption><b>Tronco atingido</b> — ele se encolhe inteiro quando leva o golpe.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/boar-dead-3.png" alt="Javali de Musgo derrotado"><figcaption><b>Javali derrotado</b> — deitado no chão da floresta, no fim da animação de derrota.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/trunk-dead-4.png" alt="Tronco Vivo derrotado"><figcaption><b>Tronco derrotado</b> — vira um montinho de terra e musgo, com a alminha subindo.</figcaption></figure>
       </div>
 <p class="gallery-sheet">Além dos três Faróis, a Biblioteca Astral abriga os registros de Sylwen. A jornada cruza o Grande Portão e alcança o Coração de Elarien.</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/portal-green-4.png" alt="Portal verde no quadro de maior brilho"><figcaption><b>Portais das novas terras</b> — os portais animados marcam passagens encantadas. Placas indicam os caminhos comuns.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/crystal-blue-on.png" alt="Cristal azul aceso"><figcaption><b>Cristais-mecanismo</b> — na Cripta, na Mina e no Observatório, cristais e mecanismos abrem portas, pontes e arenas.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Colecionáveis</b> — os itens novos entram na mesma mochila: cristais, moedas antigas, flores raras e relíquias das regiões secretas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/portal-green-4.png" alt="Portal verde no quadro de maior brilho"><figcaption><b>Portais das novas terras</b> — os portais animados marcam passagens encantadas. Placas indicam os caminhos comuns.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/crystal-blue-on.png" alt="Cristal azul aceso"><figcaption><b>Cristais-mecanismo</b> — na Cripta, na Mina e no Observatório, cristais e mecanismos abrem portas, pontes e arenas.</figcaption></figure>
+        <figure><img loading="lazy" data-plate="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Colecionáveis</b> — os itens novos entram na mesma mochila: cristais, moedas antigas, flores raras e relíquias das regiões secretas.</figcaption></figure>
       </div>
-      <button id="btn-gallery-close" class="btn-primary">Fechar galeria</button>
+      </div>
+      <button id="btn-gallery-close" class="btn-primary" data-msg="html_btn_gallery_close">Fechar galeria</button>
     </div>
   </div>
 
   <!-- MAPA REGIONAL (O Despertar dos Três Faróis) -->
-  <div class="modal hidden" id="panel"><section role="dialog" aria-labelledby="panel-name"><header><h2 id="panel-name"></h2><button id="close">Fechar ×</button></header><nav id="tabs"></nav><main id="page"></main></section></div>
+  <div class="modal hidden" id="panel"><section role="dialog" aria-labelledby="panel-name"><header><h2 id="panel-name"></h2><button id="close" data-msg="html_close">Fechar ×</button></header><nav id="tabs"></nav><main id="page"></main></section></div>
   <div id="game-screen" class="hidden">
     <div id="hud">
       <div class="hud-left">
         <canvas id="hero-badge" width="68" height="68" aria-hidden="true"></canvas>
-        <div class="hud-name"><span id="hud-char">LIA</span> <span id="hud-level">Nv 1</span></div>
+        <div class="hud-name"><span id="hud-char" data-msg="html_hud_char">LIA</span> <span id="hud-level" data-msg="html_hud_level">Nv 1</span></div>
         <div class="bar hp"><i id="hp-trail"></i><div id="hp-fill"></div><span id="hp-text"></span></div>
         <div class="bar energy"><div id="energy-fill"></div><span id="energy-text"></span></div>
         <div class="bar xp"><div id="xp-fill"></div><span id="xp-text"></span></div>
       </div>
       <div class="hud-mid">
-        <div id="objective">🎯 Fale com Yume na vila</div>
-        <div id="area-name">🌇 Vila do Pôr do Sol</div>
+        <div id="objective" data-msg="html_objective">🎯 Fale com Yume na vila</div>
+        <div id="area-name" data-msg="html_area_name">🌇 Vila do Pôr do Sol</div>
         <div id="timers"></div>
       </div>
       <div class="hud-right">
         <div class="treasures"><span aria-label="Moedas" id="coins">0</span><span aria-label="Flores" id="flowers">0/3</span><span aria-label="Fragmentos" id="fragments">0/3</span></div>
-        <div id="owl-mode" style="font-size:12px;color:#ffe9a8;margin-top:2px">🦉 Coruja: voando (C = pousar na cabeça)</div>
+        <div id="owl-mode" style="font-size:12px;color:#ffe9a8;margin-top:2px" data-msg="html_owl_mode">🦉 Coruja: voando (C = pousar na cabeça)</div>
         <canvas id="minimap" width="170" height="110"></canvas>
         <div class="hud-buttons">
           <button id="btn-mute" title="Som (M)">🔊</button>
@@ -330,26 +334,26 @@
     <div id="dialogue" class="hidden">
       <img loading="lazy" id="dlg-portrait" src="assets/lia-expr-normal.png" alt="">
       <div class="dlg-body">
-        <div id="dlg-name">Lia</div>
+        <div id="dlg-name" data-msg="html_dlg_name">Lia</div>
         <div id="dlg-text"></div>
-        <div class="dlg-hint"><span id="next-line"></span> <button id="skip-scene">Pular cena</button></div>
+        <div class="dlg-hint"><span id="next-line"></span> <button id="skip-scene" data-msg="html_skip_scene">Pular cena</button></div>
       </div>
     </div>
 
     <!-- DESCANSO NA FOGUEIRA: Lia e a corujinha deitadas juntinhas -->
     <div id="rest-screen" class="overlay hidden">
-      <h2>💤 Descansando…</h2>
+      <h2 data-msg="html_descansando">💤 Descansando…</h2>
       <img id="rest-art" loading="lazy" src="assets/lia-duo-rest.png" alt="Descanso junto à fogueira" style="width:min(520px,88vw);image-rendering:pixelated">
-      <p>A fogueira devolveu toda a vida e energia ao grupo.</p>
-      <button hidden id="garden-rest" class="btn">Examinar semente</button>
-      <button id="btn-wake"  class="btn-primary">☀️ Acordar</button>
+      <p data-msg="html_a_fogueira_devolveu_toda_a_vida">A fogueira devolveu toda a vida e energia ao grupo.</p>
+      <button hidden id="garden-rest" class="btn" data-msg="html_garden_rest">Examinar semente</button>
+      <button id="btn-wake"  class="btn-primary" data-msg="html_btn_wake">☀️ Acordar</button>
     </div>
     <div id="end-screen" class="overlay hidden">
-      <h2 id="end-title">✨ Vitória!</h2>
+      <h2 id="end-title" data-msg="html_end_title">✨ Vitória!</h2>
       <p id="end-text"></p>
       <div id="end-stats"></div>
-      <button id="btn-end-restart" class="btn-primary">Voltar à entrada</button>
-      <button id="btn-end-title" class="btn">Voltar ao título</button>
+      <button id="btn-end-restart" class="btn-primary" data-msg="html_btn_end_restart">Voltar à entrada</button>
+      <button id="btn-end-title" class="btn" data-msg="html_btn_end_title">Voltar ao título</button>
     </div>
 
     <!-- CONTROLES MÓVEIS -->
@@ -364,9 +368,10 @@
         <button data-k="dodge" aria-label="Esquiva">➤</button><button data-k="heal" aria-label="Poção">✚</button><button data-k="run">🏃</button>
       </div>
     </div>
-    <div id="hint-bar">Espaço • golpe / carregar　 X • esquiva　 E • interagir　 Q • técnica　 T • trocar　 H • curar　 J • diário　 P • menu</div>
+    <div id="hint-bar" data-msg="html_hint_bar">Espaço • golpe / carregar　 X • esquiva　 E • interagir　 Q • técnica　 T • trocar　 H • curar　 J • diário　 P • menu</div>
   </div>
 </div>
+<script src="data/ptBR.js"></script>
 <script src="src/core.js"></script>
 <script src="data/assets.js"></script>
 <script src="data/atlas.js"></script>
@@ -415,5 +420,7 @@
 <script src="src/creatures305.js"></script>
 <script src="src/passages.js"></script>
 <script src="src/opening.js"></script>
+<script src="src/group.js"></script>
+<script src="src/album.js"></script>
 <script src="src/main.js"></script>
 </body></html>

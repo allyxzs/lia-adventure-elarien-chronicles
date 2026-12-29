@@ -13,7 +13,7 @@ function spawnEnemies() {
   runtime.boss = null;
   function spawn(type, x, y) {
     const d = ENEMY_DEFS[type];
-    if (!d) throw Error('Espécie inválida ' + type);
+    if (!d) throw Error(ptBR.world_especie_invalida + type);
     const e = {
       ...d,
       type,

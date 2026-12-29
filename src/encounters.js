@@ -128,7 +128,7 @@ function ready(e) {
   return true;
 }
 function dodge() {
-  if (runtime.dashCd > 0 || state.energy < 16) return toast('Esquiva • espere ou recupere energia.');
+  if (runtime.dashCd > 0 || state.energy < 16) return toast(ptBR.encounters_esquiva_espere_ou_recupere_energia);
   cancelSwing();
   runtime.evade = 0.27;
   state.energy -= 16;
@@ -437,7 +437,7 @@ function think(e, dt) {
       e.zones = [];
       e.turn = 0;
       burst(e.x, e.y, '#d6aeff', 20);
-      toast(e.name + ' • Fase ' + phase);
+      toast(e.name + ptBR.encounters_fase + phase);
     }
   }
   if (e.rootT) e.rootT = e.mode === 'preparo' ? e.wait : 0;
