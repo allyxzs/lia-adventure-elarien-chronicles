@@ -41,6 +41,7 @@ function spawnEnemies() {
 }
 function enterArea(name, spawnPos) {
   const firstVisit = !state.discovered.includes(name);
+  runtime.passage=null;
   runtime.camera=null;
   runtime.moment=null;
   runtime.landing=runtime.affection=0;

@@ -57,6 +57,6 @@ let html = read('index.html')
       JSON.stringify(pack) +
       ';document.addEventListener("DOMContentLoaded",()=>{for(const el of document.querySelectorAll("[data-local]"))el.src=portable[el.dataset.local]})</script></head>',
   );
-const dest = process.argv[2] || 'Lia-Adventure-3.0.5.html';
+const dest = process.argv[2] || 'Lia-Adventure-3.0.6.html';
 fs.writeFileSync(dest, html, { flag: 'wx' });
 console.log(dest, fs.statSync(dest).size);

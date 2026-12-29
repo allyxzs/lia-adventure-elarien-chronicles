@@ -8,11 +8,15 @@
 <link rel="apple-touch-icon" href="assets/v3/192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#082431">
-<title>Lia Adventure 3.0.5 — The Living Canvas</title>
+<title>Lia Adventure 3.0.6 — A aurora de Elarien</title>
 <link rel="stylesheet" href="src/game.css">
 </head>
 <body>
 <div id="app">
+  <div id="opening" role="region" aria-label="Abertura de Lia Adventure">
+    <canvas id="dawn" width="384" height="216" role="img" aria-label="TOTTENHAM STUDIOS apresenta Lia, Lari, a coruja e Mel nos campos de Elarien ao amanhecer"></canvas>
+    <button id="skip-opening" type="button">Pular abertura ›</button>
+  </div>
   <!-- TELA DE TÍTULO -->
   <div id="title-screen">
     <div class="embers" aria-hidden="true"></div>
@@ -26,7 +30,7 @@
         <button id="btn-how" class="btn">Como jogar e instalar</button>
         <button id="btn-gallery" class="btn">Galeria de personagens</button>
       </div>
-      <p class="title-note">Allyson Santos Lima · TOTTENHAMSTUDIOS</p>
+      <p class="title-note">Allyson Santos Lima · TOTTENHAM STUDIOS</p>
     </div>
   </div>
 
@@ -37,14 +41,15 @@
       <h2>Como jogar</h2>
       <p>Em Jornada, faça carinho na coruja ou em Mel para recuperar energia fora do combate. Depois de conhecer Lari, examine sementes nas fogueiras dos Campos, da Floresta e do Lago. Veja as pistas em Diário → Um jardim de bolso.</p>
       <p>Qualquer movimento dispensa as faixas de descoberta. Em Ajustes, desative Câmera suave para manter o foco fixo. Escolha Economia para reduzir efeitos. No controle, o botão A confirma e B volta.</p>
-      <p>Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e portais em azul.</p>
-      <p>WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e atravessar portais. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
+      <p>Encontre Yume a noroeste da praça e fale com ela antes de colher as três flores. O minimapa indica pessoas em amarelo, objetivos em verde e saídas em azul.</p>
+      <p>WASD ou setas movem. Shift corre. Use E para conversar, colher, descansar e seguir placas ou portais. Para entrar, caminhe para cima diante da porta com tapete. Para sair, desça pelo tapete ao sul. A interação também funciona. Com T, troque de heroína depois de conhecer Lari nos Campos.</p>
       <p>Solte Espaço para atacar. Segure meio segundo para carregar. Use X para esquivar, H para curar, Q para a técnica ou explorar flores brilhantes e C para a coruja pousar. Os chefes ficam vulneráveis logo após o golpe.</p>
       <p>P abre o menu. I abre a mochila, J o diário, K os talentos, N o mapa e M alterna o som. O Cartógrafo libera a viagem rápida. Exporte o arquivo no menu antes de limpar o navegador.</p>
       <p>Esquive com Lia no instante do impacto e ataque em até um segundo para revidar. A técnica de Lari forma uma barreira contra um golpe. Use a interação para pular a apresentação de um chefe.</p>
       <p>Após quatro acertos, troque de heroína perto dos inimigos para usar Convergência. Confira Expedição no diário para ver o percurso até 100%.</p>
 <p>Controle padrão • analógico ou cruz para andar, A para interagir, B para esquivar ou voltar, X para atacar, Y para trocar. LB pousa, RB usa a técnica, LT cura, RT corre e Start pausa.</p>
 <p id="offline-hint" aria-live="polite">Baixe o jogo uma vez neste navegador para jogar sem conexão. Reserve pelo menos 80 MB.</p>
+<button id="replay-opening" class="btn">Rever abertura</button>
 <button id="download" class="btn">Preparar jogo offline</button>
 <button id="btn-how-close"  class="btn-primary">Entendi, vamos jogar!</button>
     </div>
@@ -139,7 +144,7 @@
         <figure><img loading="lazy" src="assets/map2-bush.png" alt="Arbusto verde"><figcaption><b>Arbusto</b> — enfeite verdinho espalhado pela vila.</figcaption></figure>
         <figure><img loading="lazy" src="assets/map2-planter.png" alt="Floreira de madeira com flores"><figcaption><b>Floreira</b> — os canteiros floridos da praça central.</figcaption></figure>
         <figure><img loading="lazy" src="assets/map2-lamp.png" alt="Lampião de rua aceso"><figcaption><b>Lampião</b> — os postes acesos da praça e das ruas.</figcaption></figure>
-        <figure><img loading="lazy" src="assets/map2-rocks.png" alt="Pedras com musgo"><figcaption><b>Pedras</b> — pedrinhas com musgo perto da lagoa e do portal.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/map2-rocks.png" alt="Pedras com musgo"><figcaption><b>Pedras</b> — pedrinhas com musgo perto da lagoa e da trilha.</figcaption></figure>
       </div>
       <p class="gallery-sheet"><b>Últimas peças:</b> o banco e a casa vermelha de baixo completam o conjunto — com elas, todas as casas e objetos da vila têm sprite próprio:</p>
       <div class="gallery-grid">
@@ -235,7 +240,7 @@
       </div>
 
 
-            <p class="gallery-sheet"><b>TEMPLO DE ELARIEN — MAPAS 4 E 5, INIMIGOS NOVOS E O ENIGMA DOS TRÊS CRISTAIS:</b> chegaram as folhas do templo e dos portais, e a atualização inteira entrou no jogo. <b>Mapas adicionados:</b> o MAPA 4, Caminho do Templo (2304×1536), entra pelo portal da Floresta depois das tochas: o chão é a arte nova dela e por cima vão as peças recortadas da folha do mapa 4 — a fachada do templo, a porta dourada, arcos, colunas, escadarias, o disco solar e as rochas — mais MUITAS árvores da floresta até a entrada, pedras rúnicas que acendem com E, flores luminosas e uma clareira secreta no noroeste com baú e fragmento da Relíquia Solar. O MAPA 5, Interior do Templo (2304×1536), usa o chão do salão dela com as peças da folha do interior: colunas, braseiros acesos, ruínas, entulho e o altar do sol. <b>Limpeza:</b> todas as peças das duas folhas foram separadas por componentes e passaram pela revisão profunda — flood-fill do branco a partir das bordas, bolsões brancos fechados removidos, defringe do contorno esbranquiçado e color bleed nos pixels transparentes, conferidas em montagem sem franja branca. <b>Portais animados:</b> os 32 quadros da folha de portais (azul, roxo, verde e laranja, 8 quadros cada) foram registrados numa tela comum por cor e giram em animação contínua; cada portal tem a sua cor e o seu destino nomeados no código — Floresta→Caminho (roxo), Caminho→Interior (roxo), Interior→Caminho (azul) e Caminho→Floresta (verde). <b>Inimigos novos, criados em pixel art para o templo:</b> o Guardião de Pedra (lento, golpe pesado com onda de impacto que treme a câmera), o Espírito Rúnico (flutua mantendo distância e dispara esferas de energia) e a Aranha das Ruínas (rápida, com avanços repentinos). <b>Chefe:</b> o Guardião Ancestral de Elarien — pedra e raízes, símbolos dourados e o cristal no peito — espera numa arena própria além da Porta Ancestral, com barra de vida no alto da tela, golpes físicos, onda de impacto, raízes que irrompem do chão, esferas de energia e fúria com ataques em leque quando a vida dele cai; ao cair, deixa a Relíquia Solar. <b>Missão e enigma:</b> “O Segredo de Elarien” costura os dois mapas — inscrições contam a história sem encher de diálogo — e o Enigma dos Três Cristais funciona de verdade: âmbar, azul e verde, na ordem da inscrição (o sol nasce, cruza o céu e se deita na floresta); errar apaga os cristais e treme a tela, acertar acende as runas do chão e abre a Porta Ancestral. <b>Testes:</b> a conferência foi por código, medição e montagem das peças e simulação das rotas e do enigma; a travessia completa jogando — da floresta ao chefe — fica para a criadora testar ao vivo.</p>
+            <p class="gallery-sheet"><b>TEMPLO DE ELARIEN — MAPAS 4 E 5, INIMIGOS NOVOS E O ENIGMA DOS TRÊS CRISTAIS:</b> chegaram as folhas do templo e dos portais, e a atualização inteira entrou no jogo. <b>Mapas adicionados:</b> o MAPA 4, Caminho do Templo (2304×1536), entra pelo portal da Floresta depois das tochas: o chão é a arte nova dela e por cima vão as peças recortadas da folha do mapa 4 — a fachada do templo, a porta dourada, arcos, colunas, escadarias, o disco solar e as rochas — mais MUITAS árvores da floresta até a entrada, pedras rúnicas que acendem com E, flores luminosas e uma clareira secreta no noroeste com baú e fragmento da Relíquia Solar. O MAPA 5, Interior do Templo (2304×1536), usa o chão do salão dela com as peças da folha do interior: colunas, braseiros acesos, ruínas, entulho e o altar do sol. <b>Limpeza:</b> todas as peças das duas folhas foram separadas por componentes e passaram pela revisão profunda — flood-fill do branco a partir das bordas, bolsões brancos fechados removidos, defringe do contorno esbranquiçado e color bleed nos pixels transparentes, conferidas em montagem sem franja branca. <b>Portais animados:</b> os 32 quadros da folha de portais (azul, roxo, verde e laranja, 8 quadros cada) foram registrados numa tela comum por cor e giram em animação contínua; cada portal tem a sua cor e o seu destino nomeados no código — Floresta→Caminho (roxo), Caminho→Floresta (verde) e Interior→Cripta (azul). <b>Inimigos novos, criados em pixel art para o templo:</b> o Guardião de Pedra (lento, golpe pesado com onda de impacto que treme a câmera), o Espírito Rúnico (flutua mantendo distância e dispara esferas de energia) e a Aranha das Ruínas (rápida, com avanços repentinos). <b>Chefe:</b> o Guardião Ancestral de Elarien — pedra e raízes, símbolos dourados e o cristal no peito — espera numa arena própria além da Porta Ancestral, com barra de vida no alto da tela, golpes físicos, onda de impacto, raízes que irrompem do chão, esferas de energia e fúria com ataques em leque quando a vida dele cai; ao cair, deixa a Relíquia Solar. <b>Missão e enigma:</b> “O Segredo de Elarien” costura os dois mapas — inscrições contam a história sem encher de diálogo — e o Enigma dos Três Cristais funciona de verdade: âmbar, azul e verde, na ordem da inscrição (o sol nasce, cruza o céu e se deita na floresta); errar apaga os cristais e treme a tela, acertar acende as runas do chão e abre a Porta Ancestral. <b>Testes:</b> a conferência foi por código, medição e montagem das peças e simulação das rotas e do enigma; a travessia completa jogando — da floresta ao chefe — fica para a criadora testar ao vivo.</p>
       <img loading="lazy" class="sheet-img" src="assets/templepath-ground.jpg" alt="Mapa 4: o Caminho do Templo, com o templo entre cachoeiras e a trilha dourada">
       <img loading="lazy" class="sheet-img" src="assets/temple-sheet4.png" alt="Folha de sprites do mapa 4: templo, porta dourada, arcos, colunas, escadarias e rochas">
       <img loading="lazy" class="sheet-img" src="assets/temple-ground.jpg" alt="Mapa 5: o Interior do Templo de Elarien, o salão do altar do sol">
@@ -281,7 +286,7 @@
       </div>
 <p class="gallery-sheet">Além dos três Faróis, a Biblioteca Astral abriga os registros de Sylwen. A jornada cruza o Grande Portão e alcança o Coração de Elarien.</p>
       <div class="gallery-grid">
-        <figure><img loading="lazy" src="assets/portal-green-4.png" alt="Portal verde no quadro de maior brilho"><figcaption><b>Portais das novas terras</b> — cada saída das regiões novas usa os portais animados, com cor e destino próprios.</figcaption></figure>
+        <figure><img loading="lazy" src="assets/portal-green-4.png" alt="Portal verde no quadro de maior brilho"><figcaption><b>Portais das novas terras</b> — os portais animados marcam passagens encantadas. Placas indicam os caminhos comuns.</figcaption></figure>
         <figure><img loading="lazy" src="assets/crystal-blue-on.png" alt="Cristal azul aceso"><figcaption><b>Cristais-mecanismo</b> — na Cripta, na Mina e no Observatório, cristais e mecanismos abrem portas, pontes e arenas.</figcaption></figure>
         <figure><img loading="lazy" src="assets/relic.png" alt="Relíquia Solar"><figcaption><b>Colecionáveis</b> — os itens novos entram na mesma mochila: cristais, moedas antigas, flores raras e relíquias das regiões secretas.</figcaption></figure>
       </div>
@@ -408,5 +413,7 @@
 <script src="data/folk305.js"></script>
 <script src="src/folk305.js"></script>
 <script src="src/creatures305.js"></script>
+<script src="src/passages.js"></script>
+<script src="src/opening.js"></script>
 <script src="src/main.js"></script>
 </body></html>

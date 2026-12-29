@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='dbde74b8d0b6a64ddd';
+const revision='a98a5cb388fb865207';
 const files=[
   "assets/boar-dead-3.png",
   "assets/boar-hit-1.png",
@@ -234,6 +234,8 @@ const files=[
   "src/main.js",
   "src/moments.js",
   "src/offline.js",
+  "src/opening.js",
+  "src/passages.js",
   "src/physics.js",
   "src/render.js",
   "src/save.js",

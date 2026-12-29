@@ -16,6 +16,7 @@ def game(c,w=1200,h=785):
     p.set_default_timeout(10000)
     p.goto(url)
     p.wait_for_selector('#btn-start:enabled')
+    if p.locator('#opening:visible').count(): p.keyboard.press('Escape')
     return p
 
 def begin(p):

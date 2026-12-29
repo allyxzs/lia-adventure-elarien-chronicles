@@ -2,6 +2,7 @@
 function loop(t) {
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
   lastT = t;
+  opening.tick(t);
   pollPad();
   if (runtime.started && !runtime.paused && !document.hidden) {
     runtime.slowFrames = Math.max(0, Math.min(100, (runtime.slowFrames || 0) + (dt > 0.028 ? 2 : -0.35)));
@@ -28,6 +29,7 @@ function showTitle() {
   $('title-screen').classList.remove('hidden');
 }
 function startGame(load = false, carry = null) {
+  opening.finish();
   warmTerrain();
   const doc = load ? readSave() : null;
   if (load && !doc) return slotsMenu();
@@ -106,10 +108,12 @@ loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
     prepareSolstice();
-    $('load').textContent = 'v3.0.5';
-    requestAnimationFrame(loop);
+    $('load').textContent = 'v3.0.6';
+    opening.loaded();
   })
   .catch((err) => {
     $('load').textContent = 'Falha no carregamento. Recarregue a página. ' + err.message;
+    opening.finish();
     console.error(err);
   });
+requestAnimationFrame(loop);

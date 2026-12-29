@@ -782,7 +782,7 @@ const Landscape305 = (() => {
       }
     }
     for(const p of [a.portal,a.portal2,...a.exits||[]].filter(Boolean)) {
-      // Desenho limitado ao piso. Os bloqueios continuam sendo sinalizados pelo portal do jogo.
+      if(passageKind(key,p)!=='magic')continue;
       const x=p.x,y=p.y+18;
       oval(x,y+5,62,30,'#21163483');oval(x,y,61,29,pattern('pedra'));oval(x,y,59,27,ink,3);
       oval(x,y,49,19,'#b99b61',4);oval(x,y,39,15,'#36416e');

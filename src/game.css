@@ -1315,3 +1315,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offse
 .contrast :is(#dialogue,#panel section,#page,#panel article,#panel article.learned,#page .difficulties,#panel header,#hud){background:#06121e;color:white}
 .contrast #panel #page :is(h2,h3,h4),.contrast #dlg-name,.contrast #next-line,.contrast #panel .better{color:#ffe78c}
 .contrast #panel #page :is(small,label){color:white}
+
+/* Abertura com área de segurança para telas recortadas. */
+#opening:not([hidden]) {
+  position: fixed; inset: 0; z-index: 1500; background: #081b30;
+  display: grid; place-items: center; cursor: pointer; touch-action: manipulation;
+}
+#dawn { width: min(100vw, 177.7778dvh); height: auto; image-rendering: pixelated; }
+#skip-opening {
+  position: absolute; right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom)); min-height: 44px;
+  padding: 8px 16px; color: #fff5cf; font: bold 14px system-ui;
+  border: 1px solid #d2ba7a99; background: #081b30df; border-radius: 6px;
+}

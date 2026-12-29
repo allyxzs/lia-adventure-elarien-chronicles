@@ -88,7 +88,7 @@ function goal() {
     return barrier() || (next ? 'Siga para leste • ' + AREAS[next.to].name : 'Retorne pelo oeste.');
   }
   if (state.area === 'village' && state.talkedTatsuya && !state.lariMet)
-    return 'Encontre Lari nos Campos pelo portal a leste.';
+    return 'Encontre Lari nos Campos pela trilha a leste.';
   if (
     state.area === 'campos' &&
     state.lariMet &&

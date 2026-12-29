@@ -513,14 +513,14 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0.5 • Elarien Chronicles');
+  el('p', 'Lia Adventure 3.0.6 • Elarien Chronicles');
   el(
     'p',
     'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
   );
   el(
     'p',
-    'Criação, arte, personagens e história original de Allyson Santos Lima (allyxzs) • © TOTTENHAMSTUDIOS',
+    'Criação, arte, personagens e história original de Allyson Santos Lima (allyxzs) • © TOTTENHAM STUDIOS',
   );
   el(
     'p',

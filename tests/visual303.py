@@ -5,9 +5,9 @@ from pathlib import Path
 
 baseline = '--baseline' in sys.argv
 out = t.root / 'docs/3.0.3' / ('baseline' if baseline else 'evolution')
-if not baseline and '3.0.5' in (t.root/'index.html').read_text():
-    out=t.root/'docs/3.0.5/interface303'
-out.mkdir(exist_ok=True)
+if not baseline and '3.0.6' in (t.root/'index.html').read_text():
+    out=t.root/'docs/3.0.6/interface303'
+out.mkdir(parents=True,exist_ok=True)
 if baseline and any(out.iterdir()):
     raise FileExistsError('A referência já existe')
 t.errors = []
