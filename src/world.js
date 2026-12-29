@@ -40,6 +40,10 @@ function spawnEnemies() {
     runtime.boss = spawn(boss.type, boss.x, boss.y);
 }
 function enterArea(name, spawnPos) {
+  const firstVisit = !state.discovered.includes(name);
+  runtime.camera=null;
+  runtime.moment=null;
+  runtime.landing=runtime.affection=0;
   cancelSwing();
   clearTimeout(toast._t);
   $('toast').classList.remove('show');
@@ -77,6 +81,7 @@ function enterArea(name, spawnPos) {
   state.x = (spawnPos || a.spawn).x;
   state.y = (spawnPos || a.spawn).y;
   Object.assign(state, safePoint(state.x, state.y));
+  fitView();
   // câmera já nasce centrada na Lia (o update pausa durante diálogos)
   runtime.camX = Math.max(0, Math.min(a.w - VW, state.x - VW / 2));
   runtime.camY = Math.max(0, Math.min(a.h - VH, state.y - VH / 2));
@@ -89,6 +94,7 @@ function enterArea(name, spawnPos) {
   initSheep();
   $('area-name').textContent = a.name;
   startMusic(a.music);
+  if(firstVisit && !a.room) moment(a.name,weatherLabel());
   updateObjective();
   updateHUD();
   saveGame();

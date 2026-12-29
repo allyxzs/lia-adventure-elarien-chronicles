@@ -83,6 +83,7 @@ function action(k, up = false) {
     if (k === 'interact') advanceDialogue();
     return;
   }
+  if(runtime.moment)runtime.moment=null;
   if (k === 'attack') {
     runtime.charging = performance.now();
     return;
@@ -107,7 +108,13 @@ function playing() {
   return runtime.started && !runtime.over && !runtime.resting && !runtime.paused && !runtime.dialogue;
 }
 window.addEventListener('keydown', (e) => {
+  if(tab && e.target.type==='search'){
+    if(e.code==='Escape'){e.preventDefault();e.target.blur()}
+    return;
+  }
+  if(e.code==='Escape'&&runtime.moment&&playing()){runtime.moment=null;return}
   if(e.code==='Escape'&&runtime.dialogue){skipScene();return}
+  if (e.target.id==='garden-rest' && !e.target.hidden && ['Enter','Space'].includes(e.code))return;
   if (remap) {
     e.preventDefault();
     if (
@@ -171,7 +178,9 @@ joy.onpointermove = joyMove;
 for (let b of document.querySelectorAll('[data-k]'))
   b.onpointerdown = (e) => {
     e.preventDefault();
+    if([...pointers.values()].includes(b.dataset.k))return;
     b.setPointerCapture(e.pointerId);
+    if(e.pointerType==='touch'&&options.touchPulse)navigator.vibrate?.(12);
     pointers.set(e.pointerId, b.dataset.k);
     action(b.dataset.k);
   };

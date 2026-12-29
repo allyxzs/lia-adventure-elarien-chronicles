@@ -52,13 +52,13 @@ for (const [i, [name, desc]] of [
 for (let [i, name] of Object.keys(freshState().inv).entries())
   ITEMS[name] ??= { category: 'Jornada', icon: 48 + (i % 8), desc: 'Registro da jornada • protegido' };
 const SKILLS = {
-  corte: ['Espadachim', 'O terceiro golpe atinge ao redor.'],
+  corte: ['Espadachim', 'O terceiro corte atinge ao redor e dissipa disparos próximos.'],
   ruptura: ['Espadachim', 'Golpe carregado drena vida e quebra guarda.', 'corte'],
   raiz: ['Guardiã da Natureza', 'Esquivar deixa uma raiz que prende perseguidores.'],
   cura: ['Guardiã da Natureza', 'A técnica da coruja também cura.', 'raiz'],
   pena: ['Vínculo com a Coruja', 'Mais alcance para buscar tesouros e inimigos.'],
   voo: ['Vínculo com a Coruja', 'A coruja arremessa folhas mesmo voando.', 'pena'],
-  prisma: ['Feiticeira Dourada', 'Lari dispara três raios em leque.'],
+  prisma: ['Feiticeira Dourada', 'Três raios em leque. No terceiro ataque, o raio central salta a um segundo alvo próximo.'],
   eco: ['Feiticeira Dourada', 'A magia atravessa criaturas.', 'prisma'],
   manto: ['Protetora Espiritual', 'Trocar para Lari concede proteção breve.'],
   reflexo: ['Protetora Espiritual', 'Esquivar devolve projéteis próximos.', 'manto'],
@@ -84,6 +84,7 @@ function stats() {
   ];
 }
 function grant(name, n = 1) {
+  if(ITEMS[name]?.effect && !state.inv[name] && n>0)(runtime.newGear??=new Set()).add(name);
   state.inv[name] = (state.inv[name] || 0) + n;
   if (name === 'Poção de cura') state.potions += n;
 }

@@ -4,6 +4,12 @@ const defaults = {
   fx: 60,
   music: 40,
   ambient: 32,
+  quality: 'balanced',
+  motion: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  hitstop: true,
+  weather: true,
+  moments: true,
+  touchPulse: false,
   contrast: false,
   shake: true,
   particles: true,
@@ -128,6 +134,7 @@ function validateSave(raw) {
     if (seq && (!order.startsWith(seq)||seq===order&&!p.side[key])) p.side['seq'+key]='';
   }
   if (p.defeated.vael && !p.won) { p.won=true; p.side.credits=true; }
+  if(!Number.isFinite(p.side.bondReady)||p.side.bondReady<0||p.side.bondReady>p.playSeconds+36)delete p.side.bondReady;
   if (p.choices.tide && !['resgate','luz'].includes(p.choices.tide)) throw Error('Escolha inválida');
   let prefs = { ...defaults, keys: {}, ...doc.options };
   if (
@@ -139,6 +146,8 @@ function validateSave(raw) {
     if (typeof defaults[k] === 'number' && (!natural(prefs[k]) || prefs[k] > (k === 'scale' ? 145 : 100)))
       prefs[k] = defaults[k];
   if(!['historia','normal','desafio'].includes(prefs.difficulty)) prefs.difficulty='normal';
+  if(!['eco','balanced','max'].includes(prefs.quality)) prefs.quality='balanced';
+  for(const k in defaults) if(typeof defaults[k]==='boolean' && typeof prefs[k]!=='boolean') prefs[k]=defaults[k];
   prefs.contrast = prefs.contrast === true;
   prefs.flashes=prefs.flashes!==false;
   prefs.scale = Math.max(85, prefs.scale);

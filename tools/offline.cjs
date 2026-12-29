@@ -3,7 +3,7 @@ const fs = require('node:fs'),
   vm = require('node:vm'),
   crypto = require('node:crypto');
 const read = (f) => fs.readFileSync(f, 'utf8');
-const list = new Set(['index.html', 'assets/title-art.png']);
+const list = new Set(['index.html']);
 for (const m of read('index.html').matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)) list.add(m[1]);
 for (const dir of ['assets/v2', 'assets/v3']) {
   for (const f of fs.readdirSync(dir)) list.add(dir + '/' + f);

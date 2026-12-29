@@ -11,7 +11,12 @@ const OWL_ATK_DUR = 0.55;
 function owlAtkSprite() {
   const a = runtime.owlAtk;
   if (!a) return null;
-  const idx = Math.min(4, Math.floor((1 - a.t / a.dur) * 5));
+  const elapsed = a.dur - a.t;
+  const hit = a.contact || a.dur * 0.54;
+  const idx =
+    elapsed < hit
+      ? Math.floor((2 * elapsed) / hit)
+      : Math.min(4, 2 + Math.floor((3 * (elapsed - hit)) / (a.dur - hit)));
   return IMG[`owl-atk-${a.dir}-${idx}`] || IMG['owl-fly'] || null;
 }
 function startOwlAtk(tx, ty, dur) {
@@ -26,7 +31,7 @@ function startOwlAtk(tx, ty, dur) {
     fromY: from.y,
     toX: tx,
     toY: ty,
-    dir: tx >= state.x ? 'right' : 'left',
+    dir: tx >= from.x ? 'right' : 'left',
   };
 }
 /* SLIMES (folhas novas da criadora): cada slime tem sprite de verdade —
@@ -37,6 +42,7 @@ const SLIME_ATK_DUR = 0.5;
 function slimeSprite(e) {
   const p = e.type === 'slime' ? 'slimeg' : e.type === 'slimeRoxo' || e.type === 'boss' ? 'slimep' : null;
   if (!p) return null;
+  if (e.stun > 0 && !e.dead) return IMG[p + '-idle'];
   const face = e.face || 'down';
   if (e.atkT > 0) {
     const i = Math.min(2, Math.floor(((SLIME_ATK_DUR - e.atkT) / SLIME_ATK_DUR) * 3));
@@ -80,6 +86,11 @@ function dir8Of(dx, dy) {
 function creatureSprite(e) {
   const set = CREATURE_SETS[e.type];
   if (!set) return null;
+  if (e.stun > 0 && !e.dead && !(e.hurtT > 0)) {
+    e._dirSpr = false;
+    e._cflip = e.type === 'boar' && e.face === 'left';
+    return IMG[e.type + '-hit-1'];
+  }
   /* TRONCO VIVO DIRECIONAL (folha nova da criadora): andando, parado e
      atacando, ele usa a fileira das 8 DIREÇÕES para onde está virado —
      o andar alterna os quadros de passo da fileira (0, 1, 4, 1), o
@@ -166,6 +177,7 @@ function swapChar() {
     // Lia companheira (os sprites da dupla, em drawMate). É isso que
     // libera o lugar de "seguidora" para a ovelhinha Mel seguir a Lari.
     if (knows('manto')) runtime.hitCd = Math.max(runtime.hitCd, 0.46);
+    if (runtime.owlMode === 'fly' && !runtime.owlAtk) runtime.landing = 0.28;
     runtime.owlMode = 'head';
   }
   sfx.torch();
@@ -226,40 +238,60 @@ function actionPose(x, y) {
   const hero = state.activeChar,
     lia = hero === 'lia';
   const fall = heroTracks[hero + '-fall-down'];
-  if (runtime.over || (runtime.hurt > 0 && !runtime.swing)) {
+  const action = heroAction();
+  if (action === 'defeated' || action === 'hurt') {
     const age = runtime.over
       ? (performance.now() - runtime.fallStart) / 1000
       : Math.max(0, 0.24 - runtime.hurt);
-    sequenceHero(fall, x, y, runtime.over ? age / fall.duration : Math.min(0.32, age * 1.7));
-    if (lia) perchedOnLia(x, y, runtime.over ? Math.max(64, 100 - 60 * age) : 95);
+    const t = runtime.over ? age / fall.duration : age < 0.07 ? 0 : 0.16;
+    sequenceHero(fall, x, y, t);
+    if (lia) perchedOnLia(x, y, [106, 99, 96, 87, 79, 67][trackFrame(fall, t)]);
     return true;
   }
-  if (runtime.dash?.life > 0) {
-    const track = heroTracks[hero + '-run-' + state.dir];
+  if (action === 'dodge') {
+    const d = runtime.dash;
+    const dir = d.x ? (d.x > 0 ? 'right' : 'left') : d.y > 0 ? 'down' : 'up';
+    const track = heroTracks[hero + '-run-' + dir];
     sequenceHero(track, x, y, 1 - runtime.dash.life / 0.17);
-    if (lia) perchedOnLia(x, y);
+    if (lia) runningOwl(x, y, dir);
     return true;
   }
   if (runtime.swing) {
     drawSwing(x, y, runtime.swing);
     return true;
   }
-  if (runtime.gesture > 0 && runtime.pickup) {
+  if (action === 'pick') {
     const track = heroTracks[hero + '-pick-down'];
     const t = 1 - runtime.gesture / track.duration;
     sequenceHero(track, x, y, t);
-    if (lia) perchedOnLia(x, y, 104 - Math.round(17 * Math.sin(t * Math.PI)));
+    if (lia) perchedOnLia(x, y, [106, 103, 94, 86, 99, 106][trackFrame(track, t)]);
     return true;
   }
-  const pose =
-    runtime.charging != null && performance.now() - runtime.charging > 210
-      ? 4
-      : runtime.gesture > 0.35
-        ? 2
-        : null;
-  if (pose == null) return false;
+  if (action === 'bond' && sharingPose(hero)) {
+    const friend = lia ? runtime.owl : runtime.pet;
+    const left = friend.x < state.x;
+    const side = left ? -1 : 1;
+    const offset = lia ? 15 : 19;
+    drawSprite(IMG[lia ? 'moves7' : 'moves15'], x + side * offset, y + 6, 118, 118, left);
+    if (!runtime.resting) bondHeart(x + side * 39, y - 76);
+    return true;
+  }
+  if (action === 'interact') {
+    const t = options.motion === false ? 0 : Math.sin(Math.min(1, runtime.gesture / 0.35) * Math.PI);
+    // Inclina-se na direção do objeto sem levantar os pés do chão.
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate((state.dir === 'left' ? -1 : 1) * t * 0.09);
+    heroLocomotion(hero, 0, 0, state.dir, false, false, 0);
+    ctx.restore();
+    return true;
+  }
+  if (action !== 'victory' && action !== 'charge') return false;
+  const pose = action === 'charge' ? 4 : 2;
   drawSprite(IMG['moves' + (pose + (lia ? 0 : 8))], x, y + 6, 118, 118);
-  if (lia) perchedOnLia(x, y);
+  if (lia) perchedOnLia(x, y, pose === 4 ? 105 : 101);
+  if (action === 'charge')
+    gatheringLight(x, y - 42, lia, Math.min(1, (performance.now() - runtime.charging) / 500));
   return true;
 }
 
@@ -270,7 +302,7 @@ function battlePose(e) {
       ? e.deadT > 0.6
         ? 14
         : 15
-      : e.hitT > 0
+      : e.hitT > 0 || e.stun > 0
         ? 11
         : e.mode === 'golpe'
           ? 10
@@ -283,6 +315,7 @@ function battlePose(e) {
   }
   const key = ENEMY_DEFS[e.type].art,
     attack = e.mode === 'golpe';
+  if (!e.dead && e.stun > 0) return IMG[key];
   if (key.startsWith('extra')) {
     const i = Number(key.slice(5));
     if (e.dead) return IMG['strike' + (12 + i)];
@@ -327,5 +360,26 @@ function drawEcho(a) {
   ctx.globalAlpha = Math.min(0.86, t * 2);
   groundShadow(x, y, 21, 6, 0.3);
   drawSprite(IMG['cast' + (row * 6 + a.face)], x, y + 5, 100, 100, a.left);
+  ctx.restore();
+}
+
+// O estado de atordoamento pertence às criaturas. As estrelas permanecem
+// legíveis mesmo com o movimento reduzido ou as partículas desativadas.
+function drawStunned(x, barY) {
+  ctx.save();
+  const phase = options.motion === false ? 0 : runtime.time * 5;
+  for (let i = 0; i < 3; i++) {
+    const t = phase + (i * 2 * Math.PI) / 3;
+    const u = Math.round(x + Math.cos(t) * 16);
+    const v = Math.round(barY - 12 + Math.sin(t) * 5);
+    ctx.fillStyle = '#5d301d';
+    ctx.fillRect(u - 5, v - 2, 11, 5);
+    ctx.fillRect(u - 2, v - 5, 5, 11);
+    ctx.fillStyle = '#ffce45';
+    ctx.fillRect(u - 4, v - 1, 9, 3);
+    ctx.fillRect(u - 1, v - 4, 3, 9);
+    ctx.fillStyle = '#fffce5';
+    ctx.fillRect(u - 1, v - 1, 3, 3);
+  }
   ctx.restore();
 }

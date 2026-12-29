@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.0.4 — Elarien Chronicles · 28/12/2026
+
+- Abertura ilustrada com Lia, Lari, a coruja e Mel, letreiro em pixel art, vagalumes e menu acessível pelas setas.
+- A flor de Yume e o medalhão da praça ligam a abertura aos três arquivos, ao mapa e ao cenário. Nova folha de 16 peças, com flores, plantas aquáticas, luzes e cristais.
+- Câmera ajustada ao espaço livre entre os controles e o HUD. Novos ícones de ação, diálogos e painéis em estilo de herbário.
+- Inclui os recursos da 3.0.3 local. Preserva as chaves de salvamento, a arte original e os 44 ambientes.
+- [Capturas, verificações e limites](docs/3.0.4/RELATORIO.md)
+
+## 3.0.3 — Elarien Evolution · edição local de 28/12/2026
+
+- O Guardião Ancestral ganhou nove células de animação. Colunas perdem opacidade ao cobri-lo e o portal trancado deixa de disputar espaço com o chefe sobre o altar.
+- Passos, pouso da coruja, carinho de Mel, direção dos moradores e resposta de impacto acompanham os estados da simulação.
+- Quatro padrões regionais reaparecem no duelo de Vaelthar. Investidas respeitam obstáculos e a barreira protege contra lentidão. A interação com Sira funciona durante a apresentação da Fênix.
+- O clima acompanha o relógio da partida. A Semente e os faróis restauram a luz de 15 ambientes. O vento move a vegetação e os canais de ambiente respondem ao clima e à pausa.
+- O diário recebeu **Um jardim de bolso**. Três canteiros persistem entre sessões. A recompensa é única e não altera a contagem dos pedidos antigos.
+- Câmera com antecipação de movimento, faixas de descoberta, retrato e vida, busca por nome, comparação de equipamento, informações no mapa, preferências de efeitos e vibração opcional.
+- Verificação de integridade da base, migração dos três arquivos, testes da edição portátil e perfis de execução. [Resultados e limites](docs/3.0.3/RELATORIO.md)
+
 ## 3.0.2 — Elarien Reforged · 27/12/2026
 
 - Duas folhas com 72 poses em 12 sequências, ateliê com 14 trilhas de movimento, corridas direcionais e novos golpes verticais de Lia.

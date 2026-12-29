@@ -1,0 +1,16 @@
+Chromium 158.0.8127.0
+Abertura {'ready_ms': 190, 'end_image_ms': 99, 'requests': 25}
+1920 1080 village balanced {'fps': 59.7, 'p95_ms': 16.7}
+1366 768 forest max {'fps': 58.7, 'p95_ms': 16.7}
+768 1024 lago balanced {'fps': 59.3, 'p95_ms': 16.8}
+390 844 village eco {'fps': 59.7, 'p95_ms': 16.8}
+844 390 porto max {'fps': 59.0, 'p95_ms': 16.8}
+Heap JS pré 5979684
+132 passagens aceleradas [748.0496999998704, 0, 0, True] Heap JS pós 8222144
+Firefox 153.0
+Abertura {'ready_ms': 656, 'end_image_ms': 507, 'requests': 27}
+1920 1080 village balanced {'fps': 59.7, 'p95_ms': 17.14}
+1366 768 forest max {'fps': 60.0, 'p95_ms': 17.14}
+768 1024 lago balanced {'fps': 60.0, 'p95_ms': 17.14}
+390 844 village eco {'fps': 60.0, 'p95_ms': 17.16}
+844 390 porto max {'fps': 60.0, 'p95_ms': 17.14}

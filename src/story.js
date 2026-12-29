@@ -81,7 +81,9 @@ function gainXp(n) {
     state.maxEnergy += 10;
     state.energy = state.maxEnergy;
     sfx.level();
-    toast(`🌟 Lia subiu para o nível ${state.level}! HP máximo aumentado!`, 3500);
+    const hero=state.activeChar==='lari'?'Lari':'Lia';
+    moment(hero+'   ·   Nível '+state.level,'+15 de vida   ·   +10 de energia   ·   +1 talento');
+    if(!options.moments)toast(hero+' subiu para o nível '+state.level+'!',2600);
   }
   updateHUD();
 }
@@ -97,6 +99,9 @@ function openDialogue(lines) {
 function showDlgLine() {
   const line = runtime.dialogue[runtime.dlgIdx];
   $('dlg-name').textContent = line.name;
+  $('next-line').textContent = (runtime.dlgIdx+1)+' / '+runtime.dialogue.length+'   ·   '+(options.keys.interact || 'E')+' ou toque   ▸';
+  $('dialogue').dataset.speaker=line.name;
+  if(options.motion)$('dlg-portrait').animate?.([{transform:'translateY(5px)'},{transform:'none'}],{duration:170});
   clearInterval(runtime.typeTimer);
   const box = $('dlg-text');
   box.textContent = line.text;

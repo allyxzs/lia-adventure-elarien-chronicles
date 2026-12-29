@@ -148,6 +148,7 @@ function explore() {
     return true;
   }
   state.secrets[k] = true;
+  moment('Eco de Elarien',mel?'Mel encontrou um rastro':'A coruja decifrou um brilho');
   const item =
     gear[
       (Object.keys(echoes).indexOf(k) % 7) * 8 + Math.min(6, Math.floor(Object.keys(state.secrets).length / 4))

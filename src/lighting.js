@@ -15,15 +15,15 @@ function atmosphere() {
   const t = runtime.time,
     k = state.area,
     a = areaDef();
+  const sky = skyState();
+  skyTint(sky);
+  skyAir(sky);
   if (a.room) return;
-  const cave = ['mina', 'cripta', 'subsolo', 'galerias', 'caverna'].includes(k);
-  ctx.fillStyle = isNight() ? '#13134455' : cave ? '#20153535' : state.won ? '#ffca6910' : '#11223a09';
-  ctx.fillRect(0, 0, VW, VH);
-  const rain = ['rota', 'porto', 'costa', 'noctel'].includes(k) && !state.won;
-  const fog = ['pantano', 'vale', 'cinzas'].includes(k);
-  if (fog)
+  if (sky.fog > 0 && skyPower()) {
+    ctx.save();
+    ctx.globalAlpha = sky.fog;
     for (let i = 0; i < 4; i++) {
-      const x = ((i * 278 + t * 24) % 1400) - 220,
+      const x = ((i * 278 + (options.motion === false ? 0 : t) * 24) % 1400) - 220,
         y = i * 154;
       const g = ctx.createRadialGradient(x, y, 6, x, y, 290);
       g.addColorStop(0, '#d3ecff42');
@@ -31,24 +31,8 @@ function atmosphere() {
       ctx.fillStyle = g;
       ctx.fillRect(x - 290, y - 290, 580, 580);
     }
-  if (options.particles && !runtime.economy)
-    for (let i = 0; i < (rain ? 80 : 26); i++) {
-      const x = (i * 283 + t * (rain ? 170 : 24) + Math.sin(i + t) * 12 + VW) % VW,
-        y = (i * 97 + t * (rain ? 490 : 16)) % VH;
-      ctx.fillStyle = rain
-        ? '#c8edff9c'
-        : state.won
-          ? '#ffadcf'
-          : cave
-            ? '#ddd3dc99'
-            : isNight()
-              ? '#fff190'
-              : '#f8df7788';
-      if (rain) {
-        ctx.fillRect(x, y, 1, 6);
-        ctx.fillRect(x - 1, y - 5, 1, 5);
-      } else ctx.fillRect(x, y, 3 + 2 * Math.sin(t + i), 3);
-    }
+    ctx.restore();
+  }
   const p = echoes[k];
   if (p && !state.secrets[k] && Math.hypot(p[0] - state.x, p[1] - state.y) < 330) {
     const x = p[0] - runtime.camX,
@@ -106,7 +90,7 @@ function hazards() {
       }
       ctx.restore();
     }
-    label('! ' + e.kind, e.x - runtime.camX, e.y - runtime.camY - e.r * 2 - 25);
+    if (e.type !== 'bossanc') label('! ' + e.kind, e.x - runtime.camX, e.y - runtime.camY - e.r * 2 - 25);
   }
   const r = runtime.root;
   if (r?.life > 0) drawSprite(IMG['forest-fern'], r.x - runtime.camX, r.y - runtime.camY, 94, 62);
@@ -131,7 +115,15 @@ function tracker() {
     }
   };
   for (let e of runtime.enemies) if (!e.dead) dot(e, '#f06164', patterns[e.type] ? 7 : 3);
-  for (let n of areaNPCs()) dot(n, '#ffd46e');
+  for (let n of areaNPCs()) {
+    if (n.service) dot(n, '#422341', 8);
+    dot(n, n.service ? '#fff8ca' : '#ffd46e', n.service ? 5 : 4);
+  }
+  if (state.secrets[state.area] && echoes[state.area]) {
+    const [x, y] = echoes[state.area];
+    dot({ x, y }, '#644774', 9);
+    dot({ x, y }, '#fedffe', 5);
+  }
   for (let p of [a.portal, a.portal2, ...(a.exits || [])]) dot(p, '#78eeef', 6);
   for (let k of ['sites', 'flowers', 'torches', 'chests'])
     a[k]?.forEach((p, i) => {
@@ -148,6 +140,20 @@ function tracker() {
     if (fieldStage(q) === 2 && q.origin.area === state.area) dot(fieldOwner(q), '#ff994b', 8);
   dot(state, '#171427', 10);
   dot(state, 'white', 7);
+  m.save();
+  m.translate(Math.round(state.x * sx), Math.round(state.y * sy));
+  m.rotate({ left: Math.PI, right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[state.dir] || 0);
+  m.fillStyle = '#ffffff';
+  m.strokeStyle = '#151327';
+  m.lineWidth = 1.5;
+  m.beginPath();
+  m.moveTo(5, -4);
+  m.lineTo(12, 0);
+  m.lineTo(5, 4);
+  m.closePath();
+  m.fill();
+  m.stroke();
+  m.restore();
 }
 
 // A borda usa a mesma malha do terreno e não adiciona colisão.
@@ -395,7 +401,8 @@ function pennants(x, y, w, n, colors) {
     const pct = i / (n + 1),
       px = Math.round(x + pct * w),
       py = Math.round(y + 21 * Math.sin(Math.PI * pct));
-    const wave = Math.sin(tick * 3 - i * 0.76);
+    const wave =
+      options.motion === false ? 0 : Math.sin(tick * 3 - i * 0.76) * (0.82 + skyState().wind * 0.55);
     for (let r = 0; r < 14; r++) {
       const size = 10 - Math.max(0, r - 4),
         dx = Math.round(wave * r * 0.48);
@@ -419,7 +426,8 @@ function townSilk() {
 
 // Reflexos ondulados do céu e da margem sobre cada plano de água.
 function tideSurface(w, x, y, t) {
-  if (runtime.economy) return;
+  if (!skyPower()) return;
+  skyRipples(w, x, y, t);
   const night = isNight();
   const stride = w.w < 200 ? 40 : 25;
   const glow = night ? '#b7bcfe66' : '#e6fff855';
@@ -472,16 +480,56 @@ function tideSurface(w, x, y, t) {
 }
 
 function regionLight(a) {
-  if (runtime.economy) return;
-  const t = runtime.time,
-    night = isNight();
+  if (!skyPower()) return;
+  const sky = skyState();
+  const glow = (wx, wy, width, cold = false) => {
+    const x = Math.round(wx - runtime.camX),
+      y = Math.round(wy - runtime.camY);
+    if (x < -width || y < -width || x > VW + width || y > VH + width) return;
+    const phase = options.motion === false ? 0 : Math.sin(runtime.time * 5 + wx) * 3;
+    const r = width + phase;
+    const tint = ctx.createRadialGradient(x, y, 0, x, y, r);
+    tint.addColorStop(0, cold ? '#93fff987' : '#fff2ad95');
+    tint.addColorStop(0.3, cold ? '#65b5ff30' : '#ffb34446');
+    tint.addColorStop(1, '#ffedc500');
+    ctx.fillStyle = tint;
+    ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  };
+  if (a.campfire) glow(a.campfire.x, a.campfire.y - 32, 116);
+  for (const i of flagList('torches')) {
+    const p = a.torches?.[i];
+    if (p) glow(p.x, p.y - 32, 99);
+  }
+  for (const p of a.sites || []) {
+    if (p.kind === 'crystal' && flagList('crystalsOn').includes(p.color))
+      glow(p.x, p.y - 28, 90, p.color !== 'amber');
+  }
+  if (sky.cave) {
+    ctx.save();
+    ctx.globalAlpha = 0.42;
+    glow(state.x, state.y - 28, 164, true);
+    ctx.restore();
+  }
+  if (a.room) glow(480, 128, 185);
+
+  const t = runtime.time;
   for (const p of a.props) {
     const crystal = p.img.startsWith('crystal') || p.img === 'extra15' || p.img === 'land15';
+    if (p.img === 't5-brazier' || p.img === 'forest-lanternpost') {
+      glow(p.x + p.w / 2, p.y + p.h * 0.24, 104);
+      continue;
+    }
+    if (!crystal && p.img === 'glowflower' && sky.restored > 0.2) {
+      glow(p.x + p.w / 2, p.y + p.h / 2, 70 * sky.restored, true);
+      continue;
+    }
     if (!crystal && !p.img.includes('-lamp') && !p.img.startsWith('flantern')) continue;
     const x = p.x + p.w / 2 - runtime.camX,
       y = p.y + (crystal ? p.h * 0.45 : p.h * 0.23) - runtime.camY;
     if (x < -100 || y < -100 || x > VW + 100 || y > VH + 100) continue;
-    const r = (crystal ? 90 : night ? 100 : 48) + 4 * Math.sin(t * 3 + p.x);
+    const r =
+      (crystal ? 90 + sky.restored * 46 : 48 + sky.night * 52) +
+      (options.motion === false ? 0 : 4 * Math.sin(t * 3 + p.x));
     const l = ctx.createRadialGradient(x, y, 0, x, y, r);
     l.addColorStop(0, crystal ? '#67d8ff70' : '#ffe391a0');
     l.addColorStop(0.33, crystal ? '#5188f533' : '#ffbd4d33');
@@ -489,13 +537,15 @@ function regionLight(a) {
     ctx.fillStyle = l;
     ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
-  if (!options.particles) return;
+  if (!options.particles || options.motion === false || sky.rain > 0.28) return;
   const rose = ['village', 'jardins', 'auralis', 'coracao'].includes(state.area);
   const green = ['campos', 'forest', 'vale', 'lago', 'varzea'].includes(state.area);
   if (!rose && !green) return;
   for (let i = 0; i < 18; i++) {
     const f = t * (0.85 + (i % 3) * 0.15) + i;
-    const x = Math.floor((17 * VW + i * 149 + t * 33 + Math.sin(f * 1.8) * 26 - runtime.camX * 0.5) % VW);
+    const x = Math.floor(
+      (17 * VW + i * 149 + t * 25 + sky.windTime * 44 + Math.sin(f * 1.8) * 26 - runtime.camX * 0.5) % VW,
+    );
     const y = Math.floor((12 * VH + i * 173 + t * 45 + Math.cos(f) * 12 - runtime.camY * 0.5) % VH);
     const width = 2 + Math.floor(Math.abs(Math.cos(f)) * 5);
     ctx.fillStyle = rose ? '#ad465f' : '#698243';

@@ -63,6 +63,8 @@ function warmTerrain() {
 async function loadAssets() {
   const grids = {
     heroes: [6, 6],
+    ancient: [3, 3],
+    flora: [4, 4],
     gestures: [6, 6],
     greet: [6, 6],
     down: [6, 6],

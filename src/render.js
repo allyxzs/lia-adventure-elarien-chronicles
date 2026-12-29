@@ -97,8 +97,8 @@ function drawSprite(img, x, y, w, h, flip) {
   if (flip) {
     ctx.translate(x, y);
     ctx.scale(-1, 1);
-    ctx.drawImage(img, -w / 2, -h, w, h);
-  } else ctx.drawImage(img, x - w / 2, y - h, w, h);
+    ctx.drawImage(img, -Math.floor(w / 2), -h, w, h);
+  } else ctx.drawImage(img, x - Math.floor(w / 2), y - h, w, h);
   ctx.restore();
 }
 /* SOMBRAS (pedido da criadora): sombra de pixel no chão, embaixo dos pés
@@ -228,18 +228,23 @@ function drawForeground(a) {
    estes sprites, cada um com a sua base no chão. As peças entram na FILA
    ÚNICA de profundidade do render() (ordenada pela base), junto com os
    NPCs e a Lia. Peças com flat ficam sempre ao fundo: a Lia pisa nelas. */
+function obscuresGuardian(p, boss) {
+  return boss?.type === 'bossanc' && p.img?.startsWith('t5-colpair') &&
+    boss.y < p.base && boss.y > p.y - boss.r && boss.x > p.x - 54 && boss.x < p.x + p.w + 54;
+}
 function drawOneProp(p) {
   // PEÇAS ANIMADAS (folhas novas da criadora): moinho girando, cachoeira
   // caindo, chaminé soltando fumaça, lanterna acesa e as árvores
   // balançando — o quadro vem do relógio do jogo, na velocidade de cada
   // peça (p.fps), e p.img fica como reserva do primeiro quadro.
   let img = null;
-  if (p.anim) img = IMG[p.anim[Math.floor(runtime.time * (p.fps || 4)) % p.anim.length]];
+  if (p.anim) img = IMG[p.anim[weatherFrame(p)]];
   img = img || IMG[p.img];
   if (!img) return;
   const sx = p.x - runtime.camX,
     sy = p.y - runtime.camY;
   if (sx + p.w < 0 || sy + p.h < 0 || sx > VW || sy > VH) return;
+  if (windBloom(p,img,sx,sy)) return;
   if (p.rot) {
     // peça girada em torno do centro (o trecho diagonal do rio dos Campos)
     ctx.save();
@@ -249,15 +254,12 @@ function drawOneProp(p) {
     ctx.restore();
     return;
   }
-  if (
-    p.base > state.y &&
-    Math.abs(p.x + p.w / 2 - state.x) < p.w * 0.47 &&
-    state.y > p.y - 12 &&
-    state.y < p.base - 25 &&
-    p.h > 122
-  ) {
+  const overBoss = obscuresGuardian(p, runtime.boss);
+  const overHero = p.h > 122 && state.y < p.base - 25 && state.y > p.y - 12 &&
+    Math.abs(p.x + p.w / 2 - state.x) < p.w * 0.47;
+  if (overBoss || overHero) {
     ctx.save();
-    ctx.globalAlpha = 0.52;
+    ctx.globalAlpha = overBoss ? 0.19 : 0.42;
     ctx.drawImage(img, sx, sy, p.w, p.h);
     ctx.restore();
   } else ctx.drawImage(img, sx, sy, p.w, p.h);
@@ -276,7 +278,7 @@ function drawFlatProps() {
    cobrindo quem passa atrás dela, como tem que ser. */
 function drawOnePropPart(p, back) {
   let img = null;
-  if (p.anim) img = IMG[p.anim[Math.floor(runtime.time * (p.fps || 4)) % p.anim.length]];
+  if (p.anim) img = IMG[p.anim[weatherFrame(p)]];
   img = img || IMG[p.img];
   if (!img) return;
   const sx = p.x - runtime.camX,
@@ -296,7 +298,12 @@ function drawNPC(n) {
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
   const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
-  const near = distance(n, state) < 112,
+  const talking = runtime.dialogue?.[runtime.dlgIdx]?.name === n.name;
+  if(talking){
+    const dx=state.x-n.x,dy=state.y-n.y;
+    n.dir = Math.abs(dx)>Math.abs(dy) ? (dx<0?'left':'right') : (dy<0?'up':'down');
+  }
+  const near = talking || distance(n, state) < 112,
     left = n.dir === 'left';
   let img;
   if (n.face == null)
@@ -305,22 +312,27 @@ function drawNPC(n) {
       IMG[n.img + '-walk-down-' + f] ||
       IMG[n.img];
   else if (n.face >= 36) img = IMG['tide' + (4 * (n.face - 36) + (n.walk ? [0, 1, 0, 2][f] : near ? 3 : 0))];
-  else if (near && Math.floor(runtime.time * 2) % 5 < 3) img = IMG['greet' + n.face];
+  else if (talking || (near && Math.floor(runtime.time * 2+n.face) % 5 < 3)) img = IMG['greet' + n.face];
   else if (n.walk && n.face < 6 && f % 2) img = IMG['cast' + n.face];
   else img = IMG['folk' + n.face];
   if (!img) return;
   const h = n.id === 'filhote' ? 52 : 92;
+  const nod=options.motion && !n.walk ? Math.round(Math.sin(n.x+runtime.time*(talking?7:2.5))*(talking?2:1)):0;
+  if(talking) {
+    ctx.fillStyle='#ffe788';
+    for(let j=0;j<3;j++)ctx.fillRect(Math.round(sx+23+j*5),Math.round(sy-h+5+Math.sin(j+runtime.time*9)*2),3,3);
+  }
   if (n.walk && n.face >= 6 && n.face < 36) stepped(img, sx, sy, h, Math.sin(runtime.time * 11), left);
   else
     drawSprite(
       img,
       sx,
-      sy - (n.walk ? (f % 2) * 2 : 0),
+      sy - (n.walk ? (f % 2) * 2 : nod),
       (h * img.width) / img.height,
       h,
       n.walk && n.face != null && left,
     );
-  if(n.busy){
+  if(n.busy && !near){
     const icon={forge:'icons1',brew:'icons57',notes:'land3',garden:'glowflower',rest:'icons50'}[n.busy];
     const phase=Math.sin(runtime.time*(n.busy==='forge'?8:3));
     if(n.busy==='rest'){
@@ -405,9 +417,12 @@ function templeSprite(e) {
     if (e.dead) {
       // DERROTA DO CHEFE: cambaleia, racha, ajoelha e desmorona em entulho
       const i = Math.min(4, Math.floor(((BOSSANC_DEAD_DUR - (e.deadT || 0)) / BOSSANC_DEAD_DUR) * 5));
-      return IMG['bossanc-dead-' + i] || IMG['bossanc-hurt'] || null;
+      return IMG['ancient' + (4 + Math.max(0, i))] || IMG['bossanc-dead-' + i] || IMG['bossanc-hurt'] || null;
     }
+    // A preparação sobe o punho. Só na resolução do golpe há contato com o piso.
+    const pose = e.hurtT > 0 ? 4 : e.rootT > 0 ? 3 : e.atkT > 0 ? 2 : e.mode === 'preparo' ? 1 : 0;
     return (
+      IMG['ancient' + pose] ||
       IMG[
         e.hurtT > 0
           ? 'bossanc-hurt'
@@ -470,7 +485,7 @@ function drawEnemy(e) {
         e.type === 'boss'
           ? 108
           : e.type === 'bossanc'
-            ? 168
+            ? 186
             : e.type === 'guardian'
               ? 94
               : e.type === 'spirit'
@@ -500,7 +515,7 @@ function drawEnemy(e) {
     const flipE = e.type === 'boar' ? !!e._cflip : false;
     const fall = e.dead && !CREATURE_SETS[e.type] && !special;
     if (fall) ctx.globalAlpha = Math.min(1, e.deadT * 2);
-    drawSprite(spr, sx, sy + e.r * 0.9, w, fall ? h * Math.min(1, 0.25 + e.deadT) : h, flipE);
+    drawSprite(spr, sx, sy + e.r * 0.9 - (e.hopHeight || 0), w, fall ? h * Math.min(1, 0.25 + e.deadT) : h, flipE);
     barY = sy + e.r * 0.9 - h - 10;
   } else {
     const img = battlePose(e);
@@ -557,7 +572,9 @@ function drawEnemy(e) {
   }
   ctx.restore();
   if (e.dead) return; // corpo derrotado no chão não tem barra de HP
-  if (runtime.bossIntro === e) {
+  if (e.mode === 'preparo' && e.type === 'bossanc') {
+    label('! ' + e.kind, sx, Math.max(18, barY - 12));
+  } else if (runtime.bossIntro === e) {
     const affinity = ENEMY_DEFS[e.type].weak === 'lia' ? 'Aço' : 'Ouro';
     label(affinity + ' • E para pular', Math.min(VW - 75, Math.max(75, sx)), Math.max(76, barY - 14));
   } else if (e.hitT > 0 && e.label) label(e.label, sx, barY - 13);
@@ -569,11 +586,7 @@ function drawEnemy(e) {
   ctx.fillRect(sx - bw / 2, barY, bw, 6);
   ctx.fillStyle = '#e5484d';
   ctx.fillRect(sx - bw / 2, barY, bw * Math.max(0, e.hp / e.maxHp), 6);
-  if (e.stun > 0) {
-    ctx.fillStyle = '#ffd23a';
-    ctx.font = '14px sans-serif';
-    ctx.fillText('💫', sx, barY - 6);
-  }
+  if (e.stun > 0) drawStunned(sx, barY);
 }
 /* DÉCOR DAS REGIÕES NOVAS (expansão): o que os mapas 6–19 desenham no
    canvas por baixo das peças — águas com brilho em movimento (escuras
@@ -672,7 +685,7 @@ function drawAreaDecor(a) {
       }
     }
   }
-  if (state.area === 'vale' && !runtime.economy && options.particles) {
+  if (state.area === 'vale' && options.weather && !runtime.economy && options.particles) {
     // névoa da manhã + vagalumes + borboletas
     for (let i = 0; i < 6; i++) {
       const wx = ((i * 431 + t * 14) % (a.w + 200)) - 100,
@@ -733,6 +746,37 @@ function drawAreaDecor(a) {
     }
   }
 }
+// Baú de nogueira com cantoneiras de latão. O desenho é convertido uma vez.
+function chestArt(){
+  if(chestArt.tile)return chestArt.tile;
+  const tile=document.createElement('canvas');
+  tile.width=24;tile.height=18;
+  const pen=tile.getContext('2d');
+  const inks={x:'#25182b',a:'#503034',b:'#8d4935',c:'#bd6840',d:'#e88e51',g:'#c1863e',h:'#ffcc64',i:'#fff2b5',s:'#692f38'};
+  [
+    '...xxxxxxxxxxxxxxxxxx...',
+    '..xghhgggggggggggghhgx..',
+    '.xhiigcddddddddddcgiihx.',
+    '.xhihgbcccbccbcccbghihx.',
+    'xghhgbbbbbbbbbbbbbbgghgx',
+    'xghhgaaaaaaaaabaaaagghgx',
+    'xghhgbbbbbbbbbbbbbbgghgx',
+    'xihhhhhhhhiiiihhhhhhhhix',
+    'xggggggggghhhggggggggggx',
+    'xxxxxxxxxghxxhgxxxxxxxxx',
+    'xghhgaaaaahxxhaaaaagghgx',
+    'xghhgcccbaghhgabcccgghgx',
+    'xghhgbbbbbxxxxbbbbbgghgx',
+    'xggggbaabbbbbbbbaabggggx',
+    'xghhgaaaaaaaaaaaaaagghgx',
+    'xgihhgggggggggggggghhigx',
+    '.xxxxxxxxxxxxxxxxxxxxxx.',
+    '..xxx..............xxx..'
+  ].forEach((row,y)=>[...row].forEach((k,x)=>{
+    if(inks[k]){pen.fillStyle=inks[k];pen.fillRect(x,y,1,1)}
+  }));
+  return chestArt.tile=tile;
+}
 function render() {
   const a = areaDef();
   ctx.clearRect(0, 0, VW, VH);
@@ -747,6 +791,9 @@ function render() {
   fringe(a);
   drawFlatProps(); // peças planas (decks) sempre ao fundo
   floorTrim(a);
+  weatherGround(a);
+  paintUnderstory(a);
+  drawGarden(a);
   // SOMBRAS DAS CONSTRUÇÕES E PEÇAS (pedido da criadora): cada peça com
   // base no chão (casas, celeiro, ferreiro, barracas, árvores, cercas,
   // poço, moinho, o cercado das ovelhas...) ganha uma sombra suave na
@@ -798,28 +845,19 @@ function render() {
     if (flagList('flowers').includes(i)) return;
     const sx = f.x - runtime.camX,
       sy = f.y - runtime.camY;
-    ctx.fillStyle = '#ff5fb8';
-    ctx.beginPath();
-    ctx.arc(sx, sy - 10, 9, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(sx, sy - 10, 4, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = '#3a7a3a';
-    ctx.fillRect(sx - 1, sy - 10, 2, 16);
+    const bloom=IMG.glowflower;
+    const lean=options.motion ? Math.sin(runtime.time*2.1+i*1.7)*2 : 0;
+    groundShadow(sx,sy+3,11,4,.26);
+    drawSprite(bloom,sx+lean,sy+5,46*bloom.width/bloom.height,46);
   });
   // tochas
   (a.torches || []).forEach((t, i) => {
     const sx = t.x - runtime.camX,
       sy = t.y - runtime.camY,
       lit = flagList('torches').includes(i);
-    ctx.fillStyle = '#6b4a2a';
-    ctx.fillRect(sx - 3, sy - 18, 6, 20);
-    ctx.fillStyle = lit ? '#ffb52e' : '#555';
-    ctx.beginPath();
-    ctx.arc(sx, sy - 24, lit ? 10 : 6, 0, 7);
-    ctx.fill();
+    const art = IMG[lit?'t5-brazier':'t5-brazier-off'];
+    groundShadow(sx,sy,15,5,.25);
+    drawSprite(art,sx,sy+5,56*art.width/art.height,56);
     if (!lit) {
       ctx.fillStyle = '#fff';
       ctx.font = '11px sans-serif';
@@ -832,10 +870,13 @@ function render() {
     if (flagList('chests').includes(i)) return;
     const sx = c.x - runtime.camX,
       sy = c.y - runtime.camY;
-    ctx.fillStyle = '#8a5a3a';
-    ctx.fillRect(sx - 18, sy - 18, 36, 24);
-    ctx.fillStyle = '#ffd23a';
-    ctx.fillRect(sx - 3, sy - 18, 6, 24);
+    groundShadow(sx,sy+4,24,6,.32);
+    drawSprite(chestArt(),sx,sy+6,48,36);
+    if(options.particles && !runtime.economy && Math.sin(runtime.time*3+c.x)>.68){
+      ctx.fillStyle='#fff8b3';
+      ctx.fillRect(sx+10,sy-31,2,10);
+      ctx.fillRect(sx+6,sy-27,10,2);
+    }
   });
   // LUGARES INTERATIVOS DOS MAPAS NOVOS: pedras rúnicas (apagadas ou
   // acesas), cristais do enigma nos pedestais, inscrições e o fragmento
@@ -1037,6 +1078,8 @@ function render() {
         sy = ex.y - runtime.camY;
       if (sx < -90 || sy < -90 || sx > VW + 90 || sy > VH + 90) continue;
       const locked = !!exitLockReason(ex);
+      // O portal da cripta coincide com os pés do Guardião no altar.
+      if (locked && ex.req === 'ancestral' && runtime.boss && distance(runtime.boss, ex) < 132) continue;
       const pc = ex.pc || 'green';
       const fr = locked ? 0 : Math.floor(runtime.time * 5) % 8;
       const pimg = IMG[`portal-${pc}-${fr}`];
@@ -1118,9 +1161,11 @@ function render() {
   expeditionDecor();
   harborLights();
   hazards();
+  drawFlowGround();
   const fila = [];
   fila.push({k:state.area==="campos"?560:404,f:townSilk});
   queueField(fila);
+  queueOrnaments(fila);
   for (const p of a.props || []) {
     if (
       p.flat ||
@@ -1136,21 +1181,23 @@ function render() {
       fila.push({ k: p.base, f: () => drawOnePropPart(p, false) });
     } else fila.push({ k: p.base, f: () => drawOneProp(p) });
   }
-  if (!a.propsOnly) for (const o of a.obstacles) fila.push({ k: o.y + o.h, f: () => drawObstacle(o) });
+  if (!a.propsOnly) for (const o of a.obstacles) if(inFrame(o,Math.max(o.w,o.h)+140)) fila.push({ k: o.y + o.h, f: () => drawObstacle(o) });
   if (runtime.echo) fila.push({ k: runtime.echo.y, f: () => drawEcho(runtime.echo) });
-  for (const n of areaNPCs()) fila.push({ k: n.y, f: () => drawNPC(n) });
-  for (const s of runtime.sheep) fila.push({ k: s.y, f: () => drawSheep(s) });
+  const inFrame = (e,margin) => Math.abs(e.x-runtime.camX-VW/2)<VW/2+margin &&
+    Math.abs(e.y-runtime.camY-VH/2)<VH/2+margin;
+  for (const n of areaNPCs()) if(inFrame(n,165)) fila.push({ k: n.y, f: () => drawNPC(n) });
+  for (const s of runtime.sheep) if(inFrame(s,100)) fila.push({ k: s.y, f: () => drawSheep(s) });
   if (runtime.pet) fila.push({ k: runtime.pet.y, f: () => drawPet() });
-  for (const e of runtime.enemies) fila.push({ k: enemyBaseY(e), f: () => drawEnemy(e) });
+  for (const e of runtime.enemies) if(inFrame(e,340)||e===runtime.boss) fila.push({ k: enemyBaseY(e), f: () => drawEnemy(e) });
   if (state.lariMet && runtime.mate) fila.push({ k: runtime.mate.y, f: () => drawMate() });
   fila.push({
     k: state.y,
     f: () => {
       ctx.save();
       ctx.translate(px, py);
-      if (runtime.over) ctx.rotate(0);
+      if (runtime.over || !options.motion) ctx.rotate(0);
       else if (runtime.dash?.life > 0) ctx.rotate(state.dir === 'left' ? -0.32 : 0.32);
-      else if (runtime.hitCd > 0.74 && runtime.hitCd < 0.91) ctx.rotate(-0.12);
+      else if (runtime.hurt>0 && runtime.hitCd > 0.74 && runtime.hitCd < 0.91) ctx.rotate(-0.12);
       else if (runtime.gesture > 0) ctx.translate(0, -Math.abs(Math.sin(runtime.gesture * 9)) * 10);
       drawLia(0, 0);
       ctx.restore();
@@ -1195,6 +1242,7 @@ function render() {
   // indicador de interação
   atmosphere();
   regionLight(a);
+  drawFlow();
   const t = nearestInteractable();
   if (t && t.kind!=='field' && !runtime.dialogue) {
     ctx.fillStyle = '#fff';
@@ -1232,4 +1280,5 @@ function render() {
   }
   tracker();
   compass();
+  drawMoment();
 }

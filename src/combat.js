@@ -180,8 +180,12 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
         skill ? 1 : 0.84,
       );
       shot.charged = charged && off === 0;
+      shot.chain = !skill && combo === 3 && off === 0 && knows('prisma');
     }
-    if (skill) runtime.ward = 1.6;
+    if (skill) {
+      runtime.ward = 1.6;
+      flowEffect('proteção', state, '#ffde65', 0.4);
+    }
     const target = runtime.enemies.find(
       (e) => !e.dead && ready(e) && distance(e, state) < (skill ? 300 : 265) && clearLine(state, e),
     );
@@ -197,13 +201,21 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
   const reach = charged || counter ? 126 : 88,
     arc = [hx, hy];
   const together = runtime.owlMode === 'head' || knows('voo');
-  let follow;
+  let follow,
+    blocked = false,
+    missed = false,
+    connected = false;
+  if (combo === 3 && knows('corte')) cutCurtain();
   const dmg = (stats()[0] + (together ? 3 : 0)) * mult; // juntas: golpe mais forte; +bônus da lâmina do Ferreiro de Miralume
   for (const e of [...runtime.enemies]) {
     const dx = e.x - state.x,
       dy = e.y - state.y,
       dist = Math.hypot(dx, dy);
     const dot = (dx * arc[0] + dy * arc[1]) / (dist || 1);
+    if (!e.dead && ready(e) && dist < reach + e.r + 45) {
+      if (!clearLine(state, e)) blocked = true;
+      else missed = true;
+    }
     if (
       dist < reach + e.r &&
       (dot > -0.2 || (runtime.combo === 3 && knows('corte'))) &&
@@ -211,6 +223,7 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
       ready(e) &&
       clearLine(state, e)
     ) {
+      connected = true;
       if (counter || (charged && !patterns[e.type]) || (charged && knows('ruptura'))) {
         e.mode = 'recuperação';
         e.wait = 0.65;
@@ -228,6 +241,9 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
       state.shake = Math.max(state.shake, charged || counter ? 0.32 : 0.13);
     }
   }
+  if (!connected && (missed || blocked))
+    flowEffect('erro', state, missed ? 'Fora do arco' : 'Obstáculo', 0.45);
+  if (connected) beep(counter ? 700 : combo === 3 ? 560 : 330, 0.06, 'triangle', 0.065);
   if (together) {
     // ATAQUE EM DUPLA: a corujinha sai da cabeça junto do golpe e lança
     // duas folhas cortantes na direção da Lia (sprites de ataque dela).
@@ -252,13 +268,13 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
   }
   updateHUD();
 }
-function damageEnemy(e, dmg) {
-  if (e.dead || !ready(e) || !clearLine(state, e) || runtime.over) return;
+function damageEnemy(e, dmg, source = state) {
+  // Um disparo conserva a afinidade no lançamento, inclusive após uma troca.
+  if (e.dead || !ready(e) || !clearLine(source, e) || runtime.over) return;
+  const hero = source.hero || state.activeChar;
   const phaseWard = e.type === 'vael' && e.phaseNo > 1;
   const gold = e.phaseNo === 2 || (e.phaseNo === 4 && e.turn % 2 === 0);
-  const weak = phaseWard
-    ? gold === (state.activeChar === 'lari')
-    : ENEMY_DEFS[e.type].weak === state.activeChar;
+  const weak = phaseWard ? gold === (hero === 'lari') : ENEMY_DEFS[e.type].weak === hero;
   if (phaseWard && !weak) dmg *= 0.42;
   const critical = Math.random() * 100 < stats()[5];
   dmg = Math.max(
@@ -279,12 +295,21 @@ function damageEnemy(e, dmg) {
   if (state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
   e.hp -= dmg;
   e.hitT = 0.15;
+  flowEffect(
+    critical ? 'crítico' : 'impacto',
+    e,
+    guarded ? '#c3bddd' : critical ? '#ffa322' : hero === 'lari' ? '#ffdf61' : '#78cdff',
+    0.24,
+  );
+  if (critical) beep(815, 0.08, 'sine', 0.065);
   // ATINGIDO: as criaturas da floresta têm fileira própria de dano na
   // folha — o hurtT faz o creatureSprite tocar esses quadros
   if (e.type === 'boar' || e.type === 'trunk' || e.type === 'bossanc') e.hurtT = CREATURE_HURT_DUR;
   burst(e.x, e.y, '#fff', 6);
   if (e.hp <= 0) {
     e.dead = true;
+    e.hopHeight = 0;
+    if (patterns[e.type]) flowEffect('queda', e, flowTints[e.type] || '#ffe3a2', 0.74);
     if (runtime.bossIntro === e) runtime.bossIntro = null;
     e.deadT =
       e.type === 'bossanc'
@@ -454,6 +479,8 @@ function hurtPlayer(dmg, magic = false) {
   if (runtime.hitCd > 0) {
     if (runtime.evade > 0 && state.activeChar === 'lia' && !runtime.counter) {
       runtime.counter = 1.05;
+      flowEffect('proteção', state, '#87ffd4', 0.31);
+      beep(530, 0.11, 'triangle', 0.09);
       burst(state.x, state.y - 34, '#b7e9ff', 9);
       toast('Esquiva perfeita • contra-ataque!', 1050);
     }
@@ -461,6 +488,8 @@ function hurtPlayer(dmg, magic = false) {
   }
   if (runtime.ward > 0) {
     runtime.ward = 0;
+    flowEffect('proteção', state, '#ffdf81', 0.29);
+    beep(860, 0.14, 'triangle', 0.09);
     runtime.hitCd = 0.35;
     burst(state.x, state.y - 50, '#ffdc68', 12);
     toast('Proteção de Lari • golpe absorvido');

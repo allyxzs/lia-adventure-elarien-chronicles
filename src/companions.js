@@ -55,6 +55,34 @@ function initSheep() {
     atkCd: 0,
   };
 }
+// As poses de afeto já contêm o bichinho. Só suprimimos a figura separada
+// depois que ele de fato chegou, e nunca durante um golpe ou uma queda.
+function sharingPose(hero) {
+  if (state.activeChar !== hero || heroAction() !== 'bond') return false;
+  if (hero === 'lia')
+    return (
+      !!runtime.owl &&
+      !runtime.owlAtk &&
+      !runtime.landing &&
+      (runtime.owlMode === 'head' || distance(state, runtime.owl) < 70)
+    );
+  return petActive() && !runtime.pet.atk && distance(state, runtime.pet) < 72 && footpath(state, runtime.pet);
+}
+function bondHeart(x, y) {
+  const t = options.motion === false ? 0.45 : (2 - runtime.affection) % 1;
+  const cx = Math.round(x + Math.sin(t * 6) * 3),
+    cy = Math.round(y - t * 18);
+  ctx.save();
+  ctx.globalAlpha *= Math.min(1, Math.max(0, (1 - t) * 4));
+  ctx.fillStyle = '#e74d7e';
+  ctx.fillRect(cx - 7, cy, 6, 4);
+  ctx.fillRect(cx + 1, cy, 6, 4);
+  ctx.fillRect(cx - 7, cy + 3, 14, 3);
+  for (let i = 0; i < 3; i++) ctx.fillRect(cx - 5 + 2 * i, cy + 6 + 2 * i, 10 - 4 * i, 2);
+  ctx.fillStyle = '#ffe3d5';
+  ctx.fillRect(cx - 5, cy + 1, 3, 3);
+  ctx.restore();
+}
 function petActive() {
   return !!(runtime.pet && state.lariMet && state.activeChar === 'lari');
 }
@@ -178,15 +206,22 @@ function updatePet(dt) {
   if (petActive()) {
     const [fx, fy] = heading();
     const clue = echoes[state.area];
+    const greeting = heroAction() === 'bond';
     const sniff =
-      clue && !state.secrets[state.area] && Math.hypot(clue[0] - state.x, clue[1] - state.y) < 175;
-    const tx = sniff ? clue[0] : state.x - fx * 44 - fy * 53;
-    const ty = sniff ? clue[1] : state.y - fy * 52 + fx * 43 + 20;
-    followTrail(pet, tx, ty, dt, 158);
+      !greeting &&
+      clue &&
+      !state.secrets[state.area] &&
+      Math.hypot(clue[0] - state.x, clue[1] - state.y) < 175;
+    const side = pet.x < state.x ? -1 : 1;
+    const space = runtime.running ? 1.22 : 1;
+    const tx = sniff ? clue[0] : greeting ? state.x + side * 44 : state.x - (fx * 44 + fy * 53) * space;
+    const ty = sniff ? clue[1] : greeting ? state.y + 3 : state.y + (-fy * 52 + fx * 43) * space + 20;
+    followTrail(pet, tx, ty, dt, greeting ? 205 : 158);
     pet.mode = pet.moving ? 'walk' : 'idle';
     pet.sniff = !!sniff;
     pet.run = pet.moving && distance(pet, state) > 158;
     if (pet.sniff && !pet.moving) pet.dir = 'down';
+    else if (!pet.moving && !runtime.moving) pet.dir = side < 0 ? 'right' : 'left';
     // e DEFENDE a Lari: inimigo pertinho dela leva investida sozinho
     if (pet.atkCd <= 0)
       for (const e of runtime.enemies) {
@@ -235,7 +270,7 @@ function updatePet(dt) {
 }
 function drawPet() {
   const s = runtime.pet;
-  if (!s || (!petActive() && !areaDef().sheepPen)) return;
+  if (!s || (!petActive() && !areaDef().sheepPen) || sharingPose('lari')) return;
   const sx = s.x - runtime.camX,
     sy = s.y - runtime.camY;
   groundShadow(sx, sy - 1, 17, 5, 0.26); // sombrinha embaixo das patinhas da Mel
@@ -256,14 +291,25 @@ function drawPet() {
   img = img || IMG[`sheep-walk-${s.dir}-0`] || IMG['sheep-walk-down-0'] || IMG['sheep-idle-right'];
   if (!img) return;
   const w = (h * img.width) / img.height;
-  const grazing = !s.atk && s.mode === 'idle' && (s.sniff || runtime.time % 8 < 2);
+  const grazing =
+    options.motion !== false && !s.atk && s.mode === 'idle' && (s.sniff || runtime.time % 8 < 2);
   if (grazing) {
     ctx.save();
     ctx.translate(Math.round(sx), Math.round(sy));
     ctx.rotate((s.dir === 'left' ? -1 : 1) * (0.1 + 0.07 * Math.sin(runtime.time * 7)));
     drawSprite(img, 0, 0, w, h);
     ctx.restore();
-  } else drawSprite(img, sx, sy, w, h);
+  } else {
+    const leap =
+      options.motion === false
+        ? 0
+        : s.atk
+          ? Math.sin((1 - s.atk.t / s.atk.dur) * Math.PI) * 9
+          : s.run
+            ? Math.abs(Math.sin(runtime.time * 16)) * 4
+            : 0;
+    drawSprite(img, sx, sy - leap, w, h);
+  }
   if (petActive()) {
     if (s.sniff) drawSprite(IMG.glowflower, sx, sy - 69, 19, 23);
     // o nomezinho dela, para saber qual é a Mel
@@ -308,7 +354,7 @@ function drawSheep(s) {
    mergulho de ataque, os 5 quadros do mergulho; na cabeça da Lia, não
    desenha (os sprites em dupla já trazem a corujinha desenhada). */
 function drawOwlSprite() {
-  if (!runtime.owl) return;
+  if (!runtime.owl || sharingPose('lia')) return;
   const sx = runtime.owl.x - runtime.camX,
     sy = runtime.owl.y - runtime.camY;
   if (runtime.owlAtk) {
@@ -323,10 +369,10 @@ function drawOwlSprite() {
     // voo novo: 4 quadros por direção da folha nova, seguindo a direção
     // para onde a Lia está olhando, asas batendo sem parar
     const dir = runtime.owl.dir || state.dir || 'down';
-    const fr = Math.floor(runtime.time * (runtime.owl.scouting ? 12 : 9)) % 4;
+    const fr = Math.floor(runtime.owl.wing ?? 0) % 4;
     const img = IMG[`owl-fly2-${dir}-${fr}`] || IMG['owl-fly'];
     if (img) {
-      const h = 50,
+      const h = runtime.landing ? 34 + 16 * Math.min(1, runtime.landing / 0.28) : 50,
         w = (h * img.width) / img.height;
       drawSprite(img, sx, sy + 6, w, h);
     } else drawSprite(IMG['owl'], sx, sy, 44, 40);
@@ -438,19 +484,44 @@ function updateParty(dt) {
 function tickOwl(dt) {
   const owl = (runtime.owl ??= { x: state.x - 44, y: state.y - 36 });
   const { x, y } = owl;
+  const vigorous = runtime.landing || runtime.running || owl.scouting;
+  owl.wing = ((owl.wing || 0) + dt * (vigorous ? 12 : 8)) % 4;
+  owl.scouting = false;
   if (runtime.owlAtk) {
     const a = runtime.owlAtk;
+    // tickAttack já consumiu dt do mergulho. Capturamos o instante de contato
+    // uma única vez e usamos o restante do movimento para a curva de retorno.
+    a.contact ??= runtime.dive ? runtime.dive.left + dt : a.dur * 0.54;
     a.t = Math.max(0, a.t - dt);
-    const p = 1 - a.t / a.dur;
-    owl.x = a.fromX + (a.toX - a.fromX) * p;
-    owl.y = a.fromY + (a.toY - a.fromY) * p - Math.sin(p * Math.PI) * 32;
-    if (a.t === 0) runtime.owlAtk = null;
+    const age = a.dur - a.t;
+    const p = Math.min(1, age / a.contact);
+    const back = Math.max(0, (age - a.contact) / (a.dur - a.contact));
+    const recovery = back * back * (3 - 2 * back);
+    const carrier = state.activeChar === 'lari' ? runtime.mate : state;
+    const perched = runtime.owlMode === 'head';
+    const bx = perched ? carrier.x : state.x + (state.dir === 'left' ? 54 : -54);
+    const by = perched ? carrier.y - 92 : state.y - 45;
+    const arc = options.motion === false ? 0 : Math.sin((back || p) * Math.PI) * 32;
+    owl.x = a.fromX + (a.toX - a.fromX) * p + (bx - a.toX) * recovery;
+    owl.y = a.fromY + (a.toY - a.fromY) * p + (by - a.toY) * recovery - arc;
+    if (back > 0.1) a.dir = bx < a.toX ? 'left' : 'right';
+    if (a.t === 0) {
+      runtime.owlAtk = null;
+      runtime.landing = 0;
+    }
   } else if (runtime.owlMode === 'fly') {
     const clue = echoes[state.area],
-      around = clue && !state.secrets[state.area] && Math.hypot(clue[0] - state.x, clue[1] - state.y) < 196;
-    const gain = 1 - Math.exp(-dt * 6);
-    const ox = around ? (state.x + clue[0]) / 2 : state.x + (state.dir === 'left' ? 54 : -54);
-    const oy = (around ? (state.y + clue[1]) / 2 - 59 : state.y - 45) + Math.sin(runtime.time * 3.6) * 6;
+      greeting = heroAction() === 'bond' && state.activeChar === 'lia',
+      around =
+        !greeting &&
+        clue &&
+        !state.secrets[state.area] &&
+        Math.hypot(clue[0] - state.x, clue[1] - state.y) < 196;
+    const gain = 1 - Math.exp(-dt * (runtime.running ? 7 : 6));
+    const side = greeting ? (x < state.x ? -36 : 36) : state.dir === 'left' ? 54 : -54;
+    const ox = around ? (state.x + clue[0]) / 2 : state.x + side;
+    const bob = options.motion === false ? 0 : Math.sin(runtime.time * 3.6) * 6;
+    const oy = (around ? (state.y + clue[1]) / 2 - 59 : state.y - (greeting ? 21 : 45)) + bob;
     owl.x += (ox - x) * gain;
     owl.y += (oy - y) * gain;
     owl.scouting = !!around;
@@ -463,6 +534,9 @@ function tickOwl(dt) {
   }
   const dx = owl.x - x,
     dy = owl.y - y;
-  if (Math.hypot(dx, dy) > 0.5)
+  // A oscilação vertical de repouso não é uma troca de direção.
+  if (Math.hypot(dx, dy) > dt * 38)
     owl.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+  else if (owl.scouting) owl.dir = 'down';
+  else if (!runtime.moving) owl.dir = owl.x < state.x ? 'right' : 'left';
 }
