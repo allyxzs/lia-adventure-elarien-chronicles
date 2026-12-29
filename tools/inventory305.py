@@ -8,7 +8,7 @@ images, atlas, offline=json.loads(subprocess.check_output(['node','-e',js]))
 names={path:key for key,path in images}
 grids=dict(heroes='6×6',ancient='3×3',flora='4×4',greet='6×6',down='6×6',cast='6×4',strike='4×5',mare='4×4',beasts='6×6',lunges='6×6',emotion='6×6',moves='4×4',land='4×4',folk='6×6',extra='4×4',tiles='4×4',icons='8×8')
 with open(sys.argv[1],'w',encoding='utf-8',newline='') as f:
-    out=csv.writer(f)
+    out=csv.writer(f,lineterminator="\n")
     out.writerow(['arquivo','bytes','largura','altura','id','série','origem em execução','x','y','w','h','grade','situação'])
     for p in sorted(Path('assets').rglob('*')):
         if not p.is_file():continue
