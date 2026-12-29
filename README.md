@@ -1,10 +1,48 @@
-# Lia Adventure 3.0.2 — Elarien Reforged
+# Lia Adventure 3.0.4 — Elarien Chronicles
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Atlas de Elarien](docs/CATALOGO.md) · [Testes e pendências](docs/3.0.2/RELATORIO-FINAL.md)
+[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.4/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Testes da 3.0.4](docs/3.0.4/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
-![Lia e a coruja na praça da Vila do Pôr do Sol](docs/3.0.2/village.jpg)
+## O herbário de Yume
+
+A flor vermelha reaparece na capa, na escolha do arquivo e nos canteiros da vila. Siga as bandeirolas até o poço e procure um medalhão entre os bancos. As borboletas encontram as flores durante o dia. À noite, os lampiões marcam a praça.
+
+![Lia cruza o medalhão na Vila do Pôr do Sol](docs/3.0.4/praca.gif)
+
+| Escolha de arquivo | Vila do Pôr do Sol |
+|---|---|
+| ![Três arquivos de aventura](docs/3.0.4/arquivos.jpg) | ![O poço e os canteiros](docs/3.0.4/vila.jpg) |
+| **Conversa com Yume** | **Mapa regional** |
+| ![Conversa com Yume](docs/3.0.4/yume.jpg) | ![Mapa regional de Elarien](docs/3.0.4/mapa.jpg) |
+
+[Ver a abertura em retrato](docs/3.0.4/inicio-retrato.jpg) · [Paisagem](docs/3.0.4/inicio-paisagem.jpg) · [Combate](docs/3.0.4/combate.jpg) · [Lago](docs/3.0.4/lago.jpg) · [Diário](docs/3.0.4/diario.jpg) · [Ajustes](docs/3.0.4/ajustes.jpg)
+
+No título, use as setas e Enter, o controle ou o toque. Em **Arquivos e continuar**, selecione seu arquivo. Se você jogava em outro endereço ou no HTML portátil, exporte o JSON em **Jornada** no jogo anterior e importe em um espaço livre aqui.
+
+Esta versão incorpora o trabalho local de Elarien Evolution 3.0.3. As imagens da praça acima foram capturadas na 3.0.4. Os GIFs da seção seguinte registram a edição 3.0.3.
+
+## Uma semente em cada fogueira
+
+Depois de conhecer Lari, abra o diário com **J** e procure **Um jardim de bolso**. Descanse junto ao fogo nos Campos, na Floresta Sussurrante e no Lago Espelhado, em qualquer ordem. Selecione **Examinar semente** antes de acordar. Mel e a coruja deixam pistas. Volte a Yume quando as três sementes brotarem.
+
+| Lia sai da caminhada para o combo | Lari, Mel e a magia dourada |
+|---|---|
+| ![Corrida e espada na vila](docs/3.0.3/lia.gif) | ![Carinho e disparos de Lari](docs/3.0.3/lari.gif) |
+| **Vento e água no lago** | **Espinheiro no templo** |
+| ![Margem do Lago Espelhado](docs/3.0.3/lago.gif) | ![Segunda fase do Guardião Ancestral](docs/3.0.3/boss.gif) |
+
+Longe de inimigos, abra **Jornada** com **P** e escolha **Acariciar**. O gesto devolve até 15 de energia a cada 35 segundos de jogo. Depois de entregar o pedido a Yume, o limite sobe para 25.
+
+Quando o Guardião levantar os braços, busque um espaço entre as marcas no chão. A mensagem **Guarda aberta** indica a hora de voltar ao ataque. Com Corte, o terceiro golpe de Lia dissipa projéteis próximos. Com Prisma, o último disparo de Lari pode ricochetear.
+
+Em **Ajustes**, escolha Economia, Equilibrado ou Máximo. Você também pode desligar o clima, o movimento suave, a pausa de impacto e as faixas de descoberta separadamente.
+
+[Missão na floresta](docs/3.0.3/semente.jpg) · [Mapa](docs/3.0.3/evolution/mapa.jpg) · [Mochila](docs/3.0.3/evolution/mochila.jpg) · [HUD em retrato](docs/3.0.3/evolution/retrato.jpg) · [Histórico de integração](docs/3.0.3/CHECKPOINTS.md)
+
+As imagens desta seção vêm do jogo em Chromium. Os GIFs usam recortes do canvas em perfis de teste com posicionamento e tempo controlados. As seções seguintes preservam o guia e as capturas históricas da 3.0.2 e da 3.0.
 
 ## O fio que leva aos Campos
 
@@ -78,19 +116,19 @@ Escolha História, Normal ou Desafio ao começar. Você pode mudar a dificuldade
 | Mochila, diário, talentos, mapa | I, J, K, N |
 | Menu, fechar painel, som | P, Esc, M |
 
-No celular, use o direcional e os oito botões. O balão conversa, a seta esquiva e a cruz consome uma poção. Toque na pausa para abrir os demais menus. Os ajustes oferecem remapeamento, escala dos painéis, velocidade das falas, partículas, tremor e três volumes.
+No celular, use o direcional e os oito botões. O balão conversa, a seta esquiva e o frasco vermelho consome uma poção. Toque na pausa para abrir os demais menus. Os ajustes oferecem remapeamento, escala dos painéis, velocidade das falas, partículas, tremor e três volumes.
 
 No controle padrão, use o analógico esquerdo ou o direcional. A interage, B esquiva ou volta, X ataca, Y troca, LB pousa a coruja, RB usa a técnica, LT cura, RT corre, Select abre o mapa e Start pausa. Nos painéis, mova o foco com o direcional e confirme com A. Para pular uma cena, use Esc, B ou o botão na caixa de diálogo.
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/3.0.2/mobile.jpg" width="260" alt="Toque emulado em 390 por 844 no Chromium" />
+<img src="docs/3.0.4/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
 
 </details>
 
 ## Jogar sem internet
 
-No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 66 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
+No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 65 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
 
 ## Progresso e pós-jogo
 
@@ -100,16 +138,16 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-A raiz do repositório já é a distribuição estática. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.4.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://localhost:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.2/RELATORIO-FINAL.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.4/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
 
 ## Créditos
 
-Criação, arte, sprites, mapas, personagens e história originais de **Allyson Santos Lima (allyxzs) · © TOTTENHAMSTUDIOS**. Os originais em [sprites/](sprites/) permanecem intactos. As novas ilustrações e trilhas instrumentais foram produzidas com assistência de IA para Elarien. As imagens e o GIF acima foram capturados na execução do jogo.
+Criação, arte, sprites, mapas, personagens e história originais de **Allyson Santos Lima (allyxzs) · © TOTTENHAMSTUDIOS**. Os originais em [sprites/](sprites/) permanecem intactos. As novas ilustrações e trilhas instrumentais foram produzidas com assistência de IA para Elarien. As imagens de jogo e os GIFs acima foram capturados na execução do jogo.
 
 [Licença](LICENSE) · [Mudanças](CHANGELOG.md) · [Auditoria](docs/3.0.2/AUDITORIA.md) · [Arquitetura e arte](docs/TECNICA.md) · [Catálogo](docs/CATALOGO.md)

@@ -82,7 +82,7 @@ function interact() {
   sfx.torch();
   if(t.kind==='field')return fieldSurvey(t.route);
   if (t.kind === 'npc') {
-    if(fieldReport(t.npc))return;
+    if(fieldReport(t.npc)||gardenReward(t.npc))return;
     plotTalk(t.npc);
     return;
   }
@@ -126,6 +126,8 @@ function interact() {
     sfx.heal();
     // DESCANSO DA DUPLA: mostra a arte nova da Lia e da corujinha deitadas
     runtime.resting = true;
+    resetKeys();
+    $('garden-rest').hidden = !(state.lariMet && camps[state.area] && !planted(state.area));
     $('rest-art').src = state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
     $('rest-screen').classList.remove('hidden');
     toast(saved ? 'Descanso salvo.' : 'Descanso sem gravação. Exporte pelo menu.');

@@ -34,6 +34,7 @@ function padOff() {
 }
 function padScope() {
   if (tab) return modal;
+  if (runtime.resting) return $('rest-screen');
   for (let id of ['gallery-modal', 'how-modal', 'end-screen', 'title-screen']) {
     const e = $(id);
     if (e.getClientRects().length) return e;
@@ -49,7 +50,8 @@ function padNavigate(i, scope) {
     return;
   }
   if (i === 1 || i === 9) {
-    if (tab) closePanel();
+    if(runtime.resting) $('btn-wake').click();
+    else if (tab) closePanel();
     else scope.querySelector('button[id$="-close"]')?.click();
     return;
   }

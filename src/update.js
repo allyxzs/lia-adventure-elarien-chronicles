@@ -3,6 +3,7 @@ let lastT = 0,
   animT = 0,
   animFrame = 0;
 function update(dt) {
+  if (!options.hitstop) runtime.hitstop=0;
   if (runtime.hitstop > 0) {
     const frozen = Math.min(dt, runtime.hitstop);
     runtime.hitstop -= frozen;
@@ -10,6 +11,8 @@ function update(dt) {
     if (dt <= 0) return;
   }
   runtime.time += dt;
+  advanceMoment(dt);
+  if(runtime.dialogue && !runtime.paused)frameCamera(dt);
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
   // regeneração de energia
   state.playSeconds += dt;
@@ -66,6 +69,8 @@ function update(dt) {
     }
   }
   updateParty(dt);
+  tickHeroMotion(dt);
+  tickWeather(dt);
   // RAJADAS DA PONTE DOS VENTOS (expansão): em ciclos de 7s, o vento
   // sopra forte por ~2,6s empurrando a Lia para o oeste (de volta) —
   // nas janelas de calmaria, a travessia é livre. As bandeiras e a
@@ -195,19 +200,16 @@ function update(dt) {
     if (runtime.over) break;
   }
   if (!runtime.over) projectileTick(dt);
-  for (const p of [...runtime.particles]) {
+  // Compactação estável no próprio vetor. Uma expiração não cria outro vetor.
+  let count = 0;
+  for (const p of runtime.particles) {
     p.x += p.vx * dt;
     p.y += p.vy * dt;
     p.life -= dt;
-    if (p.life <= 0) runtime.particles = runtime.particles.filter((x) => x !== p);
+    if (p.life > 0) runtime.particles[count++] = p;
   }
-  // câmera
-  runtime.camX = Math.max(0, Math.min(areaDef().w - VW, state.x - VW / 2));
-  runtime.camY = Math.max(0, Math.min(areaDef().h - VH, state.y - VH / 2));
-  if (options.shake && state.shake > 0) {
-    runtime.camX += (Math.random() - 0.5) * 10 * state.shake * 2;
-    runtime.camY += (Math.random() - 0.5) * 8 * state.shake * 2;
-  }
+  runtime.particles.length = count;
+  frameCamera(dt);
   if (runtime.time - (runtime.hudTime || 0) > 0.1) {
     updateHUD();
     runtime.hudTime = runtime.time;

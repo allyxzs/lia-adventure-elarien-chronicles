@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='18b430a56b58c8e751';
+const revision='ff1ac4d6cb250c7e8e';
 const files=[
   "assets/boar-dead-3.png",
   "assets/boar-hit-1.png",
@@ -128,7 +128,6 @@ const files=[
   "assets/temple-sheet4.png",
   "assets/temple-sheet5.png",
   "assets/templepath-ground.jpg",
-  "assets/title-art.png",
   "assets/trunk-dead-4.png",
   "assets/trunk-dir-e-2.png",
   "assets/trunk-dir-nw-2.png",
@@ -158,8 +157,10 @@ const files=[
   "assets/v2/tiles.webp",
   "assets/v3/192.png",
   "assets/v3/512.png",
+  "assets/v3/ancient.webp",
   "assets/v3/cast.webp",
   "assets/v3/down.webp",
+  "assets/v3/flora.webp",
   "assets/v3/gestures.webp",
   "assets/v3/greet.webp",
   "assets/v3/heroes.webp",
@@ -169,6 +170,7 @@ const files=[
   "assets/v3/score2.mp3",
   "assets/v3/score3.mp3",
   "assets/v3/score4.mp3",
+  "assets/v3/solstice.webp",
   "assets/v3/strike.webp",
   "assets/village-ground.jpg",
   "assets/windmill-sheet.jpg",
@@ -203,6 +205,7 @@ const files=[
   "src/encounters.js",
   "src/expedition.js",
   "src/field.js",
+  "src/flow.js",
   "src/game.css",
   "src/gamepad.js",
   "src/heroes.js",
@@ -212,14 +215,17 @@ const files=[
   "src/lighting.js",
   "src/loader.js",
   "src/main.js",
+  "src/moments.js",
   "src/offline.js",
   "src/physics.js",
   "src/render.js",
   "src/save.js",
+  "src/solstice.js",
   "src/state.js",
   "src/story.js",
   "src/trials.js",
   "src/ui.js",
   "src/update.js",
+  "src/weather.js",
   "src/world.js"
 ];

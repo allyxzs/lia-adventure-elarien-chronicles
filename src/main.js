@@ -5,7 +5,9 @@ function loop(t) {
   pollPad();
   if (runtime.started && !runtime.paused && !document.hidden) {
     runtime.slowFrames = Math.max(0, Math.min(100, (runtime.slowFrames || 0) + (dt > 0.028 ? 2 : -0.35)));
-    if (runtime.slowFrames > 75) runtime.economy = true;
+    if (options.quality === 'eco') runtime.economy = true;
+    else if (options.quality === 'max') runtime.economy = false;
+    else if (runtime.slowFrames > 75) runtime.economy = true;
     else if (runtime.slowFrames < 10) runtime.economy = false;
     if (!runtime.over) update(dt);
     if ((!!runtime.boss?.seen && !runtime.boss.dead) !== (playingScore === 6) && musicZone() !== playingScore)
@@ -81,8 +83,10 @@ for (let k of ['how', 'gallery']) {
 }
 for (let [id, k] of Object.entries({ mute: 'mute', worldmap: 'map', inventory: 'pack', pause: 'pause' }))
   $('btn-' + id).onclick = () => action(k);
+$('garden-rest').onclick=()=>{if(runtime.resting)gardenPage(state.area)};
 $('btn-wake').onclick = () => {
   runtime.resting = false;
+  runtime.affection = 2;
   $('rest-screen').classList.add('hidden');
   resetKeys();
 };
@@ -101,7 +105,8 @@ $('btn-end-title').onclick = showTitle;
 loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
-    $('load').textContent = 'ELARIEN REFORGED   ✦   3.0.2';
+    prepareSolstice();
+    $('load').textContent = 'v3.0.4';
     requestAnimationFrame(loop);
   })
   .catch((err) => {

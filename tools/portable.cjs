@@ -26,7 +26,10 @@ let html = read('index.html')
     '<link rel="stylesheet" href="src/game.css">',
     () =>
       '<style>' +
-      read('src/game.css').replace('../assets/title-art.png', () => pack['assets/title-art.png']) +
+      read('src/game.css').replace(/\.\.\/(assets\/[\w./-]+)/g, (_, file) => {
+        if (!pack[file]) throw Error('Imagem de estilo ausente ' + file);
+        return pack[file];
+      }) +
       '</style>',
   )
   .replace(/src="(assets\/[^"]+)"/g, (_, f) => {
@@ -54,6 +57,6 @@ let html = read('index.html')
       JSON.stringify(pack) +
       ';document.addEventListener("DOMContentLoaded",()=>{for(const el of document.querySelectorAll("[data-local]"))el.src=portable[el.dataset.local]})</script></head>',
   );
-const dest = process.argv[2] || 'Lia-Adventure-3.0.2.html';
+const dest = process.argv[2] || 'Lia-Adventure-3.0.4.html';
 fs.writeFileSync(dest, html, { flag: 'wx' });
 console.log(dest, fs.statSync(dest).size);

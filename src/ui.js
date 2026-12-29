@@ -38,6 +38,8 @@ function panel(title, menu = false) {
   const y = title === tab ? page.scrollTop : 0;
   remap = '';
   tab = title;
+  page.className = '';
+  modal.dataset.section = title;
   resetKeys();
   runtime.paused = runtime.started;
   mix();
@@ -71,6 +73,11 @@ function pause() {
     return;
   }
   panel('Jornada', true);
+  const ribbon = el('div', '', page, 'journey-banner');
+  for(const who of state.lariMet ? ['lia-expr-happy','lari-expr-smile'] : ['lia-expr-happy','owl']) {
+    const portrait=IMG[who];
+    if (portrait) ribbon.append(crop(portrait,0,0,portrait.width,portrait.height));
+  }
   el('h2', areaDef().name);
   el('p', goal());
   el(
@@ -82,9 +89,13 @@ function pause() {
       ' min • ' +
       state.coins +
       ' moedas • ' +
-      (isNight() ? 'Noite' : 'Dia'),
+      weatherLabel(),
   );
   button('Expedição • ' + completion() + '%', ledger);
+  const ally=state.activeChar==='lari'?'Mel':'a coruja';
+  const recovery=Math.max(0,Math.ceil((state.side.bondReady||0)-state.playSeconds));
+  const danger=runtime.enemies.some(e=>!e.dead&&distance(state,e)<275);
+  button(danger?'Carinho • afaste-se dos inimigos':'Acariciar '+ally+(recovery?' · energia em '+recovery+' s':''),bondAction,page,danger||runtime.affection>0);
   button('Salvar agora', () => {
     el('p', saveGame() ? 'Jornada gravada.' : 'Armazenamento indisponível. Exporte o arquivo.');
   });
@@ -119,7 +130,10 @@ function slotsMenu(mode = 'load') {
     const d = readSave(n),
       p = d?.state,
       back = recovered;
-    let row = el('article', '');
+    page.className = 'folios';
+    let row = el('article', '', page, 'folio');
+    const stamp = p ? IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
+    if (stamp) row.append(crop(stamp, 0, 0, stamp.width, stamp.height));
     el('h3', 'Arquivo ' + n + (back ? ' • cópia recuperada' : ''), row);
     el(
       'p',
@@ -131,7 +145,7 @@ function slotsMenu(mode = 'load') {
             Math.floor(p.playSeconds / 60) +
             ' min' +
             (p.won ? ' • Epílogo' : '')
-        : 'Sem jornada válida',
+        : 'Espaço livre',
       row,
     );
     button(
@@ -185,6 +199,10 @@ function slotsMenu(mode = 'load') {
 function inventory() {
   panel('Mochila', true);
   el('p', state.coins + ' moedas • ' + effects.map((k, i) => k + ' ' + stats()[i]).join('  ·  '));
+  const search=el('input','',page,'lookup');
+  search.type='search';search.placeholder='Buscar na mochila…';
+  search.setAttribute('aria-label','Buscar na mochila');
+  const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let list = Object.keys(ITEMS).filter((k) => state.inv[k] > 0);
   if (sortMode) list.sort((a, b) => a.localeCompare(b, 'pt-BR'));
   if (!list.some((k) => ITEMS[k].category === category)) category = '';
@@ -197,7 +215,16 @@ function inventory() {
     sortMode = !sortMode;
     inventory();
   });
+  const count=el('small','');
   const grid = el('div', '', page, 'grid');
+  search.oninput=()=>{
+    let visible=0;
+    for(const card of grid.children){
+      card.hidden=!fold(card.textContent).includes(fold(search.value.trim()));
+      if(!card.hidden)visible++;
+    }
+    count.textContent=visible?visible+(visible===1?' item':' itens'):'Nenhum item encontrado.';
+  };
   for (const k of list) {
     const d = ITEMS[k],
       cat = d.category;
@@ -205,7 +232,13 @@ function inventory() {
     const card = itemCard(k, grid);
     if (d.effect) {
       const active = state.equip[cat] === k;
-      if (!active) el('small', 'Atual • ' + bonus(cat), card);
+      const change=d.power+(state.upgrades[k]||0)-bonus(cat);
+      if (!active) el('small',(state.equip[cat]||'Sem equipamento')+'  →  '+(change>=0?'+':'')+change+' '+d.effect,card,change>0?'better':'');
+      else el('small','◆ Em uso',card,'better');
+      if (runtime.newGear?.has(k)){
+        card.querySelector('h4').prepend('Novo · ');
+        runtime.newGear.delete(k);
+      }
       button(
         active ? 'Retirar' : 'Equipar',
         () => {
@@ -226,6 +259,7 @@ function inventory() {
         card,
       );
   }
+  search.oninput();
 }
 function itemCard(k, grid) {
   const d = ITEMS[k],
@@ -328,11 +362,13 @@ function skills() {
   );
   const grid = el('div', '', page, 'grid');
   for (let [i, [id, [name, effect, need]]] of Object.entries(SKILLS).entries()) {
+    if (i === 0) el('h3', 'Lia • Espada e natureza', grid).style.gridColumn = '1 / -1';
     if (i === 6) el('h3', 'Lari • Feiticeira Dourada', grid).style.gridColumn = '1 / -1';
     const card = el('article', '', grid);
     el('h4', (i < 6 ? 'Lia' : 'Lari') + ' · ' + name, card);
     el('p', effect, card);
     const lock = need && !knows(need);
+    if(knows(id))card.classList.add('learned');
     button(
       knows(id) ? 'Aprendido' : lock ? 'Requer ' + need : 'Aprender • 1',
       () => {
@@ -349,6 +385,7 @@ function skills() {
 function journal() {
   panel('Diário', true);
   button('Rotas de ofício', fieldLog);
+  button('Um jardim de bolso · '+(state.side.gardenDone?'✓':gardenCount()+'/3'),gardenJournal);
   button('Expedição • ' + completion() + '%', ledger);
   el('h2', 'A Semente de Elarien');
   el('p', goal());
@@ -476,7 +513,7 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0.2 • Elarien Reforged');
+  el('p', 'Lia Adventure 3.0.4 • Elarien Chronicles');
   el(
     'p',
     'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
@@ -595,7 +632,11 @@ function worldMap() {
   m.textAlign = 'center';
   m.fillStyle = '#ffdc93';
   m.font = 'bold 18px Georgia';
-  m.fillText('✧   E L A R I E N   ✧', 116, 47);
+  m.fillText('E L A R I E N', 120, 47);
+  m.drawImage(IMG.flora15, 12, 18, 42, 42);
+  for(const [i,x,y] of [[0,23,210],[6,343,348],[8,163,84],[13,343,30],[10,809,54],[9,656,413]]){
+    m.drawImage(IMG['flora'+i],x,y,30,30);
+  }
   m.font = 'bold 13px sans-serif';
   for (const [name, x, y] of [
     ['PÔR DO SOL', 91, 193],
@@ -719,6 +760,13 @@ function worldMap() {
         (neighbors.map((e) => AREAS[e.to].name).join(' · ') || 'Explore os arredores'),
       detail,
     );
+    const info=[];
+    if(a.campfire)info.push('Fogueira');
+    if(camps[k] && state.lariMet) info.push(planted(k)?'Canteiro florido':'Semente de Yume');
+    if(a.npcs?.some(n=>n.service))info.push('Serviços');
+    const boss = k==='temple' ? {type:'bossanc'} : a.trial && state.won ? {type:a.trial} : a.bossSpawn;
+    if(boss)info.push((state.defeated[boss.type]||k==='temple'&&state.bossDead)?'Guardião vencido':'Guardião');
+    if(info.length)el('small',info.join('  ·  '),detail);
     if (k !== here)
       button(
         near ? 'Inimigo próximo' : state.hasMap ? 'Viajar' : 'Mapa necessário',
@@ -766,6 +814,14 @@ function worldMap() {
 function settings() {
   panel('Ajustes', true);
   difficultyButtons();
+  el('h3','Detalhes do cenário');
+  for(const [value,label] of [['eco','Economia'],['balanced','Equilibrado'],['max','Máximo']]){
+    const b=button(label,()=>{options.quality=value;saveGame();settings()});
+    b.classList.toggle('on',value===options.quality);
+    b.setAttribute('aria-pressed',String(value===options.quality));
+  }
+  el('small',{eco:'Reduz efeitos opcionais e partículas.',balanced:'Adapta os efeitos à duração dos quadros.',max:'Mantém os efeitos habilitados mesmo nas cenas mais pesadas.'}[options.quality]);
+  el('h3','Som e leitura');
   for (let [k, name, max, min] of [
     ['music', 'Música', 100, 0],
     ['fx', 'Efeitos', 100, 0],
@@ -785,9 +841,12 @@ function settings() {
     };
     r.onchange = saveGame;
   }
-  for (let k of ['contrast', 'shake', 'particles', 'flashes'])
+  el('h3','Acessibilidade e efeitos');
+  const toggles=['contrast','motion','shake','particles','flashes','weather','moments','hitstop'];
+  if(navigator.vibrate)toggles.push('touchPulse');
+  for (let k of toggles)
     button(
-      { contrast: 'Alto contraste', shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] +
+      { motion:'Câmera suave e movimento',weather:'Clima',moments:'Faixas de descoberta',hitstop:'Pausa de impacto',touchPulse:'Vibração ao tocar', contrast: 'Alto contraste', shake: 'Tremor', particles: 'Partículas', flashes: 'Flashes' }[k] +
         (options[k] ? ' ✓' : ' ×'),
       () => {
         options[k] = !options[k];

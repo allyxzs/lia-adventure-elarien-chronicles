@@ -8,12 +8,21 @@ let VW = 960,
 
 /* ---------------- Assets ---------------- */
 function fitView() {
-  const vertical = innerWidth <= 760 && innerHeight > innerWidth;
-  VW = vertical ? Math.max(436, Math.min(680, Math.round(innerWidth * 1.27))) : 960;
-  VH = 540;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  // Mais horizonte em telas largas. Limites preservam o alcance visual em retrato.
+  const a = areaDef();
+  const nextWidth = Math.min(a.w, Math.max(420, Math.min(1216, Math.round(540 * w / h))));
+  const nextHeight = Math.min(a.h, Math.max(540, Math.min(680, Math.round(nextWidth * h / w))));
+  if (VW === nextWidth && VH === nextHeight) return;
+  VW = nextWidth;
+  VH = nextHeight;
+  runtime.camera = null;
+  runtime.camX = Math.round(Math.max(0, Math.min(a.w - VW, state.x - VW/2)));
+  runtime.camY = Math.round(Math.max(0, Math.min(a.h - VH, state.y - VH/2)));
   canvas.width = VW;
   canvas.height = VH;
   ctx.imageSmoothingEnabled = false;
 }
-window.addEventListener('resize', fitView);
-fitView();
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitView).observe(canvas);
+else window.addEventListener('resize', fitView);

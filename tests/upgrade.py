@@ -1,6 +1,7 @@
 """Exige histórico Git completo, Python 3.12+ e Playwright. Não acessa o site publicado."""
 import os
 import re
+import sys
 import subprocess
 import tarfile
 from pathlib import Path
@@ -12,6 +13,10 @@ RELEASES = [
     ('3.0', 'a125af33ea0df2d0d53460b8abc7bc93581c152a'),
     ('3.0.1', 'e0c8e87e83728e8320a8a6923c952c12506cf8b3'),
 ]
+
+
+if '--from302' in sys.argv:
+    RELEASES[-1] = ('3.0.2', '96a10dcc36c85a9c65b0c83634e308273e5fcc41')
 
 
 class Handler(t.Handler):
@@ -55,7 +60,7 @@ def test(c, folder):
         root.unlink(missing_ok=True)
         root.symlink_to(build, target_is_directory=True)
         p = t.game(c)
-        if version == '3.0.1':
+        if slot == 3:
             p.click('#btn-how')
             p.click('#download')
             p.wait_for_function("document.querySelector('#download').textContent.includes('Disponível')",
@@ -69,10 +74,10 @@ def test(c, folder):
         p.evaluate('walkAll()')
         assert p.evaluate('state.won && state.defeated.vael && saveGame()')
         print(version, 'campanha acelerada concluída no arquivo', slot, flush=True)
-        if version != '3.0.1':
+        if slot != 3:
             p.close()
 
-    # A aba antiga continua sob controle da 3.0.1 até que a nova revisão esteja pronta.
+    # A aba antiga continua sob controle da versão anterior até que a nova revisão esteja pronta.
     root.unlink()
     root.symlink_to(t.root, target_is_directory=True)
     new = cache_name(t.root)

@@ -97,6 +97,8 @@ function musicZone() {
 function mix() {
   playingScore = musicZone();
   const on = runtime.started && !runtime.paused && !runtime.over && !muted && !document.hidden;
+  if (on) mixLandscape(skyState());
+  else quietLandscape();
   for (const a of allAudio) {
     const target = on
       ? (a === ambient ? options.ambient * 0.26 : tracks[playingScore] === a ? options.music : 0) / 100
@@ -123,6 +125,7 @@ function startMusic() {
   mix();
 }
 function stopMusic() {
+  quietLandscape();
   for (const a of allAudio) {
     clearInterval(a.fade);
     a.pause();
@@ -130,9 +133,11 @@ function stopMusic() {
   }
 }
 function applyOptions() {
-  document.documentElement.classList.toggle('contrast',options.contrast);
+  document.documentElement.classList.toggle('contrast', options.contrast);
+  document.documentElement.classList.toggle('still',!options.motion);
   muted = options.mute;
-  $('btn-mute').textContent = muted ? '🔇' : '🔊';
+  $('btn-mute').setAttribute('aria-pressed', String(muted));
+  $('btn-mute').setAttribute('aria-label', muted ? 'Ativar som' : 'Silenciar');
   document.documentElement.style.setProperty('--size', options.scale / 100);
   mix();
 }
@@ -140,4 +145,111 @@ function toggleMute() {
   options.mute = !options.mute;
   applyOptions();
   saveGame();
+}
+
+// Sons não musicais sintetizados a partir de ruído filtrado. Uma única fonte contínua
+// alimenta o leito do rio, o vento e a chuva. Os passos usam trechos curtos do mesmo buffer.
+let landscape = null;
+function natureBus() {
+  if (landscape || !audioCtx) return landscape;
+  const ac = audioCtx,
+    noise = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
+  const samples = noise.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+  const source = ac.createBufferSource();
+  source.buffer = noise;
+  source.loop = true;
+  const channel = (frequency, Q) => {
+    const filter = ac.createBiquadFilter(),
+      gain = ac.createGain();
+    filter.type = 'bandpass';
+    filter.frequency.value = frequency;
+    filter.Q.value = Q;
+    gain.gain.setValueAtTime(0, ac.currentTime);
+    source.connect(filter).connect(gain).connect(ac.destination);
+    return gain.gain;
+  };
+  landscape = {
+    noise,
+    source,
+    channels: [channel(4100, 0.7), channel(275, 2.7), channel(890, 0.85)],
+    step: 0,
+  };
+  source.start();
+  return landscape;
+}
+function landscapeOn() {
+  return audioCtx && runtime.started && !runtime.paused && !runtime.over && !muted && !document.hidden;
+}
+function quietLandscape() {
+  if (!landscape) return;
+  const time = audioCtx.currentTime;
+  for (const gain of landscape.channels) {
+    gain.cancelScheduledValues(time);
+    gain.setTargetAtTime(0, time, 0.012);
+  }
+}
+function landscapePulse(level, dur, freq) {
+  const ac = audioCtx,
+    bus = natureBus(),
+    now = ac.currentTime;
+  const pulse = ac.createBufferSource(),
+    g = ac.createGain(),
+    filter = ac.createBiquadFilter();
+  pulse.buffer = bus.noise;
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(freq, now);
+  filter.frequency.exponentialRampToValueAtTime(freq * 0.35, now + dur);
+  g.gain.setValueAtTime(0, now);
+  g.gain.linearRampToValueAtTime(level, now + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  pulse.connect(filter).connect(g).connect(ac.destination);
+  pulse.start(now, Math.random() * 2);
+  pulse.stop(now + dur);
+}
+function stepSound(running) {
+  if (!landscapeOn() || !options.fx || runtime.dialogue || runtime.resting) return;
+  const bus = natureBus(),
+    now = audioCtx.currentTime;
+  if (now < bus.step) return;
+  bus.step = now + 0.12;
+  const rock = skyState().inside || state.area === 'montanhas';
+  landscapePulse(
+    ((running ? 0.135 : 0.09) * options.fx) / 100,
+    running ? 0.09 : 0.116,
+    (rock ? 2200 : 1120) * (0.9 + 0.2 * Math.random()),
+  );
+}
+function mixLandscape(s) {
+  if (!landscapeOn() || !options.ambient || !s) {
+    quietLandscape();
+    return;
+  }
+  const bus = natureBus(),
+    time = audioCtx.currentTime,
+    vol = options.ambient / 100;
+  // O volume depende da distância à margem do lago.
+  let river = 0;
+  const a = areaDef();
+  if (s.area === 'campos') river = Math.max(0, 1 - Math.hypot(state.x - 295, state.y - 139) / 445);
+  else if (s.area === 'forest') river = Math.max(0, 1 - Math.hypot(state.x - 451, state.y - 235) / 420);
+  for (const p of a.waters || []) {
+    const dx = Math.max(0, p.x - state.x, state.x - p.x - p.w),
+      dy = Math.max(0, p.y - state.y, state.y - p.y - p.h);
+    river = Math.max(river, 1 - Math.hypot(dx, dy) / 390);
+  }
+  if (s.area === 'rota') river *= 0.18 + 0.82 * s.restored;
+  const targets = [s.rain * 0.105, s.enabled ? s.wind * 0.22 : 0, river * 0.12];
+  for (let i = 0; i < 3; i++) {
+    const g = bus.channels[i];
+    g.cancelScheduledValues(time);
+    g.setTargetAtTime(targets[i] * vol, time, 0.23);
+  }
+  if (a.campfire && time >= (bus.pop || 0)) {
+    const intensity = 1 - distance(state, a.campfire) / 229;
+    if (intensity > 0) {
+      landscapePulse(intensity * vol * 0.14, 0.06, 2400);
+      bus.pop = time + 0.15 + Math.random() * 0.68;
+    }
+  }
 }
