@@ -1,12 +1,26 @@
-# Lia Adventure 3.0.4 — Elarien Chronicles
+# Lia Adventure 3.0.5 — The Living Canvas
 
-[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.4/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.5/interface/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Testes da 3.0.4](docs/3.0.4/RELATORIO.md)
+**[Versão publicada no GitHub Pages](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.5](docs/3.0.5/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
-## O herbário de Yume
+## The Living Canvas
+
+Na Vila do Pôr do Sol, acompanhe o bordado do caminho até o poço. Procure o barco de vela vermelha no Lago Espelhado e siga os astrolábios até a praça de Auralis. Nas batalhas, observe o azul da espada de Lia, as flores de luz de Lari e o selo de cada guardião.
+
+| Espada de Lia | Conjuração de Lari |
+|---|---|
+| ![Combo de Lia](docs/3.0.5/lia.gif) | ![Lari e Mel](docs/3.0.5/lari.gif) |
+| **Lago Espelhado** | **Guardião Ancestral** |
+| ![Vela e ondulações](docs/3.0.5/lago.gif) | ![Segunda fase no templo](docs/3.0.5/guardiao.gif) |
+
+[Antes e depois de 44 ambientes](docs/3.0.5/AMBIENTES.md) · [Elenco](docs/3.0.5/ELENCO.md) · [Arte](docs/3.0.5/ART-DIRECTION.md) · [Matriz de animações](docs/3.0.5/MATRIZ.csv) · [Mapa regional](docs/3.0.5/interface/mapa.jpg)
+
+No pacote extraído, abra `Lia-Adventure-3.0.5.html` para jogar sem rede. Para comparar cenas, abra `docs/3.0.5/catalogo.html`. Ao servir a raiz localmente, visite [o ateliê de animações](http://127.0.0.1:8000/tools/preview.html). A publicação no Pages é independente da versão desta branch.
+
+## O herbário de Yume · 3.0.4
 
 A flor vermelha reaparece na capa, na escolha do arquivo e nos canteiros da vila. Siga as bandeirolas até o poço e procure um medalhão entre os bancos. As borboletas encontram as flores durante o dia. À noite, os lampiões marcam a praça.
 
@@ -122,13 +136,13 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/3.0.4/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
+<img src="docs/3.0.5/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
 
 </details>
 
 ## Jogar sem internet
 
-No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 65 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
+No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 80 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
 
 ## Progresso e pós-jogo
 
@@ -138,13 +152,13 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.4.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.5.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.4/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.5/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
 
 ## Créditos
 

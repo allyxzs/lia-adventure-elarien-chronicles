@@ -1,0 +1,138 @@
+--- integrity ---
+Referência 3.0.2 preservada • 1033 arquivos protegidos e 229 funções
+--- battle ---
+Impacto, quatro direções, combo, defesa, parede, chefe e limpeza OK
+--- validate ---
+44 ambientes, 70 atores, 34 pedidos, 87 itens, 806 imagens de origem
+244 recursos, 79402643 bytes offline
+HTML e scripts OK
+--- reforged ---
+72 células, 14 trilhas, pouso, contraste e viagem condicionada OK
+--- expedition ---
+Controle emulado, menu e desconexão durante ataque OK
+Museu, dez casas, pesca, escamas e Lysera OK
+Dificuldades e Convergência OK
+Quadros, eco de combate e interrupção da renda OK
+Dois epílogos e salto de cena OK
+Derrota e retomada das duas protagonistas OK
+--- flow ---
+Salto, carga, barreira, Corte, Prisma e preparações de 18 chefes OK
+--- offline ---
+Início local (ms), imagens materializadas e total [392, 18, 1894]
+Offline, áudio parcial, save e 44 mapas OK
+--- motion ---
+Duração, passos, prioridades, impacto, recuperação, carinho e mergulho OK
+--- garden ---
+Carinho, intervalo, tentativa, três plantios, retomada, entrega única, câmera e dispensa OK
+--- weather ---
+Luz, sombra, chuva, interiores, farol, perfis, vento, passos, pausa e som OK ['Aurora · Céu aberto', 'Dia · Céu aberto', 'Entardecer · Garoa', 'Noite · Garoa']
+--- interface303 ---
+chromium 158.0.8127.0
+Vida, mochila, busca, equipamento, mapa, teclado e preferências OK
+firefox 153.0
+Vida, mochila, busca, equipamento, mapa, teclado e preferências OK
+--- visual304 ---
+Controles, abertura, flora e limites em 44 ambientes OK
+158.0.8127.0 Lia Adventure 3.0.5 — The Living Canvas 15 []
+--- visual303 ---
+158.0.8127.0 Lia Adventure 3.0.5 — The Living Canvas 12 []
+--- browser ---
+Chromium 158.0.8127.0
+Persistência, segundo processo, arquivos, cópia, validação, foco OK
+Navegação e renderização OK 44
+Rota {'log': ['campos', 'village', 'forest', 'templepath', 'temple', 'cripta', 'vale', 'bosque', 'vale', 'miralume', 'rota', 'caverna', 'rota', 'lago', 'ilha', 'lago', 'mina', 'galerias', 'montanhas', 'ponte', 'observatorio', 'auralis', 'jardins', 'biblioteca', 'auralis', 'subsolo', 'noctel', 'cinzas', 'pantano', 'porto', 'costa', 'fortaleza', 'santuario', 'eclipse', 'palacio', 'coracao', 'palacio'], 'ticks': 19619, 'level': 16, 'seconds': 778.0899999998715, 'bosses': ['bossanc', 'clam', 'tideboss', 'quartzboss', 'griffinboss', 'bell', 'spectre', 'hound', 'pitcher', 'leviathan', 'sentinel', 'swan', 'empress', 'clock', 'vael']}
+Após os créditos [32, 34, 17, [14, 14, 14, 32]]
+Maré, atalhos e Bordador OK
+Oito rotas concluídas, com releituras e entregas únicas
+[['Locais visitados', 44, 44], ['Ecos', 32, 32], ['Selos das casas', 10, 10], ['Pedidos', 34, 34], ['Guardiões', 18, 18], ['Circuitos', 4, 4], ['Pesca', 0, 3], ['Botica e acervo', 3, 4], ['Trilhas de maré', 4, 4], ['Encontros', 5, 5], ['Baús', 51, 51], ['Rotas de ofício', 8, 8], ['Campanha', 1, 1]]
+Expedição 100% após recarregar [['Locais visitados', 44, 44], ['Ecos', 32, 32], ['Selos das casas', 10, 10], ['Pedidos', 34, 34], ['Guardiões', 18, 18], ['Circuitos', 4, 4], ['Pesca', 3, 3], ['Botica e acervo', 4, 4], ['Trilhas de maré', 4, 4], ['Encontros', 5, 5], ['Baús', 51, 51], ['Rotas de ofício', 8, 8], ['Campanha', 1, 1]]
+Vila 1200×785 {'fps': 56.8, 'p95_ms': 16.8}
+Novo Jogo+ {'log': ['campos', 'village', 'forest', 'templepath', 'temple', 'cripta', 'vale', 'bosque', 'vale', 'miralume', 'rota', 'caverna', 'rota', 'lago', 'ilha', 'lago', 'mina', 'galerias', 'montanhas', 'ponte', 'observatorio', 'auralis', 'jardins', 'biblioteca', 'auralis', 'subsolo', 'noctel', 'cinzas', 'pantano', 'porto', 'costa', 'fortaleza', 'santuario', 'eclipse', 'palacio', 'coracao', 'palacio'], 'ticks': 18378, 'level': 28, 'seconds': 734.3063999999114, 'bosses': ['bossanc', 'clam', 'tideboss', 'quartzboss', 'griffinboss', 'bell', 'spectre', 'hound', 'pitcher', 'leviathan', 'sentinel', 'swan', 'empress', 'clock', 'vael']}
+Pedidos antecipados em ordem inversa, após recarregar [32, 34, 17, [13, 13, 13, 34]]
+Retrato 390×844 {'fps': 58.1, 'p95_ms': 16.8}
+Toque simultâneo, cancelamento e sete resoluções OK
+--- portable ---
+../finaltests/jogo.html 106458194
+--- audit30 ---
+{
+  "afinidades": {
+    "lia": 27,
+    "lari": 26
+  },
+  "javali": "carga",
+  "recursos": 27472961,
+  "pixelsRGBA": 263880520,
+  "imagens": 1898,
+  "importacao": "recusada",
+  "bloqueio": false,
+  "jardins": {
+    "objetivo": "Siga para leste • Biblioteca Astral",
+    "destino": "biblioteca"
+  },
+  "porto": {
+    "objetivo": "Siga para leste • Costa das Marés",
+    "destino": "costa"
+  }
+}
+--- portable303 ---
+Portátil sem rede, renderização de todos os ambientes e retorno ao templo OK
+--- upgrade ---
+2.0 campanha acelerada concluída no arquivo 1
+3.0 campanha acelerada concluída no arquivo 2
+3.0.1 campanha acelerada concluída no arquivo 3
+Atualização offline OK elarien:http://127.0.0.1:37047/elarien/:678dca02dac0283dab → elarien:http://127.0.0.1:37047/elarien/:dbde74b8d0b6a64ddd
+2.0 retomada e regravação sem rede OK
+3.0 retomada e regravação sem rede OK
+3.0.1 retomada e regravação sem rede OK
+--- upgrade302 ---
+2.0 campanha acelerada concluída no arquivo 1
+3.0 campanha acelerada concluída no arquivo 2
+3.0.2 campanha acelerada concluída no arquivo 3
+Atualização offline OK elarien:http://127.0.0.1:41589/elarien/:18b430a56b58c8e751 → elarien:http://127.0.0.1:41589/elarien/:dbde74b8d0b6a64ddd
+2.0 retomada e regravação sem rede OK
+3.0 retomada e regravação sem rede OK
+3.0.2 retomada e regravação sem rede OK
+--- upgrade304 ---
+2.0 campanha acelerada concluída no arquivo 1
+3.0 campanha acelerada concluída no arquivo 2
+3.0.4 campanha acelerada concluída no arquivo 3
+Atualização offline OK elarien:http://127.0.0.1:39271/elarien/:ff1ac4d6cb250c7e8e → elarien:http://127.0.0.1:39271/elarien/:dbde74b8d0b6a64ddd
+2.0 retomada e regravação sem rede OK
+3.0 retomada e regravação sem rede OK
+3.0.4 retomada e regravação sem rede OK
+--- performance303 ---
+Chromium 158.0.8127.0
+Abertura {'ready_ms': 342, 'end_image_ms': 206, 'requests': 36}
+1920 1080 village balanced {'fps': 58.4, 'p95_ms': 16.8}
+1366 768 forest max {'fps': 59.7, 'p95_ms': 16.7}
+768 1024 lago balanced {'fps': 60.0, 'p95_ms': 16.7}
+390 844 village eco {'fps': 58.7, 'p95_ms': 16.8}
+844 390 porto max {'fps': 60.0, 'p95_ms': 16.7}
+Heap JS pré 7971764
+132 passagens aceleradas [748.8832999998695, 0, 0, True] Heap JS pós 11290372
+Firefox 153.0
+Abertura {'ready_ms': 863, 'end_image_ms': 678, 'requests': 38}
+1920 1080 village balanced {'fps': 60.0, 'p95_ms': 17.16}
+1366 768 forest max {'fps': 60.0, 'p95_ms': 17.18}
+768 1024 lago balanced {'fps': 60.0, 'p95_ms': 17.2}
+390 844 village eco {'fps': 59.7, 'p95_ms': 17.16}
+844 390 porto max {'fps': 60.0, 'p95_ms': 17.16}
+--- studio305 ---
+Trilhas 3043 quadros 12455 sem variação 0 borda 0
+Revisar []
+--- atlas305 ---
+assets/v3.0.5/characters/actors.webp (2304, 3456) 378 células 2855184 bytes
+assets/v3.0.5/companions/friends.webp (1792, 1232) 165 células 538492 bytes
+assets/v3.0.5/enemies/boar.webp (640, 640) 25 células 146780 bytes
+assets/v3.0.5/enemies/poses0.webp (2048, 1920) 240 células 1150424 bytes
+assets/v3.0.5/enemies/poses1.webp (2048, 1920) 240 células 1399360 bytes
+assets/v3.0.5/enemies/poses2.webp (2048, 1920) 240 células 1390212 bytes
+assets/v3.0.5/npcs/folk0.webp (1664, 1872) 288 células 1672988 bytes
+assets/v3.0.5/npcs/folk1.webp (1664, 1872) 288 células 1809650 bytes
+assets/v3.0.5/npcs/folk2.webp (1664, 1872) 288 células 1806608 bytes
+assets/v3.0.5/npcs/folk3.webp (1664, 1664) 256 células 1662714 bytes
+2408 células, 0 com tinta na borda
+--- live305 ---
+Seleção por estado e direção, quadros do grupo, âncoras em Lia e moradores [2124, 543, 197, 70]
+catalogo.html 44 pares offline e navegação em retrato OK
+Elarien-3.0.5-Comparativo.html 44 pares offline e navegação em retrato OK
