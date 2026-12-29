@@ -40,6 +40,7 @@ function startGame(load = false, carry = null) {
   state = doc?.state || freshState();
   if (carry) {
     Object.assign(state, {
+      medals: [...(carry.medals||[])],
       cycle: carry.cycle + 1,
       level: carry.level,
       maxHp: carry.maxHp,
@@ -72,15 +73,29 @@ function startGame(load = false, carry = null) {
       {
         name: 'Lia',
         img: 'lia-expr-happy',
-        text: 'Vamos perguntar à Yume. Ande com as setas ou o direcional e use E ou o balão para conversar.',
+        text: 'Vamos até o marcador verde! Use as setas ou o direcional. Para conversar, use E ou o balão.',
       },
     ]);
+  if(doc && !doc.state.medals)toast('Arquivo atualizado. As conquistas foram recuperadas a partir do seu progresso.',4100);
+  collectMedals();
   if (state.side.credits) credits();
 }
 $('btn-start').onclick = () => slotsMenu('new');
 $('btn-continue').onclick = () => slotsMenu();
+function openPlates(){
+  const offline=typeof portable==='undefined'&&!navigator.onLine;
+  $('plates').hidden=offline;
+  $('plate-note').hidden=!offline;
+  if(!offline)for(const im of document.querySelectorAll('[data-plate]')){
+    im.onerror=()=>{im.hidden=true;$('plate-note').hidden=false};
+    if(!im.src||im.hidden){im.hidden=false;im.src=im.dataset.plate}
+  }
+}
 for (let k of ['how', 'gallery']) {
-  $('btn-' + k).onclick = () => $(k + '-modal').classList.remove('hidden');
+  $('btn-' + k).onclick = () => {
+    if(k==='gallery')openPlates();
+    $(k + '-modal').classList.remove('hidden');
+  };
   $('btn-' + k + '-close').onclick = () => $(k + '-modal').classList.add('hidden');
 }
 for (let [id, k] of Object.entries({ mute: 'mute', worldmap: 'map', inventory: 'pack', pause: 'pause' }))
@@ -107,8 +122,9 @@ $('btn-end-title').onclick = showTitle;
 loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
+    titleReady=true;
     prepareSolstice();
-    $('load').textContent = 'v3.0.6';
+    $('load').textContent = 'v3.0.7';
     opening.loaded();
   })
   .catch((err) => {

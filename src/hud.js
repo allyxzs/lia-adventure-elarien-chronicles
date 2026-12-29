@@ -1,7 +1,7 @@
 'use strict';
 function heroBadge(){
   const art=$('hero-badge');
-  const key=(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
+  const key=travelers[state.activeChar]?state.activeChar+"Face":(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
   if(art.dataset.key===key || !IMG[key])return;
   const pen=art.getContext('2d'),im=IMG[key];
   pen.imageSmoothingEnabled=false;
@@ -59,7 +59,7 @@ function updateHUD() {
     (state.lariMet ? ' • ' + (runtime.bond === 4 ? 'T ✦ Dupla' : '✦ ' + (runtime.bond || 0) + '/4') : '') +
     (runtime.slow > 0 ? '  •  Lento' : '');
   const hc = $('hud-char');
-  if (hc) hc.textContent = state.activeChar === 'lari' ? 'LARI' : 'LIA';
+  if (hc) hc.textContent = heroName().toUpperCase();
   $('hp-fill').style.width = (100 * state.hp) / state.maxHp + '%';
   $('hp-text').textContent = `HP ${Math.ceil(state.hp)}/${state.maxHp}`;
   $('energy-fill').style.width = (100 * state.energy) / state.maxEnergy + '%';
@@ -69,7 +69,7 @@ function updateHUD() {
   $('hud-level').textContent = 'Nv ' + state.level;
   const om = $('owl-mode');
   if (om)
-    om.textContent =
+    om.textContent = travelers[state.activeChar]?travelers[state.activeChar][1]:
       state.activeChar === 'lari'
         ? runtime.owlMode === 'head'
           ? '🦉 Coruja: descansando na cabeça da Lia • 🐑 Mel segue a Lari!'

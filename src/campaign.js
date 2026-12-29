@@ -95,7 +95,7 @@ function goal() {
     (state.lariQuest === 'done' || !runtime.enemies.some((e) => e.type === 'slimeRoxo' && !e.dead))
   )
     return 'Volte à vila pelo oeste e siga para a floresta ao sul.';
-  if (state.area === 'forest' && state.quest === 'torches' && state.activeChar === 'lari')
+  if (state.area === 'forest' && state.quest === 'torches' && state.activeChar !== 'lia')
     return 'Troque para Lia e use a coruja nas tochas.';
   if (state.area === 'mina' && !state.side.minaGate) return 'Abra a arena pela alavanca a oeste do trilho.';
   if (state.area === 'observatorio' && !state.side.obsGate)

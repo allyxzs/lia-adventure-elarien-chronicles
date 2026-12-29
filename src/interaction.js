@@ -131,15 +131,15 @@ function interact() {
     runtime.resting = true;
     resetKeys();
     $('garden-rest').hidden = !(state.lariMet && camps[state.area] && !planted(state.area));
-    $('rest-art').src = state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
+    $('rest-art').src = travelers[state.activeChar]?IMG[state.activeChar+0].toDataURL():state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
     $('rest-screen').classList.remove('hidden');
-    toast(saved ? 'Descanso salvo.' : 'Descanso sem gravação. Exporte pelo menu.');
+    toast(saved ? 'Vida e energia restauradas. Jornada salva.' : 'Descanso sem gravação. Exporte pelo menu.');
     updateHUD();
     saveGame();
     return;
   }
   if (t.kind === 'torch') {
-    toast('🕯️ Esta tocha está apagada. Aperte Q perto dela para a coruja acender!');
+    toast('Com Lia, use Q ou o botão da coruja junto à tocha.');
     return;
   }
   if (t.kind === 'site') {

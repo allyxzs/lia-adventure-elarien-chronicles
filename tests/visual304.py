@@ -1,8 +1,8 @@
-"""Capturas da edição 3.0.6 com navegação pelo título, perfis descartáveis e teste de recortes."""
+"""Capturas da edição 3.0.7 com navegação pelo título, perfis descartáveis e teste de recortes."""
 import browser as t
 import os
 
-out = t.root / 'docs/3.0.6/interface'
+out = t.root / 'docs/3.0.7/interface'
 out.mkdir(parents=True,exist_ok=True)
 t.errors = []
 handler = t.functools.partial(t.Handler, directory=t.root)
@@ -17,7 +17,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0), handler) as s, t.sync_playwright() a
         p.screenshot(path=out/(name+'.jpg'),quality=90)
     shot('inicio')
     ev = p.evaluate
-    assert '3.0.6' in p.title()
+    assert '3.0.7' in p.title()
     for w,h in [(360,640),(390,844),(844,390),(667,375),(768,1024),(1366,768)]:
         p.set_viewport_size(dict(width=w,height=h))
         p.wait_for_timeout(90)

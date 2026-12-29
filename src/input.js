@@ -10,6 +10,7 @@ const keys = {},
     KeyE: 'interact',
     KeyQ: 'owl',
     KeyC: 'perch',
+    KeyG:'group', KeyF:'photo',
     KeyT: 'swap',
     KeyH: 'heal',
     KeyI: 'pack',
@@ -30,6 +31,7 @@ const commands = {
   interact: 'Interação',
   owl: 'Técnica',
   perch: 'Pousar',
+  group:'Grupo',photo:'Modo foto',
   swap: 'Trocar',
   heal: 'Poção',
   pack: 'Mochila',
@@ -70,7 +72,7 @@ function action(k, up = false) {
   }
   if (runtime.passage) return;
   if (tab) {
-    if (['pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
+    if (['group','photo','pause', 'pack', 'map', 'skills', 'journal'].includes(k)) closePanel();
     return;
   }
   if (!runtime.started || runtime.over) return;
@@ -92,6 +94,7 @@ function action(k, up = false) {
   const f = {
     interact,
     owl: owlSkill,
+    group:groupMenu,photo:photoMenu,
     swap: swapChar,
     perch: toggleOwlMode,
     heal: usePotion,

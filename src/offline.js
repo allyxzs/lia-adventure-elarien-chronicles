@@ -17,7 +17,7 @@
   if (navigator.serviceWorker.controller?.scriptURL === new URL('sw.js', location.href).href) installed();
   download.onclick = async () => {
     download.disabled = true;
-    download.textContent = 'Baixando jogo e galeria…';
+    download.textContent = 'Baixando a aventura…';
     try {
       const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
       const worker = reg.installing || reg.waiting || reg.active;

@@ -11,6 +11,7 @@ const mime = {
   '.mp3': 'audio/mpeg',
   '.gif': 'image/gif',
 };
+for(const [,path] of read('index.html').matchAll(/data-plate="([^"]+)"/g))if(!files.includes(path))files.push(path);
 const pack = {};
 for (const f of files) {
   if (!f.startsWith('assets/')) continue;
@@ -19,7 +20,7 @@ for (const f of files) {
   pack[f] =
     'data:' + type + ';base64,' + fs.readFileSync(path.resolve(__dirname, '..', f)).toString('base64');
 }
-let html = read('index.html')
+let html = read('index.html').replaceAll('data-plate=', 'src=')
   .replace(/<link rel="manifest".*?>/, '')
   .replace(/href="(assets\/[^"]+)"/g, (_, f) => 'href="' + pack[f] + '"')
   .replace(
@@ -57,6 +58,6 @@ let html = read('index.html')
       JSON.stringify(pack) +
       ';document.addEventListener("DOMContentLoaded",()=>{for(const el of document.querySelectorAll("[data-local]"))el.src=portable[el.dataset.local]})</script></head>',
   );
-const dest = process.argv[2] || 'Lia-Adventure-3.0.6.html';
+const dest = process.argv[2] || 'Lia-Adventure-3.0.7.html';
 fs.writeFileSync(dest, html, { flag: 'wx' });
 console.log(dest, fs.statSync(dest).size);

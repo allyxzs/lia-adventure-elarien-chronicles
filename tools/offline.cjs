@@ -1,11 +1,11 @@
-// Recalcula a versão a partir dos recursos do jogo e da galeria.
+// Recalcula a versão a partir dos recursos do jogo. A galeria original sob demanda fica no portátil.
 const fs = require('node:fs'),
   vm = require('node:vm'),
   crypto = require('node:crypto');
 const read = (f) => fs.readFileSync(f, 'utf8');
-const list = new Set(['index.html']);
+const list = new Set(['index.html','assets/lia-duo-rest.png']);
 for (const m of read('index.html').matchAll(/(?:src|href)="(?!data:)([^"]+)"/g)) list.add(m[1]);
-for (const dir of ['assets/v2', 'assets/v3']) {
+for (const dir of ['assets/v2', 'assets/v3','assets/v307']) {
   for (const f of fs.readdirSync(dir)) list.add(dir + '/' + f);
 }
 function addTree(dir){

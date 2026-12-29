@@ -81,7 +81,7 @@ function gainXp(n) {
     state.maxEnergy += 10;
     state.energy = state.maxEnergy;
     sfx.level();
-    const hero=state.activeChar==='lari'?'Lari':'Lia';
+    const hero=heroName();
     moment(hero+'   ·   Nível '+state.level,'+15 de vida   ·   +10 de energia   ·   +1 talento');
     if(!options.moments)toast(hero+' subiu para o nível '+state.level+'!',2600);
   }
@@ -195,7 +195,7 @@ function npcDialogue(npc) {
       {
         name: 'Lari',
         img: 'lari-expr-smug',
-        text: 'Quer saber? Vou COM você! A gente se reveza: aperte T e quem assume a aventura sou EU — você vai poder jogar comigo, e a outra acompanha de pertinho!',
+        text: 'Eu vou com você! Use T ou o botão de troca para jogar comigo. Em Jornada → Grupo, escolha também Luccas, Dani, Alice ou Julia.',
       },
       {
         name: 'Lia',

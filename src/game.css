@@ -1328,3 +1328,32 @@ button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offse
   padding: 8px 16px; color: #fff5cf; font: bold 14px system-ui;
   border: 1px solid #d2ba7a99; background: #081b30df; border-radius: 6px;
 }
+#sound-opening {
+  position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));
+  min-height:44px;background:#ffe1a6;color:#162c42;padding:8px 12px;border:2px solid #b57939;font:bold 14px system-ui
+}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,214px),1fr));gap:10px}
+#panel .team article{display:flex;align-items:center;flex-direction:column;justify-content:space-between;text-align:center;padding:12px;margin:0}
+#panel .team canvas{float:none;height:106px;width:96px;image-rendering:pixelated}
+.team p{font-size:.92em}
+#panel .photo{display:block;float:none;max-width:100%;max-height:46dvh;height:auto;width:auto;margin:0 auto;image-rendering:pixelated}
+.photo-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-top:8px}
+#panel .photo-tools button[aria-pressed=true]{background:#15574a!important;color:#fff3c2;box-shadow:inset 0 0 0 2px #ffcd6d}
+#panel .team :is(h3,p){margin:4px 0}
+#panel .team article{position:relative;border:2px solid #c89962;border-top:4px solid #147163;background:linear-gradient(#fce5b0 0 113px,#fef5d5 113px)}
+#panel .team article:nth-child(2){border-top-color:#bc762d}
+#panel .team article:nth-child(3){border-top-color:#4582a2}
+#panel .team article:nth-child(4){border-top-color:#902e60}
+#panel .team article:nth-child(5){border-top-color:#d54040}
+#panel .team article:nth-child(6){border-top-color:#326c4b}
+.contrast #panel .team article{background:#06121e}
+#panel[data-section="Modo foto"] #tabs{display:none}
+#panel[data-section="Modo foto"] #page{text-align:center}
+#panel[data-section="Modo foto"]{background:#081b30}
+@media(max-width:580px){
+ #panel .team{grid-template-columns:1fr}
+ #panel .team article{display:grid;grid-template-columns:82px 1fr;gap:2px;background:#fef5d5;padding:8px}
+ #panel .team canvas{width:78px;grid-row:1/5}
+ #panel .team p{margin:3px;font-size:13px}
+ .contrast #panel .team article{background:#06121e}
+}

@@ -334,6 +334,7 @@ function drawMate() {
     runtime.running && runtime.moving,
     hero === 'lia' ? m.frame * 2 : m.frame,
   );
+  if(runtime.cleanPhoto)return;
   ctx.fillStyle = '#ffd9ec';
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
@@ -345,6 +346,7 @@ function drawMate() {
 }
 function drawLia(x, y) {
   groundShadow(x, y - 2, 21, 6, 0.3);
+  if(travelers[state.activeChar])return drawTraveler(x,y);
   if (actionPose(x, y)) return;
   heroLocomotion(
     state.activeChar,
@@ -538,7 +540,7 @@ function drawEnemy(e) {
     barY = sy + e.r * 0.9 - h - 9;
   }
   ctx.restore();
-  if (e.dead) return; // corpo derrotado no chão não tem barra de HP
+  if (e.dead || runtime.cleanPhoto) return; // corpo derrotado no chão não tem barra de HP
   if (e.mode === 'preparo' && e.type === 'bossanc') {
     label('! ' + e.kind, sx, Math.max(18, barY - 12));
   } else if (runtime.bossIntro === e) {
@@ -772,7 +774,7 @@ function render() {
     ctx.fillStyle = '#ffd23a';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🔥 fogueira (E)', sx, sy + 32);
+    ctx.fillText('🔥 Recuperar e salvar', sx, sy + 32);
   }
   // flores
   (a.flowers || []).forEach((f, i) => {
@@ -796,7 +798,7 @@ function render() {
       ctx.fillStyle = '#fff';
       ctx.font = '11px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('tocha apagada (Q)', sx, sy + 16);
+      ctx.fillText('Lia · acender com a coruja', sx, sy + 16);
     }
   });
   // baús
@@ -1050,6 +1052,7 @@ function render() {
     ctx.restore();
   }
   atelier305.projectiles();
+  if(runtime.cleanPhoto)return;
   drawFlow();
   const t = nearestInteractable();
   if (t && t.kind!=='field' && !runtime.dialogue && !runtime.passage) {

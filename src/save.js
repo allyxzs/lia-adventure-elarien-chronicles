@@ -36,7 +36,7 @@ function validateSave(raw) {
     base = freshState();
   if (
     !Object.hasOwn(AREAS, s.area) ||
-    !['lia', 'lari'].includes(s.activeChar) ||
+    !Object.hasOwn(party,s.activeChar) ||
     !['up', 'down', 'left', 'right'].includes(s.dir) ||
     !['talk-yume', 'flowers', 'talk-tatsuya', 'torches', 'temple', 'boss', 'beacons', 'done'].includes(s.quest)
   )
@@ -50,6 +50,7 @@ function validateSave(raw) {
     if (record(v) && !record(s[k])) throw Error(k);
   }
   const p = { ...base, ...s };
+  if ('medals' in s && (!Array.isArray(s.medals) || s.medals.some(id=>typeof id!=='string'||!Object.hasOwn(medals,id))||new Set(s.medals).size!==s.medals.length))throw Error('Conquistas inválidas');
   if (
     p.level < 1 ||
     !natural(p.level) ||
@@ -76,7 +77,7 @@ function validateSave(raw) {
   }
   if (
     !['none', 'slimes', 'done'].includes(p.lariQuest) ||
-    (p.activeChar === 'lari' && !p.lariMet) ||
+    (p.activeChar !== 'lia' && !p.lariMet) ||
     [p.points, p.potions, p.cycle, p.coins, p.torches, p.runesLit, p.flowers].some((v) => !natural(v)) ||
     p.skills.length !== new Set(p.skills).size ||
     Object.entries(p.equip).some(([k, v]) => ITEMS[v]?.category !== k) ||
@@ -168,6 +169,7 @@ function readSave(n = slot) {
   return null;
 }
 function encodeSave() {
+  collectMedals();
   state.inv['Moeda de Elarien'] = state.coins;
   state.inv['Poção de cura'] = state.potions;
   state.perched = runtime.owlMode === 'head';

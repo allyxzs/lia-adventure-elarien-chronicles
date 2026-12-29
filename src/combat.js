@@ -13,7 +13,7 @@ function owlSkill() {
     return;
   }
   runtime.skillCd = 3.5;
-  if (state.activeChar === 'lari') {
+  if (state.activeChar !== 'lia') {
     state.energy -= 20;
     sfx.torch();
     cancelSwing();
@@ -160,6 +160,7 @@ function tickAttack(dt) {
 function resolveSwing({ charged, combo, dir, skill, counter }) {
   const mult = counter ? 2.7 : charged ? 2.45 : combo === 3 ? 1.65 : combo === 2 ? 1.12 : 1;
   const [hx, hy] = heading(dir);
+  if(travelers[state.activeChar])return travelerStrike(mult,hx,hy,skill,charged);
   if (state.activeChar === 'lari') {
     const aim = Math.atan2(hy, hx);
     const fan = skill
@@ -271,7 +272,8 @@ function resolveSwing({ charged, combo, dir, skill, counter }) {
 function damageEnemy(e, dmg, source = state) {
   // Um disparo conserva a afinidade no lançamento, inclusive após uma troca.
   if (e.dead || !ready(e) || !clearLine(source, e) || runtime.over) return;
-  const hero = source.hero || state.activeChar;
+  const id = source.hero || state.activeChar;
+  const hero=travelers[id]?.[4]||id;
   const phaseWard = e.type === 'vael' && e.phaseNo > 1;
   const gold = e.phaseNo === 2 || (e.phaseNo === 4 && e.turn % 2 === 0);
   const weak = phaseWard ? gold === (hero === 'lari') : ENEMY_DEFS[e.type].weak === hero;
@@ -516,7 +518,7 @@ function endGame(won) {
   runtime.dive = runtime.owlAtk = runtime.echo = null;
   runtime.over = true;
   runtime.fallStart = performance.now();
-  const portrait = crop(
+  const portrait = travelers[state.activeChar]?crop(IMG[state.activeChar+0],0,0,96,112):crop(
     IMG['moves' + (state.activeChar === 'lia' ? 1 : 9)],
     0,
     0,
@@ -527,7 +529,7 @@ function endGame(won) {
   $('end-screen').prepend(portrait);
   resetKeys();
   stopMusic();
-  $('end-title').textContent = (state.activeChar === 'lia' ? 'Lia' : 'Lari') + ' caiu em batalha';
+  $('end-title').textContent = heroName() + ' caiu em batalha';
   $('end-text').textContent =
     'A Semente guarda o caminho. Você pode voltar à entrada desta área com vida cheia.';
   $('end-stats').textContent = areaDef().name + ' • Nível ' + state.level;

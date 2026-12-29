@@ -150,7 +150,8 @@ function creatureSprite(e) {
   e._cflip = e.type === 'boar' ? (BOAR_NATIVE_LEFT[kind] ? e.face === 'right' : e.face === 'left') : false;
   return IMG[`${e.type}-${kind}-${Math.max(i, 0)}`] || IMG[`${e.type}-idle-0`] || null;
 }
-function swapChar() {
+function swapChar(id) {
+  if(id&&(!Object.hasOwn(party,id)||id===state.activeChar))return;
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting || !runtime.started) return;
   if (!state.lariMet) {
     toast(
@@ -167,14 +168,14 @@ function swapChar() {
     py = state.y;
   Object.assign(state, safePoint(m.x, m.y));
   runtime.mate = { x: px, y: py, dir: state.dir, frame: 0, animT: 0, moving: false };
-  state.activeChar = state.activeChar === 'lia' ? 'lari' : 'lia';
+  state.activeChar = id || (state.activeChar === 'lia' ? 'lari' : 'lia');
   if (runtime.bond === 4) convergence();
-  if (state.activeChar === 'lari') {
+  if (state.activeChar !== 'lia') {
     // CORUJINHA DESCANSANDO (pedido da criadora): com a Lari no comando,
     // a corujinha NÃO voa — ela fica pousada DESCANSANDO na cabeça da
     // Lia companheira (os sprites da dupla, em drawMate). É isso que
     // libera o lugar de "seguidora" para a ovelhinha Mel seguir a Lari.
-    if (knows('manto')) runtime.hitCd = Math.max(runtime.hitCd, 0.46);
+    if (state.activeChar==='lari' && knows('manto')) runtime.hitCd = Math.max(runtime.hitCd, 0.46);
     if (runtime.owlMode === 'fly' && !runtime.owlAtk) runtime.landing = 0.28;
     runtime.owlMode = 'head';
   }
@@ -182,7 +183,7 @@ function swapChar() {
   burst(state.x, state.y - 40, '#ffd23a', 16);
   burst(px, py - 40, '#ff8ac6', 10);
   toast(
-    state.activeChar === 'lari'
+    travelers[state.activeChar]?heroName()+' • '+travelers[state.activeChar][2]:state.activeChar === 'lari'
       ? '🌟 Agora você joga com a LARI! A corujinha descansa na cabeça da Lia e a ovelhinha Mel segue você — e ataca junto (Espaço)! (T = trocar de volta)'
       : '🌟 Agora você joga com a LIA! A Lari acompanha você de pertinho e a Mel volta ao cercado. (T = trocar de volta)',
     3800,
@@ -194,21 +195,21 @@ function toggleOwlMode() {
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
   if(runtime.owl)runtime.owl.takeoff=runtime.owlMode==='head'&&!runtime.owlAtk?.t?0.22:0;
   runtime.landing = runtime.owlMode === 'fly' && !runtime.owlAtk ? 0.28 : 0;
-  if (state.activeChar === 'lari') {
+  if (state.activeChar !== 'lia') {
     // com a Lari no comando, o C alterna a corujinha entre DESCANSAR na
     // cabeça da Lia companheira e VOAR ao lado da Lari
     runtime.owlMode = runtime.owlMode === 'head' ? 'fly' : 'head';
     sfx.torch();
     if (runtime.owlMode === 'head')
       toast(
-        '🦉 A corujinha pousou para descansar na cabeça da Lia! A Mel fica livre para seguir a Lari.',
+        'A corujinha descansou na cabeça da Lia.',
         3200,
       );
     else {
-      toast('🦉 A corujinha levantou voo e acompanha a Lari de pertinho!', 3000);
+      toast('A corujinha levantou voo e acompanha '+heroName()+'!', 3000);
       if (runtime.owl) {
-        runtime.owl.x = (state.activeChar === 'lari' ? runtime.mate : state).x;
-        runtime.owl.y = (state.activeChar === 'lari' ? runtime.mate : state).y - 92;
+        runtime.owl.x = (state.activeChar !== 'lia' ? runtime.mate : state).x;
+        runtime.owl.y = (state.activeChar !== 'lia' ? runtime.mate : state).y - 92;
       }
     }
     updateHUD();
@@ -225,8 +226,8 @@ function toggleOwlMode() {
   } else {
     toast('🦉 A corujinha levantou voo! Q = ela mergulha no inimigo com as folhas.', 3200);
     if (runtime.owl) {
-      runtime.owl.x = (state.activeChar === 'lari' ? runtime.mate : state).x;
-      runtime.owl.y = (state.activeChar === 'lari' ? runtime.mate : state).y - 92;
+      runtime.owl.x = (state.activeChar !== 'lia' ? runtime.mate : state).x;
+      runtime.owl.y = (state.activeChar !== 'lia' ? runtime.mate : state).y - 92;
     }
   }
   updateHUD();

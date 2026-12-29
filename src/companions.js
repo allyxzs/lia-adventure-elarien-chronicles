@@ -369,7 +369,7 @@ function drawOwlSprite() {
     const drift=runtime.time%4.8;
     const glide=!runtime.moving&&!bird.scouting&&drift>4.1;
     const action=landing?'landing':lift?'takeoff':glide?'glide':'fly';
-    const carrier=state.activeChar==='lari'?runtime.mate:state;
+    const carrier=state.activeChar!=='lia'?runtime.mate:state;
     const dir=landing?carrier?.dir||'down':bird.dir||state.dir||'down';
     const t=actorTrack305('owl',action,dir);
     const age=landing?.28-runtime.landing:lift?.22-bird.takeoff:drift-4.1;
@@ -500,7 +500,7 @@ function tickOwl(dt) {
     const p = Math.min(1, age / a.contact);
     const back = Math.max(0, (age - a.contact) / (a.dur - a.contact));
     const recovery = back * back * (3 - 2 * back);
-    const carrier = state.activeChar === 'lari' ? runtime.mate : state;
+    const carrier = state.activeChar !== 'lia' ? runtime.mate : state;
     const perched = runtime.owlMode === 'head';
     const bx = perched ? carrier.x : state.x + (state.dir === 'left' ? 54 : -54);
     const by = perched ? carrier.y - 92 : state.y - 45;
@@ -529,7 +529,7 @@ function tickOwl(dt) {
     owl.y += (oy - y) * gain;
     owl.scouting = !!around;
   } else {
-    const carrier = state.activeChar === 'lari' ? runtime.mate : state;
+    const carrier = state.activeChar !== 'lia' ? runtime.mate : state;
     const gain = runtime.landing ? Math.min(1, dt / runtime.landing) : 1;
     owl.x += (carrier.x - x) * gain;
     owl.y += (carrier.y - 92 - y) * gain;

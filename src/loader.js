@@ -2,7 +2,9 @@
 const IMG = {},
   failedAssets = [];
 ctx.imageSmoothingEnabled = false;
+let startedImages=0, readyImages=0, titleReady=false;
 function loadImage(path) {
+  startedImages++;
   return new Promise((resolve, reject) => {
     const img = new Image();
     const timeout = setTimeout(() => {
@@ -17,6 +19,7 @@ function loadImage(path) {
     }
     img.onload = () => {
       clearTimeout(timeout);
+      if(!titleReady && $('load'))$('load').textContent='Ilustrações • '+(++readyImages)+' / '+startedImages;
       resolve(img);
     };
     img.onerror = fail;
@@ -84,6 +87,7 @@ async function loadAssets() {
   const pages = Array.from({ length: 1 + Math.max(...Object.values(atlas).map((a) => a[0])) }, () => []);
   for (const [k, [i, ...rect]] of Object.entries(atlas)) pages[i].push([k, ...rect]);
   await Promise.all([
+    loadTravelers(),
     loadActors305(),
     folk305.load(),
     loadImage('assets/v3.0.5/enemies/boar.webp').then(img=>{

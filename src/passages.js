@@ -243,7 +243,9 @@ function interactionLabel(a, t) {
         : t.kind === 'portal2'
           ? a.portal2
           : null;
+  if(t.kind==='campfire')return 'Descansar e salvar';
+  if(t.kind==='torch')return 'Lia · Técnica da coruja';
   if (!ex) return 'Interagir';
   if (doorLink(a, ex)) return a.room ? '↓ Sair · ' + ex.label : '↑ Entrar · ' + ex.label;
-  return (passageLocked(a, ex) ? 'Fechado · ' : 'Seguir · ') + ex.label;
+  return (passageLocked(a, ex) ? 'Fechado · ' : 'E ou balão · ') + ex.label;
 }

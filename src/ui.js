@@ -65,7 +65,7 @@ function panel(title, menu = false) {
 function pause() {
   if (runtime.arena) {
     panel('Arena');
-    button('Retomar', closePanel);
+    button('Retomar', closePanel);button('Grupo',groupMenu);button('Modo foto',photoMenu);
     button('Abandonar o circuito', () => {
       closePanel();
       finishTrial();
@@ -73,6 +73,7 @@ function pause() {
     return;
   }
   panel('Jornada', true);
+  button('Grupo',groupMenu);button('Modo foto',photoMenu);
   const ribbon = el('div', '', page, 'journey-banner');
   for(const who of state.lariMet ? ['lia-expr-happy','lari-expr-smile'] : ['lia-expr-happy','owl']) {
     const portrait=IMG[who];
@@ -132,7 +133,7 @@ function slotsMenu(mode = 'load') {
       back = recovered;
     page.className = 'folios';
     let row = el('article', '', page, 'folio');
-    const stamp = p ? IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
+    const stamp = p ? IMG[p.activeChar+'Face']||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
     if (stamp) row.append(crop(stamp, 0, 0, stamp.width, stamp.height));
     el('h3', 'Arquivo ' + n + (back ? ' • cópia recuperada' : ''), row);
     el(
@@ -385,6 +386,7 @@ function skills() {
 }
 function journal() {
   panel('Diário', true);
+  button('Conquistas',medalPage);
   button('Rotas de ofício', fieldLog);
   button('Um jardim de bolso · '+(state.side.gardenDone?'✓':gardenCount()+'/3'),gardenJournal);
   button('Expedição • ' + completion() + '%', ledger);
@@ -513,7 +515,7 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0.6 • Elarien Chronicles');
+  el('p', 'Lia Adventure 3.0.7 • Elarien Chronicles');
   el(
     'p',
     'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
