@@ -237,6 +237,7 @@ function drawOneProp(p) {
   // caindo, chaminé soltando fumaça, lanterna acesa e as árvores
   // balançando — o quadro vem do relógio do jogo, na velocidade de cada
   // peça (p.fps), e p.img fica como reserva do primeiro quadro.
+  if(Landscape305.prop(p)) return;
   let img = null;
   if (p.anim) img = IMG[p.anim[weatherFrame(p)]];
   img = img || IMG[p.img];
@@ -297,48 +298,14 @@ function drawNPC(n) {
   const sx = n.x - runtime.camX,
     sy = n.y - runtime.camY;
   groundShadow(sx, sy - 2, 20, 6, 0.3); // sombra embaixo dos pés do NPC
-  const f = n.walk ? Math.floor(runtime.time * 7) % 4 : 0;
   const talking = runtime.dialogue?.[runtime.dlgIdx]?.name === n.name;
   if(talking){
     const dx=state.x-n.x,dy=state.y-n.y;
     n.dir = Math.abs(dx)>Math.abs(dy) ? (dx<0?'left':'right') : (dy<0?'up':'down');
   }
-  const near = talking || distance(n, state) < 112,
-    left = n.dir === 'left';
-  let img;
-  if (n.face == null)
-    img =
-      IMG[n.img + '-walk-' + (n.walk || near ? n.dir : 'down') + '-' + f] ||
-      IMG[n.img + '-walk-down-' + f] ||
-      IMG[n.img];
-  else if (n.face >= 36) img = IMG['tide' + (4 * (n.face - 36) + (n.walk ? [0, 1, 0, 2][f] : near ? 3 : 0))];
-  else if (talking || (near && Math.floor(runtime.time * 2+n.face) % 5 < 3)) img = IMG['greet' + n.face];
-  else if (n.walk && n.face < 6 && f % 2) img = IMG['cast' + n.face];
-  else img = IMG['folk' + n.face];
-  if (!img) return;
+  const near = talking || distance(n,state)<112;
   const h = n.id === 'filhote' ? 52 : 92;
-  const nod=options.motion && !n.walk ? Math.round(Math.sin(n.x+runtime.time*(talking?7:2.5))*(talking?2:1)):0;
-  if(talking) {
-    ctx.fillStyle='#ffe788';
-    for(let j=0;j<3;j++)ctx.fillRect(Math.round(sx+23+j*5),Math.round(sy-h+5+Math.sin(j+runtime.time*9)*2),3,3);
-  }
-  if (n.walk && n.face >= 6 && n.face < 36) stepped(img, sx, sy, h, Math.sin(runtime.time * 11), left);
-  else
-    drawSprite(
-      img,
-      sx,
-      sy - (n.walk ? (f % 2) * 2 : nod),
-      (h * img.width) / img.height,
-      h,
-      n.walk && n.face != null && left,
-    );
-  if(n.busy && !near){
-    const icon={forge:'icons1',brew:'icons57',notes:'land3',garden:'glowflower',rest:'icons50'}[n.busy];
-    const phase=Math.sin(runtime.time*(n.busy==='forge'?8:3));
-    if(n.busy==='rest'){
-      if(phase>.1)label('z Z',sx+25,sy-60-phase*8);
-    }else drawSprite(IMG[icon],sx+25,sy-15+phase*5,31,31);
-  }
+  folk305.pose(n,sx,sy,talking,near);
   label(
     (n.job != null
       ? state.contracts[n.job] === 'feita'
@@ -476,8 +443,8 @@ function drawEnemy(e) {
     }
     ctx.restore();
   }
-  let barY;
-  if (spr) {
+  let barY = creatures305.draw(e,sx,sy);
+  if (barY == null && spr) {
     // SLIMES COM SPRITE (folhas da criadora): sombrinha no chão e o corpo
     // apoiado pela base — parado, andando ou atacando conforme o estado.
     // O Rei Slime Roxo usa o sprite do slime roxo em tamanho gigante.
@@ -517,7 +484,7 @@ function drawEnemy(e) {
     if (fall) ctx.globalAlpha = Math.min(1, e.deadT * 2);
     drawSprite(spr, sx, sy + e.r * 0.9 - (e.hopHeight || 0), w, fall ? h * Math.min(1, 0.25 + e.deadT) : h, flipE);
     barY = sy + e.r * 0.9 - h - 10;
-  } else {
+  } else if (barY == null) {
     const img = battlePose(e);
     let h = patterns[e.type] ? (major.includes(e.type) ? 178 : 136) : Math.max(68, e.r * 3);
     const t = runtime.time + e.phase,
@@ -622,42 +589,6 @@ function drawAreaDecor(a) {
     ctx.fillRect(sx, sy, w.w, 8);
     ctx.fillStyle = '#3a3442';
     for (let x = sx + 14; x < sx + w.w - 10; x += 44) ctx.fillRect(x, sy + w.h - 12, 26, 5);
-  }
-  if (a.chasm) {
-    // Ponte dos Ventos: abismo dos dois lados do convés + tábuas e cordas
-    ctx.fillStyle = '#2c3242';
-    ctx.fillRect(0, 300 - cy, VW, Math.max(0, Math.min(VH, 780 - cy) - (300 - cy)));
-    ctx.fillStyle = '#39415a';
-    ctx.fillRect(0, 0, VW, Math.max(0, 300 - cy));
-    ctx.fillStyle = '#39415a';
-    ctx.fillRect(0, 780 - cy, VW, Math.max(0, VH - (780 - cy)));
-    ctx.fillStyle = '#8a6f4d';
-    ctx.fillRect(0, 428 - cy, VW, 224);
-    ctx.fillStyle = '#755c3e';
-    for (let x = -(cx % 64); x < VW; x += 64) ctx.fillRect(x, 428 - cy, 4, 224);
-    ctx.fillStyle = '#5d4a30';
-    ctx.fillRect(0, 424 - cy, VW, 6);
-    ctx.fillRect(0, 646 - cy, VW, 6);
-    const sway = Math.sin(t * 1.7) * 3;
-    ctx.strokeStyle = 'rgba(60,45,28,0.8)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(0, 418 - cy + sway);
-    ctx.lineTo(VW, 418 - cy - sway);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(0, 656 - cy - sway);
-    ctx.lineTo(VW, 656 - cy + sway);
-    ctx.stroke();
-    const gust = t % 7 < 2.6;
-    ctx.fillStyle = gust ? '#e5484d' : '#ffd23a';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      gust ? '💨 RAJADA! O vento empurra para trás…' : '🍃 Calmaria — hora de atravessar!',
-      VW / 2,
-      36,
-    );
   }
   if (state.area === 'montanhas') {
     // faixas de penhasco (as colisões longas) ganham pedra e neve
@@ -789,9 +720,12 @@ function render() {
       label('⛓', o.x + o.w / 2 - runtime.camX, o.y + 26 - runtime.camY);
     }
   fringe(a);
+  Landscape305.terrain(a);
   drawFlatProps(); // peças planas (decks) sempre ao fundo
-  floorTrim(a);
+  if(a.room) Landscape305.carpet(a);
+  else floorTrim(a);
   weatherGround(a);
+  atelier305.light(a);
   paintUnderstory(a);
   drawGarden(a);
   // SOMBRAS DAS CONSTRUÇÕES E PEÇAS (pedido da criadora): cada peça com
@@ -988,17 +922,7 @@ function render() {
   // a PORTA ANCESTRAL do templo: fechada, ela aparece como um paredão
   // de pedra com o símbolo do sol; aberta, some e deixa o caminho livre
   if (state.area === 'temple' && !state.doorOpen) {
-    const gx = 1004 - runtime.camX,
-      gy = 470 - runtime.camY;
-    ctx.fillStyle = '#7d7264';
-    ctx.fillRect(gx, gy, 296, 76);
-    ctx.fillStyle = '#5d5546';
-    ctx.fillRect(gx, gy, 296, 10);
-    ctx.fillRect(gx, gy + 66, 296, 10);
-    ctx.fillStyle = '#e8b23c';
-    ctx.font = '26px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('☀', gx + 148, gy + 50);
+    Landscape305.door();
   }
   // portal
   if (a.portal) {
@@ -1105,34 +1029,6 @@ function render() {
     }
   // (os inimigos NÃO são mais desenhados aqui: eles entram na FILA ÚNICA
   // de profundidade mais abaixo, junto com o cenário — ver drawEnemy)
-  // projéteis
-  ctx.fillStyle = '#b388ff';
-  for (const b of runtime.bullets) {
-    const sx = b.x - runtime.camX,
-      sy = b.y - runtime.camY - 28;
-    ctx.fillStyle = b.ally ? '#ffd34b' : '#fa606c';
-    ctx.strokeStyle = '#fff0ce';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(sx, sy, 7, 0, 7);
-    ctx.fill();
-    ctx.stroke();
-  }
-  // folhas cortantes (ataque em dupla)
-  for (const lf of runtime.leaves) {
-    const sx = lf.x - runtime.camX,
-      sy = lf.y - runtime.camY;
-    ctx.save();
-    ctx.translate(sx, sy);
-    ctx.rotate(Math.atan2(lf.vy, lf.vx) + runtime.time * 9);
-    ctx.fillStyle = '#58b368';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 13, 6, 0, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = '#2f7a3d';
-    ctx.fillRect(-11, -1, 22, 2);
-    ctx.restore();
-  }
   // coruja — SÓ A SOMBRINHA entra aqui (projetada no chão, embaixo de
   // onde ela está voando): o SPRITE da corujinha agora é desenhado DENTRO
   // da fila única de profundidade, mais abaixo (ver drawOwlSprite e o
@@ -1160,12 +1056,15 @@ function render() {
     py = state.y - runtime.camY;
   expeditionDecor();
   harborLights();
-  hazards();
+  if(runtime.root?.life>0) drawSprite(IMG['forest-fern'],runtime.root.x-runtime.camX,runtime.root.y-runtime.camY,94,62);
   drawFlowGround();
+  const inFrame = (e,margin) => Math.abs(e.x-runtime.camX-VW/2)<VW/2+margin &&
+    Math.abs(e.y-runtime.camY-VH/2)<VH/2+margin;
   const fila = [];
   fila.push({k:state.area==="campos"?560:404,f:townSilk});
   queueField(fila);
   queueOrnaments(fila);
+  Landscape305.queue(a,fila);
   for (const p of a.props || []) {
     if (
       p.flat ||
@@ -1183,8 +1082,6 @@ function render() {
   }
   if (!a.propsOnly) for (const o of a.obstacles) if(inFrame(o,Math.max(o.w,o.h)+140)) fila.push({ k: o.y + o.h, f: () => drawObstacle(o) });
   if (runtime.echo) fila.push({ k: runtime.echo.y, f: () => drawEcho(runtime.echo) });
-  const inFrame = (e,margin) => Math.abs(e.x-runtime.camX-VW/2)<VW/2+margin &&
-    Math.abs(e.y-runtime.camY-VH/2)<VH/2+margin;
   for (const n of areaNPCs()) if(inFrame(n,165)) fila.push({ k: n.y, f: () => drawNPC(n) });
   for (const s of runtime.sheep) if(inFrame(s,100)) fila.push({ k: s.y, f: () => drawSheep(s) });
   if (runtime.pet) fila.push({ k: runtime.pet.y, f: () => drawPet() });
@@ -1195,10 +1092,6 @@ function render() {
     f: () => {
       ctx.save();
       ctx.translate(px, py);
-      if (runtime.over || !options.motion) ctx.rotate(0);
-      else if (runtime.dash?.life > 0) ctx.rotate(state.dir === 'left' ? -0.32 : 0.32);
-      else if (runtime.hurt>0 && runtime.hitCd > 0.74 && runtime.hitCd < 0.91) ctx.rotate(-0.12);
-      else if (runtime.gesture > 0) ctx.translate(0, -Math.abs(Math.sin(runtime.gesture * 9)) * 10);
       drawLia(0, 0);
       ctx.restore();
       if (runtime.charging != null)
@@ -1242,6 +1135,23 @@ function render() {
   // indicador de interação
   atmosphere();
   regionLight(a);
+  hazards();
+  // folhas cortantes (ataque em dupla)
+  for (const lf of runtime.leaves) {
+    const sx = lf.x - runtime.camX,
+      sy = lf.y - runtime.camY;
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate(Math.atan2(lf.vy, lf.vx) + runtime.time * 9);
+    ctx.fillStyle = '#58b368';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 13, 6, 0, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = '#2f7a3d';
+    ctx.fillRect(-11, -1, 22, 2);
+    ctx.restore();
+  }
+  atelier305.projectiles();
   drawFlow();
   const t = nearestInteractable();
   if (t && t.kind!=='field' && !runtime.dialogue) {

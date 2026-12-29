@@ -66,33 +66,20 @@ function sequenceHero(track, x, y, phase, flip = track.flip) {
   const img = IMG[track.frames[index].id];
   drawSprite(img, x, y + 5, 128, 128, flip);
 }
-// Reaproveita a parte de cima das quatro poses originais da dupla. O ícone
-// de diálogo possui margens grandes e não serve como apoio sobre a cabeça.
-const perchRects = {
-  left: ['walk-left', 10, 41, 38],
-  right: ['walk-right', 24, 41, 38],
-  down: ['idle-down', 12, 52, 41],
-  up: ['idle-up', 13, 50, 41],
-};
+// A cabeça recebe as garras pela âncora aferida em cada quadro do corpo.
+// A folha da coruja não traz pedaços do cabelo nem a sombra do chão.
 function perchedOnLia(x, y, h = 100, dir = 'down') {
-  if (runtime.owlMode !== 'head' || runtime.landing || runtime.owlAtk) return;
-  const [pose, left, width, height] = perchRects[dir];
-  const w = Math.round((34 * width) / height);
-  ctx.drawImage(
-    IMG['lia-duo-' + pose + '-0'],
-    left,
-    0,
-    width,
-    height,
-    Math.round(x - w / 2),
-    Math.round(y - h - 31),
-    w,
-    34,
-  );
+  if(runtime.owlMode!=='head'||runtime.landing||runtime.owlAtk)return;
+  const t=actorTrack305('owl','perch',dir);
+  const i=options.motion===false?0:actorPhase305(t,runtime.time);
+  drawActor305(t,i,x,y-h+5);
 }
-function runningOwl(x, y, dir) {
-  const side = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
-  perchedOnLia(x + side * 12, y, side ? 99 : dir === 'up' ? 97 : 104, dir);
+function runningOwl(x,y,dir) {
+  const track=actorTrack305('lia','run',dir);
+  const m=runtime.heroMotion;
+  const phase=m?.hero==='lia'&&m.name==='run'?m.time:runtime.time/track.duration;
+  const [dx,height]=track.frames[trackFrame(track,phase)].perch;
+  perchedOnLia(x+dx,y,height,dir);
 }
 // A ordem das condições é a prioridade visual. Os relógios do combate continuam soberanos.
 function heroAction() {
@@ -101,8 +88,10 @@ function heroAction() {
   if (runtime.dash?.life > 0) return 'dodge';
   if (runtime.hurt > 0) return 'hurt';
   if (runtime.charging != null && performance.now() - runtime.charging > 210) return 'charge';
+  if (runtime.dialogue) return speaker305(state.activeChar) ? 'talk' : null;
+  if (runtime.resting) return 'bond';
   if (runtime.gesture > 0) return runtime.pickup ? 'pick' : runtime.gesture > 0.35 ? 'victory' : 'interact';
-  if (!runtime.moving && (runtime.resting || runtime.affection > 0)) return 'bond';
+  if (!runtime.moving && runtime.affection > 0) return 'bond';
   return null;
 }
 function tickHeroMotion(dt) {
@@ -134,12 +123,12 @@ function tickHeroMotion(dt) {
   m.event = null;
   const run = name === 'run';
   if (run || name === 'walk') {
-    const track = heroTracks[hero + '-run-' + state.dir];
+    const track = actorTrack305(hero, name, state.dir);
     // O percurso controla o apoio. Raízes desaceleram até os passos, paredes os silenciam.
     const cycle = run ? track.duration * 265 : 106;
     const before = m.time;
     m.time = (before + travel / cycle) % 1;
-    m.frame = run ? trackFrame(track, m.time) : Math.floor(m.time * 8);
+    m.frame = trackFrame(track,m.time);
     // Detecta a passagem pelo contato, mesmo que uma queda de FPS salte o quadro.
     const first = run ? track.frames[0].duration / track.duration : 0.125;
     if (Math.floor((before - first) * 2) !== Math.floor((before + travel / cycle - first) * 2)) {
@@ -155,7 +144,7 @@ function tickHeroMotion(dt) {
       else if (old < 4 && m.frame >= 4) m.event = 'recuperação';
       else if (entering) m.event = 'preparo';
     } else if (name === 'pick') {
-      const track = heroTracks[hero + '-pick-down'];
+      const track = actorTrack305(hero, runtime.gestureKind === 'chest' ? 'open' : 'pick');
       const old = m.frame;
       m.frame = trackFrame(track, 1 - runtime.gesture / track.duration);
       if (old < 3 && m.frame >= 3) m.event = track.events[3];
@@ -174,48 +163,21 @@ function idleBreath(img, x, y, h, age) {
   ctx.drawImage(img, 0, cut - 1, img.width, img.height - cut + 1, left, base + top - 1, w, h - top + 1);
 }
 function heroLocomotion(hero, x, y, dir, walking, running, frame) {
-  const m = runtime.heroMotion;
-  const own = m?.hero === hero && m.area === state.area;
-  if (own && walking && m.name === 'idle') walking = false;
-  const age = own && m.name === 'idle' ? m.time : runtime.time + 0.57;
-  const perched = hero === 'lia' && runtime.owlMode === 'head' && !runtime.landing && !runtime.owlAtk;
-  if (walking && running) {
-    const track = heroTracks[hero + '-run-' + dir];
-    sequenceHero(
-      track,
-      x,
-      y,
-      own && m.name === 'run' ? m.time : (runtime.time % track.duration) / track.duration,
-    );
-    if (perched) runningOwl(x, y, dir);
-    return;
+  const m=runtime.heroMotion;
+  const own=m?.hero===hero&&m.area===state.area;
+  if((own&&m.name==='idle')||runtime.dialogue||runtime.resting)walking=false;
+  const action=speaker305(hero)?'talk':walking?(running?'run':'walk'):'idle';
+  const track=actorTrack305(hero,action,action==='talk'?'down':dir||'down');
+  let i;
+  if(action==='walk'||action==='run'){
+    if(own&&m.name===action)i=trackFrame(track,m.time);
+    else if(action==='run')i=actorPhase305(track,runtime.time);
+    else i=frame%track.frames.length;
+  }else {
+    const clock=own&&m.name==='idle'&&!runtime.dialogue?m.time:runtime.time+0.57;
+    i=options.motion===false?0:actorPhase305(track,clock);
   }
-  if (walking && own && m.name === 'walk')
-    frame = perched || hero === 'lari' ? Math.floor(m.frame / 2) : m.frame;
-  let img,
-    h = 104;
-  if (perched) {
-    h = 132;
-    const idle = !walking && (dir === 'up' || dir === 'down');
-    img =
-      IMG[
-        'lia-duo-' +
-          (idle ? 'idle' : 'walk') +
-          '-' +
-          dir +
-          '-' +
-          (idle ? Math.floor(age * 2.6) % 4 : walking ? frame % 4 : 0)
-      ];
-  } else if (hero === 'lia') img = frameFor(walking ? 'walk' : 'idle', dir, frame);
-  else if (!walking && dir === 'down') {
-    // A folha de caminhada da Lari começa com um pé no ar. O primeiro
-    // quadro da coleta tem os dois apoios no chão, na mesma escala da corrida.
-    img = IMG[heroTracks['lari-pick-down'].frames[0].id];
-    h = 128;
-    y += 5;
-  } else img = IMG['lari-walk-' + dir + '-' + (walking ? frame % 4 : 0)];
-  if (!walking) return idleBreath(img, x, y, h, age);
-  drawSprite(img, x, y, (h * img.width) / img.height, h);
+  actorHeart305(track,i,x,y);
 }
 
 // O relógio do combate é a única fonte de tempo. A preparação pode durar mais
@@ -226,32 +188,20 @@ function heroFrameIndex(a) {
 }
 function attackSprite(a = runtime.swing) {
   if (!a) return null;
-  const i = heroFrameIndex(a),
-    track = heroTracks['lia-attack-' + a.dir];
-  return track
-    ? IMG[track.frames[[0, 1, 2, 3, 4, 4, 5, 5][i]].id]
-    : IMG[
-        'lia-attack-' +
-          a.dir +
-          '-' +
-          (a.age < a.impact
-            ? Math.floor((4 * a.age) / a.impact)
-            : 4 + Math.min(3, Math.floor((4 * (a.age - a.impact)) / (a.duration - a.impact))))
-      ];
+  return IMG[actorTrack305('lia','attack',a.dir).frames[heroFrameIndex(a)].id];
 }
 function lariAttackSprite(a = runtime.swing) {
   if (!a) return null;
-  return IMG['lari-attack-' + a.dir + '-' + [0, 0, 1, 2, 2, 3, 3, 3][heroFrameIndex(a)]];
+  return IMG[actorTrack305('lari','cast',a.dir).frames[heroFrameIndex(a)].id];
 }
 
 const heroAngles = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 };
 function drawSwing(x, y, a) {
   const magic = a.hero === 'lari',
     vertical = a.dir === 'down' || a.dir === 'up';
-  const img = magic ? lariAttackSprite(a) : attackSprite(a);
-  const h = magic ? 108 : vertical ? 128 : 112;
   const second = a.combo === 2,
     strong = a.charged || a.combo === 3;
+  const track=actorTrack305(a.hero,strong&&!a.counter?'finish':magic?'cast':'attack',a.dir);
   const windup = a.age < a.impact;
   const tPose = windup ? a.age / a.impact : (a.age - a.impact) / (a.duration - a.impact);
   const reach =
@@ -261,34 +211,17 @@ function drawSwing(x, y, a) {
   const [dx, dy] = heading(a.dir);
   x += dx * reach;
   y += dy * reach;
-  drawSprite(
-    img,
-    x,
-    y + (!magic && vertical ? 5 : 0),
-    (h * img.width) / img.height,
-    h,
-    !magic && vertical && second,
-  );
-  if (!magic) {
-    const frame = heroFrameIndex(a);
-    const top =
-      a.dir === 'down'
-        ? [98, 98, 98, 90, 95, 95, 97, 97][frame]
-        : vertical
-          ? 96
-          : frame >= 3 && frame < 7
-            ? 96
-            : 101;
-    perchedOnLia(x, y, top, a.dir);
-  }
+  actorHeart305(track,heroFrameIndex(a),x,y,vertical&&second);
   if (magic && windup) gatheringLight(x + dx * 27, y - 48 + dy * 18, false, tPose);
   const elapsed = a.age - a.impact;
   if (elapsed < 0 || elapsed > 0.2) return;
   const t = elapsed / 0.2,
     angle = heroAngles[a.dir];
+  if(magic)bloom305(x,y,a,t);
+  else swordLeaves305(x,y,a,t);
   const color = magic ? '#ffc939' : a.counter ? '#8dfcb8' : '#59c5ff';
   ctx.save();
-  ctx.globalAlpha *= 1 - t * t;
+  ctx.globalAlpha *= (1 - t * t) * (options.flashes===false?.62:1);
   // Fitas pixeladas. O centro, o sentido e o raio acompanham o ataque.
   const span = magic ? (a.skill ? Math.PI * 2 : 1.12) : strong ? 3.6 : 2.22;
   const radius = (magic ? 44 : strong ? 95 : 74) + t * 14;

@@ -1,10 +1,8 @@
 'use strict';
 const ATK_DUR = 0.42;
 function frameFor(mode, dir, frame) {
-  const track = heroTracks['lia-run-' + dir];
-  if (mode === 'run') return IMG[track.frames[frame % track.frames.length].id];
-  const set = dir === 'left' || dir === 'right' ? 'lia-walk2-' : 'lia-walk3-';
-  return IMG[set + dir + '-' + (mode === 'idle' ? 0 : frame % 8)];
+  const track=actorTrack305('lia',mode,dir);
+  return IMG[track.frames[frame%track.frames.length].id];
 }
 /* Ataque da corujinha (folha nova): 5 quadros para cada lado. */
 const OWL_ATK_DUR = 0.55;
@@ -17,7 +15,7 @@ function owlAtkSprite() {
     elapsed < hit
       ? Math.floor((2 * elapsed) / hit)
       : Math.min(4, 2 + Math.floor((3 * (elapsed - hit)) / (a.dur - hit)));
-  return IMG[`owl-atk-${a.dir}-${idx}`] || IMG['owl-fly'] || null;
+  return IMG[actorTrack305('owl','dive',a.dir).frames[idx].id];
 }
 function startOwlAtk(tx, ty, dur) {
   const from =
@@ -194,6 +192,7 @@ function swapChar() {
 }
 function toggleOwlMode() {
   if (runtime.dialogue || runtime.paused || runtime.over || runtime.resting) return;
+  if(runtime.owl)runtime.owl.takeoff=runtime.owlMode==='head'&&!runtime.owlAtk?.t?0.22:0;
   runtime.landing = runtime.owlMode === 'fly' && !runtime.owlAtk ? 0.28 : 0;
   if (state.activeChar === 'lari') {
     // com a Lari no comando, o C alterna a corujinha entre DESCANSAR na
@@ -235,63 +234,40 @@ function toggleOwlMode() {
 }
 
 function actionPose(x, y) {
-  const hero = state.activeChar,
-    lia = hero === 'lia';
-  const fall = heroTracks[hero + '-fall-down'];
-  const action = heroAction();
-  if (action === 'defeated' || action === 'hurt') {
-    const age = runtime.over
-      ? (performance.now() - runtime.fallStart) / 1000
-      : Math.max(0, 0.24 - runtime.hurt);
-    const t = runtime.over ? age / fall.duration : age < 0.07 ? 0 : 0.16;
-    sequenceHero(fall, x, y, t);
-    if (lia) perchedOnLia(x, y, [106, 99, 96, 87, 79, 67][trackFrame(fall, t)]);
-    return true;
-  }
-  if (action === 'dodge') {
-    const d = runtime.dash;
-    const dir = d.x ? (d.x > 0 ? 'right' : 'left') : d.y > 0 ? 'down' : 'up';
-    const track = heroTracks[hero + '-run-' + dir];
-    sequenceHero(track, x, y, 1 - runtime.dash.life / 0.17);
-    if (lia) runningOwl(x, y, dir);
-    return true;
-  }
-  if (runtime.swing) {
-    drawSwing(x, y, runtime.swing);
-    return true;
-  }
-  if (action === 'pick') {
-    const track = heroTracks[hero + '-pick-down'];
-    const t = 1 - runtime.gesture / track.duration;
-    sequenceHero(track, x, y, t);
-    if (lia) perchedOnLia(x, y, [106, 103, 94, 86, 99, 106][trackFrame(track, t)]);
-    return true;
-  }
-  if (action === 'bond' && sharingPose(hero)) {
-    const friend = lia ? runtime.owl : runtime.pet;
-    const left = friend.x < state.x;
-    const side = left ? -1 : 1;
-    const offset = lia ? 15 : 19;
-    drawSprite(IMG[lia ? 'moves7' : 'moves15'], x + side * offset, y + 6, 118, 118, left);
-    if (!runtime.resting) bondHeart(x + side * 39, y - 76);
-    return true;
-  }
-  if (action === 'interact') {
-    const t = options.motion === false ? 0 : Math.sin(Math.min(1, runtime.gesture / 0.35) * Math.PI);
-    // Inclina-se na direção do objeto sem levantar os pés do chão.
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate((state.dir === 'left' ? -1 : 1) * t * 0.09);
-    heroLocomotion(hero, 0, 0, state.dir, false, false, 0);
-    ctx.restore();
-    return true;
-  }
-  if (action !== 'victory' && action !== 'charge') return false;
-  const pose = action === 'charge' ? 4 : 2;
-  drawSprite(IMG['moves' + (pose + (lia ? 0 : 8))], x, y + 6, 118, 118);
-  if (lia) perchedOnLia(x, y, pose === 4 ? 105 : 101);
-  if (action === 'charge')
-    gatheringLight(x, y - 42, lia, Math.min(1, (performance.now() - runtime.charging) / 500));
+  const hero=state.activeChar,lia=hero==='lia';
+  const action=heroAction();
+  if(!action)return false;
+  if(action==='defeated'||action==='hurt'){
+    const t=actorTrack305(hero,runtime.over?'fall':'hurt');
+    const age=runtime.over?(performance.now()-runtime.fallStart)/1000:0.24-runtime.hurt;
+    actorHeart305(t,actorPhase305(t,age),x,y);
+  }else if(action==='dodge'){
+    const d=runtime.dash;
+    const dir=d.x?(d.x>0?'right':'left'):d.y>0?'down':'up';
+    const t=actorTrack305(hero,'dodge',dir);
+    actorHeart305(t,actorPhase305(t,t.duration-d.life),x,y);
+  }else if(runtime.swing)drawSwing(x,y,runtime.swing);
+  else if(action==='pick'||action==='interact'){
+    const kind=action==='pick'&&runtime.gestureKind==='chest'?'open':action;
+    const t=actorTrack305(hero,kind);
+    actorHeart305(t,actorPhase305(t,t.duration-runtime.gesture),x,y);
+  }else if(action==='bond'){
+    if(!sharingPose(hero))return false;
+    const friend=lia?runtime.owl:runtime.pet;
+    const left=friend.x<state.x;
+    const t=actorTrack305(hero,runtime.resting?'rest':'bond');
+    const age=runtime.resting?runtime.time:2-runtime.affection;
+    drawActor305(t,options.motion===false?0:actorPhase305(t,age),x,y,left);
+    if(!runtime.resting)bondHeart(x+(left?-32:32),y-65);
+  }else if(action==='victory'){
+    const t=actorTrack305(hero,'victory');
+    actorHeart305(t,actorPhase305(t,1.15-runtime.gesture),x,y);
+  }else if(action==='charge'||action==='talk'){
+    const t=actorTrack305(hero,action);
+    const age=action==='charge'?(performance.now()-runtime.charging)/1000:runtime.time;
+    actorHeart305(t,options.motion===false?0:actorPhase305(t,age),x,y);
+    if(action==='charge')gatheringLight(x,y-45,lia,Math.min(1,age/.5));
+  }else return false;
   return true;
 }
 

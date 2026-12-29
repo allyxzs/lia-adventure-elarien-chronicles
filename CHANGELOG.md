@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.5 — The Living Canvas · 29/12/2026
+
+- Os 34 cenários de aventura e as dez salas receberam caminhos, acabamentos e composições próprios. O mapa regional ganhou relevo, cursos de água, vegetação e rosa dos ventos.
+- Novas folhas de Lia, Lari, coruja, Mel, moradores e criaturas. Pontos de pouso por pose de Lia, gestos de trabalho e conversa, avisos de ataque e selos dos 18 guardiões.
+- Os avisos de perigo aparecem sobre a decoração. A câmera entra na cena em pixels inteiros e a largura desenhada da Ponte dos Ventos acompanha a faixa transitável.
+- O ateliê organiza 3.043 sequências por modelo, ação e rumo. A matriz identifica o momento de contato e a evidência de cada sequência.
+- A distribuição offline ocupa 79,4 MB. O gerador portátil e a atualização de saves foram testados com a 3.0.4. Consulte o [relatório e as limitações](docs/3.0.5/RELATORIO.md).
+
 ## 3.0.4 — Elarien Chronicles · 28/12/2026
 
 - Abertura ilustrada com Lia, Lari, a coruja e Mel, letreiro em pixel art, vagalumes e menu acessível pelas setas.

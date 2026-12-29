@@ -65,7 +65,7 @@ function hazards() {
         ctx.moveTo(x + z.hole, y);
         ctx.arc(x, y, z.hole, 0, Math.PI * 2);
       }
-      ctx.fillStyle = '#fd50475a';
+      ctx.fillStyle = '#fd504736';
       ctx.strokeStyle = '#ffefbb';
       ctx.lineWidth = 3;
       ctx.setLineDash([9, 6]);
@@ -92,8 +92,6 @@ function hazards() {
     }
     if (e.type !== 'bossanc') label('! ' + e.kind, e.x - runtime.camX, e.y - runtime.camY - e.r * 2 - 25);
   }
-  const r = runtime.root;
-  if (r?.life > 0) drawSprite(IMG['forest-fern'], r.x - runtime.camX, r.y - runtime.camY, 94, 62);
 }
 function tracker() {
   const a = areaDef(),

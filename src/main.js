@@ -106,7 +106,7 @@ loadAssets()
   .then(() => {
     $('btn-start').disabled = $('btn-continue').disabled = false;
     prepareSolstice();
-    $('load').textContent = 'v3.0.4';
+    $('load').textContent = 'v3.0.5';
     requestAnimationFrame(loop);
   })
   .catch((err) => {

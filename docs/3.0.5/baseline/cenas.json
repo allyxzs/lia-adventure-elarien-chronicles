@@ -1,0 +1,4924 @@
+[
+ {
+  "key": "village",
+  "name": "🌇 Vila do Pôr do Sol",
+  "room": false,
+  "w": 1920,
+  "h": 1080,
+  "npcs": [
+   {
+    "id": "yume",
+    "name": "Yume",
+    "x": 430,
+    "y": 318,
+    "img": "yume",
+    "expr": "lia-expr-normal",
+    "home": {
+     "x": 430,
+     "y": 318
+    },
+    "baseX": 430,
+    "baseY": 318,
+    "dir": "down",
+    "walk": false,
+    "busy": null
+   },
+   {
+    "id": "tatsuya",
+    "name": "Tatsuya",
+    "x": 1420.9352,
+    "y": 655,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "home": {
+     "x": 1420,
+     "y": 655
+    },
+    "baseX": 1420,
+    "baseY": 655,
+    "dir": "right",
+    "walk": true,
+    "busy": null
+   },
+   {
+    "x": 1244,
+    "y": 620.5678,
+    "id": "job0",
+    "job": 0,
+    "face": 7,
+    "name": "Rosa",
+    "post": false,
+    "home": {
+     "x": 1244,
+     "y": 620
+    },
+    "baseX": 1244,
+    "baseY": 620,
+    "dir": "down",
+    "walk": true,
+    "busy": null
+   },
+   {
+    "x": 750,
+    "y": 405,
+    "id": "job31",
+    "job": 31,
+    "face": 25,
+    "name": "Nina Luz",
+    "post": true,
+    "home": {
+     "x": 750,
+     "y": 405
+    },
+    "baseX": 750,
+    "baseY": 405,
+    "dir": "down",
+    "walk": false,
+    "busy": null
+   }
+  ],
+  "props": [
+   [
+    "map2-red-house",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map2-orange-house",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map-guild",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map-shop",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "windmill-0",
+    [
+     "windmill-0",
+     "windmill-1",
+     "windmill-2",
+     "windmill-3"
+    ]
+   ],
+   [
+    "map-wheat",
+    null
+   ],
+   [
+    "map2-blacksmith",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map2-sign",
+    null
+   ],
+   [
+    "map-well",
+    null
+   ],
+   [
+    "map3-bench",
+    null
+   ],
+   [
+    "map3-bench",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-blue-house",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map-red-house-bottom",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "map-house",
+    null
+   ],
+   [
+    "map2-tree",
+    null
+   ],
+   [
+    "map2-tree",
+    null
+   ],
+   [
+    "map2-tree",
+    null
+   ],
+   [
+    "map2-tree",
+    null
+   ],
+   [
+    "map2-tree",
+    null
+   ],
+   [
+    "map-cherry",
+    null
+   ],
+   [
+    "map-cherry",
+    null
+   ],
+   [
+    "map-cherry",
+    null
+   ],
+   [
+    "map-cherry",
+    null
+   ],
+   [
+    "map-fence",
+    null
+   ],
+   [
+    "map-fence",
+    null
+   ],
+   [
+    "map-fence-corner",
+    null
+   ],
+   [
+    "map2-bush",
+    null
+   ],
+   [
+    "map2-bush",
+    null
+   ],
+   [
+    "map2-bush",
+    null
+   ],
+   [
+    "map2-rocks",
+    null
+   ],
+   [
+    "map2-rocks",
+    null
+   ],
+   [
+    "m2-house-red",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 960,
+   "y": 600
+  },
+  "boss": null,
+  "links": [
+   "forest",
+   "campos",
+   "room0"
+  ]
+ },
+ {
+  "key": "campos",
+  "name": "🌻 Campos de Elarien",
+  "room": false,
+  "w": 1920,
+  "h": 1080,
+  "npcs": [
+   {
+    "id": "lari",
+    "name": "Lari",
+    "x": 1252,
+    "y": 486,
+    "img": "lari",
+    "expr": "lari-expr-happy"
+   },
+   {
+    "x": 300,
+    "y": 411,
+    "id": "job1",
+    "job": 1,
+    "face": 6,
+    "name": "Davi",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "m2-bridge",
+    null
+   ],
+   [
+    "anim-falls-0",
+    [
+     "anim-falls-0",
+     "anim-falls-1",
+     "anim-falls-2",
+     "anim-falls-3"
+    ]
+   ],
+   [
+    "m2-stones",
+    null
+   ],
+   [
+    "m2-daisies",
+    null
+   ],
+   [
+    "m2-flowers-yellow",
+    null
+   ],
+   [
+    "m2-barn",
+    null
+   ],
+   [
+    "m2-hay",
+    null
+   ],
+   [
+    "m2-garden",
+    null
+   ],
+   [
+    "m2-pumpkins",
+    null
+   ],
+   [
+    "m2-fence",
+    null
+   ],
+   [
+    "m2-fence2",
+    null
+   ],
+   [
+    "m2-arch",
+    null
+   ],
+   [
+    "m2-fence-corner",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "m2-house-brown",
+    null
+   ],
+   [
+    "m2-forge",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "m2-sign",
+    null
+   ],
+   [
+    "m2-house-orange",
+    null
+   ],
+   [
+    "anim-chimney-0",
+    [
+     "anim-chimney-0",
+     "anim-chimney-1",
+     "anim-chimney-2",
+     "anim-chimney-3"
+    ]
+   ],
+   [
+    "m2-stall",
+    null
+   ],
+   [
+    "m2-stall-blue",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "m2-fence-pen",
+    null
+   ],
+   [
+    "m2-fence-gate",
+    null
+   ],
+   [
+    "m2-bench",
+    null
+   ],
+   [
+    "m2-planter",
+    null
+   ],
+   [
+    "m2-planter",
+    null
+   ],
+   [
+    "m2-lamp",
+    null
+   ],
+   [
+    "m2-lamp",
+    null
+   ],
+   [
+    "m2-lamp",
+    null
+   ],
+   [
+    "anim-lantern-0",
+    [
+     "anim-lantern-0",
+     "anim-lantern-1",
+     "anim-lantern-2",
+     "anim-lantern-3"
+    ]
+   ],
+   [
+    "anim-lantern-0",
+    [
+     "anim-lantern-0",
+     "anim-lantern-1",
+     "anim-lantern-2",
+     "anim-lantern-3"
+    ]
+   ],
+   [
+    "anim-lantern-0",
+    [
+     "anim-lantern-0",
+     "anim-lantern-1",
+     "anim-lantern-2",
+     "anim-lantern-3"
+    ]
+   ],
+   [
+    "anim-treeg-0",
+    [
+     "anim-treeg-0",
+     "anim-treeg-1",
+     "anim-treeg-2",
+     "anim-treeg-3"
+    ]
+   ],
+   [
+    "anim-treeg-0",
+    [
+     "anim-treeg-0",
+     "anim-treeg-1",
+     "anim-treeg-2",
+     "anim-treeg-3"
+    ]
+   ],
+   [
+    "anim-treep-0",
+    [
+     "anim-treep-0",
+     "anim-treep-1",
+     "anim-treep-2",
+     "anim-treep-3"
+    ]
+   ],
+   [
+    "anim-treeg-0",
+    [
+     "anim-treeg-0",
+     "anim-treeg-1",
+     "anim-treeg-2",
+     "anim-treeg-3"
+    ]
+   ],
+   [
+    "m2-rocks",
+    null
+   ],
+   [
+    "m2-rocks2",
+    null
+   ],
+   [
+    "m2-sunflowers",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "m2-pinkbush",
+    null
+   ],
+   [
+    "m2-bush",
+    null
+   ],
+   [
+    "m2-bush",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 90,
+   "y": 365
+  },
+  "boss": null,
+  "links": [
+   "village"
+  ]
+ },
+ {
+  "key": "forest",
+  "name": "🌲 Floresta Sussurrante",
+  "room": false,
+  "w": 3072,
+  "h": 2048,
+  "npcs": [
+   {
+    "x": 1326,
+    "y": 1946,
+    "id": "job2",
+    "job": 2,
+    "face": 12,
+    "name": "Ivo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-bridge",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ],
+   [
+    "forest-lotus",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "ftree-0",
+    [
+     "ftree-0",
+     "ftree-1",
+     "ftree-2",
+     "ftree-3",
+     "ftree-4",
+     "ftree-5",
+     "ftree-4",
+     "ftree-3",
+     "ftree-2",
+     "ftree-1"
+    ]
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-twisted",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "ftree-0",
+    [
+     "ftree-0",
+     "ftree-1",
+     "ftree-2",
+     "ftree-3",
+     "ftree-4",
+     "ftree-5",
+     "ftree-4",
+     "ftree-3",
+     "ftree-2",
+     "ftree-1"
+    ]
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ],
+   [
+    "forest-stump",
+    null
+   ],
+   [
+    "forest-stump",
+    null
+   ],
+   [
+    "flantern-0",
+    [
+     "flantern-0",
+     "flantern-1",
+     "flantern-2",
+     "flantern-3",
+     "flantern-4",
+     "flantern-5"
+    ]
+   ],
+   [
+    "flantern-0",
+    [
+     "flantern-0",
+     "flantern-1",
+     "flantern-2",
+     "flantern-3",
+     "flantern-4",
+     "flantern-5"
+    ]
+   ],
+   [
+    "flantern-0",
+    [
+     "flantern-0",
+     "flantern-1",
+     "flantern-2",
+     "flantern-3",
+     "flantern-4",
+     "flantern-5"
+    ]
+   ],
+   [
+    "forest-bench",
+    null
+   ],
+   [
+    "forest-flowerbush",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ],
+   [
+    "forest-flowerbush",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ],
+   [
+    "forest-flowerbush",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ],
+   [
+    "forest-flowerbush",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ],
+   [
+    "forest-grass",
+    null
+   ],
+   [
+    "forest-flowerbush",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 1536,
+   "y": 1900
+  },
+  "boss": null,
+  "links": [
+   "templepath",
+   "village"
+  ]
+ },
+ {
+  "key": "templepath",
+  "name": "🏛️ Caminho do Templo",
+  "room": false,
+  "w": 2304,
+  "h": 1536,
+  "npcs": [
+   {
+    "x": 942,
+    "y": 1466,
+    "id": "job3",
+    "job": 3,
+    "face": 28,
+    "name": "Dara",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t4-temple",
+    null
+   ],
+   [
+    "t4-door",
+    null
+   ],
+   [
+    "t4-stairs-wide",
+    null
+   ],
+   [
+    "t4-sundisc",
+    null
+   ],
+   [
+    "t4-arch",
+    null
+   ],
+   [
+    "t4-arch",
+    null
+   ],
+   [
+    "t4-columns",
+    null
+   ],
+   [
+    "t4-columns",
+    null
+   ],
+   [
+    "t4-brokencol",
+    null
+   ],
+   [
+    "t4-archwall",
+    null
+   ],
+   [
+    "t4-wall",
+    null
+   ],
+   [
+    "t4-corner",
+    null
+   ],
+   [
+    "t4-brokensteps",
+    null
+   ],
+   [
+    "t4-rock6",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock2",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "ftree-0",
+    [
+     "ftree-0",
+     "ftree-1",
+     "ftree-2",
+     "ftree-3",
+     "ftree-4",
+     "ftree-5",
+     "ftree-4",
+     "ftree-3",
+     "ftree-2",
+     "ftree-1"
+    ]
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-twisted",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 1152,
+   "y": 1420
+  },
+  "boss": null,
+  "links": [
+   "temple",
+   "forest"
+  ]
+ },
+ {
+  "key": "temple",
+  "name": "⛩️ Interior do Templo de Elarien",
+  "room": false,
+  "w": 2304,
+  "h": 1536,
+  "npcs": [
+   {
+    "x": 942,
+    "y": 1426,
+    "id": "job4",
+    "job": 4,
+    "face": 34,
+    "name": "Luz",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t5-sundisc",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin2",
+    null
+   ],
+   [
+    "t5-ruin3",
+    null
+   ],
+   [
+    "t5-rubble1",
+    null
+   ],
+   [
+    "t5-rubble2",
+    null
+   ],
+   [
+    "t5-altarbox",
+    null
+   ],
+   [
+    "t5-stub",
+    null
+   ],
+   [
+    "t5-arch",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 1152,
+   "y": 1380
+  },
+  "boss": null,
+  "links": [
+   "templepath",
+   "cripta"
+  ]
+ },
+ {
+  "key": "cripta",
+  "name": "🕯️ Cripta das Raízes",
+  "room": false,
+  "w": 1920,
+  "h": 1200,
+  "npcs": [
+   {
+    "x": 380,
+    "y": 1066,
+    "id": "job5",
+    "job": 5,
+    "face": 31,
+    "name": "Téo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 170,
+   "y": 1020
+  },
+  "boss": null,
+  "links": [
+   "temple",
+   "vale",
+   "forest"
+  ]
+ },
+ {
+  "key": "vale",
+  "name": "🌫️ Vale das Brumas",
+  "room": false,
+  "w": 2560,
+  "h": 1600,
+  "npcs": [
+   {
+    "id": "viajante",
+    "name": "Viajante",
+    "x": 760,
+    "y": 720,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 32
+   },
+   {
+    "x": 360,
+    "y": 866,
+    "id": "job6",
+    "job": 6,
+    "face": 11,
+    "name": "Dália",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "m2-house-red",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 820
+  },
+  "boss": null,
+  "links": [
+   "cripta",
+   "miralume",
+   "bosque",
+   "room9"
+  ]
+ },
+ {
+  "key": "miralume",
+  "name": "🏘️ Vila de Miralume",
+  "room": false,
+  "w": 1920,
+  "h": 1200,
+  "npcs": [
+   {
+    "id": "ancia",
+    "name": "Anciã de Miralume",
+    "x": 700,
+    "y": 400,
+    "img": "yume",
+    "expr": "lia-expr-normal",
+    "face": 20
+   },
+   {
+    "id": "cartografo",
+    "name": "Cartógrafo",
+    "x": 920,
+    "y": 370,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 22
+   },
+   {
+    "id": "ferreiroM",
+    "name": "Ferreiro Bram",
+    "x": 1330,
+    "y": 400,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 8
+   },
+   {
+    "id": "comercianteM",
+    "name": "Comerciante Íris",
+    "x": 1120,
+    "y": 640,
+    "img": "yume",
+    "expr": "lia-expr-normal",
+    "face": 7
+   },
+   {
+    "id": "crianca",
+    "name": "Pim, a Curiosa",
+    "x": 560,
+    "y": 720,
+    "img": "lari",
+    "expr": "lari-expr-happy",
+    "face": 25
+   },
+   {
+    "id": "guardiaoVila",
+    "name": "Guardião da Vila",
+    "x": 1640,
+    "y": 560,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 23
+   },
+   {
+    "x": 350,
+    "y": 666,
+    "id": "job7",
+    "job": 7,
+    "face": 30,
+    "name": "Filó",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "map2-red-house",
+    null
+   ],
+   [
+    "map2-orange-house",
+    null
+   ],
+   [
+    "map2-blacksmith",
+    null
+   ],
+   [
+    "map-shop",
+    null
+   ],
+   [
+    "map2-blue-house",
+    null
+   ],
+   [
+    "map-house",
+    null
+   ],
+   [
+    "map-well",
+    null
+   ],
+   [
+    "map-wheat",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "map2-planter",
+    null
+   ],
+   [
+    "m2-house-orange",
+    null
+   ],
+   [
+    "m2-forge",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 140,
+   "y": 620
+  },
+  "boss": null,
+  "links": [
+   "vale",
+   "rota",
+   "room1",
+   "room2"
+  ]
+ },
+ {
+  "key": "rota",
+  "name": "🏞️ Rota do Rio Prateado",
+  "room": false,
+  "w": 2304,
+  "h": 1200,
+  "npcs": [
+   {
+    "id": "pescadora",
+    "name": "Pescadora Nina",
+    "x": 920,
+    "y": 480,
+    "img": "lari",
+    "expr": "lari-expr-happy",
+    "face": 15
+   },
+   {
+    "x": 350,
+    "y": 666,
+    "id": "job8",
+    "job": 8,
+    "face": 16,
+    "name": "Rui",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 140,
+   "y": 620
+  },
+  "boss": null,
+  "links": [
+   "miralume",
+   "lago",
+   "caverna"
+  ]
+ },
+ {
+  "key": "lago",
+  "name": "💧 Lago Espelhado",
+  "room": false,
+  "w": 2304,
+  "h": 1536,
+  "npcs": [
+   {
+    "x": 350,
+    "y": 826,
+    "id": "job9",
+    "job": 9,
+    "face": 15,
+    "name": "Bento",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "land9",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 140,
+   "y": 780
+  },
+  "boss": "tideboss",
+  "links": [
+   "rota",
+   "ilha",
+   "mina",
+   "varzea"
+  ]
+ },
+ {
+  "key": "ilha",
+  "name": "🌙 Ilha do Reflexo",
+  "room": false,
+  "w": 1280,
+  "h": 960,
+  "npcs": [
+   {
+    "x": 430,
+    "y": 876,
+    "id": "job10",
+    "job": 10,
+    "face": 17,
+    "name": "Sira",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 640,
+   "y": 830
+  },
+  "boss": "phoenix",
+  "links": [
+   "lago"
+  ]
+ },
+ {
+  "key": "bosque",
+  "name": "🏮 Bosque das Lanternas",
+  "room": false,
+  "w": 1920,
+  "h": 1200,
+  "npcs": [
+   {
+    "id": "sabioBosque",
+    "name": "Sábio das Lanternas",
+    "x": 960,
+    "y": 110,
+    "img": "yume",
+    "expr": "lia-expr-normal",
+    "face": 35
+   },
+   {
+    "x": 750,
+    "y": 1106,
+    "id": "job11",
+    "job": 11,
+    "face": 26,
+    "name": "Íria",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-5",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-4",
+    null
+   ],
+   [
+    "forest-tree-0",
+    null
+   ],
+   [
+    "forest-tree-1",
+    null
+   ],
+   [
+    "forest-tree-6",
+    null
+   ],
+   [
+    "forest-twisted",
+    null
+   ],
+   [
+    "forest-twisted",
+    null
+   ],
+   [
+    "forest-twisted",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 960,
+   "y": 1060
+  },
+  "boss": "clam",
+  "links": [
+   "vale"
+  ]
+ },
+ {
+  "key": "mina",
+  "name": "💎 Mina de Cristal",
+  "room": false,
+  "w": 2304,
+  "h": 1536,
+  "npcs": [
+   {
+    "x": 360,
+    "y": 1166,
+    "id": "job13",
+    "job": 13,
+    "face": 18,
+    "name": "Gil",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "forest-stump",
+    null
+   ],
+   [
+    "forest-stump",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "land15",
+    null
+   ],
+   [
+    "land15",
+    null
+   ],
+   [
+    "land15",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 1120
+  },
+  "boss": "quartzboss",
+  "links": [
+   "lago",
+   "galerias"
+  ]
+ },
+ {
+  "key": "galerias",
+  "name": "🕳️ Galerias Profundas",
+  "room": false,
+  "w": 1920,
+  "h": 1200,
+  "npcs": [
+   {
+    "id": "mineiro",
+    "name": "Bram, o Mineiro",
+    "x": 520,
+    "y": 520,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 18
+   },
+   {
+    "x": 360,
+    "y": 666,
+    "id": "job14",
+    "job": 14,
+    "face": 19,
+    "name": "Otto",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log2",
+    null
+   ],
+   [
+    "forest-log",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "land15",
+    null
+   ],
+   [
+    "land15",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 620
+  },
+  "boss": null,
+  "links": [
+   "mina",
+   "montanhas",
+   "cripta"
+  ]
+ },
+ {
+  "key": "montanhas",
+  "name": "🏔️ Montanhas do Eco",
+  "room": false,
+  "w": 2304,
+  "h": 1600,
+  "npcs": [
+   {
+    "x": 360,
+    "y": 1366,
+    "id": "job15",
+    "job": 15,
+    "face": 22,
+    "name": "Enzo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-pine",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "forest-rock2",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock5",
+    null
+   ],
+   [
+    "forest-tree-2",
+    null
+   ],
+   [
+    "forest-tree-3",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 1320
+  },
+  "boss": null,
+  "links": [
+   "galerias",
+   "ponte"
+  ]
+ },
+ {
+  "key": "ponte",
+  "name": "🌉 Ponte dos Ventos",
+  "room": false,
+  "w": 1920,
+  "h": 1080,
+  "npcs": [
+   {
+    "x": 350,
+    "y": 596,
+    "id": "job16",
+    "job": 16,
+    "face": 14,
+    "name": "Mara",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "flantern-0",
+    null
+   ],
+   [
+    "flantern-0",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 140,
+   "y": 550
+  },
+  "boss": null,
+  "links": [
+   "montanhas",
+   "observatorio"
+  ]
+ },
+ {
+  "key": "observatorio",
+  "name": "🔭 Observatório Antigo",
+  "room": false,
+  "w": 1920,
+  "h": 1200,
+  "npcs": [
+   {
+    "id": "explorador",
+    "name": "Explorador Tomé",
+    "x": 500,
+    "y": 800,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 12
+   },
+   {
+    "x": 360,
+    "y": 966,
+    "id": "job17",
+    "job": 17,
+    "face": 29,
+    "name": "Lino",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-sundisc",
+    null
+   ],
+   [
+    "t5-altarbox",
+    null
+   ],
+   [
+    "land2",
+    null
+   ],
+   [
+    "land2",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 920
+  },
+  "boss": "griffinboss",
+  "links": [
+   "ponte",
+   "auralis"
+  ]
+ },
+ {
+  "key": "auralis",
+  "name": "🏛️ Cidade de Auralis",
+  "room": false,
+  "w": 2304,
+  "h": 1536,
+  "npcs": [
+   {
+    "id": "bibliotecaria",
+    "name": "Bibliotecária Sábia",
+    "x": 700,
+    "y": 520,
+    "img": "yume",
+    "expr": "lia-expr-normal",
+    "face": 13
+   },
+   {
+    "id": "conselheiro",
+    "name": "Conselheiro Aurélio",
+    "x": 1180,
+    "y": 430,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 10
+   },
+   {
+    "id": "curadora",
+    "name": "Curadora do Museu",
+    "x": 1560,
+    "y": 620,
+    "img": "lari",
+    "expr": "lari-expr-happy",
+    "face": 34
+   },
+   {
+    "id": "viajanteA",
+    "name": "Viajante de Auralis",
+    "x": 900,
+    "y": 950,
+    "img": "tatsuya",
+    "expr": "lia-expr-normal",
+    "face": 29
+   },
+   {
+    "x": 360,
+    "y": 826,
+    "id": "job18",
+    "job": 18,
+    "face": 24,
+    "name": "Flora",
+    "post": false
+   },
+   {
+    "x": 360,
+    "y": 585,
+    "id": "job32",
+    "job": 32,
+    "face": 27,
+    "name": "Azim",
+    "post": true
+   }
+  ],
+  "props": [
+   [
+    "t5-colpair1",
+    null
+   ],
+   [
+    "t5-colpair2",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t5-colpair3",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-temple",
+    null
+   ],
+   [
+    "map-guild",
+    null
+   ],
+   [
+    "map2-red-house",
+    null
+   ],
+   [
+    "map-shop",
+    null
+   ],
+   [
+    "map2-blacksmith",
+    null
+   ],
+   [
+    "t4-sundisc",
+    null
+   ],
+   [
+    "t4-columns",
+    null
+   ],
+   [
+    "t4-columns",
+    null
+   ],
+   [
+    "map-well",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "map2-lamp",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "m2-house-red",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "land1",
+    null
+   ],
+   [
+    "land12",
+    null
+   ],
+   [
+    "land12",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 150,
+   "y": 780
+  },
+  "boss": null,
+  "links": [
+   "observatorio",
+   "jardins",
+   "subsolo",
+   "room3",
+   "room4"
+  ]
+ },
+ {
+  "key": "caverna",
+  "name": "🔮 Caverna dos Sussurros",
+  "room": false,
+  "w": 1280,
+  "h": 960,
+  "npcs": [
+   {
+    "id": "filhote",
+    "name": "Filhote perdido",
+    "x": 640,
+    "y": 300,
+    "img": "owl",
+    "expr": "lia-expr-normal"
+   },
+   {
+    "x": 430,
+    "y": 866,
+    "id": "job12",
+    "job": 12,
+    "face": 32,
+    "name": "Eva",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "forest-rock",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "forest-mush",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "glowflower",
+    null
+   ],
+   [
+    "land15",
+    null
+   ],
+   [
+    "land15",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 640,
+   "y": 820
+  },
+  "boss": "elk",
+  "links": [
+   "rota"
+  ]
+ },
+ {
+  "key": "jardins",
+  "name": "Jardins de Auralis",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 1520,
+    "y": 400,
+    "id": "job19",
+    "job": 19,
+    "face": 11,
+    "name": "Nilo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "land1",
+    null
+   ],
+   [
+    "land0",
+    null
+   ],
+   [
+    "land0",
+    null
+   ],
+   [
+    "land0",
+    null
+   ],
+   [
+    "land0",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": null,
+  "links": [
+   "auralis",
+   "biblioteca",
+   "room8"
+  ]
+ },
+ {
+  "key": "biblioteca",
+  "name": "Biblioteca Astral",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "id": "sylwen",
+    "face": 0,
+    "name": "Sylwen",
+    "text": "O rei riscou um nome de cada folha. Quando restaurei a tinta, li o nome da minha mãe. A Semente guarda as lembranças que ele arrancou de nós.",
+    "x": 1520,
+    "y": 240
+   },
+   {
+    "x": 1200,
+    "y": 720,
+    "id": "job20",
+    "job": 20,
+    "face": 13,
+    "name": "Luna",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "land2",
+    null
+   ],
+   [
+    "land3",
+    null
+   ],
+   [
+    "land3",
+    null
+   ],
+   [
+    "land2",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": null,
+  "links": [
+   "jardins",
+   "auralis"
+  ]
+ },
+ {
+  "key": "subsolo",
+  "name": "Subsolo do Grande Portão",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 400,
+    "y": 560,
+    "id": "job21",
+    "job": 21,
+    "face": 8,
+    "name": "Bóris",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "land4",
+    null
+   ],
+   [
+    "land4",
+    null
+   ],
+   [
+    "land4",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "bell",
+  "links": [
+   "auralis",
+   "noctel"
+  ]
+ },
+ {
+  "key": "noctel",
+  "name": "Ruínas de Noctel",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "id": "kael",
+    "face": 1,
+    "name": "Kael",
+    "text": "Eu guardei a porta enquanto o rei apagava Noctel. Ouvi minha filha chamar e obedeci à ordem de ficar. Desta vez eu abro o caminho.",
+    "x": 1200,
+    "y": 240
+   },
+   {
+    "x": 375,
+    "y": 766,
+    "id": "job22",
+    "job": 22,
+    "face": 23,
+    "name": "Helena",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "land5",
+    null
+   ],
+   [
+    "land5",
+    null
+   ],
+   [
+    "land5",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "spectre",
+  "links": [
+   "subsolo",
+   "cinzas"
+  ]
+ },
+ {
+  "key": "cinzas",
+  "name": "Rota das Cinzas",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 240,
+    "y": 560,
+    "id": "job23",
+    "job": 23,
+    "face": 6,
+    "name": "Elo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "land6",
+    null
+   ],
+   [
+    "land6",
+    null
+   ],
+   [
+    "land6",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "hound",
+  "links": [
+   "noctel",
+   "pantano"
+  ]
+ },
+ {
+  "key": "pantano",
+  "name": "Pântano dos Véus",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 880,
+    "y": 720,
+    "id": "job24",
+    "job": 24,
+    "face": 26,
+    "name": "Mila",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "land7",
+    null
+   ],
+   [
+    "land7",
+    null
+   ],
+   [
+    "land7",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "pitcher",
+  "links": [
+   "cinzas",
+   "porto"
+  ]
+ },
+ {
+  "key": "porto",
+  "name": "Porto de Lunamar",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "id": "nerion",
+    "face": 3,
+    "name": "Nerion",
+    "text": "Minha tripulação está presa na maré. Com a memória do mar posso guiá-la para casa. Mas quem guardar a luz terá mais força contra o Leviatã.",
+    "x": 400,
+    "y": 240
+   },
+   {
+    "x": 1200,
+    "y": 240,
+    "id": "job25",
+    "job": 25,
+    "face": 31,
+    "name": "Luca",
+    "post": false
+   },
+   {
+    "x": 1520,
+    "y": 400,
+    "id": "job33",
+    "job": 33,
+    "face": 16,
+    "name": "Nuno",
+    "post": true
+   }
+  ],
+  "props": [
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "extra14",
+    null
+   ],
+   [
+    "extra14",
+    null
+   ],
+   [
+    "extra14",
+    null
+   ],
+   [
+    "m2-house-blue",
+    null
+   ],
+   [
+    "m2-house-red",
+    null
+   ],
+   [
+    "m2-house-orange",
+    null
+   ],
+   [
+    "land8",
+    null
+   ],
+   [
+    "land8",
+    null
+   ],
+   [
+    "land8",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": null,
+  "links": [
+   "pantano",
+   "costa",
+   "room5",
+   "room6",
+   "room7",
+   "avesso"
+  ]
+ },
+ {
+  "key": "costa",
+  "name": "Costa das Marés",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 720,
+    "y": 400,
+    "id": "job26",
+    "job": 26,
+    "face": 14,
+    "name": "Ari",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "extra14",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "land9",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "leviathan",
+  "links": [
+   "porto",
+   "fortaleza"
+  ]
+ },
+ {
+  "key": "fortaleza",
+  "name": "Fortaleza da Penumbra",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 1360,
+    "y": 400,
+    "id": "job27",
+    "job": 27,
+    "face": 10,
+    "name": "Heitor",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "land10",
+    null
+   ],
+   [
+    "land10",
+    null
+   ],
+   [
+    "land10",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "sentinel",
+  "links": [
+   "costa",
+   "santuario"
+  ]
+ },
+ {
+  "key": "santuario",
+  "name": "Santuário das Memórias",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "id": "aelora",
+    "face": 4,
+    "name": "Aelora",
+    "text": "Vaelthar me pediu uma manhã sem despedidas. Dei a ele um único dia. Ele o repetiu por cem anos. As flores murcharam no lugar de quem já devia partir.",
+    "x": 880,
+    "y": 240
+   },
+   {
+    "x": 400,
+    "y": 720,
+    "id": "job28",
+    "job": 28,
+    "face": 34,
+    "name": "Ayla",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "land11",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "swan",
+  "links": [
+   "fortaleza",
+   "eclipse"
+  ]
+ },
+ {
+  "key": "eclipse",
+  "name": "Planalto do Eclipse",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 880,
+    "y": 560,
+    "id": "job29",
+    "job": 29,
+    "face": 35,
+    "name": "Elmo",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "t4-rock4",
+    null
+   ],
+   [
+    "land12",
+    null
+   ],
+   [
+    "land12",
+    null
+   ],
+   [
+    "land12",
+    null
+   ],
+   [
+    "land12",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "empress",
+  "links": [
+   "santuario",
+   "palacio"
+  ]
+ },
+ {
+  "key": "palacio",
+  "name": "Palácio da Aurora Partida",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 1520,
+    "y": 240,
+    "id": "job30",
+    "job": 30,
+    "face": 21,
+    "name": "Aurélia",
+    "post": false
+   }
+  ],
+  "props": [
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "extra12",
+    null
+   ],
+   [
+    "land13",
+    null
+   ],
+   [
+    "land12",
+    null
+   ],
+   [
+    "land12",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "clock",
+  "links": [
+   "eclipse",
+   "coracao"
+  ]
+ },
+ {
+  "key": "coracao",
+  "name": "Coração de Elarien",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "id": "vaelthar",
+    "face": 5,
+    "name": "Vaelthar",
+    "text": "Minha filha plantou a primeira flor. O último dia dela ainda vive aqui. Se vocês libertarem o tempo, como vou me lembrar da voz dela?",
+    "x": 720,
+    "y": 240
+   }
+  ],
+  "props": [
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra13",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "land14",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "land11",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "vael",
+  "links": [
+   "palacio"
+  ]
+ },
+ {
+  "key": "varzea",
+  "name": "Várzea dos Sinos",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 400,
+    "y": 880,
+    "id": "iara",
+    "name": "Iara",
+    "face": 36
+   }
+  ],
+  "props": [
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-willow",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ],
+   [
+    "forest-lotus",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ],
+   [
+    "forest-lanternpost",
+    null
+   ],
+   [
+    "forest-fern",
+    null
+   ],
+   [
+    "m2-daisies",
+    null
+   ],
+   [
+    "m2-flowers-yellow",
+    null
+   ],
+   [
+    "forest-grass",
+    null
+   ],
+   [
+    "forest-lanternpost",
+    null
+   ],
+   [
+    "forest-lanternpost",
+    null
+   ],
+   [
+    "forest-lotus",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ],
+   [
+    "m2-flowerbush",
+    null
+   ],
+   [
+    "forest-lily",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": null,
+  "links": [
+   "lago",
+   "vale"
+  ]
+ },
+ {
+  "key": "avesso",
+  "name": "Ilhas do Avesso",
+  "room": false,
+  "w": 1920,
+  "h": 1280,
+  "npcs": [
+   {
+    "x": 400,
+    "y": 720,
+    "id": "dario",
+    "name": "Dário",
+    "face": 37
+   }
+  ],
+  "props": [
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "t5-ruin1",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra15",
+    null
+   ],
+   [
+    "land10",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "m2-lamp2",
+    null
+   ],
+   [
+    "m2-lamp2",
+    null
+   ],
+   [
+    "t4-rock3",
+    null
+   ],
+   [
+    "t4-rock2",
+    null
+   ],
+   [
+    "land9",
+    null
+   ],
+   [
+    "m2-barrel",
+    null
+   ],
+   [
+    "m2-lamp2",
+    null
+   ],
+   [
+    "land11",
+    null
+   ],
+   [
+    "m2-stones",
+    null
+   ],
+   [
+    "m2-stones",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 165,
+   "y": 720
+  },
+  "boss": "bordador",
+  "links": [
+   "porto"
+  ]
+ },
+ {
+  "key": "room0",
+  "name": "Casa de Nara",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room0",
+    "name": "Nara",
+    "x": 480,
+    "y": 230,
+    "face": 9,
+    "service": "inn"
+   }
+  ],
+  "props": [
+   [
+    "extra10",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "village"
+  ]
+ },
+ {
+  "key": "room1",
+  "name": "Botica de Lysera",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room1",
+    "name": "Lysera",
+    "x": 480,
+    "y": 230,
+    "face": 2,
+    "service": "potions"
+   }
+  ],
+  "props": [
+   [
+    "extra9",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "miralume"
+  ]
+ },
+ {
+  "key": "room2",
+  "name": "Forja do Cobre",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room2",
+    "name": "Ciro",
+    "x": 480,
+    "y": 230,
+    "face": 19,
+    "service": "forge"
+   }
+  ],
+  "props": [
+   [
+    "extra11",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "miralume"
+  ]
+ },
+ {
+  "key": "room3",
+  "name": "Guilda das Rotas",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room3",
+    "name": "Elis",
+    "x": 480,
+    "y": 230,
+    "face": 23,
+    "service": "gear"
+   }
+  ],
+  "props": [
+   [
+    "extra9",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "auralis"
+  ]
+ },
+ {
+  "key": "room4",
+  "name": "Capela de Vidro",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room4",
+    "name": "Irmã Liv",
+    "x": 480,
+    "y": 230,
+    "face": 28,
+    "service": "bless"
+   }
+  ],
+  "props": [
+   [
+    "extra15",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "auralis"
+  ]
+ },
+ {
+  "key": "room5",
+  "name": "Estalagem da Vela",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room5",
+    "name": "Benta",
+    "x": 480,
+    "y": 230,
+    "face": 30,
+    "service": "inn"
+   }
+  ],
+  "props": [
+   [
+    "extra10",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "porto"
+  ]
+ },
+ {
+  "key": "room6",
+  "name": "Oficina Naval",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room6",
+    "name": "Damião",
+    "x": 480,
+    "y": 230,
+    "face": 33,
+    "service": "forge"
+   }
+  ],
+  "props": [
+   [
+    "extra11",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "porto"
+  ]
+ },
+ {
+  "key": "room7",
+  "name": "Empório das Ilhas",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room7",
+    "name": "Zahir",
+    "x": 480,
+    "y": 230,
+    "face": 27,
+    "service": "gear"
+   }
+  ],
+  "props": [
+   [
+    "extra9",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "porto"
+  ]
+ },
+ {
+  "key": "room8",
+  "name": "Solar da Rainha",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room8",
+    "name": "Célia",
+    "x": 480,
+    "y": 230,
+    "face": 21,
+    "service": "archive"
+   }
+  ],
+  "props": [
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "jardins"
+  ]
+ },
+ {
+  "key": "room9",
+  "name": "Refúgio dos Ventos",
+  "room": true,
+  "w": 960,
+  "h": 544,
+  "npcs": [
+   {
+    "id": "room9",
+    "name": "Juno",
+    "x": 480,
+    "y": 230,
+    "face": 24,
+    "service": "inn"
+   }
+  ],
+  "props": [
+   [
+    "extra10",
+    null
+   ],
+   [
+    "extra8",
+    null
+   ],
+   [
+    "extra9",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ],
+   [
+    "t5-brazier",
+    null
+   ]
+  ],
+  "spawn": {
+   "x": 480,
+   "y": 405
+  },
+  "boss": null,
+  "links": [
+   "vale"
+  ]
+ }
+]

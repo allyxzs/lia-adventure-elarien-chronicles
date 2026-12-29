@@ -264,7 +264,7 @@ function inventory() {
 function itemCard(k, grid) {
   const d = ITEMS[k],
     box = el('article', '', grid);
-  box.append(crop(IMG['icons' + d.icon], 0, 0, 40, 40));
+  box.append(atelier305.icon(k,d));
   el('h4', k + (state.inv[k] ? ' ×' + state.inv[k] : ''), box);
   el('p', d.desc || d.rarity + ' • ' + d.effect + ' +' + (d.power + (state.upgrades[k] || 0)), box);
   return box;
@@ -365,6 +365,7 @@ function skills() {
     if (i === 0) el('h3', 'Lia • Espada e natureza', grid).style.gridColumn = '1 / -1';
     if (i === 6) el('h3', 'Lari • Feiticeira Dourada', grid).style.gridColumn = '1 / -1';
     const card = el('article', '', grid);
+    card.append(atelier305.icon(id,null,i));
     el('h4', (i < 6 ? 'Lia' : 'Lari') + ' · ' + name, card);
     el('p', effect, card);
     const lock = need && !knows(need);
@@ -486,9 +487,8 @@ function bestiary() {
   for (let [k, v] of Object.entries(state.kills)) {
     const e = ENEMY_DEFS[k];
     if (!e) continue;
-    let c = el('article', '', grid),
-      im = IMG[e.art] || IMG[k + '-idle'] || IMG[k + '-idle-0'];
-    if (im) c.append(crop(im, 0, 0, im.width, im.height));
+    const c = el('article','',grid);
+    c.append(creatures305.card(k));
     el('h4', e.name + ' ×' + v, c);
     el('p', e.style + ' • Vulnerável a ' + (e.weak === 'lia' ? 'aço' : 'ouro'), c);
   }
@@ -513,7 +513,7 @@ function choice() {
 function credits() {
   panel('Créditos');
   el('h2', state.choices.tide === 'resgate' ? 'A mesa comprida' : 'Sete janelas');
-  el('p', 'Lia Adventure 3.0.4 • Elarien Chronicles');
+  el('p', 'Lia Adventure 3.0.5 • Elarien Chronicles');
   el(
     'p',
     'A costura da manhã • roteiro aprovado pelo autor. Arte e trilhas adicionais criadas com assistência de IA.',
@@ -591,66 +591,7 @@ function worldMap() {
   const xy = (i) => points[i];
   const region = (i) =>
     i < 6 ? 0 : i < 13 || i === 32 ? 1 : i < 18 ? 2 : i < 23 ? 3 : i < 28 || i === 33 ? 4 : 5;
-  const colors = ['#85b052', '#4fa984', '#7282a8', '#c69762', '#ac7364', '#9874b3'];
-  // A mesma malha arredondada constrói as costas, os bancos de areia e a espuma.
-  for (let y = 0; y < c.height; y += 4)
-    for (let x = 0; x < c.width; x += 4) {
-      let d = 1e6,
-        zone = 0;
-      for (let i = 0; i < points.length; i++) {
-        const dx = x - points[i][0],
-          dy = y - points[i][1],
-          dist = dx * dx + dy * dy * 1.12;
-        if (dist < d) {
-          d = dist;
-          zone = region(i);
-        }
-      }
-      const wave =
-        Math.sin(x * 0.105 + y * 0.036) * 4 + Math.cos(y * 0.17) * 3 + Math.sin(x * 0.4 + y * 0.46) * 2;
-      const h = Math.sqrt(d) + wave;
-      m.fillStyle =
-        h < 40
-          ? colors[zone]
-          : h < 45
-            ? '#e5c490'
-            : h < 48
-              ? '#a2e1c8'
-              : h < 55
-                ? '#418d93'
-                : h < 65
-                  ? '#2b737f'
-                  : wave > 7
-                    ? '#2a6173'
-                    : '#184961';
-      m.fillRect(x, y, 4, 4);
-      if (h < 37 && wave < -4) {
-        m.fillStyle = '#10273744';
-        m.fillRect(x, y, 4, 4);
-      }
-    }
-  m.textAlign = 'center';
-  m.fillStyle = '#ffdc93';
-  m.font = 'bold 18px Georgia';
-  m.fillText('E L A R I E N', 120, 47);
-  m.drawImage(IMG.flora15, 12, 18, 42, 42);
-  for(const [i,x,y] of [[0,23,210],[6,343,348],[8,163,84],[13,343,30],[10,809,54],[9,656,413]]){
-    m.drawImage(IMG['flora'+i],x,y,30,30);
-  }
-  m.font = 'bold 13px sans-serif';
-  for (const [name, x, y] of [
-    ['PÔR DO SOL', 91, 193],
-    ['BRUMAS', 330, 445],
-    ['VENTOS', 231, 88],
-    ['AURALIS', 451, 26],
-    ['LUNAMAR', 747, 34],
-    ['AURORA', 700, 438],
-  ]) {
-    m.fillStyle = '#123343';
-    m.fillRect(x - 50, y - 15, 100, 21);
-    m.fillStyle = '#ffe4a6';
-    m.fillText(name, x, y);
-  }
+  cartography305.background(m,points,region);
   const here = areaDef().room ? areaDef().exits[0].to : state.area;
   function markers(k) {
     if (!seen(k)) return '';
@@ -670,7 +611,7 @@ function worldMap() {
     for (let ex of [a.portal, a.portal2, ...(a.exits || [])]) {
       if (!ex || !ids.includes(ex.to)) continue;
       const [u, v] = xy(ids.indexOf(ex.to));
-      m.strokeStyle = seen(k) && seen(ex.to) ? '#e8ce92' : '#4f4560';
+      m.strokeStyle = seen(k) && seen(ex.to) ? '#fff0b3' : '#282438a8';
       m.lineWidth = 3;
       m.beginPath();
       m.moveTo(x, y);
@@ -682,68 +623,9 @@ function worldMap() {
     const [x, y] = xy(i),
       a = AREAS[k],
       cur = k === here;
-    m.fillStyle = cur ? '#ffcf4f' : seen(k) ? '#18303f' : '#18303f88';
-    m.fillRect(x - 26, y - 27, 52, 54);
-    if (seen(k)) {
-      m.drawImage(IMG['tiles' + (a.tile ?? 0)], x - 22, y - 23, 44, 46);
-      const symbol = [
-        'map-windmill',
-        'm2-barn',
-        'forest-pine',
-        't4-arch',
-        't4-temple',
-        't5-ruin1',
-        'forest-willow',
-        'm2-house-blue',
-        'm2-bridge',
-        'beasts24',
-        'land9',
-        'flantern-0',
-        'land15',
-        't5-stairs-wide',
-        't4-rock5',
-        'beasts14',
-        'land2',
-        'extra12',
-        'extra4',
-        'land1',
-        'land3',
-        'land4',
-        'land5',
-        'land6',
-        'land7',
-        'land10',
-        'land11',
-        'land10',
-        'land11',
-        'land12',
-        'land13',
-        'land14',
-        'flantern-0',
-        'tide8',
-      ][i];
-      const icon = IMG[symbol],
-        scale = 38 / Math.max(icon.width, icon.height);
-      const w = Math.round(icon.width * scale),
-        h = Math.round(icon.height * scale);
-      m.drawImage(icon, x - Math.round(w / 2), y - 6 - Math.round(h / 2), w, h);
-    }
-    m.fillStyle = '#191529';
-    m.fillRect(x - 17, y + 7, 34, 19);
-    m.fillStyle = cur ? 'gold' : 'white';
-    m.font = 'bold 15px sans-serif';
-    m.textAlign = 'center';
-    m.fillText(seen(k) ? i + 1 : '?', x, y + 22);
-    const flag = markers(k).trim();
-    if (flag) {
-      const w = m.measureText(flag).width + 8;
-      m.fillStyle = '#281e33';
-      m.fillRect(x + 18 - w, y - 34, w, 17);
-      m.fillStyle = '#fff189';
-      m.fillText(flag, x + 18 - w / 2, y - 20);
-    }
+    cartography305.marker(m,i,x,y,cur,seen(k),markers(k).trim());
   });
-  const hint = el('p', '◆ Rota de ofício  •  Selecione um local para consultar o trajeto.');
+  const hint = el('p', '◆ Rota de ofício  •  Cadeado indica um local a descobrir. Selecione um destino para consultar a rota.');
   const detail = el('article', '');
   const choices = el('div', '', page, 'destinations');
   function select(k) {

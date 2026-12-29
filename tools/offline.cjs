@@ -8,6 +8,14 @@ for (const m of read('index.html').matchAll(/(?:src|href)="(?!data:)([^"]+)"/g))
 for (const dir of ['assets/v2', 'assets/v3']) {
   for (const f of fs.readdirSync(dir)) list.add(dir + '/' + f);
 }
+function addTree(dir){
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    const path=dir+'/'+entry.name;
+    if(entry.isDirectory())addTree(path);
+    else if(/\.(webp|png|jpg|gif)$/.test(entry.name))list.add(path);
+  }
+}
+addTree('assets/v3.0.5');
 const missing = vm.runInNewContext(
   read('data/assets.js') + '\n' + read('data/atlas.js') + '\nASSET_LIST.filter(([k])=>!atlas[k])',
 );
