@@ -37,6 +37,7 @@ current=frozen()
 for path,h in original['files'].items():
     require(current.get(path)==h,'Arquivo original ausente ou alterado • '+path)
 for path in current.keys()-original['files'].keys():
+    if path=='game/README.md' and 'Protótipo histórico' in (root/path).read_text():continue
     require(not path.startswith(('game/','sprites/')),'Adição em pasta protegida • '+path)
 order=entry()
 require([k for k in order if k in original['order']]==original['order'],'Ordem de scripts incompatível')

@@ -1,10 +1,33 @@
-# Lia Adventure 3.0.6 — A aurora de Elarien
+# Lia Adventure 3.0.7 — Retratos de Elarien
 
 [![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.5/interface/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#galeria-da-versão-305) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.6](docs/3.0.6/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#galeria-da-versão-305) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.7](docs/3.0.7/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
+
+## Retratos de Elarien
+
+Depois de conversar com Lari nos Campos, pressione **G** ou toque em **Pausa → Grupo**. Você pode escolher entre seis personagens. Todos compartilham vida, energia, equipamento e progresso. **T** alterna Lia e Lari e traz Lia de volta quando outro integrante está em campo.
+
+[![Seleção dos seis personagens na versão 3.0.7](docs/3.0.7/grupo.webp)](docs/3.0.7/grupo.webp)
+
+| Personagem | Ataque | Técnica com Q |
+|---|---|---|
+| Luccas | Estocada de lança | Avança e atordoa criaturas comuns |
+| Dani | Pulso ao redor do corpo | Recupera até 15 de vida ao atingir alvos |
+| Alice | Flecha de longo alcance | Dispara cinco flechas em leque |
+| Julia | Corte em arco | Ganha proteção e prende criaturas comuns com raízes |
+
+A coruja e Mel continuam essenciais nos enigmas. Volte a Lia para acender tochas e a Lari para investigar rastros com Mel.
+
+**F** ou **Pausa → Modo foto** congela a ação. Escolha um enquadramento, aplique Pôr do sol, Aurora ou Herbário e salve o PNG. A primeira exportação libera a moldura Flor de Elarien. Em **Diário → Conquistas**, acompanhe os 17 marcos da jornada.
+
+| Modo foto na praça | Julia entra na casa de Nara |
+|---|---|
+| [![Julia e Lia na praça com filtro Pôr do sol](docs/3.0.7/foto.webp)](docs/3.0.7/foto.webp) | ![Julia passa pela porta e encontra Nara](docs/3.0.7/passagem.gif) |
+
+As imagens acima foram capturadas no jogo. Os testes móveis usaram perfis emulados. A travessia humana completa e a revisão artística das transições continuam pendentes.
 
 ## A aurora de Elarien
 
@@ -12,7 +35,7 @@ Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo.
 |---|---|
 | ![Brasão da coruja](docs/3.0.6/estudio.png) | ![Mel, Lari, Lia e a coruja em movimento](docs/3.0.6/aurora.png) |
 
-Toque na tela ou aperte Enter, Espaço ou Esc para pular. Para assistir outra vez, abra **Como jogar e instalar → Rever abertura**. Com a preferência de movimento reduzido do sistema, o jogo exibe uma versão curta com o brasão.
+Use **Ouvir tema** para começar a música da abertura. Para pular, toque fora do botão de som ou aperte Enter, Espaço ou Esc. Para assistir outra vez, abra **Como jogar e instalar → Rever abertura**. Com a preferência de movimento reduzido do sistema, o jogo exibe uma versão curta com o brasão.
 
 | Casa de Nara | Saída pelo sul |
 |---|---|
@@ -114,7 +137,7 @@ Escolha História, Normal ou Desafio ao começar. Você pode mudar a dificuldade
 | Esquivar e usar poção | X e H |
 | Técnica de exploração ou combate | Q |
 | Pousar ou soltar a coruja | C |
-| Alternar entre Lia e Lari | T |
+| Troca rápida, grupo, modo foto | T, G, F |
 | Mochila, diário, talentos, mapa | I, J, K, N |
 | Menu, fechar painel, som | P, Esc, M |
 
@@ -130,7 +153,7 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 ## Jogar sem internet
 
-No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O download inclui a galeria e usa cerca de 80 MB. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
+No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O jogo completo usa 30,75 MB de recursos antes da sobrecarga do navegador. As folhas originais da galeria ficam disponíveis com conexão ou no HTML portátil. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
 
 ## Progresso e pós-jogo
 
@@ -140,13 +163,15 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.6.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+O HTML portátil inclui a galeria e pesa cerca de 107 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
+
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.7.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.6/RELATORIO.md). O arquivo lia-adventure-jogo.html e a pasta game/ preservam versões anteriores.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.7/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.7, abra a raiz do site.
 
 <details><summary>Galerias das edições anteriores</summary>
 
