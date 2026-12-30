@@ -43,9 +43,32 @@ const atelier305=(()=>{
   }
   c.setAttribute('aria-hidden','true');return c;
  }
+ // Uma única máscara de 160 × 70 para sombras sobre o piso, sob os atores.
+ let cloud;
+ function cloudShade(sky){
+  if(sky.inside||sky.night>.8||sky.rain>.65||options.weather===false)return;
+  if(!cloud){
+   cloud=document.createElement('canvas');cloud.width=160;cloud.height=70;
+   const g=cloud.getContext('2d');
+   for(const [x,y,r] of [[24,41,20],[46,32,29],[70,44,21],[94,31,30],[119,43,23],[137,39,19]]){
+    const layer=g.createRadialGradient(x,y,1,x,y,r);
+    layer.addColorStop(0,'#13234c');layer.addColorStop(.58,'#14274be8');layer.addColorStop(1,'#13234c00');
+    g.fillStyle=layer;g.fillRect(x-r,y-r,r*2,r*2);
+   }
+  }
+  ctx.save();ctx.globalAlpha=.16*(1-sky.night)*(1-sky.rain);
+  const drift=options.motion===false?0:runtime.time*8+sky.windTime*18;
+  for(let i=0;i<3;i++){
+   const x=(i*631+drift-runtime.camX+5100)%Math.max(1900,VW+640)-640;
+   const y=(i*359-runtime.camY+3200)%Math.max(960,VH+280)-280;
+   if(x<VW&&y<VH)ctx.drawImage(cloud,Math.round(x),Math.round(y),640,280);
+  }
+  ctx.restore();
+ }
  function light(a){
   if(!skyPower())return;
   const sky=skyState(),wood=['forest','bosque','templepath','jardins','vale'].includes(state.area);
+  cloudShade(sky);
   if(!wood&&!a.room&&!skyVaults.has(state.area))return;
   const shade=Math.max(0,1-sky.night*.92-sky.rain);
   if(!a.room&&shade<.08)return;
@@ -71,6 +94,17 @@ const atelier305=(()=>{
    const x=u+(wood?Math.sin(t*.36+u)*20:0),y=a.room?68:Math.floor(runtime.camY/height)*height;
    for(let j=0;j<(a.room?1:3);j++){
     const o=y+j*height;
+    if(a.room&&shade>.05){
+     // A projeção acompanha o feixe e a cor do vidro da oficina ou da corte.
+     ctx.save();ctx.translate(x+58,193);ctx.transform(1,0,.45,.75,0,0);
+     ctx.globalAlpha=.15*shade;
+     ctx.fillStyle=state.area==='room2'?'#ff994c':/^room[348]$/.test(state.area)?'#8de4ff':'#ffe1a6';
+     for(let i=-1;i<=1;i++){
+      ctx.fillRect(i*17-7,0,14,18);ctx.fillRect(i*17-7,22,14,24);
+      ctx.fillRect(i*17-7,-10,14,7);ctx.fillRect(i*17-4,-15,8,5);
+     }
+     ctx.restore();
+    }
     const color=wood?'255,253,171':a.room?'255,195,106':'161,208,255';
     const g=ctx.createLinearGradient(0,o,0,o+height);
     g.addColorStop(0,'rgba('+color+',0)');

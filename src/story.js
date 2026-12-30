@@ -139,7 +139,7 @@ function showDlgLine() {
     };
     if (duoExpr[key]) key = duoExpr[key];
   }
-  const art = folk305.portrait(line) || IMG[key] || IMG['lia-expr-normal'];
+  const art = (line.hero && ensemble308.portrait(line.hero,line.mood)) || folk305.portrait(line) || IMG[key] || IMG['lia-expr-normal'];
   img.src = art.src || (art.src = art.toDataURL());
   img.alt = line.name;
 }
@@ -192,6 +192,10 @@ function npcDialogue(npc) {
         img: 'lari-expr-angry',
         text: ptBR.story_dialogo_so_tem_um_problema_os_slimes_roxos_invadiram,
       },
+      {name:'Alice',hero:'alice',mood:'focus',text:ptBR.campo308_alice},
+      {name:'Luccas',hero:'luccas',mood:'resolve',text:ptBR.campo308_luccas},
+      {name:'Julia',hero:'julia',mood:'concern',text:ptBR.campo308_julia},
+      {name:'Dani',hero:'dani',mood:'happy',text:ptBR.campo308_dani},
       {
         name: 'Lari',
         img: 'lari-expr-smug',

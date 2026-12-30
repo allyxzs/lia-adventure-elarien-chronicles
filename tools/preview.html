@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../">
-<title>Ateliê de Elarien · 3.0.5</title>
+<title>Ateliê de Elarien · 3.0.8</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:22px;background:#0b252e;color:#ffe9bd;font:16px/1.5 system-ui}
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #b58752;margin-bottom:18px}
@@ -18,7 +18,7 @@ canvas{display:block;image-rendering:pixelated;background:repeating-conic-gradie
 #note{color:#a4c4bd;font-size:.9rem}#subject{max-width:245px}#timeline{overflow-x:auto}label{max-width:100%}
 @media(max-width:600px){body{padding:10px}section{gap:8px}figure{width:100%}canvas:not(#strip){margin:auto}header a{font-size:13px}}
 </style>
-<header><div><small>THE LIVING CANVAS · 3.0.5</small><h1>Ateliê de Elarien</h1></div><a href="index.html">Abrir jogo</a></header>
+<header><div><small>SEIS CAMINHOS · 3.0.8</small><h1>Ateliê de Elarien</h1></div><a href="index.html">Abrir jogo</a></header>
 <section>
 <label>Grupo <select id="group"></select></label>
 <label>Modelo <select id="subject"></select></label>
@@ -27,7 +27,7 @@ canvas{display:block;image-rendering:pixelated;background:repeating-conic-gradie
 </section>
 <main>
 <figure id="previous" hidden><figcaption>Referência 3.0.4</figcaption><canvas id="old" width="256" height="208"></canvas></figure>
-<figure><figcaption id="caption">3.0.5</figcaption><canvas id="stage" width="256" height="208"></canvas></figure>
+<figure><figcaption id="caption">3.0.8</figcaption><canvas id="stage" width="256" height="208"></canvas></figure>
 </main>
 <section>
 <label>Escala <select id="zoom"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
@@ -60,6 +60,8 @@ const $=k=>document.getElementById(k),ctx=$('stage').getContext('2d'),options={m
 <script src="data/contracts.js"></script>
 <script src="src/physics.js"></script>
 <script src="src/group.js"></script>
+<script src="src/travelers308.js"></script>
+<script src="src/ensemble308.js"></script>
 <script src="src/loader.js"></script>
 <script src="src/animation.js"></script>
 <script src="src/heroes.js"></script>

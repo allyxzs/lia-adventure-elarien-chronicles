@@ -254,3 +254,12 @@ function mixLandscape(s) {
     }
   }
 }
+
+// Um clique por mudança de página. O controle de som não toca ao ser desligado.
+let lastMenuSound=-1;
+document.addEventListener('click',event=>{
+  if(!event.target.closest('#tabs button, #btn-pause, #btn-inventory, .team button') ||
+    audioCtx?.state!=='running'||document.hidden||audioCtx.currentTime-lastMenuSound<.075)return;
+  lastMenuSound=audioCtx.currentTime;
+  beep(614,.055,'triangle',.045);
+},true);

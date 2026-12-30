@@ -2,7 +2,7 @@
 import browser as t
 import base64, csv, os, sys, json
 from urllib.parse import quote
-out=t.root/'docs/3.0.5'
+out=t.root/'docs/3.0.8'
 record='--record' in sys.argv
 t.errors=[]
 with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directory=t.root)) as s,t.sync_playwright() as pw:
@@ -20,7 +20,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
     assert p.locator('#old').is_visible()
     p.click('#prev')
     if record:p.screenshot(path=out/'atelie.jpg',quality=92,full_page=True)
-    for group in ['Moradores','Guardiões','Criaturas','Objetos','Cenário','Companheiros','Protagonistas']:
+    for group in ['Viajantes','Moradores','Guardiões','Criaturas','Objetos','Cenário','Companheiros','Protagonistas']:
         p.select_option('#group',group)
         p.click('#next')
         assert p.evaluate("studio305.current.group") == group
@@ -70,12 +70,12 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
             wr=csv.writer(f,lineterminator='\n')
             wr.writerow('grupo id nome ação direção quadros ms tempos_ms contato_1aN distintos borda prioridade repetição eventos sons ambiente interrupção transição âncora estado inspeção evidência'.split())
             for r in rows:
-                source={'Moradores':'folk305.pose','Guardiões':'creatures305.draw','Criaturas':'creatures305.draw','Protagonistas':'heroLocomotion / actionPose','Companheiros':'companions / perchedOnLia','Cenário':'Landscape305.queue','Objetos':'render'}[r[0]]
+                source={'Viajantes':'travelers308.draw','Moradores':'folk305.pose','Guardiões':'creatures305.draw','Criaturas':'creatures305.draw','Protagonistas':'heroLocomotion / actionPose','Companheiros':'companions / perchedOnLia','Cenário':'Landscape305.queue','Objetos':'render'}[r[0]]
                 wr.writerow(r[:-1]+[source+' · renderizado no ateliê','verificar repetição' if r[9]<2 else 'rever borda' if r[10] else 'pixels e tempos OK','../../tools/preview.html#'+quote(r[-1],safe='')])
-        for group,key in [('Protagonistas','protagonistas'),('Companheiros','companheiros'),('Criaturas','criaturas'),('Guardiões','guardioes'),('Cenário','objetos'),('Objetos','animados')]:
+        for group,key in [('Viajantes','viajantes'),('Protagonistas','protagonistas'),('Companheiros','companheiros'),('Criaturas','criaturas'),('Guardiões','guardioes'),('Cenário','objetos'),('Objetos','animados')]:
             img=p.evaluate("""group=>{
               const list=studio305.tracks.filter(t=>t.group===group);
-              const all=['Protagonistas','Companheiros'].includes(group);
+              const all=['Viajantes','Protagonistas','Companheiros'].includes(group);
               const names=new Set();
               const show=list.filter(t=>{
                 if(all)return (t.dir==='down'||t.dir==='left')&&(!names.has(t.key+t.action)||t.dir==='down')&&names.add(t.key+t.action);
@@ -94,9 +94,6 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
               return c.toDataURL('image/webp',.98).split(',')[1]
             }""",group)
             (out/(key+'.webp')).write_bytes(base64.b64decode(img))
-        for name,url in p.evaluate("""()=>Object.fromEntries(Landscape305.materials.map(k=>[k,Landscape305.swatch(k).toDataURL().split(',')[1]]))""").items():
-            (out/'tiles').mkdir(exist_ok=True)
-            (out/'tiles'/(name+'.png')).write_bytes(base64.b64decode(url))
     assert not t.errors,t.errors
     assert all(not r[10] and r[9]>=2 for r in rows)
     b.close()

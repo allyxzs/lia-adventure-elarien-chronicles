@@ -57,8 +57,12 @@ function groupMenu() {
   const list = el('div', '', page, 'team');
   for (const [id, [name, style, summary]] of Object.entries(party)) {
     const card = el('article', '', list);
-    const im = IMG[id + '0'] || IMG[actorTrack305(id, 'idle').frames[0].id];
-    card.append(crop(im, 0, 0, im.width, im.height));
+    const art=el('canvas','',card);
+    art.dataset.hero=id;
+    art.width=192;art.height=123;
+    art.setAttribute('aria-hidden','true');
+    card.style.setProperty('--team-color',ensemble308.accent(id));
+    if(id===state.activeChar)card.classList.add('leader');
     el('h3', name, card);
     el('strong', style, card);
     el('p', summary, card);
@@ -79,6 +83,7 @@ function groupMenu() {
       current || !state.lariMet || runtime.swapCd > 0,
     );
   }
+  ensemble308.cards(list);
   if (runtime.swapCd > 0) el('p', ptBR.group_retome_a_partida_por_um);
 }
 function travelerStrike(mult, hx, hy, skill, charged) {
@@ -120,74 +125,37 @@ function travelerStrike(mult, hx, hy, skill, charged) {
 }
 // A distância percorrida move as pernas. Preparação e contato seguem o relógio de dano.
 function drawTraveler(x, y) {
-  const id = state.activeChar,
-    m = runtime.heroMotion,
-    swing = runtime.swing;
-  const dir = swing?.dir || state.dir,
-    side = ['left', 'right'].includes(dir);
-  const walk = runtime.moving && !heroAction(),
-    phase = walk ? (m?.time || 0) * Math.PI * 2 : 0;
-  const step = Math.sin(phase),
-    lift = Math.abs(step),
-    leap = heroAction() === 'dodge';
-  const t = swing ? Math.min(1, swing.age / swing.duration) : 0;
-  const hit = Math.sin(Math.PI * Math.min(1, t * 1.4));
-  const pose = side ? (leap || lift > 0.62 || hit > 0.74 ? 3 : 1) : dir === 'up' ? 2 : 0;
-  const im = IMG[id + pose],
-    color = travelers[id][3],
-    [dx, dy] = heading(dir);
-  const bob = options.motion
-    ? Math.round(lift * (runtime.running ? 6 : 3) + (walk ? 0 : Math.sin(runtime.time * 3)))
-    : 0;
-  ctx.save();
-  ctx.translate(x + Math.round(dx * hit * 9), y + Math.round(dy * hit * 9) - bob - (leap ? 6 : 0));
-  if (runtime.over) {
-    ctx.translate(-35, -10);
-    ctx.rotate(Math.PI / 2);
+  const id=state.activeChar, m=runtime.heroMotion, a=runtime.swing;
+  const speaker=speaker305(id);
+  let dir=a?.dir||state.dir, action=heroAction(), phase=0;
+  if(runtime.over) {
+    action='fall';
+    phase=(performance.now()-runtime.fallStart)/660;
+  } else if(a) {
+    action=a.skill?'skill':'attack';
+    phase=a.age<a.impact ? .4*a.age/a.impact : .4+.6*(a.age-a.impact)/(a.duration-a.impact);
+  } else if(action==='dodge') {
+    const d=runtime.dash;
+    dir=d.x?(d.x>0?'right':'left'):d.y>0?'down':'up';
+    phase=1-d.life/.17;
+  } else if(action==='hurt')phase=1-runtime.hurt/.24;
+  else if(action==='charge')phase=((performance.now()-runtime.charging)/580)%1;
+  else if(runtime.dialogue) {
+    action=speaker?'talk':'idle';
+    if(speaker)dir='down';
+    phase=runtime.time/(speaker ? .98 : 2.6)%1;
+  } else if(action==='pick'||action==='interact'){
+    action='interact';phase=1-runtime.gesture/.35;
+  } else if(action==='victory')phase=(1.15-runtime.gesture)/.8;
+  else if(action==='bond'){
+    action='rest';phase=runtime.time%2.8/2.8;
+  } else if(m?.hero===id&&(m.name==='walk'||m.name==='run')){
+    action=m.name;phase=m.time;
+  } else {
+    action=runtime.ward>0?'defend':'idle';
+    phase=runtime.time/travelers308.rigs[id].period%1;
   }
-  if (runtime.hurt > 0) ctx.translate(-dx * 4, -dy * 4);
-  ctx.save();
-  if (dir === 'left') ctx.scale(-1, 1);
-  if (!side && walk) {
-    ctx.drawImage(im, 0, 0, 96, 82, -48, -110, 96, 82);
-    for (const h of [-1, 1]) {
-      const origin = h < 0 ? 0 : 48,
-        raised = Math.max(0, Math.round(h * step * 6));
-      ctx.drawImage(im, origin, 82, 48, 30, origin - 48, -28 - raised, 48, 30);
-    }
-  } else ctx.drawImage(im, -48, -110);
-  ctx.restore();
-  if (swing || heroAction() === 'charge') {
-    ctx.translate(0, -39);
-    ctx.rotate(Math.atan2(dy, dx));
-    ctx.fillStyle = color;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    const reach = 28 + Math.round(55 * hit);
-    if (id === 'luccas') {
-      ctx.fillStyle = '#582b28';
-      ctx.fillRect(reach - 60, -3, 84, 6);
-      ctx.fillStyle = '#ffda81';
-      ctx.fillRect(reach + 10, -6, 6, 12);
-      ctx.fillStyle = color;
-      for (let i = 0; i < 6; i++) ctx.fillRect(reach + 16 + i * 4, i - 6, 4, 12 - 2 * i);
-    } else if (id === 'alice') {
-      for (let i = -5; i <= 5; i++) ctx.fillRect(40 - i * i, -2 + i * 6, 5, 7);
-      ctx.fillStyle = '#fff0d0';
-      ctx.fillRect(reach - 33, -1, 38, 3);
-    } else {
-      const circle = id === 'dani' || swing?.skill;
-      for (let i = 0; i < 2; i++) {
-        ctx.beginPath();
-        ctx.arc(0, 0, reach + 12 * i, circle ? 0 : -1.45, circle ? Math.PI * 2 : 1.45);
-        ctx.stroke();
-        for (let n = 0; n < 8; n++) {
-          const a = n * 0.785 + t * 4;
-          ctx.fillRect(Math.round(reach * Math.cos(a)), Math.round(reach * Math.sin(a)), 4, 4);
-        }
-        ctx.strokeStyle = '#fff4ce';
-      }
-    }
-  }
-  ctx.restore();
+  travelers308.draw(ctx,id,action,dir,phase,x,y,{
+    charged:a?.charged||a?.combo===3, motion:options.motion, particles:options.particles&&!runtime.economy
+  });
 }

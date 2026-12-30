@@ -124,7 +124,7 @@ loadAssets()
     $('btn-start').disabled = $('btn-continue').disabled = false;
     titleReady=true;
     prepareSolstice();
-    $('load').textContent = 'v3.0.7';
+    $('load').textContent = 'v3.0.8';
     opening.loaded();
   })
   .catch((err) => {

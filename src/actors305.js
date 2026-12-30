@@ -98,7 +98,7 @@ function actorHeart305(t,i,x,y,flip=false) {
 }
 function speaker305(hero) {
   const line=runtime.dialogue?.[runtime.dlgIdx];
-  return line && line.name===(hero==='lia'?'Lia':'Lari');
+  return line && line.name===party[hero]?.[0];
 }
 // Círculo de pétalas na mão de Lari. Abertura maior no Prisma. Na
 // barreira, as pontas ficam distribuídas em volta do corpo.

@@ -103,11 +103,22 @@ function tickHeroMotion(dt) {
       hero,
       area: state.area,
       mate: runtime.mate,
+      mateX: runtime.mate?.x,
+      mateY: runtime.mate?.y,
+      followPhase: 0,
       x: state.x,
       y: state.y,
       time: 0,
       frame: 0,
     };
+  // A companheira pode andar enquanto a líder está parada ou ficar presa na curva.
+  // Amostrar o próprio percurso evita deslizar e ignora saltos entre pontos seguros.
+  if (m.mate) {
+    const distance = Math.hypot(m.mate.x - m.mateX, m.mate.y - m.mateY);
+    m.followPhase = distance >= 60 ? 0 : (m.followPhase + distance / 106) % 1;
+    m.mateX = m.mate.x;
+    m.mateY = m.mate.y;
+  }
   const travel = Math.hypot(state.x - m.x, state.y - m.y);
   const moving = runtime.moving && travel > 0.01 && travel < 60;
   const name = heroAction() || (moving ? (runtime.running ? 'run' : 'walk') : 'idle');
@@ -126,12 +137,13 @@ function tickHeroMotion(dt) {
   if (run || name === 'walk') {
     const track = actorTrack305(cadence, name, state.dir);
     // O percurso controla o apoio. Raízes desaceleram até os passos, paredes os silenciam.
-    const cycle = run ? track.duration * 265 : 106;
+    const rig = travelers[hero] && travelers308.rigs[hero];
+    const cycle = rig ? rig.stride : run ? track.duration * 265 : 106;
     const before = m.time;
     m.time = (before + travel / cycle) % 1;
-    m.frame = trackFrame(track,m.time);
+    m.frame = rig ? travelers308.sample(name,m.time).i : trackFrame(track,m.time);
     // Detecta a passagem pelo contato, mesmo que uma queda de FPS salte o quadro.
-    const first = run ? track.frames[0].duration / track.duration : 0.125;
+    const first = rig ? 0.24 : run ? track.frames[0].duration / track.duration : 0.125;
     if (Math.floor((before - first) * 2) !== Math.floor((before + travel / cycle - first) * 2)) {
       m.event = 'passo';
       if (typeof stepSound === 'function') stepSound(run);
@@ -163,6 +175,29 @@ function idleBreath(img, x, y, h, age) {
   ctx.drawImage(img, 0, 0, img.width, cut, left, base - 1, w, top);
   ctx.drawImage(img, 0, cut - 1, img.width, img.height - cut + 1, left, base + top - 1, w, h - top + 1);
 }
+// Só as pontas atrás do ombro respondem à inércia. O rosto, o apoio da
+// coruja, a mão e os pés permanecem no quadro registrado originalmente.
+function flowingHair308(track, i, phase, x, y) {
+  const frame = track.frames[i], img = IMG[frame.id];
+  const left = track.dir === 'left', run = track.action === 'run';
+  const width = run ? 49 : 56, cut = left ? 144 - width : 0;
+  const u = Math.round(x - 72), v = Math.round(y - 132);
+  const inner = left ? 0 : width;
+  ctx.drawImage(img, inner, 0, 144 - width, 144, u + inner, v, 144 - width, 144);
+  const end = run ? 96 : 100;
+  ctx.drawImage(img, cut, end, width, 144 - end, u + cut, v + end, width, 144 - end);
+  const amp = run ? 4 : track.hero === 'lia' ? 3 : 2;
+  for (let z = 0; z < width; z += 7) {
+    const w = Math.min(7, width - z), sx = left ? cut + z : width - z - w;
+    const wave = Math.sin(phase * Math.PI * 4 - z * 0.045);
+    const drift = Math.round(amp * Math.min(1, z / 28) * wave);
+    ctx.drawImage(img, sx, 0, w, end, u + sx, v + drift, w, end);
+  }
+  if (track.hero === 'lia') {
+    const [dx, h] = frame.perch;
+    perchedOnLia(x + dx, y, h, track.dir);
+  }
+}
 function heroLocomotion(hero, x, y, dir, walking, running, frame) {
   const m=runtime.heroMotion;
   const own=m?.hero===hero&&m.area===state.area;
@@ -171,7 +206,13 @@ function heroLocomotion(hero, x, y, dir, walking, running, frame) {
   const track=actorTrack305(hero,action,action==='talk'?'down':dir||'down');
   let i;
   if(action==='walk'||action==='run'){
-    if(own&&m.name===action)i=trackFrame(track,m.time);
+    const phase = own && m.name===action ? m.time :
+      !own && m?.mate && m.mate===runtime.mate ? m.followPhase : null;
+    if (phase != null) {
+      i=trackFrame(track,phase);
+      if ((dir==='left'||dir==='right') && options.motion!==false && !runtime.economy)
+        return flowingHair308(track,i,phase,x,y);
+    }
     else if(action==='run')i=actorPhase305(track,runtime.time);
     else i=frame%track.frames.length;
   }else {
@@ -205,10 +246,12 @@ function drawSwing(x, y, a) {
   const track=actorTrack305(a.hero,strong&&!a.counter?'finish':magic?'cast':'attack',a.dir);
   const windup = a.age < a.impact;
   const tPose = windup ? a.age / a.impact : (a.age - a.impact) / (a.duration - a.impact);
-  const reach =
-    options.motion === false
-      ? 0
-      : Math.round(windup ? -3 * Math.sin(tPose * Math.PI) : (strong ? 7 : 4) * (1 - tPose) ** 2);
+  // A mão de Lari termina a projeção mais cedo. Lia transfere o peso para
+  // a passada e volta com leve contramovimento antes de firmar a guarda.
+  const extension = magic ? (strong ? 4 : 3) : (strong ? 8 : 5);
+  const preload = Math.sin(Math.PI * tPose) * (magic ? 2 : strong ? 5 : 3);
+  const settle = extension * (1 - tPose) ** (magic ? 3 : 2) - Math.sin(tPose * Math.PI) * 2;
+  const reach = options.motion === false ? 0 : Math.round(windup ? -preload : settle);
   const [dx, dy] = heading(a.dir);
   x += dx * reach;
   y += dy * reach;

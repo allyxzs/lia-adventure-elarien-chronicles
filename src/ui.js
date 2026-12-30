@@ -75,7 +75,15 @@ function pause() {
   panel(ptBR.ui_jornada, true);
   button(ptBR.ui_grupo,groupMenu);button(ptBR.ui_modo_foto,photoMenu);
   const ribbon = el('div', '', page, 'journey-banner');
-  for(const who of state.lariMet ? ['lia-expr-happy','lari-expr-smile'] : ['lia-expr-happy','owl']) {
+  if(state.lariMet){
+    ribbon.classList.add('six');
+    for(const id of Object.keys(party)){
+      const c=el('canvas','',ribbon,id===state.activeChar?'current':'');
+      c.width=c.height=64;c.title=party[id][0];
+      c.style.borderColor=ensemble308.accent(id);
+      c.getContext('2d').drawImage(ensemble308.portrait(id,id===state.activeChar?'happy':'neutral'),0,0);
+    }
+  }else for(const who of ['lia-expr-happy','owl']) {
     const portrait=IMG[who];
     if (portrait) ribbon.append(crop(portrait,0,0,portrait.width,portrait.height));
   }
@@ -719,7 +727,11 @@ function settings() {
     r.min = min;
     r.max = max;
     r.value = options[k];
+    const value=el('output','',label);
+    const show=()=>value.textContent=r.value+(k==='speed'?' ms':'%');
+    show();
     r.oninput = () => {
+      show();
       options[k] = +r.value;
       applyOptions();
     };

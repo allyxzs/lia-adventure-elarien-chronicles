@@ -2,13 +2,14 @@
 function heroBadge(){
   const art=$('hero-badge');
   const key=travelers[state.activeChar]?state.activeChar+ptBR.hud_face:(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
-  if(art.dataset.key===key || !IMG[key])return;
-  const pen=art.getContext('2d'),im=IMG[key];
+  const badgeKey=key+(state.hp<state.maxHp*.25?'!':'');
+  if(art.dataset.key===badgeKey || !IMG[key])return;
+  const pen=art.getContext('2d'),im=travelers[state.activeChar]?ensemble308.portrait(state.activeChar,state.hp<state.maxHp*.25?'sad':'resolve'):IMG[key];
   pen.imageSmoothingEnabled=false;
   pen.clearRect(0,0,68,68);
   const h=66,w=Math.round(h*im.width/im.height);
   pen.drawImage(im,Math.round((68-w)/2),2,w,h);
-  art.dataset.key=key;
+  art.dataset.key=badgeKey;
 }
 function vitalFeedback(){
   const ratio=100*state.hp/state.maxHp;
