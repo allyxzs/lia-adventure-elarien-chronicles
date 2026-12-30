@@ -21,6 +21,7 @@ def test(c):
     c.set_offline(True)
     p.reload()
     p.wait_for_selector('#btn-continue:enabled')
+    if p.locator('#opening:visible').count():p.keyboard.press('Escape')
     p.click('#btn-continue')
     p.locator('#page article button').first.click()
     assert p.evaluate("playing()&&Math.abs(state.x-"+str(x)+")<6")
