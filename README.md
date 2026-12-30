@@ -1,44 +1,49 @@
-# Lia Adventure 3.0.9 — Maré de Brasas
+# Lia Adventure 3.1.0 — Entre Sóis e Luas
 
-[![Menu da edição Maré de Brasas, com a baía e o castelo de Elarien](docs/3.0.9/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+[![Lia, Lari, Luccas, Dani, Alice e Julia na capa de Entre Sóis e Luas](docs/3.1.0/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Novidades](#maré-de-brasas) · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.9](docs/3.0.9/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Novidades](#entre-sóis-e-luas) · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.1.0](docs/3.1.0/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
-## Maré de Brasas
+## Entre Sóis e Luas
 
-| Julia · Padrão | Julia · Guardiã da Floresta |
+| Um dia na vila em cinco segundos | A vigília da Corujinha |
 |---|---|
-| ![Julia lança o leque de brasas e acerta um slime de dia](docs/3.0.9/julia.gif) | ![Com a capa verde, Julia usa a coroa de fogo à noite](docs/3.0.9/guardia.gif) |
+| ![A praça do amanhecer até a noite e o relógio em detalhe](docs/3.1.0/ciclo.gif) | ![A cidade iluminada na nova abertura](docs/3.1.0/vigilia.gif) |
 
-Converse com Lari nos Campos. Pressione **G** ou abra **Pausa → Grupo**. No cartão de Julia, entre em **Skins de Julia** e selecione **Equipar**. A camisa branca e a saia verde-musgo são o visual padrão. A skin **Guardiã da Floresta** traz de volta a capa verde e a trança. A troca é gratuita e cada partida guarda sua escolha.
+Na praça, observe as sombras se deslocarem e as janelas se iluminarem aos poucos. O relógio no canto da tela mostra a hora e o céu. Um dia inteiro leva oito minutos de jogo. A pausa congela a hora.
 
-[![O jogador equipa a Guardiã da Floresta e volta ao traje padrão](docs/3.0.9/provador.gif)](docs/3.0.9/guardia.jpg)
+[Amanhecer · 05h](docs/3.1.0/luz-9.jpg) · [Manhã · 07h](docs/3.1.0/luz-87.jpg) · [Tarde · 12h](docs/3.1.0/luz-186.jpg) · [Anoitecer · 17h](docs/3.1.0/luz-264.jpg) · [Noite · 20h30](docs/3.1.0/luz-378.jpg)
 
-### Como usar o fogo
+### Seis novos trajes e um parceiro por aventureiro
 
-- **Espaço** lança um leque de brasas à frente de Julia. Segure e solte para prolongar a queimadura.
-- **Q** cria uma coroa de fogo que atinge inimigos ao redor, atordoa criaturas comuns e protege contra o próximo acerto por até 1,8 segundo.
-- A queimadura continua quando outro personagem assume a liderança. As duas roupas têm os mesmos poderes.
+Use **G → Skins** no cartão do personagem e selecione **Equipar**. Cada partida lembra suas escolhas. Os trajes são gratuitos e mantêm os poderes de cada personagem. Julia também pode vestir **Guardiã da Floresta** no [provador](docs/3.1.0/provador.jpg).
 
-| Coroa de fogo em combate | Descanso sob o luar |
-|---|---|
-| [![Julia envolve um slime com chamas na floresta](docs/3.0.9/chamas.webp)](docs/3.0.9/chamas.webp) | [![Julia descansa junto à fogueira à beira do lago](docs/3.0.9/luar.jpg)](docs/3.0.9/luar.jpg) |
+[![Trajes originais, seis novas skins e cada dupla em movimento](docs/3.1.0/trajes.png)](docs/3.1.0/trajes.png)
 
-[Conheça as novas passagens de Elarien](#travessias) · [Veja o provador em tela cheia](docs/3.0.9/trajes.jpg)
+| Personagem | Novo traje | Parceiro | O que procurar |
+|---|---|---|---|
+| [Lia](docs/3.1.0/campo-lia.jpg) | Cavaleira da Lua | Corujinha | Tochas dos enigmas |
+| [Lari](docs/3.1.0/campo-lari.jpg) | Íris do Vale | Mel, a ovelha | Rastros |
+| [Luccas](docs/3.1.0/campo-luccas.jpg) | Lança das Marés | Bruma, a raposa polar | Baús fechados |
+| [Dani](docs/3.1.0/campo-dani.jpg) | Noite Estrelada | Amora, a coelha | Flores de Elarien |
+| [Alice](docs/3.1.0/campo-alice.jpg) | Flecha de Jade | Flecha, a andorinha | Saídas livres |
+| [Julia](docs/3.1.0/campo-julia.jpg) | Chama Solar | Fagulha, o dragão de brasa | Fogueiras |
+
+Com um dos quatro novos parceiros, abra **Pausa → Pedir pista**. Siga as marcas por nove segundos. A pista indica a direção de um alvo na área atual. Se não houver nenhum, o parceiro avisa. Há também a opção **Acariciar**.
 
 ## Seis caminhos
 
-[![Lia, Lari, Luccas, Dani, Alice e Julia se encontram na ponte ao amanhecer](docs/3.0.9/encontro.gif)](docs/3.0.9/circle.jpg)
+[![Lia, Lari, Luccas, Dani, Alice e Julia se encontram na ponte ao amanhecer](docs/3.1.0/encontro.gif)](docs/3.1.0/circle.jpg)
 
-A coruja cruza o vale e uma luz aparece entre as ruínas. Siga o voo até o encontro dos seis aventureiros. Cada um tem uma cena própria. Na primeira conversa com Lari nos Campos, repare em quem percebe o perigo e em quem abre a passagem.
+Em 14 cenas, a Corujinha sobrevoa a [cidade à noite](docs/3.1.0/vigil.jpg), passa pela [janela de Lia](docs/3.1.0/home.jpg) e cruza o [porto ao entardecer](docs/3.1.0/sails.jpg). Siga o voo até o encontro dos seis aventureiros. Cada um tem uma cena própria. Na primeira conversa com Lari nos Campos, repare em quem percebe o perigo e em quem abre a passagem.
 
 | O despertar de Elarien | Entre as ruínas |
 |---|---|
-| ![A coruja sobre o vale](docs/3.0.9/dawn.jpg) | ![Um cristal se acende no arco de pedra](docs/3.0.9/shadow.jpg) |
+| ![A coruja sobre o vale](docs/3.1.0/dawn.jpg) | ![Um cristal se acende no arco de pedra](docs/3.1.0/shadow.jpg) |
 | **Lia e a coruja** | **Lari e Mel** |
-| ![A espada de Lia](docs/3.0.9/lia.jpg) | ![A magia de Lari](docs/3.0.9/lari.jpg) |
+| ![A espada de Lia](docs/3.1.0/lia.jpg) | ![A magia de Lari](docs/3.1.0/lari.jpg) |
 
 **P** pausa ou retoma. **E**, **→** e um toque na cena avançam para a próxima fala. **Esc** ou **Pular abertura** levam ao menu. Para ouvir a música, ative **Ouvir tema** e ajuste o volume ao lado. A opção **Rever abertura** fica no título. Com movimento reduzido, a primeira exibição termina após o brasão e a repetição mostra os planos sem movimento.
 
@@ -46,19 +51,19 @@ A coruja cruza o vale e uma luz aparece entre as ruínas. Siga o voo até o enco
 
 | Luccas avança com a lança | Dani forma um círculo de luz |
 |---|---|
-| ![Estocada e avanço de Luccas](docs/3.0.9/luccas.gif) | ![Pulso ao redor de Dani](docs/3.0.9/dani.gif) |
-| **Alice abre um leque de flechas** | **Julia na abertura** |
-| ![Tiro e técnica de Alice](docs/3.0.9/alice.gif) | [![Julia invoca a coroa de fogo entre as árvores](docs/3.0.9/julia.jpg)](docs/3.0.9/julia.jpg) |
+| ![Estocada e avanço de Luccas](docs/3.1.0/luccas.gif) | ![Pulso ao redor de Dani](docs/3.1.0/dani.gif) |
+| **Alice abre um leque de flechas** | **Julia e Fagulha** |
+| ![Tiro e técnica de Alice](docs/3.1.0/alice.gif) | ![Julia invoca a coroa de fogo entre as árvores](docs/3.1.0/julia.gif) |
 
-As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.0.9/campos.jpg), o [combate](docs/3.0.9/interface/combate.jpg), o [lago](docs/3.0.9/interface/lago.jpg) e a [abertura em tela vertical](docs/3.0.9/abertura-mobile.jpg).
+As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.1.0/campos.jpg), o [combate](docs/3.1.0/interface/combate.jpg), o [lago](docs/3.1.0/interface/lago.jpg) e a [abertura em tela vertical](docs/3.1.0/abertura-mobile.jpg).
 
-No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [relatório da edição](docs/3.0.9/RELATORIO.md) e o [histórico das versões](CHANGELOG.md).
+No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [relatório da edição](docs/3.1.0/RELATORIO.md) e o [histórico das versões](CHANGELOG.md).
 
 ## Escolha do grupo
 
 Depois de conversar com Lari nos Campos, pressione **G** ou toque em **Pausa → Grupo**. Você pode escolher entre seis personagens. Todos compartilham vida, energia, equipamento e progresso. **T** alterna Lia e Lari e traz Lia de volta quando outro integrante está em campo.
 
-[![Seleção dos seis personagens na versão 3.0.9](docs/3.0.9/grupo.jpg)](docs/3.0.9/grupo.jpg)
+[![Seleção dos seis personagens na versão 3.1.0](docs/3.1.0/equipe.jpg)](docs/3.1.0/equipe.jpg)
 
 | Personagem | Ataque | Técnica com Q |
 |---|---|---|
@@ -70,6 +75,8 @@ Depois de conversar com Lari nos Campos, pressione **G** ou toque em **Pausa →
 A coruja e Mel continuam essenciais nos enigmas. Volte a Lia para acender tochas e a Lari para investigar rastros com Mel.
 
 **F** ou **Pausa → Modo foto** congela a ação. Escolha um enquadramento, aplique Pôr do sol, Aurora ou Herbário e salve o PNG. A primeira exportação libera a moldura Flor de Elarien. Em **Diário → Conquistas**, acompanhe os 17 marcos da jornada.
+
+### Registros da 3.0.9
 
 | Modo foto na praça | Entrada na casa de Nara |
 |---|---|
@@ -191,7 +198,7 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/3.0.9/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
+<img src="docs/3.1.0/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
 
 </details>
 
@@ -209,13 +216,13 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 O HTML portátil inclui a galeria e pesa cerca de 108 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.9.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.1.0.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.9/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.9, abra a raiz do site.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.1.0/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.1.0, abra a raiz do site.
 
 <details><summary>Galerias das edições anteriores</summary>
 
