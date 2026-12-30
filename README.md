@@ -1,16 +1,42 @@
-# Lia Adventure 3.0.7 — Retratos de Elarien
+# Lia Adventure 3.0.8 — Seis caminhos
 
-[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.5/interface/inicio.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.8/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#galeria-da-versão-305) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.7](docs/3.0.7/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.8](docs/3.0.8/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
-## Retratos de Elarien
+## Seis caminhos
+
+[![Lia, Lari, Luccas, Dani, Alice e Julia se encontram na ponte ao amanhecer](docs/3.0.8/encontro.gif)](docs/3.0.8/circle.jpg)
+
+A coruja cruza o vale e uma luz aparece entre as ruínas. Siga o voo até o encontro dos seis aventureiros. Cada um tem uma cena própria. Na primeira conversa com Lari nos Campos, repare em quem percebe o perigo e em quem abre a passagem.
+
+| O despertar de Elarien | Entre as ruínas |
+|---|---|
+| ![A coruja sobre o vale](docs/3.0.8/dawn.jpg) | ![Um cristal se acende no arco de pedra](docs/3.0.8/shadow.jpg) |
+| **Lia e a coruja** | **Lari e Mel** |
+| ![A espada de Lia](docs/3.0.8/lia.jpg) | ![A magia de Lari](docs/3.0.8/lari.jpg) |
+
+**P** pausa ou retoma. **E**, **→** e um toque na cena avançam para a próxima fala. **Esc** ou **Pular abertura** levam ao menu. Para ouvir a música, ative **Ouvir tema** e ajuste o volume ao lado. A opção **Rever abertura** fica no título. Com movimento reduzido, a primeira exibição termina após o brasão e a repetição mostra os planos sem movimento.
+
+### Na praça da vila
+
+| Luccas avança com a lança | Dani forma um círculo de luz |
+|---|---|
+| ![Estocada e avanço de Luccas](docs/3.0.8/luccas.gif) | ![Pulso ao redor de Dani](docs/3.0.8/dani.gif) |
+| **Alice abre um leque de flechas** | **Julia ergue as raízes** |
+| ![Tiro e técnica de Alice](docs/3.0.8/alice.gif) | ![Corte e proteção de Julia](docs/3.0.8/julia.gif) |
+
+As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.0.8/campos.jpg), o [combate](docs/3.0.8/interface/combate.jpg), o [lago](docs/3.0.8/interface/lago.jpg) e a [abertura em tela vertical](docs/3.0.8/abertura-mobile.jpg).
+
+No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [inventário de sprites](docs/3.0.8/INVENTARIO.md), o [guia de animação](docs/3.0.8/ANIMACAO.md), os [testes](docs/3.0.8/TESTES.md) e o [histórico da versão](CHANGELOG.md).
+
+## Escolha do grupo
 
 Depois de conversar com Lari nos Campos, pressione **G** ou toque em **Pausa → Grupo**. Você pode escolher entre seis personagens. Todos compartilham vida, energia, equipamento e progresso. **T** alterna Lia e Lari e traz Lia de volta quando outro integrante está em campo.
 
-[![Seleção dos seis personagens na versão 3.0.7](docs/3.0.7/grupo.webp)](docs/3.0.7/grupo.webp)
+[![Seleção dos seis personagens na versão 3.0.8](docs/3.0.8/grupo.jpg)](docs/3.0.8/grupo.jpg)
 
 | Personagem | Ataque | Técnica com Q |
 |---|---|---|
@@ -27,15 +53,9 @@ A coruja e Mel continuam essenciais nos enigmas. Volte a Lia para acender tochas
 |---|---|
 | [![Julia e Lia na praça com filtro Pôr do sol](docs/3.0.7/foto.webp)](docs/3.0.7/foto.webp) | ![Julia passa pela porta e encontra Nara](docs/3.0.7/passagem.gif) |
 
-As imagens acima foram capturadas no jogo. Os testes móveis usaram perfis emulados. A travessia humana completa e a revisão artística das transições continuam pendentes.
+A dupla de imagens do modo foto e da passagem foi registrada na 3.0.7.
 
-## A aurora de Elarien
-
-| TOTTENHAM STUDIOS | Corrida ao amanhecer |
-|---|---|
-| ![Brasão da coruja](docs/3.0.6/estudio.png) | ![Mel, Lari, Lia e a coruja em movimento](docs/3.0.6/aurora.png) |
-
-Use **Ouvir tema** para começar a música da abertura. Para pular, toque fora do botão de som ou aperte Enter, Espaço ou Esc. Para assistir outra vez, abra **Como jogar e instalar → Rever abertura**. Com a preferência de movimento reduzido do sistema, o jogo exibe uma versão curta com o brasão.
+## Travessias
 
 | Casa de Nara | Saída pelo sul |
 |---|---|
@@ -147,7 +167,7 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/3.0.5/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
+<img src="docs/3.0.8/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
 
 </details>
 
@@ -165,13 +185,13 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 O HTML portátil inclui a galeria e pesa cerca de 107 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.7.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.8.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.7/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.7, abra a raiz do site.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.8/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.8, abra a raiz do site.
 
 <details><summary>Galerias das edições anteriores</summary>
 

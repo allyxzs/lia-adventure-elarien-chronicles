@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.8 — Seis caminhos · 30/12/2026
+
+- A abertura acompanha a flor vermelha, o arco em ruínas, as seis apresentações e o encontro na ponte. O jogador controla a pausa, o avanço, a saída, a repetição e o volume. O tema da 3.0.7 só começa por gesto. A troca de aba suspende a cena.
+- O encontro com Lari nos Campos ganha quatro falas. O desbloqueio, os atributos compartilhados e a função dos companheiros nos enigmas continuam iguais.
+- Luccas, Dani, Alice e Julia passam a ter quatorze ações direcionais. O pé acompanha a distância percorrida e a arma acompanha o relógio do combate. Lia e Lari ganham movimento de cabelo, apoio e recuperação do golpe.
+- A tela de grupo mostra retratos, cor de afinidade e poses animadas. A pausa destaca o líder. Os controles de ajustes mostram valores e a mochila ganha destaque na busca.
+- Os 70 moradores recebem rotinas ligadas a seus ofícios. As 53 espécies ganham poses e sinais de preparação e recuperação, incluindo 38 fases dos 18 guardiões.
+- Vegetação reativa, piscos, lebres, carpas, velas, cogumelos, campânulas e iluminação das dez salas complementam os 44 ambientes. O desenho respeita a qualidade gráfica e o movimento reduzido.
+- O ateliê inclui os quatro viajantes e seis sequências de ambiente. A matriz cobre 3.273 sequências. As folhas aprovadas da versão anterior permanecem intactas.
+- A revisão do cache inclui os módulos novos. O HTML independente mantém o jogo, a música e a galeria. A leitura dos saves continua no mesmo formato.
+- Correções durante a revisão incluem o avanço de cena em pausa, o apoio dos personagens no patamar da ponte e a retomada offline no teste de instalação.
+
+[Relatório técnico e galeria](docs/3.0.8/RELATORIO.md) · [Testes e limites](docs/3.0.8/TESTES.md)
+
 ## 3.0.7 — Retratos de Elarien · 29/12/2026
 
 - Luccas, Dani, Alice e Julia entram no grupo após o encontro com Lari. Seis opções em Jornada, ataques leves e carregados, quatro novas técnicas, retratos e seleção gravada por arquivo.
