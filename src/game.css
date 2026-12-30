@@ -31,7 +31,7 @@ button {
 #title-screen {
   position: fixed;
   inset: 0;
-  background: url('../assets/v309/baia.webp') center/cover no-repeat #191930;
+  background: url('../assets/v310/capa.webp') center/cover no-repeat #191930;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1464,4 +1464,42 @@ button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offse
 @media(orientation:landscape) and (max-height:555px){
  #title-screen h1 span{font-size:2.43dvh}
  #title-screen .title-note{display:none}
+}
+
+/* Entre Sóis e Luas */
+#hud .hud-mid{display:flex;align-items:center;justify-content:center;gap:12px}
+.mission310{flex:1;min-width:0}
+#day-panel{color:#ffdda0;line-height:1.1;text-align:center;font:600 12px/1.06 system-ui;font-variant-numeric:tabular-nums}
+#day-panel>*{display:block}
+#sun-dial{width:48px;height:48px;margin:0 auto 2px;image-rendering:pixelated}
+#sun-time{color:#f9fbf2;margin-top:2px}
+#title-screen{justify-content:flex-start;background-position:64% center}
+#title-screen .title-overlay{width:35%;padding:0}
+#title-screen h1{width:min(29vw,57dvh)}
+#title-screen .title-note{font-size:clamp(9px,.8vw,15px)}
+@media(max-width:1060px),(max-height:580px){
+ #hud .hud-mid{gap:5px}
+ #sun-dial{width:34px;height:34px}
+ #day-panel{font-size:10px}
+}
+@media(orientation:landscape) and (max-aspect-ratio:3/2){
+ #title-screen{background-size:114% auto;background-position:75% center}
+ #title-screen .title-overlay{width:32%}
+ #title-screen .title-buttons{width:29vw}
+}
+@media(orientation:portrait){
+ #title-screen{justify-content:flex-end;background-size:auto min(54dvh,83vw);background-position:88% 0;background-color:#081f2f}
+ #title-screen .title-overlay{width:100%;height:56%;align-content:center;background:linear-gradient(transparent,#081f2f 15%)}
+ #title-screen h1{width:min(66vw,34dvh)}
+ #title-screen:before{background:linear-gradient(transparent 43%,#081f2f 54%)}
+}
+@media(max-height:440px) and (orientation:landscape){
+ #sun-dial{width:25px;height:25px}
+ #sun-period{display:none}
+}
+#panel .team article small{margin:5px auto;font-weight:600}
+#panel .looks309:has(article:nth-child(3)){max-width:860px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){
+ #panel .looks309:has(article:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel .looks309 h3{overflow-wrap:anywhere}
 }

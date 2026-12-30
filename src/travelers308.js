@@ -30,7 +30,9 @@ const travelers308 = (() => {
     julia:[40,56,80,42,51,65,'#47311d','#543627']
   };
   function raisedSleeves(g,id,im,x,y,end,side,both,leftArm) {
-    const [l,r,hem,s,e,belt,shirt,pants]=sleeves[id];
+    const [l,r,hem,s,e,belt,base,lining]=sleeves[id];
+    const dyed=dyed310.has(im),colors=fabrics310[id];
+    const shirt=dyed?colors[3]:base,pants=dyed?colors[2]:lining;
     if(side){
       g.drawImage(im,0,43,96,end-43,x,43+y,96,end-43);
       rect(g,x+s,54+y,e-s,hem-54,ink);
@@ -50,7 +52,7 @@ const travelers308 = (() => {
       g.drawImage(im,0,56,w,hem-56,x,56+y,w,hem-56);
     }
     if(id==='alice'||id==='julia'){
-      const color=id==='alice'?'#922338':'#573721';
+      const color=dyed?shirt:id==='alice'?'#922338':'#573721';
       for(let j=0;j<9;j++){
         if(a)rect(g,x+a-1-j/2,y+hem-9+j,2+floor(j/2),1,color);
         if(b<96)rect(g,x+b-1,y+hem-9+j,2+floor(j/2),1,color);
@@ -109,8 +111,15 @@ const travelers308 = (() => {
     const hand=[round(x+swing),round(y+23-lift)];
     joint(g,x,y,elbowX,elbowY,8,[shade,lit,white],near);
     joint(g,elbowX,elbowY,hand[0],hand[1],6,[shade,skin,skin],near);
-    rect(g,hand[0]-4,hand[1]-3,9,8,ink);
-    rect(g,hand[0]-3,hand[1]-2,7,6,near?skin:shade);
+    const [hx,hy]=hand;
+    rect(g,hx-3,hy-4,7,9,ink);rect(g,hx-4,hy-2,9,5,ink);
+    rect(g,hx-2,hy-3,5,7,near?skin:shade);
+    rect(g,hx-3,hy-2,7,5,near?skin:shade);
+    if(near){
+      rect(g,hx-2,hy-2,2,3,r.blink);
+      rect(g,hx-3,hy+1,2,2,skin);
+      rect(g,elbowX-3,elbowY-2,7,2,lit);
+    }
     return hand;
   }
   function cloth(g,id,im,trail,bob){
@@ -122,8 +131,8 @@ const travelers308 = (() => {
       }
     }
   }
-  function sideWalk(g,id,r,p,run,bob,trail){
-    const im=IMG[id+1] || IMG[id+0];
+  function sideWalk(g,id,r,p,run,bob,trail,skin){
+    const im=dress310(IMG[id+1] || IMG[id+0],id,skin);
     const turn=p*tau, reach=sin(turn)*(run?19:14);
     const push=round((run?3:1)*Math.abs(sin(turn)));
     leg(g,r,im,turn+PI,run,bob,false);
@@ -133,7 +142,7 @@ const travelers308 = (() => {
     // O perfil de corrida contribui com a cabeleira solta. As mechas das costas
     // e a capa reagem um pouco depois de cada impulso.
     const fast=run && IMG[id+3];
-    const first=fast?IMG[id+3]:im;
+    const first=fast?dress310(IMG[id+3],id,skin):im;
     const top=fast?47:46;
     raisedSleeves(g,id,im,push,bob,r.hem+3,true);
     g.drawImage(first,0,0,96,top,fast?push-6:push,bob,96,top);
@@ -173,14 +182,14 @@ const travelers308 = (() => {
     const advance=side?round(force*(id==='luccas'?8:4)):0;
     const bend=item?round(7*sin(PI*p)):action==='rest'?4:0;
     const head=jump?-round(6*sin(PI*p)):action==='hurt'?round(5*sin(PI*p)):bend;
-    const im=IMG[id+(side?1:back?2:0)]||IMG[id+0];
+    const im=dress310(IMG[id+(side?1:back?2:0)]||IMG[id+0],id,opts.skin);
     if(!im)return null;
     if(walk && side) {
-      sideWalk(g,id,r,p,action==='run',bob,trail);
+      sideWalk(g,id,r,p,action==='run',bob,trail,opts.skin);
       return null;
     }
     if(side&&dash&&IMG[id+3]){
-      g.drawImage(IMG[id+3],0,bob);
+      g.drawImage(dress310(IMG[id+3],id,opts.skin),0,bob);
       return null;
     }
     const pivot=id==='dani'?91:80;
@@ -304,7 +313,10 @@ const travelers308 = (() => {
     }
   }
   function draw(g,id,action,dir,phase,x,y,options={}){
-    const r=rigs[id];if(!r||!IMG[id+0])return false;
+    let r=rigs[id];if(!r||!IMG[id+0])return false;
+    const set=fabrics310[id];
+    if((options.skin||outfit310(id))===set[0])
+      r={...r,sleeve:[set[2],set[3],r.sleeve[2]],cloth:[set[2],set[2],set[3]]};
     const motion=options.motion!==false;
     const {p,i}=sample(action,motion?phase:['idle','talk','rest'].includes(action)?0:phase);
     const walk=action==='walk'||action==='run', dash=action==='dodge';
@@ -334,7 +346,7 @@ const travelers308 = (() => {
     if(id==='julia'){
       if((options.skin||skin309())==='forest')
         pose(g,id,r,action,dir,p,i,bob,trail,thrust,options);
-      else body309(g,action,dir,p,i,bob,motion);
+      else body309(g,action,dir,p,i,bob,motion,options.skin);
       fireDance309(g,action,dir,p,bob,options);
       g.restore();
       return true;

@@ -179,7 +179,7 @@ function idleBreath(img, x, y, h, age) {
 // Só as pontas atrás do ombro respondem à inércia. O rosto, o apoio da
 // coruja, a mão e os pés permanecem no quadro registrado originalmente.
 function flowingHair308(track, i, phase, x, y) {
-  const frame = track.frames[i], img = IMG[frame.id];
+  const frame = track.frames[i], img = dress310(IMG[frame.id],track.hero);
   const left = track.dir === 'left', run = track.action === 'run';
   const width = run ? 49 : 56, cut = left ? 144 - width : 0;
   const u = Math.round(x - 72), v = Math.round(y - 132);

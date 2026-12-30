@@ -166,9 +166,9 @@ function bondAction() {
     state.side.bondReady = state.playSeconds + 35;
   }
   const mel = state.activeChar === 'lari';
-  const message = mel
+  const message = partners310[state.activeChar]?.bond || (mel
     ? ptBR.moments_mel_encostou_o_focinho_na
-    : ptBR.moments_a_coruja_fechou_os_olhos;
+    : ptBR.moments_a_coruja_fechou_os_olhos);
   toast(message + (gain > 0 ? '  +' + Math.ceil(gain) + ptBR.moments_de_energia : ''), 2100);
   sfx.flower();
   updateHUD();

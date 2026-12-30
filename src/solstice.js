@@ -402,28 +402,14 @@ function bay309(ms){
   g.clearRect(0,0,960,540);
   if(!options.motion||options.quality==='eco')return;
   const t=ms/1000;
-  for(let j=0;j<7;j++){
-    const x=Math.round(955-(16*t+23*j)%1050),y=Math.round(115+j%4*9+13*Math.sin(t+j));
-    const lift=Math.round(Math.sin(6*t+j)*3);
-    for(const side of [-1,1]){
-      g.fillStyle='#516ab0';g.fillRect(x+side*2,y+1,3,2);
-      g.fillStyle='#fffcef';g.fillRect(x+side*2,y,3,2);
-      g.fillRect(x+side*5,y+Math.sign(lift),3,2);
-      g.fillRect(x+side*7,y+lift,3,2);
-    }
-  }
   if(!options.particles)return;
-  for(let i=0;i<53;i++){
-    const u=Math.round(350+i*137%520-2*Math.sin(t+i)),v=381+i*47%64;
-    const r=Math.floor(Math.sin(t*3.5+i)*5);
-    if(r<=0)continue;
-    g.fillStyle='#fffde4';g.fillRect(u-r,v,2*r+3,2);
-    if(i%4===0)g.fillRect(u,v-r*2,2,r*4);
+  for(let i=0;i<72;i++){
+    const x=Math.round((i*131+t*7)%960),y=Math.round((i*79+550-(t*12)%550)%550);
+    if(x>321&&x<840&&y>58&&y<435)continue;
+    const a=.5+.5*Math.sin(t*2+i*7);
+    g.fillStyle=i%3?'#ffce6c':'#b2f4ff';g.globalAlpha=a;
+    g.fillRect(x-1,y,3,1);g.fillRect(x,y-1,1,3);
+    if(a>.94)g.fillRect(x,y-2,1,5);
   }
-  for(let i=0;i<20;i++){
-    const x=Math.round((t*32+i*75)%610+17*Math.sin(t*2+i));
-    const y=Math.round((i*19+t*26)%520);
-    g.fillStyle='#cf3685';g.fillRect(x,y,6,3);
-    g.fillStyle='#ffcedd';g.fillRect(x+2,y-2,4,3);
-  }
+  g.globalAlpha=1;
 }

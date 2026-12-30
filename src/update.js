@@ -73,6 +73,7 @@ function update(dt) {
     }
   }
   updateParty(dt);
+  follow310(dt);
   tickHeroMotion(dt);
   tickWeather(dt);
   // RAJADAS DA PONTE DOS VENTOS (expansão): em ciclos de 7s, o vento

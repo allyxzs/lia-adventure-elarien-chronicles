@@ -2,9 +2,9 @@
 function heroBadge(){
   const art=$('hero-badge');
   const key=travelers[state.activeChar]?state.activeChar+ptBR.hud_face:(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
-  const badgeKey=key+(state.activeChar==='julia'?skin309():'')+(state.hp<state.maxHp*.25?'!':'');
+  const badgeKey=key+outfit310(state.activeChar)+(state.hp<state.maxHp*.25?'!':'');
   if(art.dataset.key===badgeKey || !IMG[key])return;
-  const pen=art.getContext('2d'),im=travelers[state.activeChar]?ensemble308.portrait(state.activeChar,state.hp<state.maxHp*.25?'sad':'resolve'):IMG[key];
+  const pen=art.getContext('2d'),im=travelers[state.activeChar]||outfit310(state.activeChar)!=='normal'?ensemble308.portrait(state.activeChar,state.hp<state.maxHp*.25?'sad':'resolve'):IMG[key];
   pen.imageSmoothingEnabled=false;
   pen.clearRect(0,0,68,68);
   const h=66,w=Math.round(h*im.width/im.height);
@@ -25,6 +25,7 @@ function vitalFeedback(){
     {width:ratio+'%',opacity:0}],{duration:hit?560:440,easing:'ease-out'});
 }
 function updateHUD() {
+  dial310(skyState());
   heroBadge();
   vitalFeedback();
   let target,

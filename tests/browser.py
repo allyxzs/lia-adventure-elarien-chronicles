@@ -19,6 +19,18 @@ def game(c,w=1200,h=785):
     if p.locator('#opening:visible').count(): p.keyboard.press('Escape')
     return p
 
+def cast_line(p):
+    # Observa e recolhe na mesma atualização do navegador. A janela real de
+    # pesca continua correndo enquanto o Playwright trafega entre processos.
+    button=p.get_by_text('Recolher linha',exact=True)
+    button.wait_for(state='visible')
+    p.wait_for_function("""button=>{
+      const x=parseFloat(document.querySelector('.river span')?.style.left);
+      if(!(x>=53&&x<=63)||button.disabled)return false;
+      button.click();
+      return true;
+    }""",arg=button.element_handle(),timeout=7000)
+
 def begin(p):
     p.click('#btn-start')
     p.locator('#page article button').first.click()
@@ -113,8 +125,7 @@ def run(pw,profile):
     print('Oito rotas concluídas, com releituras e entregas únicas')
     print(p.evaluate("collect()"))
     for i in range(3):
-        p.wait_for_function("parseFloat(document.querySelector('.river span')?.style.left)>49&&parseFloat(document.querySelector('.river span')?.style.left)<60", timeout=5000)
-        p.get_by_text('Recolher linha',exact=True).click()
+        cast_line(p)
         if i<2:p.get_by_text('Lançar novamente',exact=True).click()
     p.evaluate('visitShop()')
     p.get_by_text('Preparar Mel solar',exact=False).click()

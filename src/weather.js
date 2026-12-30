@@ -58,9 +58,7 @@ function skyState() {
   s.enabled = enabled;
   s.healed = healed;
   const h = (s.hour = t % 480);
-  s.night = skyEase((h - 280) / 68) * (1 - skyEase((h - 424) / 56));
-  s.gold =
-    1 - skyEase(h / 64) + skyEase((h - 205) / 55) * (1 - skyEase((h - 260) / 66)) + skyEase((h - 427) / 53);
+  daylight310(s);
   const ocean = skyCoast.has(k);
   const cloud = (1 + Math.sin(t * 0.055 + k.length * 1.7)) / 2;
   s.rain =
@@ -95,8 +93,7 @@ function tickWeather(dt) {
 }
 function weatherLabel() {
   const s = skyState();
-  const period =
-    s.hour < 46 || s.hour > 451 ? ptBR.weather_aurora : s.hour < 228 ? ptBR.weather_dia : s.hour < 311 ? ptBR.weather_entardecer : ptBR.weather_noite;
+  const period=s.periodName;
   const condition = s.cave
     ? ptBR.weather_subsolo
     : s.inside
@@ -160,7 +157,7 @@ function weatherGround(a) {
   const s = skyState();
   if (s.inside) return;
   // Projeção da silhueta de cada prédio ou copa. A máscara é reutilizada por imagem.
-  const slope = Math.cos(Math.PI * Math.min(1, s.hour / 310)) * (0.15 + 0.25 * s.gold);
+  const slope = Math.cos(Math.PI * (s.hour<310?s.hour/310:1+(s.hour-310)/170)) * (0.15 + 0.25 * s.gold);
   ctx.save();
   ctx.globalAlpha = (0.16 + 0.05 * s.gold) * (1 - 0.57 * s.night) * (1 - 0.72 * s.rain);
   for (const p of a.props || []) {
@@ -203,7 +200,13 @@ function skyTint(s) {
   } else {
     fill('#11223a', 0.035 + 0.12 * s.rain);
     fill(s.hour > 160 && s.hour < 400 ? '#f36a43' : '#ffcf60', s.gold * 0.135);
-    fill('#111443', s.night * 0.34);
+    fill('#ffab40',s.warm*.105);
+    fill('#a44770',s.evening*.15);
+    fill('#714a99',s.twilight*.18);
+    ctx.globalCompositeOperation='multiply';
+    fill('#425cb1',s.night*(options.contrast ? .42 : .72));
+    ctx.globalCompositeOperation='source-over';
+    fill('#10154a',s.night*.19);
     if (s.restored) fill('#ffd880', 0.075 * s.restored);
   }
   if (skyPower()) {

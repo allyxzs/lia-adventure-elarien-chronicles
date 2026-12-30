@@ -40,6 +40,7 @@ function registerFrame(key, image, x, y, w, h) {
     enumerable: true,
     get() {
       const frame = crop(image, x, y, w, h);
+      clearMatte310(frame,key);
       Object.defineProperty(IMG, key, { value: frame, enumerable: true });
       return frame;
     },
@@ -113,6 +114,7 @@ async function loadAssets() {
       const img = await loadImage(path);
       const b = img.width / n;
       if (!Number.isInteger(b) || img.height !== m * b) throw Error(ptBR.loader_atlas_invalido + path);
+      if(k==='icons')return icons310(img);
       for (let i = 0; i < n * m; i++) {
         const x = (i % n) * b,
           y = Math.floor(i / n) * b;
@@ -124,5 +126,34 @@ async function loadAssets() {
   for (let i = 0; i < 2; i++) {
     IMG['folk' + (36 + i)] = IMG['tide' + 4 * i];
     registerFrame('face' + (36 + i), IMG['tide' + 4 * i], 32, 0, 128, 110);
+  }
+}
+
+// Alguns recortes antigos conservam uma película com alfa de 1 a 23.
+// Limpa só as famílias afetadas, uma vez, antes de guardar o recorte.
+// Não se aplica a brilhos, texturas, mapas ou máscaras de sombra.
+function clearMatte310(frame,key){
+  if(!/^(?:greet|down|tide|ember|folk|face|icons)\d+$|^path-/.test(key))return;
+  const g=frame.getContext('2d'),pixels=g.getImageData(0,0,frame.width,frame.height);
+  const d=pixels.data;
+  let changed=false;
+  for(let i=3;i<d.length;i+=4)if(d[i]&&d[i]<24){
+    d[i]=d[i-1]=d[i-2]=d[i-3]=0;
+    changed=true;
+  }
+  if(changed)g.putImageData(pixels,0,0);
+}
+// O desenho de ícones usa espaçamento desigual. Cada linha começa no
+// intervalo transparente da folha original e recebe uma margem limpa.
+function icons310(image){
+  const xs=[10,49,86,123,159,198,233,270,310],ys=[10,49,91,132,168,206,237,275,313];
+  for(let row=0;row<8;row++)for(let col=0;col<8;col++){
+    const c=document.createElement('canvas');c.width=c.height=40;
+    const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    const w=xs[col+1]-xs[col],h=ys[row+1]-ys[row];
+    const dw=Math.min(38,w),dh=Math.min(38,h);
+    g.drawImage(image,xs[col],ys[row],w,h,Math.floor((40-dw)/2),Math.floor((40-dh)/2),dw,dh);
+    const key='icons'+(row*8+col);
+    clearMatte310(c,key);IMG[key]=c;
   }
 }

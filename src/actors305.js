@@ -80,7 +80,7 @@ async function loadActors305() {
 function drawActor305(track,index,x,y,flip=false) {
   const f=track.frames[index];
   const [, ,w,h]=f.rect;
-  drawSprite(IMG[f.id],x,y+h-track.anchor[1],w,h,flip);
+  drawSprite(dress310(IMG[f.id],track.hero),x,y+h-track.anchor[1],w,h,flip);
 }
 // As subações usam um único relógio físico. Velocidade, contato e troca
 // de rumo alteram a leitura das folhas, sem relógios livres de combate.

@@ -7,7 +7,7 @@ function ensureAudio() {
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     } catch (e) {}
   }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
 }
 function beep(freq, dur, type, vol, when = 0) {
   if (!audioCtx || muted || !options.fx || !freq) return;

@@ -36,8 +36,7 @@ def verify(p):
     }"""
     )
     for i in range(3):
-        p.wait_for_function("parseFloat(document.querySelector('.river span')?.style.left)>46&&parseFloat(document.querySelector('.river span')?.style.left)<58")
-        p.get_by_text('Recolher linha',exact=True).click()
+        t.cast_line(p)
         assert p.evaluate('state.side.scales')==i+1
         if i<2:p.get_by_text('Lançar novamente',exact=True).click()
     p.evaluate("closePanel();enterArea('room1');service(areaDef().npcs[0])")

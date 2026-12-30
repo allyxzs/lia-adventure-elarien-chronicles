@@ -221,12 +221,15 @@ const opening = (() => {
   });
   const shots=[
     {id:'studio',duration:1.48},
+    {id:'vigil',label:ptBR.sky_lamps,text:ptBR.sky_watch,duration:4.75,at:1.4,cue:cues('water')},
     {id:'dawn',label:ptBR.cine_amanhecer,text:ptBR.cine_primeira,duration:3.9,pan:98,at:1,cue:cues('water')},
     {id:'shadow',label:ptBR.cine_ameaca,text:ptBR.cine_segunda,duration:3.3,pan:-65,at:.76,cue:cues('warning')},
+    {id:'home',label:ptBR.sky_home,text:ptBR.sky_feather,duration:4.2,at:1.5,cue:cues('flower')},
     role('lia',ptBR.cine_lia,'surprise',319,'right',1.94,76,'dash'),
     role('lari',ptBR.cine_lari,'happy',419,'left',1.87,-60,'water'),
     role('luccas',ptBR.cine_luccas,'resolve',302,'right',1.88,87,'dash'),
     role('dani',ptBR.cine_dani,'happy',422,'left',1.91,-42,'water'),
+    {id:'sails',label:ptBR.sky_port,text:ptBR.sky_sails,duration:4.6,at:.8,cue:cues('water')},
     role('alice',ptBR.cine_alice,'focus',316,'right',1.84,91,'dash'),
     role('julia',ptBR.cine_julia,'concern',433,'left',1.92,-69,'torch'),
     {id:'circle',label:ptBR.cine_uniao,text:ptBR.cine_juntos,duration:4.1,pan:31},

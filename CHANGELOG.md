@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 — Entre Sóis e Luas · 30/12/2026
+
+- O relógio ilustrado acompanha cinco períodos em oito minutos. As sombras mudam de direção e as janelas da vila e os lampiões ganham luz ao anoitecer.
+- Bruma, Amora, Flecha e Fagulha acompanham Luccas, Dani, Alice e Julia. Reagem aos golpes, recebem carinho e apontam pistas durante a exploração.
+- Os seis integrantes recebem um traje novo cada. O jogo guarda as escolhas por partida e mantém a Guardiã da Floresta de Julia.
+- A capa reúne os seis heróis. A abertura ganhou três cenas, com a vigília na cidade, a janela de Lia e o porto ao pôr do sol.
+- O carregador remove resíduos de transparência em oito famílias de imagens e usa as margens individuais dos 64 ícones.
+- [Galeria e verificações da 3.1.0](docs/3.1.0/RELATORIO.md).
+
 ## 3.0.9 — Maré de Brasas · 30/12/2026
 
 - Julia ganha 16 poses de base, cachos vinho, blusa branca e saia verde-musgo. A aparência anterior fica disponível como **Guardiã da Floresta**. O menu de grupo mostra as duas em movimento.

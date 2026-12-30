@@ -89,8 +89,11 @@ function groupMenu() {
       card,
       current || !state.lariMet || runtime.swapCd > 0,
     );
-    if(id==='julia' && state.lariMet)
-      button(ptBR.looks_button, wardrobe309, card).className='wardrobe';
+    el('small',partners310[id].name+' · '+partners310[id].kind,card);
+    if(state.lariMet||id==='lia'){
+      const look=button(skinLabel310(id),()=>wardrobe309(id),card);
+      look.className='wardrobe';look.dataset.owner=id;
+    }
   }
   ensemble308.cards(list);
   if (runtime.swapCd > 0) el('p', ptBR.group_retome_a_partida_por_um);
@@ -99,6 +102,8 @@ function travelerStrike(mult, hx, hy, skill, charged) {
   const id = state.activeChar,
     color = travelers[id][3],
     aim = Math.atan2(hy, hx);
+  const companion=littleFriend310();
+  if(companion)companion.beat=skill ? .68 : .36;
   const power = stats()[travelers[id][4] === 'lia' ? 0 : 1] * mult;
   if (id === 'alice') {
     for (const off of skill ? [-0.32, -0.16, 0, 0.16, 0.32] : [0]) {

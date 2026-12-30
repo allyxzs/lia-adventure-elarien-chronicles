@@ -101,10 +101,11 @@ function pause() {
       weatherLabel(),
   );
   button(ptBR.ui_expedicao + completion() + '%', ledger);
-  const ally=state.activeChar==='lari'?'Mel':ptBR.ui_a_coruja;
+  const ally=state.activeChar==='lia'?ptBR.ui_a_coruja:partners310[state.activeChar].name;
   const recovery=Math.max(0,Math.ceil((state.side.bondReady||0)-state.playSeconds));
   const danger=runtime.enemies.some(e=>!e.dead&&distance(state,e)<275);
   button(danger?ptBR.ui_carinho_afaste_se_dos_inimigos:ptBR.ui_acariciar+ally+(recovery?ptBR.ui_energia_em+recovery+' s':''),bondAction,page,danger||runtime.affection>0);
+  if(travelers[state.activeChar])button(ptBR.partner_track+ally,guide310);
   button(ptBR.ui_salvar_agora, () => {
     el('p', saveGame() ? ptBR.ui_jornada_gravada : ptBR.ui_armazenamento_indisponivel_exporte_o_arquivo);
   });
@@ -141,7 +142,7 @@ function slotsMenu(mode = 'load') {
       back = recovered;
     page.className = 'folios';
     let row = el('article', '', page, 'folio');
-    const stamp = p ? p.activeChar==='julia'?ensemble308.portrait('julia','neutral',skin309(p)):IMG[p.activeChar+ptBR.ui_face]||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
+    const stamp = p ? party[p.activeChar]?ensemble308.portrait(p.activeChar,'neutral',outfit310(p.activeChar,p)):IMG[p.activeChar+ptBR.ui_face]||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
     if (stamp) row.append(crop(stamp, 0, 0, stamp.width, stamp.height));
     el('h3', ptBR.ui_arquivo + n + (back ? ptBR.ui_copia_recuperada : ''), row);
     el(

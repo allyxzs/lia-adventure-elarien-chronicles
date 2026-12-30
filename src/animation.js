@@ -162,6 +162,7 @@ function swapChar(id) {
   }
   if (runtime.swapCd > 0) return;
   cancelSwing();
+  runtime.friend310=null;
   runtime.swapCd = 0.65;
   const m = runtime.mate || { x: state.x - 44, y: state.y + 6 };
   const px = state.x,
