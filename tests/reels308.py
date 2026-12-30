@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import base64,os,subprocess
 import browser as t
-out=t.root/'docs/3.0.9'
+out=t.root/'docs/3.1.0'
 t.errors=[]
 with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directory=t.root)) as server,t.sync_playwright() as pw:
     t.url='http://127.0.0.1:%d/index.html'%server.server_port
@@ -20,7 +20,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
           const g=c.getContext('2d');g.imageSmoothingEnabled=false;
           if(intro){
             opening.play();opening.tick(0);
-            for(let i=0;i<9;i++)$('next-opening').click();
+            for(let i=0;i<12;i++)$('next-opening').click();
             if($('opening').dataset.shot!=='circle')throw Error('cena inesperada');
             for(let i=0;i<64;i++){
               opening.tick(i*62.5);

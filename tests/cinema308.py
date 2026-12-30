@@ -3,7 +3,7 @@ import os,sys
 from pathlib import Path
 import browser as t
 
-out=t.root/'docs/3.0.9'
+out=t.root/'docs/3.1.0'
 record='--record' in sys.argv
 def check(b,url,portable=False):
     c=b.new_context(viewport={'width':1136,'height':700},has_touch=True,offline=portable)
@@ -22,7 +22,7 @@ def check(b,url,portable=False):
     p.wait_for_timeout(220)
     assert pos['held'] and ev('opening.position')==pos
     p.keyboard.press('p')
-    expected=['studio','dawn','shadow','lia','lari','luccas','dani','alice','julia','circle','title']
+    expected=['studio','vigil','dawn','shadow','home','lia','lari','luccas','dani','sails','alice','julia','circle','title']
     for i,name in enumerate(expected):
         if i:
             p.wait_for_function('opening.position.elapsed>0.35')
@@ -71,7 +71,7 @@ def check(b,url,portable=False):
         assert ev("saveGame()&&readSave().state.activeChar===state.activeChar&&!failedAssets.length")
     assert not t.errors,t.errors
     c.close()
-    print(b.version,'Controle de 11 planos, pausa, foco, toque, 5 telas, seis vozes e seis líderes OK',flush=True)
+    print(b.version,'Controle de 14 planos, pausa, foco, toque, 5 telas, seis vozes e seis líderes OK',flush=True)
 if __name__=='__main__':
     t.errors=[]
     with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directory=t.root)) as server,t.sync_playwright() as pw:

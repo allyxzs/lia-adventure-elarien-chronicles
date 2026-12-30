@@ -986,6 +986,7 @@ function render() {
   if (runtime.echo) fila.push({ k: runtime.echo.y, f: () => drawEcho(runtime.echo) });
   for (const n of areaNPCs()) if(inFrame(n,165)) fila.push({ k: n.y, f: () => drawNPC(n) });
   for (const s of runtime.sheep) if(inFrame(s,100)) fila.push({ k: s.y, f: () => drawSheep(s) });
+  queueFriend310(fila);
   if (runtime.pet) fila.push({ k: runtime.pet.y, f: () => drawPet() });
   for (const e of runtime.enemies) if(inFrame(e,340)||e===runtime.boss) fila.push({ k: enemyBaseY(e), f: () => drawEnemy(e) });
   if (state.lariMet && runtime.mate) fila.push({ k: runtime.mate.y, f: () => drawMate() });
@@ -1017,7 +1018,7 @@ function render() {
     const gx = p.x + p.w / 2 - runtime.camX,
       gy = p.y + 16 - runtime.camY;
     if (gx < -40 || gy < -40 || gx > VW + 40 || gy > VH + 40) continue;
-    const pulse = 0.5 + 0.28 * Math.sin(runtime.time * 2.4 + p.x);
+    const pulse = (.29+.43*skyState().lamps) + (options.motion ? .16 * Math.sin(runtime.time * 2.4 + p.x) : 0);
     const g = ctx.createRadialGradient(gx, gy, 2, gx, gy, 32);
     g.addColorStop(0, `rgba(255,206,92,${pulse})`);
     g.addColorStop(1, 'rgba(255,206,92,0)');
@@ -1037,6 +1038,7 @@ function render() {
   // indicador de interação
   atmosphere();
   regionLight(a);
+  lanterns310(a,skyState());
   hazards();
   // folhas cortantes (ataque em dupla)
   for (const lf of runtime.leaves) {

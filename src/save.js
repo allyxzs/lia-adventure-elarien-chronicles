@@ -51,7 +51,7 @@ function validateSave(raw) {
   }
   const p = { ...base, ...s };
   // A aparência é opcional em partidas gravadas até a edição 3.0.8.
-  p.skins = { julia: skin309(s) };
+  p.skins = outfits310(s);
   if ('medals' in s && (!Array.isArray(s.medals) || s.medals.some(id=>typeof id!=='string'||!Object.hasOwn(medals,id))||new Set(s.medals).size!==s.medals.length))throw Error(ptBR.save_conquistas_invalidas);
   if (
     p.level < 1 ||

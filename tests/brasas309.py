@@ -73,7 +73,7 @@ def check(b, portable):
     assert ev("state.activeChar==='julia'&&travelerStill('julia')===IMG.ember0")
     p.keyboard.press('g')
     p.set_viewport_size(dict(width=360,height=640))
-    p.tap('.wardrobe')
+    p.tap('.wardrobe[data-owner=julia]')
     assert p.locator('.equipped h3').inner_text()=='Padrão'
     badge=ev("$('hero-badge').toDataURL()")
     p.tap('.looks309 button:enabled')
@@ -89,7 +89,7 @@ def check(b, portable):
     assert ev("skin309()==='normal'&&skin309(readSave(1).state)==='forest'")
     ev('slot=1;startGame(true);groupMenu()')
     p.set_viewport_size(dict(width=844,height=390))
-    p.tap('.wardrobe')
+    p.tap('.wardrobe[data-owner=julia]')
     p.tap('.looks309 button:enabled')
     assert ev("skin309(readSave(1).state)==='normal'")
     p.keyboard.press('Escape')

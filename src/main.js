@@ -42,7 +42,7 @@ function startGame(load = false, carry = null) {
   if (carry) {
     Object.assign(state, {
       medals: [...(carry.medals||[])],
-      skins: { julia: skin309(carry) },
+      skins: outfits310(carry),
       cycle: carry.cycle + 1,
       level: carry.level,
       maxHp: carry.maxHp,
@@ -126,7 +126,7 @@ loadAssets()
     $('btn-start').disabled = $('btn-continue').disabled = false;
     titleReady=true;
     prepareSolstice();
-    $('load').textContent = 'v3.0.9';
+    $('load').textContent = 'v3.1.0';
     opening.loaded();
   })
   .catch((err) => {

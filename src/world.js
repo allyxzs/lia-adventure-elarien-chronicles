@@ -44,6 +44,7 @@ function enterArea(name, spawnPos) {
   runtime.passage=null;
   runtime.camera=null;
   runtime.moment=null;
+  runtime.friend310=null;
   runtime.landing=runtime.affection=0;
   cancelSwing();
   clearTimeout(toast._t);

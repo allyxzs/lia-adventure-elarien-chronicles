@@ -3,10 +3,10 @@
 // A aparência pertence ao arquivo. Em partidas antigas ou com um traje
 // desconhecido, só a preferência visual volta ao padrão.
 function skin309(player = state) {
-  return player?.skins?.julia === 'forest' ? 'forest' : 'normal';
+  return outfit310('julia',player);
 }
-function travelerStill(id, skin = skin309()) {
-  return IMG[id === 'julia' && skin === 'normal' ? 'ember0' : id + '0'];
+function travelerStill(id, skin = outfit310(id)) {
+  return dress310(IMG[id === 'julia' && skin !== 'forest' ? 'ember0' : id + '0'],id,skin);
 }
 function ignite309(e, power, skill, charged) {
   // Reacender não reinicia o pavio de um pulso pendente nem soma pilhas.
@@ -85,7 +85,7 @@ function fireDance309(g, action, dir, p, bob, settings) {
     g.fillRect(Math.round(x + 5 * Math.cos(a)), Math.round(y - 21 - 14 * ((i * 0.27 + time) % 1)), 3, 3);
   }
 }
-function body309(g, act, dir, p, i, bob, motion) {
+function body309(g, act, dir, p, i, bob, motion, skin) {
   const side = dir === 'left' || dir === 'right',
     back = dir === 'up',
     run = act === 'run';
@@ -126,7 +126,7 @@ function body309(g, act, dir, p, i, bob, motion) {
     g.translate(0, offset);
     g.scale(1, (110 - offset) / 110);
   }
-  g.drawImage(frame, 0, 0);
+  g.drawImage(dress310(frame,'julia',skin), 0, 0);
   if (index === 0) {
     if (act === 'rest' || (motion && act === 'idle' && i === 3)) {
       for (const eye of [41, 55]) {
@@ -144,17 +144,18 @@ function body309(g, act, dir, p, i, bob, motion) {
   g.restore();
 }
 
-function wardrobe309() {
-  panel(ptBR.looks_button, !runtime.arena);
+function wardrobe309(hero='julia') {
+  panel(skinLabel310(hero), !runtime.arena);
   el('p', ptBR.looks_info);
   const deck = el('div', '', page, 'looks309');
   const reduced = !options.motion || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const views = [];
   for (const [id, label] of [
     ['normal', ptBR.looks_normal],
-    ['forest', ptBR.looks_forest],
+    ...(hero==='julia'?[['forest',ptBR.looks_forest]]:[]),
+    fabrics310[hero],
   ]) {
-    const selected = skin309() === id;
+    const selected = outfit310(hero) === id;
     const card = el('article', '', deck, selected ? 'equipped' : '');
     const c = el('canvas', '', card);
     c.width = 216;
@@ -164,10 +165,10 @@ function wardrobe309() {
     const b = button(
       selected ? ptBR.looks_active : ptBR.looks_pick,
       () => {
-        state.skins = { ...state.skins, julia: id };
+        state.skins = { ...state.skins, [hero]: id };
         updateHUD();
         if (!runtime.arena) saveGame();
-        wardrobe309();
+        wardrobe309(hero);
         page.querySelector('.looks309 button:enabled')?.focus({ preventScroll: true });
       },
       card,
@@ -207,7 +208,7 @@ function wardrobe309() {
           cast = t >= 5 && t < 6;
         ensemble308.pose(
           g,
-          'julia',
+          hero,
           walk ? 'walk' : cast ? 'attack' : 'idle',
           walk || cast ? 'right' : 'down',
           walk ? (t * 1.6) % 1 : cast ? t - 5 : (t / 3) % 1,
@@ -215,7 +216,8 @@ function wardrobe309() {
           122,
           { skin: id, motion: !reduced },
         );
-        flame309(g, 29, 129, ms / 1000, 2);
+        partnerArt310(g,hero,33,124,ms/1000,walk,cast,false,1);
+        if(hero==='julia') flame309(g, 183, 129, ms / 1000, 2);
       }
     }
     if (!reduced) requestAnimationFrame((now) => paint(Math.max(0, now - start)));

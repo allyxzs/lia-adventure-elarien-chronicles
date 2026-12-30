@@ -9,9 +9,9 @@ const ensemble308=(()=>{
   const faces={luccas:[50,34,7,41,'#b46236'],dani:[48,31,7,39,'#ba633d'],
     alice:[53,35,7,43,'#ffbf9a'],julia:[48,33,7,41,'#a25232']};
   const moods=['neutral','happy','concern','surprise','resolve','sad','angry','focus'];
-  function portrait(id,mood='neutral',skin=skin309()){
-    const fresh=id==='julia'&&skin==='normal';
-    const key=id+'/'+mood+(fresh?'/normal':'');
+  function portrait(id,mood='neutral',skin=outfit310(id)){
+    const fresh=id==='julia'&&skin!=='forest';
+    const key=id+'/'+mood+'/'+skin;
     if(cache.has(key))return cache.get(key);
     const em=Math.max(0,moods.indexOf(mood));
     const c=document.createElement('canvas');c.width=c.height=64;
@@ -21,7 +21,7 @@ const ensemble308=(()=>{
       const size=Math.min(img.width,img.height);
       g.drawImage(img,Math.floor((img.width-size)/2),0,size,size,0,0,64,64);
     }else{
-      const [cx,y,gap,mouth,skin]=fresh?[48,32,7,40,'#ef9958']:faces[id],x=cx-16;
+      const [cx,y,gap,mouth,tone]=fresh?[48,32,7,40,'#ef9958']:faces[id],x=cx-16;
       g.drawImage(travelerStill(id,skin),16,0,64,64,0,0,64,64);
       // Preserve o sombreado original em torno dos olhos e da boca.
       const ink='#321d28';
@@ -30,7 +30,7 @@ const ensemble308=(()=>{
         const eye=x+side*gap;
         if(em===7||em===1){
           for(let j=-3;j<=3;j++){
-            dot(eye+j,y-2,1,6,skin);
+            dot(eye+j,y-2,1,6,tone);
             dot(eye+j,y+(em===1?-1:1)*(Math.abs(j)<2?1:0),1,1,ink);
           }
         }else if(em===3){
@@ -41,13 +41,20 @@ const ensemble308=(()=>{
         }
       }
       if(em){
-        dot(x-2,mouth-1,5,3,skin);
+        dot(x-2,mouth-1,5,3,tone);
         if(em===3)dot(x-1,mouth-1,3,3,ink);
         else{
           dot(x-1,mouth,3,1,ink);
           for(const side of [-1,1])dot(x+side*2,mouth+([2,5,6].includes(em)?1:em===1?-1:0),1,1,ink);
         }
       }
+    }
+    if(fabrics310[id]?.[0]===skin){
+      const [, ,shade,mid,light,gold]=fabrics310[id];
+      g.fillStyle=shade;g.fillRect(6,10,13,7);g.fillRect(9,7,7,13);
+      g.fillStyle=mid;g.fillRect(7,11,11,5);g.fillRect(10,8,5,11);
+      g.fillStyle=gold;g.fillRect(9,12,7,2);g.fillRect(11,10,3,6);
+      g.fillStyle=light;g.fillRect(11,11,2,2);
     }
     cache.set(key,c);return c;
   }
@@ -62,7 +69,7 @@ const ensemble308=(()=>{
       const tr=actorTrack305(id,action,dir)||actorTrack305(id,action)||actorTrack305(id,'idle');
       const frame=tr.frames[actorPhase305(tr,tr.duration*p)];
       const img=IMG[frame.id]||IMG[tr.frames[0].id];
-      g.drawImage(img,-tr.anchor[0],-tr.anchor[1]);
+      g.drawImage(dress310(img,id,settings.skin),-tr.anchor[0],-tr.anchor[1]);
     }
     g.restore();
   }
@@ -98,6 +105,7 @@ const ensemble308=(()=>{
           const p=t%2.8;
           const act=demo&&p<.65?'attack':'idle';
           pose(g,id,act,act==='idle'?'down':'right',act==='idle'?p/2.8:p/.65,119,112,{motion:!reduced});
+          partnerArt310(g,id,167,108,reduced?0:t,false,act==='attack',true,1);
           g.fillStyle=tone;g.fillRect(0,120,c.width,3);
         });
       }

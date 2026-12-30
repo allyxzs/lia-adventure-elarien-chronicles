@@ -9,7 +9,7 @@ function surface(index, x, y, w, h) {
   ctx.restore();
 }
 function isNight() {
-  return state.playSeconds % 480 > 310;
+  return state.playSeconds % 480 >= 310;
 }
 function atmosphere() {
   const t = runtime.time,

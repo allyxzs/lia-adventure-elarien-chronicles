@@ -16,7 +16,7 @@ def check(browser):
       const pixels=$('dawn').getContext('2d').getImageData(0,0,384,216).data;
       return new Set(new Uint32Array(pixels.buffer)).size>150 && !runtime.started;
     }""")
-    p.wait_for_selector('#opening', state='hidden', timeout=70000)
+    p.wait_for_selector('#opening', state='hidden', timeout=95000)
     assert ev("!$('title-screen').inert && !readSave()")
     p.click('#btn-how')
     p.click('#replay-opening')
