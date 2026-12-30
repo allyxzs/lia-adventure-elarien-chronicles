@@ -131,7 +131,8 @@ function interact() {
     runtime.resting = true;
     resetKeys();
     $('garden-rest').hidden = !(state.lariMet && camps[state.area] && !planted(state.area));
-    $('rest-art').src = travelers[state.activeChar]?IMG[state.activeChar+0].toDataURL():state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
+    $('rest-art').classList.toggle('solo', !!travelers[state.activeChar]);
+    $('rest-art').src = travelers[state.activeChar]?travelerStill(state.activeChar).toDataURL():state.activeChar === 'lari' ? IMG.moves15.toDataURL() : 'assets/lia-duo-rest.png';
     $('rest-screen').classList.remove('hidden');
     toast(saved ? ptBR.interaction_vida_e_energia_restauradas_jornada : ptBR.interaction_descanso_sem_gravacao_exporte_pelo);
     updateHUD();

@@ -2,7 +2,7 @@
 function heroBadge(){
   const art=$('hero-badge');
   const key=travelers[state.activeChar]?state.activeChar+ptBR.hud_face:(state.activeChar==='lari'?'lari':'lia')+'-expr-'+(state.hp<state.maxHp*.25?'sad':state.activeChar==='lari'?'smile':'normal');
-  const badgeKey=key+(state.hp<state.maxHp*.25?'!':'');
+  const badgeKey=key+(state.activeChar==='julia'?skin309():'')+(state.hp<state.maxHp*.25?'!':'');
   if(art.dataset.key===badgeKey || !IMG[key])return;
   const pen=art.getContext('2d'),im=travelers[state.activeChar]?ensemble308.portrait(state.activeChar,state.hp<state.maxHp*.25?'sad':'resolve'):IMG[key];
   pen.imageSmoothingEnabled=false;

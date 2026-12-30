@@ -75,7 +75,7 @@ def check(c):
           runtime.bullets=[];
           if(e.hp===999)throw Error(id+' não atingiu '+kind);
           if(skill&&id==='dani'&&state.hp!==65)throw Error('cura');
-          if(skill&&id==='julia'&&!(runtime.ward>0&&e.stun>0))throw Error('raízes');
+          if(skill&&id==='julia'&&!(runtime.ward>0&&e.stun>0))throw Error('coroa de fogo');
           if(skill&&id==='luccas'&&state.x<1000)throw Error('avanço');
         }
       }

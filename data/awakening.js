@@ -387,8 +387,8 @@ rooms.forEach(([parent, name, x, y, detail, tile, service, owner, face], i) => {
 });
 AREAS.lago.exits.push(exit(375, 1320, 'varzea', 165, 720, 'waterRoad'));
 AREAS.varzea.exits.push(exit(80, 720, 'lago', 355, 1250), exit(1820, 720, 'vale', 620, 720, 'bells'));
-AREAS.porto.exits.push(exit(1330, 835, 'avesso', 165, 720, 'reflection'));
-AREAS.avesso.exits.push(exit(80, 720, 'porto', 1330, 735));
+AREAS.porto.exits.push(exit(1240, 925, 'avesso', 165, 720, 'reflection'));
+AREAS.avesso.exits.push(exit(80, 720, 'porto', 1240, 815));
 for (const [k, id, name, face] of [
   ['varzea', 'iara', 'Iara', 36],
   ['avesso', 'dario', 'Dário', 37],

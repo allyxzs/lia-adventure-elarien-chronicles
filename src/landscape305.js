@@ -914,7 +914,7 @@ const Landscape305 = (() => {
   function sigils(a,key) {
     const boss=a.bossSpawn || a.boss;
     const rift=['fortaleza','cinzas','noctel','eclipse','pantano'].includes(key);
-    if(boss){
+    if(boss && key!=="temple"){
       const id=rift?'rosado':key==='lago'?'jade':key==='coracao'?'marfim':'pedra';
       const color=rift?'#e45a8849':'#76cafa45';
       c.save(); c.globalAlpha=key==='coracao'?.86:.48;
@@ -928,13 +928,7 @@ const Landscape305 = (() => {
         oval(x,y+3,41,17,gold,3);glint(x+33,y,5,light);glint(x-33,y,5,light);
       }
     }
-    for(const p of [a.portal,a.portal2,...a.exits||[]].filter(Boolean)) {
-      if(passageKind(key,p)!=='magic')continue;
-      const x=p.x,y=p.y+18;
-      oval(x,y+5,62,30,'#21163483');oval(x,y,61,29,pattern('pedra'));oval(x,y,59,27,ink,3);
-      oval(x,y,49,19,'#b99b61',4);oval(x,y,39,15,'#36416e');
-      for(const dx of [-50,50])glint(x+dx,y,7,gold);
-    }
+
   }
   function span(x,y,w,h,cross) {
     box(x,y,w,h,pattern('cedro'));

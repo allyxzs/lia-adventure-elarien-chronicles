@@ -146,6 +146,7 @@ function tickHeroMotion(dt) {
     const first = rig ? 0.24 : run ? track.frames[0].duration / track.duration : 0.125;
     if (Math.floor((before - first) * 2) !== Math.floor((before + travel / cycle - first) * 2)) {
       m.event = 'passo';
+      if(run)imprint309(m);
       if (typeof stepSound === 'function') stepSound(run);
     }
   } else {

@@ -23,6 +23,8 @@ function update(dt) {
   runtime.hitCd = Math.max(0, runtime.hitCd - dt);
   runtime.slashT = Math.max(0, runtime.slashT - dt);
   runtime.owlT = Math.max(0, runtime.owlT - dt);
+  tickBurn309(dt);
+  if (runtime.dialogue || runtime.over) return;
   tickAttack(dt);
   if (runtime.dialogue || runtime.over) return;
   state.shake = Math.max(0, (state.shake || 0) - dt);

@@ -3,7 +3,7 @@ import os,sys
 from pathlib import Path
 import browser as t
 
-out=t.root/'docs/3.0.8'
+out=t.root/'docs/3.0.9'
 record='--record' in sys.argv
 def check(b,url,portable=False):
     c=b.new_context(viewport={'width':1136,'height':700},has_touch=True,offline=portable)

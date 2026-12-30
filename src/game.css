@@ -31,7 +31,7 @@ button {
 #title-screen {
   position: fixed;
   inset: 0;
-  background: url('../assets/v3/solstice.webp') center/cover no-repeat #191930;
+  background: url('../assets/v309/baia.webp') center/cover no-repeat #191930;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1429,4 +1429,39 @@ button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offse
   #title-screen #title-replay{top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));font-size:12px;padding:8px 10px}
   #panel .journey-banner.six{float:none;grid-template-columns:repeat(6,1fr);width:fit-content;margin:8px 0}
   #panel #page label:has(input[type=range]){flex-wrap:wrap}
+}
+
+/* Maré de Brasas */
+#panel .team .wardrobe {grid-column:1/-1;margin:6px 0 0;background:#763454;color:#fff5cc;border-color:#ffe5a8}
+.looks309{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,2vw,16px);margin:12px auto;max-width:640px}
+#panel .looks309 article{padding:clamp(3px,1vw,10px);text-align:center;display:flex;flex-direction:column;align-items:center;border:2px solid #a06951;background:#ffedc0;margin:0}
+#panel .looks309 .equipped{border-color:#13675d;box-shadow:inset 0 0 0 2px #227965;background:#d2edcf}
+#panel .looks309 button{margin:auto 0 4px;max-width:100%;padding:8px 10px}
+#panel .looks309 button:disabled{opacity:1;color:#fff;background:#145152}
+#panel .looks309 canvas{float:none;width:100%;height:auto;image-rendering:pixelated}
+#panel .looks309 h3{font-size:clamp(14px,2vw,22px);margin:9px 0;color:#412240}
+#title-screen{background-color:#112043;background-size:cover;background-position:center;justify-content:center;image-rendering:pixelated}
+#title-screen:before{background:linear-gradient(0deg,#100c3c8a,transparent 26%)}
+#title-screen .title-overlay{padding-left:0;margin-left:0}
+#title-screen h1 span,#title-screen .title-note{background:#181243ec;padding:5px 14px;clip-path:var(--cut);color:#fff1c9;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+#title-screen h1 span{font-size:min(1.21vw,2.13dvh)}
+#wordmark{filter:drop-shadow(0 4px #39285a78)}
+#title-screen .title-note{margin-bottom:0}
+#title-screen #load,#title-screen #title-replay{background:#201742ed;color:#ffe0ae}
+@media(orientation:portrait){#title-screen #load{left:max(6px,env(safe-area-inset-left));right:auto;max-width:50%}}
+#bay{position:absolute;top:50%;left:50%;width:max(100vw,177.78dvh);height:auto;transform:translate(-50%,-50%);pointer-events:none;image-rendering:pixelated}
+#rest-screen{background:linear-gradient(0deg,#0b0d35a8,transparent),url('../assets/v309/luar.webp') center/cover;image-rendering:pixelated}
+#rest-screen :is(h2,p){color:#fff6dc;text-shadow:0 2px 2px #100a25,0 0 10px #060d24;background:#141435ab;padding:5px 10px;clip-path:var(--cut)}
+#rest-screen #rest-art{object-fit:contain;filter:drop-shadow(0 4px 1px #1410248a)}
+#rest-screen #rest-art.solo{height:min(38dvh,260px);width:auto!important}
+@media(orientation:portrait){
+ #title-screen{background-size:auto 54%;background-position:100% 0}
+ #title-screen:before{background:linear-gradient(0deg,#171640 46%,#21164ac9 53%,transparent 63%)}
+ #bay{top:0;left:auto;right:0;height:54%;width:auto;transform:none;mask-image:linear-gradient(black 67%,transparent 97%)}
+ #title-screen h1 span{font-size:min(3vw,1.66dvh)}
+ #rest-screen{background-position:29% center}
+}
+@media(orientation:landscape) and (max-height:555px){
+ #title-screen h1 span{font-size:2.43dvh}
+ #title-screen .title-note{display:none}
 }

@@ -294,7 +294,7 @@ function damageEnemy(e, dmg, source = state) {
   e.label = (guarded ? ptBR.combat_defesa : weak ? ptBR.combat_fraco : ptBR.combat_resiste) + (critical ? '✦ ' : '') + dmg;
   if (e.stun > 0 && patterns[e.type]) e.stun = Math.min(0.2, e.stun);
   // corpo já derrotado não leva dano de novo
-  if (state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
+  if (!source.periodic && state.lariMet && !runtime.duet) runtime.bond = Math.min(4, (runtime.bond || 0) + 1);
   e.hp -= dmg;
   e.hitT = 0.15;
   flowEffect(
@@ -518,7 +518,7 @@ function endGame(won) {
   runtime.dive = runtime.owlAtk = runtime.echo = null;
   runtime.over = true;
   runtime.fallStart = performance.now();
-  const portrait = travelers[state.activeChar]?crop(IMG[state.activeChar+0],0,0,96,112):crop(
+  const portrait = travelers[state.activeChar]?crop(travelerStill(state.activeChar),0,0,96,112):crop(
     IMG['moves' + (state.activeChar === 'lia' ? 1 : 9)],
     0,
     0,

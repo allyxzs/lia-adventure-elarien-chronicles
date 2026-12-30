@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import base64,os,subprocess
 import browser as t
-out=t.root/'docs/3.0.8'
+out=t.root/'docs/3.0.9'
 t.errors=[]
 with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directory=t.root)) as server,t.sync_playwright() as pw:
     t.url='http://127.0.0.1:%d/index.html'%server.server_port
@@ -30,7 +30,8 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
             opening.finish();
           }else{
             state.playSeconds=94;state.lariMet=true;state.activeChar=k;
-            enterArea('village',{x:957,y:621});
+            enterArea('forest',{x:1590,y:790});
+            Object.assign(runtime.mate,safePoint(1500,770));
             runtime.moment=null;runtime.time=15;state.dir='right';
             let hits=0;
             for(let i=0;i<42;i++){
@@ -40,7 +41,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
               if(runtime.swing?.resolved)hits++;
               runtime.camX=Math.round(runtime.camX);runtime.camY=Math.round(runtime.camY);
               render();
-              const x=Math.round(state.x-runtime.camX-w/2+(k==='dani'?0:43));
+              const x=Math.round(state.x-runtime.camX-w/2+(k==='dani'||k==='julia'?0:43));
               const y=Math.round(state.y-runtime.camY-h+70);
               g.drawImage(canvas,x,y,w,h,0,0,w,h);
               frames.push(c.toDataURL().split(',')[1]);

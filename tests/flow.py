@@ -8,7 +8,9 @@ FLOW = """() => {
   const {x,y}=state;
   const column=AREAS.temple.props.find(p=>p.img==='t5-colpair2');
   const g={...AREAS.temple.boss,type:'bossanc',r:56};
-  check(obscuresGuardian(column,g) && !obscuresGuardian(column,{...g,y:column.base+1}) &&
+  check(!AREAS.temple.props.some(p=>obscuresGuardian(p,g)), 'entrada da cripta sem colunas sobre o guardião');
+  check(!AREAS.temple.obstacles.some(o=>o.y===408&&o.x>1000&&o.x<1300),'sem colisão das colunas retiradas');
+  check(obscuresGuardian(column,{...g,y:column.y+60}) && !obscuresGuardian(column,{...g,y:column.base+1}) &&
     !obscuresGuardian(column,{...g,x:200}),'visibilidade do guardião e profundidade das colunas');
   const guard={type:'bossanc'};
   for(const [i,info] of [{},{mode:'preparo'},{atkT:.1},{rootT:.1},{hurtT:.1}].entries())

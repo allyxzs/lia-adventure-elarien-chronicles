@@ -24,6 +24,8 @@ jobs:
           python3 tests/audit30.py --verify
           python3 tests/reforged.py
           python3 tests/battle.py
+          python3 tests/brasas309.py
+          python3 tests/passages306.py
       - name: Campanha, expedição e controles
         run: |
           python3 tests/expedition.py
@@ -32,3 +34,4 @@ jobs:
         run: |
           python3 tests/offline.py
           python3 tests/upgrade.py
+          python3 tests/upgrade.py --from308
