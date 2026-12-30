@@ -9,30 +9,44 @@ with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directo
     t.url='http://127.0.0.1:%d/index.html'%server.server_port
     t.threading.Thread(target=server.serve_forever,daemon=True).start()
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    for key in ['encontro','luccas','alice','dani','julia']:
+    for key in ['vigilia','encontro','ciclo','luccas','alice','dani','julia']:
         p=t.game(browser.new_context(),1366,768)
-        if key!='encontro':
+        if key not in ('encontro','vigilia'):
             t.begin(p)
             p.wait_for_function('pendingGround.size===0 && !!IMG["forest-ground"]')
         frames=p.evaluate("""k=>{
-          const frames=[],intro=k==='encontro',c=document.createElement('canvas');
-          const w=c.width=intro?480:376,h=c.height=intro?270:240;
+          const frames=[],intro=k==='encontro'||k==='vigilia',clock=k==='ciclo',c=document.createElement('canvas');
+          const w=c.width=intro||clock?480:376,h=c.height=intro||clock?270:240;
           const g=c.getContext('2d');g.imageSmoothingEnabled=false;
           if(intro){
             opening.play();opening.tick(0);
-            for(let i=0;i<12;i++)$('next-opening').click();
-            if($('opening').dataset.shot!=='circle')throw Error('cena inesperada');
+            for(let i=0;i<(k==='vigilia'?1:12);i++)$('next-opening').click();
+            if($('opening').dataset.shot!==(k==='vigilia'?'vigil':'circle'))throw Error('cena inesperada');
             for(let i=0;i<64;i++){
               opening.tick(i*62.5);
               g.drawImage($('dawn'),0,0,w,h);
               frames.push(c.toDataURL().split(',')[1]);
             }
             opening.finish();
+          }else if(clock){
+            enterArea('village',{x:448,y:351});
+            options.weather=false;runtime.moment=null;
+            runtime.camX=0;runtime.camY=60;
+            for(let i=0;i<80;i++){
+              state.playSeconds=6*i;
+              runtime.time=14+i/16;
+              tickWeather(1/16);render();dial310(skyState());
+              g.drawImage(canvas,0,0,w,h);
+              g.drawImage($('sun-dial'),9,9,56,56);
+              frames.push(c.toDataURL().split(',')[1]);
+            }
           }else{
             state.playSeconds=94;state.lariMet=true;state.activeChar=k;
             enterArea('forest',{x:1590,y:790});
             Object.assign(runtime.mate,safePoint(1500,770));
             runtime.moment=null;runtime.time=15;state.dir='right';
+            state.skins={[k]:fabrics310[k][0]};
+            for(let i=0;i<22;i++)follow310(.025);
             let hits=0;
             for(let i=0;i<42;i++){
               if(i===4||i===15)attack();
