@@ -105,6 +105,7 @@ function pause() {
   const recovery=Math.max(0,Math.ceil((state.side.bondReady||0)-state.playSeconds));
   const danger=runtime.enemies.some(e=>!e.dead&&distance(state,e)<275);
   button(danger?ptBR.ui_carinho_afaste_se_dos_inimigos:ptBR.ui_acariciar+ally+(recovery?ptBR.ui_energia_em+recovery+' s':''),bondAction,page,danger||runtime.affection>0);
+  if(travelers[state.activeChar])button(ptBR.partner_track+ally,guide310);
   button(ptBR.ui_salvar_agora, () => {
     el('p', saveGame() ? ptBR.ui_jornada_gravada : ptBR.ui_armazenamento_indisponivel_exporte_o_arquivo);
   });

@@ -214,10 +214,16 @@ function theatre308(g,background){
     }
     g.restore();
     if(dusk){
-      const bx=136+p*502;
-      art('path-ferry',bx,327+sin(4*t)*3,214);
-      for(let j=0;j<22;j++)bar(bx-127-j*8,317+sin(t*5+j)*6,4+j%13,2,'#ffe2bb');
-      partnerArt310(g,'alice',bx+105,97+sin(4*t)*8,t,false,false,false,2);
+      const bx=454-p*154;
+      // O veleiro está atracado. Só a câmera desloca o cais.
+      for(let j=0;j<70;j++){
+        const x=bx+76+j*9,y=322+Math.min(24,j*2);
+        bar(x,y,9,17,'#40243e');bar(x,y,8,7,'#bb674e');
+        if(j%6===2){bar(x,y-9,9,35,'#41213a');bar(x,y-10,9,4,'#ffa564')}
+      }
+      art('path-ferry',bx,327,214);
+      for(let j=0;j<22;j++)bar(bx-127+j*10,335+sin(t*5+j)*6,4+j%13,2,'#ffe2bb');
+      partnerArt310(g,'alice',72+p*626,89+sin(4*t)*8,t,false,false,false,2);
     }else{
       for(let j=0;j<7;j++){
         const u=(j*127+t*23)%885-63,v=295-j*213%265;

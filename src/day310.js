@@ -44,7 +44,7 @@ function dial310(s){
   for(let i=0;i<4;i++)box(5,5+i*10,50,i===3?22:10,p[i]);
   if(night)for(let i=0;i<32;i++)box(4+i*13%51,6+i*23%33,1+(i%7===0),1,'#fff6cc');
   const u=night?(s.hour-310)/170:s.hour/310;
-  const x=round(16+28*u),y=round(35-17*Math.sin(Math.PI*u));
+  const x=round(16+28*u),y=round(32-15*Math.sin(Math.PI*u));
   orb(x,y,9,night?'#899bfb55':'#fff79460');orb(x,y,7,night?'#fffbe1':'#fff6bf');
   if(night)orb(x+3,y-3,6,p[1]);
   const offset=options.motion?Math.floor(s.clock/3):0;

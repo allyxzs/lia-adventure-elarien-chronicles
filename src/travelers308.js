@@ -111,8 +111,15 @@ const travelers308 = (() => {
     const hand=[round(x+swing),round(y+23-lift)];
     joint(g,x,y,elbowX,elbowY,8,[shade,lit,white],near);
     joint(g,elbowX,elbowY,hand[0],hand[1],6,[shade,skin,skin],near);
-    rect(g,hand[0]-4,hand[1]-3,9,8,ink);
-    rect(g,hand[0]-3,hand[1]-2,7,6,near?skin:shade);
+    const [hx,hy]=hand;
+    rect(g,hx-3,hy-4,7,9,ink);rect(g,hx-4,hy-2,9,5,ink);
+    rect(g,hx-2,hy-3,5,7,near?skin:shade);
+    rect(g,hx-3,hy-2,7,5,near?skin:shade);
+    if(near){
+      rect(g,hx-2,hy-2,2,3,r.blink);
+      rect(g,hx-3,hy+1,2,2,skin);
+      rect(g,elbowX-3,elbowY-2,7,2,lit);
+    }
     return hand;
   }
   function cloth(g,id,im,trail,bob){

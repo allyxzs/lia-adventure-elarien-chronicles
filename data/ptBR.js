@@ -1,6 +1,7 @@
 'use strict';
 // Chaves persistentes. Não renomeie uma chave ao editar sua mensagem.
 const ptBR = Object.freeze({
+  "partner_track": "Pedir pista a ",
   "looks_prefix": "Skins de ",
   "looks_button": "Skins de Julia",
   "looks_normal": "Padrão",

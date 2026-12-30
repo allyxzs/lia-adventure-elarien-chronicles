@@ -1039,6 +1039,7 @@ function render() {
   atmosphere();
   regionLight(a);
   lanterns310(a,skyState());
+  drawGuide310();
   hazards();
   // folhas cortantes (ataque em dupla)
   for (const lf of runtime.leaves) {

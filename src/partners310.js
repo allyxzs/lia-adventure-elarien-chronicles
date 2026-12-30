@@ -2,10 +2,10 @@
 const partners310={
   lia:{name:'Corujinha',kind:'Coruja'},
   lari:{name:'Mel',kind:'Ovelha'},
-  luccas:{name:'Bruma',kind:'Raposa polar',bond:'Bruma enrolou a cauda no seu tornozelo.',fur:'#9ed9f4',shade:'#4774aa',light:'#ebfbff'},
-  dani:{name:'Amora',kind:'Coelha',bond:'Amora pediu carinho atrás das orelhas.',fur:'#ffaab8',shade:'#b15979',light:'#ffe9cb'},
-  alice:{name:'Flecha',kind:'Andorinha',bond:'Flecha pousou no seu pulso e cantou.',fur:'#468cd1',shade:'#263674',light:'#fff7cb',flies:true},
-  julia:{name:'Fagulha',kind:'Dragão de brasa',bond:'Fagulha aqueceu as suas mãos.',fur:'#ff7632',shade:'#b93132',light:'#ffd75d',flies:true}
+  luccas:{name:'Bruma',tip:'Siga as marcas até o baú fechado.',none:'Bruma não sentiu cheiro de tesouro por aqui.',kind:'Raposa polar',bond:'Bruma enrolou a cauda no seu tornozelo.',fur:'#9ed9f4',shade:'#4774aa',light:'#ebfbff'},
+  dani:{name:'Amora',tip:'Siga as marcas até a flor de Elarien.',none:'Amora não encontrou flores de Elarien nesta área.',kind:'Coelha',bond:'Amora pediu carinho atrás das orelhas.',fur:'#ffaab8',shade:'#b15979',light:'#ffe9cb'},
+  alice:{name:'Flecha',tip:'Siga as marcas até a saída livre mais próxima.',none:'Flecha não avistou uma saída livre.',kind:'Andorinha',bond:'Flecha pousou no seu pulso e cantou.',fur:'#468cd1',shade:'#263674',light:'#fff7cb',flies:true},
+  julia:{name:'Fagulha',tip:'Siga as marcas até a fogueira.',none:'Fagulha não encontrou uma fogueira nesta área.',kind:'Dragão de brasa',bond:'Fagulha aqueceu as suas mãos.',fur:'#ff7632',shade:'#b93132',light:'#ffd75d',flies:true}
 };
 // Silhuetas em coordenadas inteiras. A ponta da cauda, as orelhas, a asa
 // e o apoio das patas têm cadências independentes do movimento da câmera.
@@ -118,4 +118,45 @@ function queueFriend310(queue){
     partnerArt310(ctx,f.id,x,y-flying,t,f.moving,f.beat>0,left);
     if(close&&!runtime.resting)bondHeart(x,y-flying-56);
   }});
+}
+
+// Uma pista aponta o rumo sem mover o herói, abrir o baú ou liberar uma passagem.
+function scent310(id){
+  const a=areaDef();
+  const points=id==='luccas'?(a.chests||[]).filter((_,i)=>!flagList('chests').includes(i)):
+    id==='dani'?(a.flowers||[]).filter((_,i)=>!flagList('flowers').includes(i)):
+    id==='alice'?(a.exits||[]).filter(ex=>!exitLockReason(ex)):
+    id==='julia'&&a.campfire?[a.campfire]:[];
+  return points.reduce((best,p)=>!best||distance(state,p)<distance(state,best)?p:best,null);
+}
+function guide310(){
+  const f=littleFriend310();
+  if(!f||runtime.arena)return;
+  closePanel();
+  const pt=scent310(f.id),p=partners310[f.id];
+  f.until=pt?state.playSeconds+9:0;
+  toast(pt?p.name+' · '+p.tip:p.none,2400);
+  if(pt)sfx.torch();
+}
+function drawGuide310(){
+  const f=runtime.friend310;
+  if(!f||f.id!==state.activeChar||f.area!==state.area||!(f.until>state.playSeconds)||runtime.cleanPhoto)return;
+  const point=scent310(f.id);
+  if(!point)return;
+  const dx=point.x-state.x,dy=point.y-state.y;
+  const distanceTo=Math.hypot(dx,dy);
+  if(distanceTo<48){f.until=0;return}
+  const nx=dx/distanceTo,ny=dy/distanceTo,phase=options.motion?runtime.time*2%1:.5;
+  const tone=ensemble308.accent(f.id);
+  ctx.save();
+  for(let j=0;j<4;j++){
+    const u=26+(j+phase)*21;
+    if(u>distanceTo)break;
+    const x=Math.round(state.x-runtime.camX+nx*u),y=Math.round(state.y-runtime.camY+ny*u);
+    ctx.fillStyle='#17213b';ctx.fillRect(x-4,y-4,9,9);
+    ctx.fillStyle=tone;ctx.fillRect(x-3,y-1,7,3);ctx.fillRect(x-1,y-3,3,7);
+  }
+  const x=Math.round(point.x-runtime.camX),y=Math.round(point.y-runtime.camY)-66;
+  if(x>=12&&x<=VW-12&&y>=12&&y<VH)label('◆',x,y,tone);
+  ctx.restore();
 }
