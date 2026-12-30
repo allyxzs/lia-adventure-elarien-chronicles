@@ -124,7 +124,12 @@ function weatherFrame(p) {
 const swayingPlants = /flower|daisies|fern|grass|wheat|planter|bush|lily|lotus/;
 function windBloom(p, img, x, y) {
   if (p.rot || !skyPower() || options.motion === false || !swayingPlants.test(p.img)) return false;
-  const sway = Math.sin(runtime.time * 2 + p.x * 0.035 + p.y * 0.018) * (1 + 4 * skyState().wind);
+  // A folhagem se abre no contato e volta à posição à medida que o grupo passa.
+  const delta = p.x + p.w * 0.5 - state.x;
+  const distance = Math.hypot(delta, p.base - state.y);
+  const bend = Math.max(0, 1 - distance / (32 + p.w * 0.4)) * Math.min(1, Math.max(-1, delta / 10));
+  const sway = Math.sin(runtime.time * 2 + p.x * 0.035 + p.y * 0.018) * (1 + 4 * skyState().wind)
+    + bend * Math.min(11, p.h * 0.25);
   if (p.img === 'forest-lily' || p.img === 'forest-lotus') {
     ctx.drawImage(img, Math.round(x), Math.round(y + sway), p.w, p.h);
     return true;
@@ -269,6 +274,22 @@ function skyAir(s) {
     }
   }
   ctx.globalAlpha = 1;
+  if (options.weather !== false && !s.inside && s.rain < 0.45 &&
+      (skyRain.has(s.area) || s.area === 'templepath' || s.area === 'ponte')) {
+    // Folhas em planos diferentes. A rajada da ponte acelera a deriva horizontal.
+    for (let i = 0; i < (skyPower() === 2 ? 8 : 4); i++) {
+      const phase = t * (1.4 + (i % 3) * 0.38) + i * 1.73;
+      const x = Math.round((i * 327 + t * 18 + s.windTime * (65 + i * 6) + Math.cos(phase) * 16 + VW) % (VW + 24)) - 12;
+      const y = Math.round((i * 137 + t * (20 + i % 4 * 5) + Math.sin(phase) * 23 + VH) % (VH + 24)) - 12;
+      const flip = Math.cos(phase) < 0 ? -2 : 2;
+      ctx.globalAlpha = (0.82 - 0.36 * s.night) * (0.4 + 0.6 * Math.abs(Math.sin(phase)));
+      ctx.fillStyle = s.healed ? '#c14d66' : '#73592d';
+      ctx.fillRect(x - 3, y, 7, 4);
+      ctx.fillStyle = s.healed ? '#ffc7c8' : i % 2 ? '#bede59' : '#ffcf69';
+      ctx.fillRect(x - 3, y, 5, 2);
+      ctx.fillRect(x + flip - 1, y - 2, 4, 2);
+    }
+  }
   if (s.rain < 0.38) {
     const n = skyPower() === 2 ? 42 : 24;
     for (let i = 0; i < n; i++) {

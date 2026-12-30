@@ -329,23 +329,135 @@ const creatures305 = (() => {
     return {img:IMG[type+'-dir-'+(bearing[dir]||dir)+'-'+seq[frame]]};
   }
 
-  function drawPose(g,s,x,y,size,type,old) {
+  // O atlas já contém o gesto de cada espécie. Sobre ele, a cintura cede
+  // e a cabeça acompanha o impulso, sem arrastar os pés sobre a sombra.
+  const lunges=new Set(['carga','bote','mordida','tesoura','salto']);
+  const soar=new Set(['moth','stonebat','phoenix','stormcrow','griffinboss']);
+  const heavy=new Set(['bossanc','quartzboss','bell','guardian','fraggolem','crab','clock','sentinel']);
+  function posture(type,id,f,p,kind,facing,h) {
+    const leap=jumping.has(type), air=aerial.has(type), water=swimming.has(type);
+    const rigid=heavy.has(type), rush=lunges.has(kind)||leap||type==='boar';
+    const unit=Math.max(1,Math.round(h/68));
+    // Deslocamento inteiro por plano, em pixels do canvas.
+    let tilt=0,bend=0,lift=0,drift=0;
+    if(id==='walk'){
+      if(leap)lift=[0,5,9,5][f];
+      else if(water)drift=[0,2,0,-2][f];
+      else if(!air){
+        tilt=[-1,0,1,0][f];
+        bend=[1,0,1,0][f];
+      }
+    }else if(id==='prepare'){
+      const tension=1-(1-p)**2;
+      tilt=-tension*(rush?4:2);
+      // Espera abaixada antes do bote. A magia sobe na mão no último tempo.
+      bend=leap?6*tension:rush?4*tension:[1,2,1,-2][f];
+      if(air)lift+=rush?tension*4:[0,2,3,6][f];
+    }else if(id==='strike'){
+      tilt=(rush?5:3)*[1,.85,.5,0][f];
+      bend=leap?[0,-2,0,5][f]:rush?[1,2,3,2][f]:[2,1,0,1][f];
+    }else if(id==='hurt'){
+      tilt=[-4,-2,0][f];
+      bend=[0,2,1][f];
+    }else if(id==='recover'){
+      bend=[3,2,1,0][f];
+      tilt=[1,1,0,0][f];
+    }else if(id==='stun'){
+      tilt=[-2,0,2,0][f];
+      bend=2;
+    }else if(id==='phase'){
+      bend=[2,3,1,-3,0][f];
+    }else if(id==='defeat'){
+      lift=[0,5,2,0,0][f];
+      tilt=[-2,-1,0,0,0][f];
+    }else if(id==='alert'){
+      tilt=[-1,0,2,1][f];
+      bend=[0,-1,-2,0][f];
+    }else if(!air&&!water)bend=[0,-1,0,1][f];
+    if(air&&id!=='defeat'){
+      lift+=(soar.has(type)?[3,8,11,6,3]:[4,6,8,6,4])[f];
+    }
+    if(water&&(id==='idle'||id==='walk')){
+      tilt=[0,1,0,-1][f];
+      lift=[0,2,3,1][f];
+    }
+    return {
+      lean:Math.round(tilt*(facing||.5)*Math.min(1.35,unit)*(rigid?.6:1)),
+      bend:Math.round(bend*unit*(rigid?.6:1)),
+      lift:Math.round(lift),drift:Math.round(drift*unit)
+    };
+  }
+  function drawPose(g,s,x,y,size,type,body) {
     const {img,flip,col,row}=s;
     if(!img) throw Error('Pose sem imagem: '+type);
     g.save();
-    g.translate(Math.round(x),Math.round(y));
+    g.translate(Math.round(x+body.drift),Math.round(y-body.lift));
     if(flip) g.scale(-1,1);
-    if(row!==undefined) {
-      const side=Math.round(size*1.28);
-      g.drawImage(img,col*128,row*128,128,128,-Math.floor(side/2),-Math.round(side*121/128),side,side);
-    } else {
-      // A altura variável das folhas de salto não deve duplicar a largura do corpo.
-      const gelatin=type==='slime'||type==='slimeRoxo';
-      const maxWidth=gelatin?1.33:type==='boar'?1.41:Infinity;
-      const ref=s.temple?size*(type==='spider'?1.41:1.08):size;
-      const h=Math.round(Math.min(ref,maxWidth*size*img.height/img.width));
-      const w=Math.round(h*img.width/img.height);
-      g.drawImage(img,-Math.floor(w/2),-Math.round(h*(s.temple?.94:1)),w,h);
+    const tiled=row!==undefined;
+    const srcX=tiled?col*128:0,srcY=tiled?row*128:0;
+    const sw=tiled?128:img.width,sh=tiled?128:img.height;
+    const gelatin=type==='slime'||type==='slimeRoxo';
+    const maxWidth=gelatin?1.33:type==='boar'?1.41:Infinity;
+    const ref=s.temple?size*(type==='spider'?1.41:1.08):size;
+    const h=tiled?Math.round(size*1.28):Math.round(Math.min(ref,maxWidth*size*sh/sw));
+    const w=Math.round(h*sw/sh);
+    const left=-Math.floor(w/2),top=-Math.round(h*(tiled?121/128:s.temple?.94:1));
+    const lean=flip?-body.lean:body.lean,bend=body.bend;
+    if(!lean&&!bend){
+      g.drawImage(img,srcX,srcY,sw,sh,left,top,w,h);
+    }else{
+      // A faixa entre o pescoço e os joelhos absorve a flexão. Usar os
+      // mesmos cortes entre vizinhas evita lacunas e duplicação de contorno.
+      const a=Math.round(sh*.51),b=Math.round(sh*.79);
+      const chest=Math.round(h*a/sh)+bend,knee=Math.round(h*b/sh);
+      g.drawImage(img,srcX,srcY,sw,a,left+lean,top+bend,w,chest-bend);
+      g.drawImage(img,srcX,srcY+a,sw,b-a,left+Math.trunc(lean/2),top+chest,w,knee-chest);
+      g.drawImage(img,srcX,srcY+b,sw,sh-b,left,top+knee,w,h-knee);
+    }
+    g.restore();
+  }
+
+  // A insígnia acompanha as mãos. Efeitos de área usam os dois lados,
+  // enquanto o bote e os projéteis se concentram no lado de lançamento.
+  const directed=new Set([...lunges,'leque','raio','corrente']);
+  function signal(g,type,kind,sign,color,d,dir,h,id,f,p,motion) {
+    const charge=id==='prepare', rush=lunges.has(kind);
+    const boss=!!seals[type], k=boss?2:1;
+    const sides=directed.has(kind)&&d?[d]:[-1,1];
+    const spread=motion?(charge?1-p:p):0;
+    const radius=h*(.51+spread*.14);
+    const level=rush?.27:directed.has(kind)?(dir==='up'?.71:dir==='down'?.29:.49):.54;
+    const sy=Math.round(-h*level+(charge&&motion&&!rush?9*(1-p):0));
+    g.save();
+    g.globalAlpha*=charge?1:1-p;
+    for(const s of sides){
+      const sx=Math.round(s*radius);
+      if(charge){
+        // As pontas se fecham quando termina a espera. O aviso de piso
+        // continua a ser o medidor de tempo e o único desenho de alcance.
+        const gap=6*k+Math.round(8*spread);
+        for(const v of [-1,1]){
+          const y=sy+v*gap;
+          g.fillStyle='#281e32';
+          g.fillRect(sx-4,y-2,10,4);
+          g.fillStyle=p>.74?'#fff4cf':color;
+          g.fillRect(sx-3,y-1,8,2);
+          g.fillRect(sx,y-v*2,2,2);
+        }
+        mark(g,sx+1,sy+1,sign,'#281e32',k);
+        mark(g,sx,sy,sign,color,k);
+      }else{
+        // Estilhaços no golpe. O pulo só levanta terra ao tocar o piso.
+        if(kind==='salto'&&f!==3)continue;
+        const y=kind==='salto'?-4:sy;
+        for(let j=-1;j<=1;j++){
+          const x=sx-s*Math.abs(j)*5;
+          g.fillStyle=color;
+          g.fillRect(x,y+j*(6+Math.round(spread*8)),k*4,2);
+          g.fillStyle='#fff1cd';
+          g.fillRect(x+s*2,y+j*(4+Math.round(spread*8)),k*4,2);
+        }
+      }
     }
     g.restore();
   }
@@ -354,11 +466,11 @@ const creatures305 = (() => {
     const [c,sign]=glyph(type,kind,phaseNo),boss=seals[type];
     const art=phaseNo>1||id==='phase';
     const d=dir==='right'||dir==='ne'||dir==='se'?1:dir==='up'||dir==='down'?0:-1;
-    const charge=id==='prepare',attack=id==='strike',drop=id==='defeat';
+    const drop=id==='defeat';
     g.save();
-    if(boss&&(id==='alert'||id==='phase'||charge||attack||art&&!drop)) {
+    if(boss&&id!=='prepare'&&id!=='strike'&&!drop&&(id==='alert'||art)) {
       // Mandorla da arena. Os dois selos ficam fora da silhueta e acima do chão.
-      const expanded=charge||id==='alert'||id==='phase';
+      const expanded=id==='alert'||id==='phase';
       const count=type==='vael'?phaseNo+2:art?4:2;
       const radius=h*(expanded?.52+.12*p:.53);
       for(let j=0;j<count;j++) {
@@ -367,16 +479,6 @@ const creatures305 = (() => {
         g.globalAlpha=expanded?.97:.62;
         mark(g,x+1,y+2,sign,'#412948',2);
         mark(g,x,y,sign,c,2);
-      }
-    }
-    if(attack||charge) {
-      const wind=charge?1-p:p;
-      const sx=(d||1)*h*(.47+wind*.19);
-      const sy=-h*(dir==='down'?.23:dir==='up'?.75:.45);
-      g.globalAlpha=charge?.86:.9;
-      mark(g,sx,sy,sign,c,charge&&p>.69?2:1);
-      if(type==='scorpion'||type==='ray'||kind==='raio') {
-        for(let j=0;j<4;j++) mark(g,sx*(.85+j*.12),sy-j*5+Math.sin(f+j)*3,signs.raio,c);
       }
     }
     if(swimming.has(type)&&!drop) {
@@ -392,10 +494,16 @@ const creatures305 = (() => {
       g.globalAlpha=.72;
       mark(g,-(d||1)*h*.44,aerial.has(type)?-h*.39:0,sign,c,1);
     }
-    if(drop) {
+    if(drop&&motion) {
+      // Os fragmentos de pedra caem, a água espirra junto ao piso
+      // e o brilho das asas se dispersa acima do corpo.
+      g.globalAlpha*=Math.min(1,(1-p)*2);
+      const rock=heavy.has(type),water=swimming.has(type);
       for(let j=0;j<(boss?9:4);j++) {
-        const a=j*2.48;
-        mark(g,Math.cos(a)*h*.58*p,-h*(.33+.4*p+.23*Math.sin(a)),sign,c);
+        const a=j*2.48,spread=Math.cos(a)*p;
+        const y=water?.06+.28*Math.sin(Math.PI*p):rock?.46*(1-p*p):
+          .33+(aerial.has(type)?.52:.4)*p+.23*Math.sin(a);
+        mark(g,spread*h*(water?.68:.58),-h*y,sign,c);
       }
     }
     g.restore();
@@ -403,19 +511,18 @@ const creatures305 = (() => {
   function paint(g,type,track,dir,f,p,x,y,h,old=false,phaseNo=1,kind='',hop=0,motion=true,fx=true) {
     const {id,poses}=track, col=poses[f];
     const s=pose(type,dir,id,f,col,kind,old);
-    let dy=-hop;
-    if(motion&&!old) {
-      if(id==='walk'&&jumping.has(type)) dy-=[0,5,9,5][f];
-      if(aerial.has(type)&&id!=='defeat') dy-=[4,7,9,7,4][f];
-      if(id==='defeat') dy-=[0,5,2,0,0][f];
-      if(id==='idle'&&(type==='slime'||type==='slimeRoxo'||type==='bossanc')) dy-=[0,1,2,1][f];
-    }
+    const facing=dir==='right'||dir==='ne'||dir==='se'?1:dir==='up'||dir==='down'?0:-1;
+    const body=motion&&!old?posture(type,id,f,p,kind,facing,h):{lean:0,bend:0,lift:0,drift:0};
     g.save();
     g.imageSmoothingEnabled=false;
     g.translate(Math.round(x),Math.round(y));
     if(!old&&fx) decorate(g,type,id,f,dir,h,phaseNo,kind,p,motion);
     if(id==='defeat'&&!old) g.globalAlpha*=Math.min(1,Math.max(.01,(1-p)*3.4));
-    drawPose(g,s,0,dy,h,type,old);
+    drawPose(g,s,0,-hop,h,type,body);
+    if(!old&&fx&&(id==='prepare'||id==='strike')){
+      const [color,sign]=glyph(type,kind,phaseNo);
+      signal(g,type,kind,sign,color,facing,dir,h,id,f,p,motion);
+    }
     g.restore();
   }
 
@@ -440,7 +547,9 @@ const creatures305 = (() => {
   function preview(g,type,id,dir,f,x,y,height,old=false) {
     const track=tracks(type).find(q=>q.id===id);
     const p=track.frames.slice(0,f).reduce((a,b)=>a+b,0)/track.duration;
-    const kind=patterns[type]?.[3]||'';
+    const style=ENEMY_DEFS[type].style;
+    const kind=patterns[type]?.[3]||(jumping.has(type)?'salto':
+      ({magia:'raio',voo:'bote',guarda:'abalo',teia:'teia',carga:'carga'})[style]||'mordida');
     const lift=id==='strike'&&jumping.has(type)?Math.sin(Math.PI*Math.min(1,.32*p/.22))*height*.27:0;
     paint(g,type,track,dir,f,p,x,y,height,old,id==='phase'?2:1,kind,lift);
   }
