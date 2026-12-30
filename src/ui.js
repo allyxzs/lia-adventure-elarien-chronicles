@@ -141,7 +141,7 @@ function slotsMenu(mode = 'load') {
       back = recovered;
     page.className = 'folios';
     let row = el('article', '', page, 'folio');
-    const stamp = p ? IMG[p.activeChar+ptBR.ui_face]||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
+    const stamp = p ? p.activeChar==='julia'?ensemble308.portrait('julia','neutral',skin309(p)):IMG[p.activeChar+ptBR.ui_face]||IMG[p.activeChar === 'lari' ? 'lari-expr-smile' : 'lia-expr-normal'] : IMG['flora' + [0,2,6][n - 1]];
     if (stamp) row.append(crop(stamp, 0, 0, stamp.width, stamp.height));
     el('h3', ptBR.ui_arquivo + n + (back ? ptBR.ui_copia_recuperada : ''), row);
     el(

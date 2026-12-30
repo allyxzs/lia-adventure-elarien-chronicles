@@ -26,11 +26,11 @@ function gildedTitle() {
         }),
       );
     }
-    pass(4, 2, '#061426');
-    pass(2, 2, '#061426');
-    pass(0, 2, '#061426');
-    pass(3, 0, '#892e42');
-    pass(1, 1, '#bf5936');
+    pass(4, 2, '#2b1446');
+    pass(2, 2, '#2b1446');
+    pass(0, 2, '#2b1446');
+    pass(3, 0, '#612187');
+    pass(1, 1, '#aa205a');
     const gradient = c.createLinearGradient(0, top, 0, top + 7 * h);
     colors.forEach((v, i) => {
       gradient.addColorStop(i / colors.length, v);
@@ -38,8 +38,8 @@ function gildedTitle() {
     });
     pass(0, 0, gradient);
   }
-  line('LIA', 7, 6, 4, ['#fffce0', '#fff4bd', '#ffdc74', '#ffbb51', '#ff9346']);
-  line('ADVENTURE', 3, 3, 49, ['#fffde5', '#ffe6aa', '#ffc172']);
+  line('LIA', 7, 6, 4, ['#fff9d8', '#ffd2ab', '#ff8f9a', '#ff5d93', '#f13876']);
+  line('ADVENTURE', 3, 3, 49, ['#ffffdb', '#ffe781', '#ffad39']);
   for (const [x, y, n] of [
     [12, 29, 4],
     [21, 15, 2],
@@ -390,5 +390,40 @@ function paintUnderstory(a) {
         );
       }
     }
+  }
+}
+
+// Réplicas de luz sobre a baía, andorinhas e pétalas na mesma escala do fundo.
+let lastBay309=-100;
+function bay309(ms){
+  if(ms-lastBay309<60)return;
+  lastBay309=ms;
+  const g=$('bay').getContext('2d');
+  g.clearRect(0,0,960,540);
+  if(!options.motion||options.quality==='eco')return;
+  const t=ms/1000;
+  for(let j=0;j<7;j++){
+    const x=Math.round(955-(16*t+23*j)%1050),y=Math.round(115+j%4*9+13*Math.sin(t+j));
+    const lift=Math.round(Math.sin(6*t+j)*3);
+    for(const side of [-1,1]){
+      g.fillStyle='#516ab0';g.fillRect(x+side*2,y+1,3,2);
+      g.fillStyle='#fffcef';g.fillRect(x+side*2,y,3,2);
+      g.fillRect(x+side*5,y+Math.sign(lift),3,2);
+      g.fillRect(x+side*7,y+lift,3,2);
+    }
+  }
+  if(!options.particles)return;
+  for(let i=0;i<53;i++){
+    const u=Math.round(350+i*137%520-2*Math.sin(t+i)),v=381+i*47%64;
+    const r=Math.floor(Math.sin(t*3.5+i)*5);
+    if(r<=0)continue;
+    g.fillStyle='#fffde4';g.fillRect(u-r,v,2*r+3,2);
+    if(i%4===0)g.fillRect(u,v-r*2,2,r*4);
+  }
+  for(let i=0;i<20;i++){
+    const x=Math.round((t*32+i*75)%610+17*Math.sin(t*2+i));
+    const y=Math.round((i*19+t*26)%520);
+    g.fillStyle='#cf3685';g.fillRect(x,y,6,3);
+    g.fillStyle='#ffcedd';g.fillRect(x+2,y-2,4,3);
   }
 }

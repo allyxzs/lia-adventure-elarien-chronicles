@@ -1,23 +1,19 @@
 'use strict';
-// Saltos sobrenaturais. As demais ligações usam os caminhos, soleiras e escadas do mapa.
-const enchantedLinks = new Set([
-  'forest:templepath',
-  'templepath:forest',
-  'temple:cripta',
-  'cripta:temple',
-  'cripta:forest',
-  'galerias:cripta',
-  'porto:avesso',
-  'avesso:porto',
-  'palacio:coracao',
-  'coracao:palacio',
-]);
+// O destino identifica o cenário. As chaves de navegação permanecem
+// compatíveis com os mapas, a bússola e os arquivos antigos.
+const landmarks309 = {
+  'forest:templepath':'grove', 'templepath:forest':'grove',
+  'temple:cripta':'vault','cripta:temple':'vault','cripta:forest':'vault','galerias:cripta':'vault',
+  'porto:avesso':'ferry','avesso:porto':'ferry',
+  'palacio:coracao':'shrine','coracao:palacio':'shrine'
+};
 function doorLink(a, ex) {
   return !!(a.room || AREAS[ex.to]?.room);
 }
 function passageKind(key, ex) {
   if (doorLink(AREAS[key], ex)) return 'door';
-  if (enchantedLinks.has(key + ':' + ex.to)) return 'magic';
+  const landmark=landmarks309[key+':'+ex.to];
+  if(landmark)return landmark;
   if (
     [
       'lago:ilha',
@@ -213,11 +209,32 @@ function drawPassages(a, queue) {
     }
     const locked = passageLocked(a, ex);
     if (locked && ex.req === 'ancestral' && runtime.boss && distance(runtime.boss, ex) < 132) continue;
-    if (kind === 'magic') {
-      const frame = locked ? 0 : Math.floor(runtime.time * 5) % 8;
+    if (kind!=='steps' && kind!=='path') {
+      const t=options.motion?runtime.time:0;
+      const bob=kind==='ferry'?Math.round(Math.sin(t*2.1)*2):0;
+      const u=Math.round(Math.max(69,Math.min(a.w-69,ex.x))-runtime.camX);
+      const v=Math.round(Math.max(119,ex.y+(kind==="ferry"&&state.area==="porto"?94:14))-runtime.camY);
+      const scale=kind==='grove'?1.12:1;
       ctx.save();
-      if (locked) ctx.globalAlpha = 0.45;
-      drawSprite(IMG['portal-' + (ex.pc || 'green') + '-' + frame], x, y + 34, 74, 104, false);
+      ctx.fillStyle='#1f15395a';
+      ctx.beginPath();
+      ctx.ellipse(u,v-10,62,13,0,0,Math.PI*2);
+      ctx.fill();
+      if(locked)ctx.globalAlpha=.86;
+      drawSprite(IMG['path-'+kind],u,v+bob,144*scale,128*scale);
+      if(locked){
+        ctx.fillStyle='#361d37';ctx.fillRect(u-13,v-29,26,23);
+        ctx.strokeStyle='#ffe69d';ctx.lineWidth=3;ctx.strokeRect(u-5,v-24,10,9);
+        ctx.fillStyle='#ffb13f';ctx.fillRect(u-8,v-19,16,10);
+        ctx.fillStyle='#562940';ctx.fillRect(u-2,v-16,4,5);
+      }else if(kind==='shrine'){
+        flame309(ctx,u,v-87,t,2);
+      }else if(kind==='grove'&&options.particles){
+        for(let i=0;i<6;i++){
+          ctx.fillStyle=i%2?'#fff6bc':'#ffa6ce';
+          ctx.fillRect(u+Math.round(52*Math.sin(i*31+t)),v-98+Math.floor((i*37+t*24)%100),5,3);
+        }
+      }
       ctx.restore();
     } else if (kind === 'steps') {
       stoneSteps(x, y, locked, ['templepath', 'subsolo', 'lago'].includes(ex.to));
@@ -229,7 +246,7 @@ function drawPassages(a, queue) {
           label(
             (locked ? '× ' : '') + ex.label,
             Math.min(VW - 112, Math.max(112, x)),
-            Math.max(23, Math.min(VH - 15, y + 32)),
+            Math.max(23, Math.min(VH - 15, y + (kind==='ferry' && state.area==='porto' ? -45 : 32))),
           ),
       });
   }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.9 — Maré de Brasas · 30/12/2026
+
+- Julia ganha 16 poses de base, cachos vinho, blusa branca e saia verde-musgo. A aparência anterior fica disponível como **Guardiã da Floresta**. O menu de grupo mostra as duas em movimento.
+- O traje acompanha a partida, a exportação, a importação e o Novo Jogo+. Saves antigos começam com o visual padrão.
+- Leque de brasas e coroa de fogo aplicam dano periódico. A técnica preserva a proteção e o atordoamento. O fogo respeita os obstáculos no impacto e não repete a recompensa do abate.
+- Dez ligações ganharam marcos de viagem no lugar dos portais. O ponto de embarque em Lunamar foi deslocado para a beira do cais. As colunas que cobriam a entrada da cripta saíram junto com suas colisões.
+- Nova baía animada no título, noite à beira do lago no descanso, passos de corrida, luz entre as árvores, borboletas, fagulhas e reflexos na água.
+- [Relatório de verificação e capturas](docs/3.0.9/RELATORIO.md).
+
 ## 3.0.8 — Seis caminhos · 30/12/2026
 
 - A abertura acompanha a flor vermelha, o arco em ruínas, as seis apresentações e o encontro na ponte. O jogador controla a pausa, o avanço, a saída, a repetição e o volume. O tema da 3.0.7 só começa por gesto. A troca de aba suspende a cena.

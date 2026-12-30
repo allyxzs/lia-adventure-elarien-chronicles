@@ -284,40 +284,22 @@ const travelers308 = (() => {
       if(fx&&active)spark(g,4,0,color,6);
       g.restore();
     } else {
-      const pulse=id==='dani', radius=(pulse?27:32)+round(f*(big?38:19));
-      if(pulse||big){
-        const n=big?10:6;
-        for(let i=0;i<n;i++){
-          const a=tau*(i/n+p*.14),u=48+cos(a)*radius,v=78+sin(a)*radius*.46;
-          if(pulse){
-            if(fx||i%2===0)spark(g,u,v,color,active?5:3);
-            if(active&&fx){
-              rect(g,u-5,v-4,4,4,'#af4494');
-              rect(g,u+2,v-4,4,4,'#ffb4e8');
-            }
-          }else{
-            const h=active?19:10;
-            line(g,u,v+2,u+3,v-h,4,'#286342');line(g,u,v,u+3,v-h,2,color);
-            for(const sign of [-1,1])line(g,u+2,v-h*.5,u+2+sign*5,v-h*.5-4,3,color);
-          }
+      const radius=27+round(f*(big?38:19));
+      const n=big?10:6;
+      for(let i=0;i<n;i++){
+        const a=tau*(i/n+p*.14),u=48+cos(a)*radius,v=78+sin(a)*radius*.46;
+        if(fx||i%2===0)spark(g,u,v,color,active?5:3);
+        if(active&&fx){
+          rect(g,u-5,v-4,4,4,'#af4494');
+          rect(g,u+2,v-4,4,4,'#ffb4e8');
         }
       }
-      if(!pulse){
-        // O leque parte da mão. As folhas continuam o gesto, mesmo com a defesa ativa.
-        for(let i=0;i<=16;i++){
-          const a=angle+(i/16-.5)*(1+f),d=round(14+sin(PI*i/16)*(10+f*14));
-          const u=x+d*cos(a),v=y+d*sin(a)*(side?1:.72);
-          if(i%4===0)line(g,x,y,u,v,2,warm);
-          rect(g,u-2,v-2,5,4,color);rect(g,u,v-1,2,2,white);
+      for(const k of side?[1]:[-1,1]){
+        const u=48+k*(x-48);
+        for(let i=0;i<5;i++){
+          const a=tau*(p+i/5);rect(g,u+cos(a)*6-2,y+sin(a)*6-2,5,5,color);
         }
-      }else{
-        for(const k of side?[1]:[-1,1]){
-          const u=48+k*(x-48);
-          for(let i=0;i<5;i++){
-            const a=tau*(p+i/5);rect(g,u+cos(a)*6-2,y+sin(a)*6-2,5,5,color);
-          }
-          spark(g,u,y,warm,4);
-        }
+        spark(g,u,y,warm,4);
       }
     }
   }
@@ -348,6 +330,14 @@ const travelers308 = (() => {
     g.translate(-48,-110);
     if(dash&&motion&&options.particles!==false){
       for(let j=0;j<3;j++)line(g,11,62+j*12,round(15-25*sin(PI*p)),62+j*12,2,r.accent);
+    }
+    if(id==='julia'){
+      if((options.skin||skin309())==='forest')
+        pose(g,id,r,action,dir,p,i,bob,trail,thrust,options);
+      else body309(g,action,dir,p,i,bob,motion);
+      fireDance309(g,action,dir,p,bob,options);
+      g.restore();
+      return true;
     }
     const hand=pose(g,id,r,action,dir,p,i,bob,trail,thrust,options);
     if(striking)armament(g,id,r,action,dir,p,thrust,hand,options);

@@ -18,6 +18,7 @@ function atmosphere() {
   const sky = skyState();
   skyTint(sky);
   skyAir(sky);
+  canopy309(sky,a);
   if (a.room) return;
   if (sky.fog > 0 && skyPower()) {
     ctx.save();
@@ -429,6 +430,7 @@ function townSilk() {
 function tideSurface(w, x, y, t) {
   if (!skyPower()) return;
   skyRipples(w, x, y, t);
+  moonlight309(w,x,y,t);
   const night = isNight();
   const stride = w.w < 200 ? 40 : 25;
   const glow = night ? '#b7bcfe66' : '#e6fff855';
@@ -496,6 +498,7 @@ function regionLight(a) {
     ctx.fillStyle = tint;
     ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
   };
+  if(state.activeChar==="julia" && (runtime.swing || runtime.ward>0 || runtime.charging!=null))glow(state.x,state.y-38,runtime.swing?.skill?155:83);
   if (a.campfire) glow(a.campfire.x, a.campfire.y - 32, 116);
   for (const i of flagList('torches')) {
     const p = a.torches?.[i];

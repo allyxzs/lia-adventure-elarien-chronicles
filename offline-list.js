@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='38135eb294a218c0f5';
+const revision='82bb05c30a6830aeea';
 const files=[
   "assets/forest-ground.jpg",
   "assets/lia-duo-rest.png",
@@ -54,6 +54,10 @@ const files=[
   "assets/v3/strike.webp",
   "assets/v307/aurora.mp3",
   "assets/v307/grupo.webp",
+  "assets/v309/baia.webp",
+  "assets/v309/julia.webp",
+  "assets/v309/luar.webp",
+  "assets/v309/passagens.webp",
   "assets/village-ground.jpg",
   "data/areas.js",
   "data/assets.js",
@@ -73,9 +77,11 @@ const files=[
   "src/animation.js",
   "src/atelier305.js",
   "src/audio.js",
+  "src/brasas309.js",
   "src/campaign.js",
   "src/cartography305.js",
   "src/cinema308.js",
+  "src/claridade309.js",
   "src/combat.js",
   "src/companions.js",
   "src/core.js",

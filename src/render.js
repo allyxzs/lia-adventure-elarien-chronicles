@@ -346,6 +346,7 @@ function drawMate() {
 }
 function drawLia(x, y) {
   groundShadow(x, y - 2, 21, 6, 0.3);
+  footfalls309();
   if(travelers[state.activeChar])return drawTraveler(x,y);
   if (actionPose(x, y)) return;
   heroLocomotion(
@@ -540,6 +541,7 @@ function drawEnemy(e) {
     barY = sy + e.r * 0.9 - h - 9;
   }
   ctx.restore();
+  if (!e.dead && e.burn) flame309(ctx,sx,sy-e.r*.55,options.motion?runtime.time*2:0,2);
   if (e.dead || runtime.cleanPhoto) return; // corpo derrotado no chão não tem barra de HP
   if (e.mode === 'preparo' && e.type === 'bossanc') {
     label('! ' + e.kind, sx, Math.max(18, barY - 12));

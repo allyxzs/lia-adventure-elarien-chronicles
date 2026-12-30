@@ -1,67 +1,91 @@
-# Lia Adventure 3.0.8 — Seis caminhos
+# Lia Adventure 3.0.9 — Maré de Brasas
 
-[![Lia, Lari, a coruja e Mel diante do castelo ao pôr do sol](docs/3.0.8/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+[![Menu da edição Maré de Brasas, com a baía e o castelo de Elarien](docs/3.0.9/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.8](docs/3.0.8/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Novidades](#maré-de-brasas) · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.0.9](docs/3.0.9/RELATORIO.md)
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
 
+## Maré de Brasas
+
+| Julia · Padrão | Julia · Guardiã da Floresta |
+|---|---|
+| ![Julia lança o leque de brasas e acerta um slime de dia](docs/3.0.9/julia.gif) | ![Com a capa verde, Julia usa a coroa de fogo à noite](docs/3.0.9/guardia.gif) |
+
+Converse com Lari nos Campos. Pressione **G** ou abra **Pausa → Grupo**. No cartão de Julia, entre em **Skins de Julia** e selecione **Equipar**. A camisa branca e a saia verde-musgo são o visual padrão. A skin **Guardiã da Floresta** traz de volta a capa verde e a trança. A troca é gratuita e cada partida guarda sua escolha.
+
+[![O jogador equipa a Guardiã da Floresta e volta ao traje padrão](docs/3.0.9/provador.gif)](docs/3.0.9/guardia.jpg)
+
+### Como usar o fogo
+
+- **Espaço** lança um leque de brasas à frente de Julia. Segure e solte para prolongar a queimadura.
+- **Q** cria uma coroa de fogo que atinge inimigos ao redor, atordoa criaturas comuns e protege contra o próximo acerto por até 1,8 segundo.
+- A queimadura continua quando outro personagem assume a liderança. As duas roupas têm os mesmos poderes.
+
+| Coroa de fogo em combate | Descanso sob o luar |
+|---|---|
+| [![Julia envolve um slime com chamas na floresta](docs/3.0.9/chamas.webp)](docs/3.0.9/chamas.webp) | [![Julia descansa junto à fogueira à beira do lago](docs/3.0.9/luar.jpg)](docs/3.0.9/luar.jpg) |
+
+[Conheça as novas passagens de Elarien](#travessias) · [Veja o provador em tela cheia](docs/3.0.9/trajes.jpg)
+
 ## Seis caminhos
 
-[![Lia, Lari, Luccas, Dani, Alice e Julia se encontram na ponte ao amanhecer](docs/3.0.8/encontro.gif)](docs/3.0.8/circle.jpg)
+[![Lia, Lari, Luccas, Dani, Alice e Julia se encontram na ponte ao amanhecer](docs/3.0.9/encontro.gif)](docs/3.0.9/circle.jpg)
 
 A coruja cruza o vale e uma luz aparece entre as ruínas. Siga o voo até o encontro dos seis aventureiros. Cada um tem uma cena própria. Na primeira conversa com Lari nos Campos, repare em quem percebe o perigo e em quem abre a passagem.
 
 | O despertar de Elarien | Entre as ruínas |
 |---|---|
-| ![A coruja sobre o vale](docs/3.0.8/dawn.jpg) | ![Um cristal se acende no arco de pedra](docs/3.0.8/shadow.jpg) |
+| ![A coruja sobre o vale](docs/3.0.9/dawn.jpg) | ![Um cristal se acende no arco de pedra](docs/3.0.9/shadow.jpg) |
 | **Lia e a coruja** | **Lari e Mel** |
-| ![A espada de Lia](docs/3.0.8/lia.jpg) | ![A magia de Lari](docs/3.0.8/lari.jpg) |
+| ![A espada de Lia](docs/3.0.9/lia.jpg) | ![A magia de Lari](docs/3.0.9/lari.jpg) |
 
 **P** pausa ou retoma. **E**, **→** e um toque na cena avançam para a próxima fala. **Esc** ou **Pular abertura** levam ao menu. Para ouvir a música, ative **Ouvir tema** e ajuste o volume ao lado. A opção **Rever abertura** fica no título. Com movimento reduzido, a primeira exibição termina após o brasão e a repetição mostra os planos sem movimento.
 
-### Na praça da vila
+### Na Floresta Sussurrante
 
 | Luccas avança com a lança | Dani forma um círculo de luz |
 |---|---|
-| ![Estocada e avanço de Luccas](docs/3.0.8/luccas.gif) | ![Pulso ao redor de Dani](docs/3.0.8/dani.gif) |
-| **Alice abre um leque de flechas** | **Julia ergue as raízes** |
-| ![Tiro e técnica de Alice](docs/3.0.8/alice.gif) | ![Corte e proteção de Julia](docs/3.0.8/julia.gif) |
+| ![Estocada e avanço de Luccas](docs/3.0.9/luccas.gif) | ![Pulso ao redor de Dani](docs/3.0.9/dani.gif) |
+| **Alice abre um leque de flechas** | **Julia na abertura** |
+| ![Tiro e técnica de Alice](docs/3.0.9/alice.gif) | [![Julia invoca a coroa de fogo entre as árvores](docs/3.0.9/julia.jpg)](docs/3.0.9/julia.jpg) |
 
-As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.0.8/campos.jpg), o [combate](docs/3.0.8/interface/combate.jpg), o [lago](docs/3.0.8/interface/lago.jpg) e a [abertura em tela vertical](docs/3.0.8/abertura-mobile.jpg).
+As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.0.9/campos.jpg), o [combate](docs/3.0.9/interface/combate.jpg), o [lago](docs/3.0.9/interface/lago.jpg) e a [abertura em tela vertical](docs/3.0.9/abertura-mobile.jpg).
 
-No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [inventário de sprites](docs/3.0.8/INVENTARIO.md), o [guia de animação](docs/3.0.8/ANIMACAO.md), os [testes](docs/3.0.8/TESTES.md) e o [histórico da versão](CHANGELOG.md).
+No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [relatório da edição](docs/3.0.9/RELATORIO.md) e o [histórico das versões](CHANGELOG.md).
 
 ## Escolha do grupo
 
 Depois de conversar com Lari nos Campos, pressione **G** ou toque em **Pausa → Grupo**. Você pode escolher entre seis personagens. Todos compartilham vida, energia, equipamento e progresso. **T** alterna Lia e Lari e traz Lia de volta quando outro integrante está em campo.
 
-[![Seleção dos seis personagens na versão 3.0.8](docs/3.0.8/grupo.jpg)](docs/3.0.8/grupo.jpg)
+[![Seleção dos seis personagens na versão 3.0.9](docs/3.0.9/grupo.jpg)](docs/3.0.9/grupo.jpg)
 
 | Personagem | Ataque | Técnica com Q |
 |---|---|---|
 | Luccas | Estocada de lança | Avança e atordoa criaturas comuns |
 | Dani | Pulso ao redor do corpo | Recupera até 15 de vida ao atingir alvos |
 | Alice | Flecha de longo alcance | Dispara cinco flechas em leque |
-| Julia | Corte em arco | Ganha proteção e prende criaturas comuns com raízes |
+| Julia | Leque de brasas | Coroa de fogo, queimadura, atordoamento e proteção |
 
 A coruja e Mel continuam essenciais nos enigmas. Volte a Lia para acender tochas e a Lari para investigar rastros com Mel.
 
 **F** ou **Pausa → Modo foto** congela a ação. Escolha um enquadramento, aplique Pôr do sol, Aurora ou Herbário e salve o PNG. A primeira exportação libera a moldura Flor de Elarien. Em **Diário → Conquistas**, acompanhe os 17 marcos da jornada.
 
-| Modo foto na praça | Julia entra na casa de Nara |
+| Modo foto na praça | Entrada na casa de Nara |
 |---|---|
-| [![Julia e Lia na praça com filtro Pôr do sol](docs/3.0.7/foto.webp)](docs/3.0.7/foto.webp) | ![Julia passa pela porta e encontra Nara](docs/3.0.7/passagem.gif) |
-
-A dupla de imagens do modo foto e da passagem foi registrada na 3.0.7.
+| [![Julia e Lia na praça com filtro Pôr do sol](docs/3.0.9/praca.png)](docs/3.0.9/praca.png) | ![Julia passa pela porta e encontra Nara](docs/3.0.9/nara.gif) |
 
 ## Travessias
 
-| Casa de Nara | Saída pelo sul |
-|---|---|
-| ![A porta com tapete vermelho](docs/3.0.6/nara.jpg) | ![A seta bordada indica o caminho de volta](docs/3.0.6/casa.jpg) |
+Nos dez edifícios com interior, alinhe-se ao tapete e caminhe **para cima**. Para voltar, siga **para baixo** pelo tapete da saída.
 
-Nos dez edifícios com interior, alinhe-se ao tapete e caminhe **para cima**. Para voltar, siga **para baixo** pelo tapete da saída. A tecla **E**, o balão de interação e o botão A do controle também funcionam. Nas [trilhas](docs/3.0.6/trilha.jpg), [escadarias](docs/3.0.6/escada.jpg) e [passagens mágicas](docs/3.0.6/magia.jpg), aproxime-se e use a interação.
+As dez ligações que usavam portais agora têm marcos no cenário. Aproxime-se e use **E**, o balão de interação ou o botão **A** do controle. Um cadeado indica que ainda há um objetivo a cumprir.
+
+| Árvore florida · Caminho do Templo | Escadaria · Cripta das Raízes |
+|---|---|
+| [![Trilha sob a árvore florida](docs/3.0.9/forest.webp)](docs/3.0.9/forest.webp) | [![Entrada da cripta atrás do altar](docs/3.0.9/temple.webp)](docs/3.0.9/temple.webp) |
+| **Veleiro · Ilhas do Avesso** | **Lírio de fogo · Coração de Elarien** |
+| [![Embarque no cais de Lunamar](docs/3.0.9/porto.webp)](docs/3.0.9/porto.webp) | [![Lírio no Palácio da Aurora Partida](docs/3.0.9/palacio.webp)](docs/3.0.9/palacio.webp) |
 
 ## Galeria da versão 3.0.5
 
@@ -91,9 +115,9 @@ Clique nas capturas para ampliá-las. Você também pode [arrastar a divisória 
 
 <details><summary>Arte e bastidores da versão 3.0.5</summary>
 
-[![Ateliê com a comparação de poses e o tempo de cada quadro](docs/3.0.5/atelie.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html)
+[![Ateliê com a comparação de poses e o tempo de cada quadro](docs/3.0.5/atelie.jpg)](tools/preview.html)
 
-[Ateliê de animações](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html) · [Antes e depois](docs/3.0.5/AMBIENTES.md) · [Elenco](docs/3.0.5/ELENCO.md) · [Direção de arte](docs/3.0.5/ART-DIRECTION.md) · [Matriz de animações](docs/3.0.5/MATRIZ.csv)
+[Ateliê de animações](tools/preview.html) · [Antes e depois](docs/3.0.5/AMBIENTES.md) · [Elenco](docs/3.0.5/ELENCO.md) · [Direção de arte](docs/3.0.5/ART-DIRECTION.md) · [Matriz de animações](docs/3.0.5/MATRIZ.csv)
 
 Os GIFs mostram recortes do canvas do jogo no Chromium. Os roteiros [de exploração](tests/gallery305.py) e [de combate e ambiente](tests/reels305.py) controlam a posição inicial e o tempo das cenas em perfis descartáveis.
 
@@ -167,7 +191,7 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 <details><summary>Ver o jogo em retrato</summary>
 
-<img src="docs/3.0.8/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
+<img src="docs/3.0.9/interface/retrato.jpg" width="260" alt="Tela de 390 por 844 no Chromium" />
 
 </details>
 
@@ -183,15 +207,15 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-O HTML portátil inclui a galeria e pesa cerca de 107 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
+O HTML portátil inclui a galeria e pesa cerca de 108 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.8.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.0.9.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.8/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.8, abra a raiz do site.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.0.9/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.0.9, abra a raiz do site.
 
 <details><summary>Galerias das edições anteriores</summary>
 

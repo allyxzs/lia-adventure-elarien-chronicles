@@ -3,6 +3,7 @@ function loop(t) {
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
   lastT = t;
   opening.tick(t);
+  if (!runtime.started && !document.hidden && $('opening').hidden) bay309(t);
   pollPad();
   if (runtime.started && !runtime.paused && !document.hidden) {
     runtime.slowFrames = Math.max(0, Math.min(100, (runtime.slowFrames || 0) + (dt > 0.028 ? 2 : -0.35)));
@@ -41,6 +42,7 @@ function startGame(load = false, carry = null) {
   if (carry) {
     Object.assign(state, {
       medals: [...(carry.medals||[])],
+      skins: { julia: skin309(carry) },
       cycle: carry.cycle + 1,
       level: carry.level,
       maxHp: carry.maxHp,
@@ -124,7 +126,7 @@ loadAssets()
     $('btn-start').disabled = $('btn-continue').disabled = false;
     titleReady=true;
     prepareSolstice();
-    $('load').textContent = 'v3.0.8';
+    $('load').textContent = 'v3.0.9';
     opening.loaded();
   })
   .catch((err) => {

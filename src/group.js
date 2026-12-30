@@ -26,7 +26,7 @@ const travelers = {
     'Julia',
     ptBR.group_ouro_hera,
     ptBR.group_corte_em_leque_a_tecnica,
-    '#99efac',
+    '#ff884a',
     'lari',
   ],
 };
@@ -39,7 +39,14 @@ function heroName() {
   return party[state.activeChar][0];
 }
 async function loadTravelers() {
-  const atlas = await loadImage('assets/v307/grupo.webp');
+  const [atlas, ember, paths] = await Promise.all([
+    loadImage('assets/v307/grupo.webp'), loadImage('assets/v309/julia.webp'),
+    loadImage('assets/v309/passagens.webp')
+  ]);
+  if(ember.width!==384 || ember.height!==448 || paths.width!==288 || paths.height!==256)
+    throw Error(ptBR.group_folha_do_grupo_invalida);
+  for(let i=0;i<16;i++)registerFrame('ember'+i,ember,96*(i%4),112*(i>>2),96,112);
+  ['grove','vault','ferry','shrine'].forEach((id,i)=>registerFrame('path-'+id,paths,144*(i%2),128*(i>>1),144,128));
   if (atlas.width !== 384 || atlas.height !== 448) throw Error(ptBR.group_folha_do_grupo_invalida);
   Object.keys(travelers).forEach((k, row) => {
     for (let pose = 0; pose < 4; pose++) registerFrame(k + pose, atlas, pose * 96, row * 112, 96, 112);
@@ -82,6 +89,8 @@ function groupMenu() {
       card,
       current || !state.lariMet || runtime.swapCd > 0,
     );
+    if(id==='julia' && state.lariMet)
+      button(ptBR.looks_button, wardrobe309, card).className='wardrobe';
   }
   ensemble308.cards(list);
   if (runtime.swapCd > 0) el('p', ptBR.group_retome_a_partida_por_um);
@@ -115,12 +124,14 @@ function travelerStrike(mult, hx, hy, skill, charged) {
     if (!pulse && !skill && dot < (spear ? 0.68 : -0.05) * d) continue;
     if (skill && !patterns[e.type] && !pulse) e.stun = spear ? 0.6 : 1.7;
     damageEnemy(e, power * (skill ? 1.8 : pulse ? 0.82 : 1));
+    if (id==='julia' && !e.dead) ignite309(e,power,skill,charged);
     burst(e.x, e.y - 25, color, 7);
     hits++;
   }
   if (pulse && skill && hits) state.hp = Math.min(state.maxHp, state.hp + Math.min(hits, 3) * 5);
   burst(state.x, state.y - 35, color, skill ? 19 : 7);
-  sfx.hit();
+  if(id==='julia')sfx.torch();
+  else sfx.hit();
   updateHUD();
 }
 // A distância percorrida move as pernas. Preparação e contato seguem o relógio de dano.

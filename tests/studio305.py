@@ -2,7 +2,7 @@
 import browser as t
 import base64, csv, os, sys, json
 from urllib.parse import quote
-out=t.root/'docs/3.0.8'
+out=t.root/'docs/3.0.9'
 record='--record' in sys.argv
 t.errors=[]
 with t.ThreadingHTTPServer(('127.0.0.1',0),t.functools.partial(t.Handler,directory=t.root)) as s,t.sync_playwright() as pw:

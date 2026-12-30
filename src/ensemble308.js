@@ -9,8 +9,9 @@ const ensemble308=(()=>{
   const faces={luccas:[50,34,7,41,'#b46236'],dani:[48,31,7,39,'#ba633d'],
     alice:[53,35,7,43,'#ffbf9a'],julia:[48,33,7,41,'#a25232']};
   const moods=['neutral','happy','concern','surprise','resolve','sad','angry','focus'];
-  function portrait(id,mood='neutral'){
-    const key=id+'/'+mood;
+  function portrait(id,mood='neutral',skin=skin309()){
+    const fresh=id==='julia'&&skin==='normal';
+    const key=id+'/'+mood+(fresh?'/normal':'');
     if(cache.has(key))return cache.get(key);
     const em=Math.max(0,moods.indexOf(mood));
     const c=document.createElement('canvas');c.width=c.height=64;
@@ -20,8 +21,8 @@ const ensemble308=(()=>{
       const size=Math.min(img.width,img.height);
       g.drawImage(img,Math.floor((img.width-size)/2),0,size,size,0,0,64,64);
     }else{
-      const [cx,y,gap,mouth,skin]=faces[id],x=cx-16;
-      g.drawImage(IMG[id+'0']||IMG[id+'1'],16,0,64,64,0,0,64,64);
+      const [cx,y,gap,mouth,skin]=fresh?[48,32,7,40,'#ef9958']:faces[id],x=cx-16;
+      g.drawImage(travelerStill(id,skin),16,0,64,64,0,0,64,64);
       // Preserve o sombreado original em torno dos olhos e da boca.
       const ink='#321d28';
       function dot(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}

@@ -92,7 +92,7 @@ def check(browser):
       assert(runtime.dialogue && state.area==='village','barreira ignorada');
       return counts;
     }""")
-    assert counts['door']==20 and counts['magic']==10,counts
+    assert counts==dict(door=20,grove=2,vault=4,ferry=2,shrine=2,path=54,steps=6),counts
     assert not t.errors,t.errors
     print(browser.version, 'Abertura, teclado, toque, direcional, dez portas em ambos os sentidos, gravação e bloqueio OK', counts)
     context.close()
