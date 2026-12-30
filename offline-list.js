@@ -1,5 +1,5 @@
 // Gerado por node tools/offline.cjs
-const revision='966ce0a491b6cf475b';
+const revision='38135eb294a218c0f5';
 const files=[
   "assets/forest-ground.jpg",
   "assets/lia-duo-rest.png",
@@ -75,11 +75,13 @@ const files=[
   "src/audio.js",
   "src/campaign.js",
   "src/cartography305.js",
+  "src/cinema308.js",
   "src/combat.js",
   "src/companions.js",
   "src/core.js",
   "src/creatures305.js",
   "src/encounters.js",
+  "src/ensemble308.js",
   "src/expedition.js",
   "src/field.js",
   "src/flow.js",
@@ -105,6 +107,7 @@ const files=[
   "src/solstice.js",
   "src/state.js",
   "src/story.js",
+  "src/travelers308.js",
   "src/trials.js",
   "src/ui.js",
   "src/update.js",

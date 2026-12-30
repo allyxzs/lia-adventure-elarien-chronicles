@@ -1,7 +1,7 @@
 'use strict';
 const studio305=(()=>{
  const actors={lia:'Lia',lari:'Lari',owl:'Coruja',mel:'Mel'};
- const actions={takeoff:'Decolagem',landing:'Pouso',glide:'Planagem',sniff:'Faro',fear:'Susto',joy:'Alegria',finish:'Finalizador',idle:'Repouso',walk:'Caminhada',run:'Corrida',attack:'Ataque',cast:'Conjuração',fall:'Queda',pick:'Coleta',
+ const actions={skill:'Técnica',defend:'Defesa',takeoff:'Decolagem',landing:'Pouso',glide:'Planagem',sniff:'Faro',fear:'Susto',joy:'Alegria',finish:'Finalizador',idle:'Repouso',walk:'Caminhada',run:'Corrida',attack:'Ataque',cast:'Conjuração',fall:'Queda',pick:'Coleta',
   open:'Abrir baú',talk:'Conversa',interact:'Interação',dodge:'Esquiva',hurt:'Dano',charge:'Carga',bond:'Carinho',rest:'Descanso',
   victory:'Vitória',dive:'Mergulho',fly:'Voo',perch:'Pouso',alert:'Alerta',prepare:'Preparo',strike:'Golpe',recover:'Recuperação',
   defeat:'Derrota',phase:'Mudança de fase',stun:'Atordoamento',greet:'Cumprimento',forge:'Forja',garden:'Jardinagem',brew:'Poções',notes:'Anotações',cycle:'Ciclo'};
@@ -39,6 +39,34 @@ const studio305=(()=>{
      if(old)return place(g,original(t,i),x,y,human?104:65,heroTracks[t.id]?.flip);
      g.drawImage(IMG[t.frames[i].id],x-anchor[0],y-anchor[1]);
     },t,human?PLAYER_BOX:null,t.frames.every((_,i)=>!!original(t,i)));
+  }
+  // Um ciclo de referência. Na campanha, os passos dependem do deslocamento.
+  for(const [id,rig] of Object.entries(travelers308.rigs)){
+   const spans={idle:rig.period*1000,walk:660,run:390,attack:420,skill:420,dodge:170,charge:580,
+    hurt:240,fall:660,talk:980,interact:350,victory:800,defend:rig.period*1000,rest:2800};
+   for(const [action,weights] of Object.entries(travelers308.timings)){
+    const hit=['attack','skill'].includes(action), offsets=[];
+    let elapsed=0;
+    const times=weights.map(w=>{
+     offsets.push((elapsed+w/2)/100);
+     const ms=hit?(elapsed<40?150/40:270/60):spans[action]/100;
+     elapsed+=w;
+     return w*ms;
+    });
+    for(const dir of ['down','right','up','left']){
+     const meta={anchor:[48,110],loop:['idle','walk','run','charge','talk','rest','defend'].includes(action)};
+     if(hit)meta.events={4:'impacto'};
+     add('Viajantes',id,travelers[id][0],action,dir,times,(g,i,x,y,old)=>{
+      g.save();g.translate(x,y);g.scale(.75,.75);
+      if(old){
+       const pose=dir==='up'?2:dir==='down'?0:action==='dodge'||hit&&i===4?3:1;
+       if(dir==='left')g.scale(-1,1);
+       g.drawImage(IMG[id+pose],-48,-110);
+      }else travelers308.draw(g,id,action,dir,offsets[i],0,0);
+      g.restore();
+     },meta,Object.fromEntries(Object.entries(PLAYER_BOX).map(([k,v])=>[k,v*.75])));
+    }
+   }
   }
   for(const n of folk305.roster)for(const t of folk305.tracks(n))for(const dir of t.dirs)
    add('Moradores',n.id,n.name,t.id,dir,t.frames,(g,i,x,y,old)=>folk305.draw(g,n,t.id,dir,i,x,y,old),t,PLAYER_BOX);
@@ -78,6 +106,7 @@ const studio305=(()=>{
   const dir=select('direction',pool.map(t=>[t.dir,dirs[t.dir]||t.dir]),target.dir||$('direction').value);
   current=pool.find(t=>t.dir===dir);
   frame=age=0;$('scrub').max=current.frames.length-1;
+  $('previous').querySelector('figcaption').textContent=group==='Viajantes'?'Célula original 3.0.7':'Referência 3.0.4';
   $('compare').disabled=!current.old;
   $('box').disabled=!current.box;
   $('caption').textContent=current.name+' · '+(actions[current.action]||current.action);

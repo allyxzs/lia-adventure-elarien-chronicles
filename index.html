@@ -8,18 +8,31 @@
 <link rel="apple-touch-icon" href="assets/v3/192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#082431">
-<title>Lia Adventure 3.0.7 — A aurora de Elarien</title>
+<title>Lia Adventure 3.0.8 — Seis caminhos</title>
 <link rel="stylesheet" href="src/game.css">
 </head>
 <body>
 <div id="app">
   <div id="opening" role="region" aria-label="Abertura de Lia Adventure">
-    <canvas id="dawn" width="384" height="216" role="img" aria-label="TOTTENHAM STUDIOS apresenta Lia, Lari, a coruja e Mel nos campos de Elarien ao amanhecer"></canvas>
-    <button id="sound-opening" type="button" data-msg="html_sound_opening">♪ Ouvir tema</button>
-    <button id="skip-opening" type="button" data-msg="html_skip_opening">Pular abertura ›</button>
+    <div id="film">
+      <canvas id="dawn" width="768" height="432" role="img" aria-label="Seis caminhos em Elarien"></canvas>
+      <div id="film-caption" aria-live="polite" aria-atomic="true" hidden>
+        <canvas id="film-face" width="64" height="64" aria-hidden="true"></canvas>
+        <div><strong id="film-speaker"></strong><p id="film-line"></p></div>
+      </div>
+    </div>
+    <div id="film-progress" aria-hidden="true"></div>
+    <div id="film-keys">
+      <button id="sound-opening" type="button" data-msg="html_sound_opening">Ouvir tema</button>
+      <input type="range" aria-label="Volume da abertura" id="film-volume" min="0" max="100" step="5">
+      <button id="pause-opening" disabled type="button" data-msg="cine_pausar" aria-keyshortcuts="P">Pausar</button>
+      <button id="next-opening" disabled type="button" data-msg="cine_avancar" aria-keyshortcuts="E">Avançar</button>
+      <button id="skip-opening" type="button" data-msg="html_skip_opening" aria-keyshortcuts="Escape">Pular abertura</button>
+    </div>
   </div>
   <!-- TELA DE TÍTULO -->
   <div id="title-screen">
+    <button id="title-replay" type="button" hidden><span data-msg="html_replay_opening">Rever abertura</span></button>
     <div class="embers" aria-hidden="true"></div>
     <p id="load" role="status" class="title-sub" data-msg="html_load">Carregando Elarien…</p>
     <div class="title-overlay">
@@ -419,8 +432,11 @@
 <script src="src/folk305.js"></script>
 <script src="src/creatures305.js"></script>
 <script src="src/passages.js"></script>
-<script src="src/opening.js"></script>
+<script src="src/travelers308.js"></script>
+<script src="src/ensemble308.js"></script>
 <script src="src/group.js"></script>
 <script src="src/album.js"></script>
+<script src="src/cinema308.js"></script>
+<script src="src/opening.js"></script>
 <script src="src/main.js"></script>
 </body></html>
