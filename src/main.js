@@ -3,7 +3,7 @@ function loop(t) {
   const dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
   lastT = t;
   opening.tick(t);
-  if (!runtime.started && !document.hidden && $('opening').hidden) bay309(t);
+  if(runtime.started) guide311.tick();
   pollPad();
   if (runtime.started && !runtime.paused && !document.hidden) {
     runtime.slowFrames = Math.max(0, Math.min(100, (runtime.slowFrames || 0) + (dt > 0.028 ? 2 : -0.35)));
@@ -63,6 +63,7 @@ function startGame(load = false, carry = null) {
   for (let k of ['rest-screen', 'end-screen', 'dialogue', 'title-screen']) $(k).classList.add('hidden');
   $('game-screen').classList.remove('hidden');
   applyOptions();
+  guide311.start(!!doc,!!carry);
   enterArea(state.area, doc ? state : null);
   if (!doc)
     openDialogue([
@@ -126,7 +127,7 @@ loadAssets()
     $('btn-start').disabled = $('btn-continue').disabled = false;
     titleReady=true;
     prepareSolstice();
-    $('load').textContent = 'v3.1.0';
+    $('load').textContent = 'v3.1.1';
     opening.loaded();
   })
   .catch((err) => {

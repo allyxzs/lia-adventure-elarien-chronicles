@@ -80,6 +80,7 @@ function enterArea(name, spawnPos) {
     if (!runtime.flags[name][kk]) runtime.flags[name][kk] = [];
   if (state.discovered && !state.discovered.includes(name)) state.discovered.push(name); // o mapa regional aprende a região
   const a = areaDef();
+  breeze311.prepare(a);
   state.x = (spawnPos || a.spawn).x;
   state.y = (spawnPos || a.spawn).y;
   Object.assign(state, safePoint(state.x, state.y));

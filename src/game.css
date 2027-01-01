@@ -31,7 +31,7 @@ button {
 #title-screen {
   position: fixed;
   inset: 0;
-  background: url('../assets/v310/capa.webp') center/cover no-repeat #191930;
+  background: #101829;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1502,4 +1502,77 @@ button:focus-visible,input:focus-visible{outline:3px solid #84ffde;outline-offse
 @media(max-width:520px){
  #panel .looks309:has(article:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
  #panel .looks309 h3{overflow-wrap:anywhere}
+}
+
+/* 3.1.1 • A marca fica sozinha na cartela. Os comandos pertencem ao menu. */
+#title-screen{background:radial-gradient(ellipse at 50% 39%,#193b49,#0b2231 52%,#061423);align-items:center;justify-content:center}
+#title-screen:before,#bay,.embers{display:none}
+#title-screen .title-overlay{height:auto;width:100%;background:none;align-content:center;margin:0;padding:0}
+#title-screen h1{width:min(74vw,57dvh);margin:0 auto 4dvh}
+#title-screen h1 span{letter-spacing:.21em;font-size:min(3.25vw,2.24dvh);background:transparent;padding:0;color:#ffdd99}
+#title-screen .title-note{background:none;margin-top:2.5dvh;color:#abc6c5;font:500 clamp(10px,1.5dvh,15px) system-ui}
+#title-screen .title-buttons{width:min(78vw,46dvh)}
+#title-screen #load,#title-screen #title-replay{background:#0b202c;color:#efcf98}
+#title-screen.brand311 :is(#load,#title-replay,.title-buttons,.title-note){display:none}
+#title-screen.brand311 h1{width:min(78vw,90dvh);margin:0}
+#title-screen.brand311 h1 span{font-size:min(3.48vw,3.6dvh)}
+#film-wait{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#071822d9;color:#ffdda4;padding:5px 12px;margin:0;white-space:nowrap;font:500 12px system-ui;pointer-events:none}
+@media(orientation:landscape) and (max-height:555px){
+ #title-screen h1{width:61dvh;margin-bottom:3dvh}
+ #title-screen .title-buttons{width:min(65dvh,53vw)}
+ #title-screen .title-note{display:none}
+ #title-screen #load{font-size:10px;padding:3px}
+}
+#game-screen #hint-bar[hidden],#lesson[hidden]{display:none!important}
+#btn-hints[aria-expanded=true]{background:#216559;outline:2px solid #ffe4a0}
+#game-screen #hint-bar,#lesson{
+ position:fixed;z-index:32;box-sizing:border-box;letter-spacing:normal;text-align:left;
+ background:#092b34f7;color:#fff4d2;border:2px solid #e6b35e;box-shadow:0 0 0 3px #061723,0 7px 14px #0617235e;
+ font:500 14px/1.25 system-ui;top:calc(var(--guideTop,120px) + 9px);
+}
+#game-screen #hint-bar{
+ display:block;right:max(12px,env(safe-area-inset-right));padding:0 12px 10px;
+ width:min(490px,94vw);max-height:calc(100dvh - var(--guideTop,120px) - 24px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+}
+#hint-bar header,#lesson{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#hint-bar header{position:sticky;top:0;background:#092b34;color:#ffda8c;padding:4px 0;border-bottom:1px solid #60837b;font:bold 16px Georgia}
+#hint-bar button,#lesson button{background:#15434b;color:#ffdf99;min-width:34px;height:32px;border:1px solid #c29e66;font-size:21px;line-height:1}
+#hint-bar button:focus-visible,#lesson button:focus-visible{outline:2px solid #fff}
+#hint-bar dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin:10px 0 0}
+#hint-bar dl div{display:flex;align-items:center;gap:6px;min-width:0}
+#hint-bar dt{background:#ffdea0;color:#162d34;padding:4px;min-width:25px;text-align:center;font:bold 12px/1.2 system-ui;border-radius:3px;overflow-wrap:anywhere;max-width:51%}
+#hint-bar dd{margin:0;overflow-wrap:anywhere;min-width:0}
+#lesson{left:50%;transform:translateX(-50%);padding:3px 4px 3px 10px;width:max-content;max-width:94vw;pointer-events:none}
+#lesson button{pointer-events:auto}
+#game-screen:has(#panel:not(.hidden)) :is(#hint-bar,#lesson),#game-screen:has(:is(#rest-screen,#end-screen):not(.hidden)) :is(#hint-bar,#lesson){visibility:hidden}
+.compact311 #hud{padding-block:4px;min-height:0;row-gap:2px}
+.compact311 #hud :is(#minimap,#hero-badge,#owl-mode,.bar.xp){display:none}
+.compact311 #hud .hud-left{padding-left:0}
+.compact311 #hud .bar{height:13px}
+.compact311 #sun-dial{width:26px;height:26px}
+@media(max-width:540px){
+ #game-screen #hint-bar{font-size:12px;padding-inline:8px}
+ #hint-bar dl{gap:6px}
+ #lesson{font-size:12px}
+ #hud .hud-buttons{gap:2px}
+ #hud .hud-buttons button{min-width:clamp(26px,8.35vw,35px);padding:1px}
+ #hud .hud-buttons canvas{width:21px;height:21px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #game-screen #hint-bar{width:min(760px,94vw);font-size:12px}
+ #hint-bar dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}
+ #hint-bar dt{padding:2px}
+}
+#hint-bar dt{flex-shrink:0}
+#hint-bar dt:has(canvas){background:#154454;padding:1px;border:1px solid #c89962}
+#hint-bar dt canvas{width:23px;height:23px;display:block;margin:auto;image-rendering:pixelated}
+#dialogue .dlg-hint{gap:8px}
+#dialogue #next-line{min-width:0;text-align:left;white-space:normal}
+#game-screen:has(#dialogue:not(.hidden)) #hint-bar{max-height:calc(100dvh - var(--guideTop) - var(--guideFoot,170px) - 18px)}
+@media(max-height:500px) and (orientation:landscape){
+ #game-screen #hint-bar{padding-bottom:4px}
+ #hint-bar header{font-size:14px;padding-block:0}
+ #hint-bar dl{margin-top:4px;row-gap:2px}
+ #hint-bar dd{line-height:1.1}
+ #hint-bar dt canvas{width:17px;height:17px}
 }

@@ -112,20 +112,21 @@ function weatherLabel() {
   return period + ' · ' + condition;
 }
 function weatherFrame(p) {
+  if(!options.motion&&p.img.includes('tree'))return 0;
   const phase = p.x * 0.017 + p.y * 0.023;
   const wind = p.img.includes('tree') || p.img.startsWith('windmill') || p.img.includes('chimney');
   const time =
     options.motion === false ? runtime.time * 0.65 : runtime.time + (wind ? skyState().windTime * 0.8 : 0);
   return Math.floor(time * (p.fps || 4) + Math.abs(phase)) % p.anim.length;
 }
-const swayingPlants = /flower|daisies|fern|grass|wheat|planter|bush|lily|lotus/;
+const swayingPlants = /flower|daisies|fern|grass|wheat|garden|pumpkins|planter|bush|lily|lotus/;
 function windBloom(p, img, x, y) {
   if (p.rot || !skyPower() || options.motion === false || !swayingPlants.test(p.img)) return false;
   // A folhagem se abre no contato e volta à posição à medida que o grupo passa.
   const delta = p.x + p.w * 0.5 - state.x;
   const distance = Math.hypot(delta, p.base - state.y);
   const bend = Math.max(0, 1 - distance / (32 + p.w * 0.4)) * Math.min(1, Math.max(-1, delta / 10));
-  const sway = Math.sin(runtime.time * 2 + p.x * 0.035 + p.y * 0.018) * (1 + 4 * skyState().wind)
+  const sway = breeze311.gust(p.x,p.y)
     + bend * Math.min(11, p.h * 0.25);
   if (p.img === 'forest-lily' || p.img === 'forest-lotus') {
     ctx.drawImage(img, Math.round(x), Math.round(y + sway), p.w, p.h);

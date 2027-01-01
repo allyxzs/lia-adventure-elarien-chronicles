@@ -1,5 +1,6 @@
 'use strict';
 const defaults = {
+  compact:false,
   difficulty:'normal', flashes:true,
   fx: 60,
   music: 40,
@@ -52,6 +53,8 @@ function validateSave(raw) {
   const p = { ...base, ...s };
   // A aparência é opcional em partidas gravadas até a edição 3.0.8.
   p.skins = outfits310(s);
+  // Uma partida anterior já passou pela introdução. Nenhuma instrução retroativa.
+  p.lessons311 = natural(s.lessons311) ? s.lessons311 & 255 : 255;
   if ('medals' in s && (!Array.isArray(s.medals) || s.medals.some(id=>typeof id!=='string'||!Object.hasOwn(medals,id))||new Set(s.medals).size!==s.medals.length))throw Error(ptBR.save_conquistas_invalidas);
   if (
     p.level < 1 ||

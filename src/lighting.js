@@ -404,7 +404,7 @@ function pennants(x, y, w, n, colors) {
       px = Math.round(x + pct * w),
       py = Math.round(y + 21 * Math.sin(Math.PI * pct));
     const wave =
-      options.motion === false ? 0 : Math.sin(tick * 3 - i * 0.76) * (0.82 + skyState().wind * 0.55);
+      !options.motion||!skyPower()?0:Math.sin(tick*2.3-i*.76)*.6+breeze311.gust(px+runtime.camX,py+runtime.camY)*.39;
     for (let r = 0; r < 14; r++) {
       const size = 10 - Math.max(0, r - 4),
         dx = Math.round(wave * r * 0.48);
