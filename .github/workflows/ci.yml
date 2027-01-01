@@ -35,3 +35,35 @@ jobs:
           python3 tests/offline.py
           python3 tests/upgrade.py
           python3 tests/upgrade.py --from308
+          python3 tests/upgrade.py --from310
+      - name: Controles, profundidade e ambientes da 3.1.1
+        run: |
+          python3 tests/guia311.py
+          python3 tests/brisa311.py
+          node tools/portable.cjs
+          python3 tests/portable303.py Lia-Adventure-3.1.1.html
+          python3 tests/guia311.py --portable Lia-Adventure-3.1.1.html
+  publica311:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Lia Adventure 3.1.1 ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar o mesmo HTML validado
+        run: |
+          node tools/offline.cjs --check
+          node tools/portable.cjs
+          sha256sum --check docs/3.1.1/SHA256SUMS
+      - name: Publicar v3.1.1 no commit validado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v3.1.1 Lia-Adventure-3.1.1.html docs/3.1.1/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Lia Adventure 3.1.1 — Elarien Chronicles' \
+            --notes-file docs/3.1.1/LANCAMENTO.md

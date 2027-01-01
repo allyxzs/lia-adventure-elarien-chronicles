@@ -259,10 +259,13 @@ const opening = (() => {
     }
     illustrate(shot,t,p,quiet);
   }
-  let returnFocus;
+  let returnFocus,skipping=false,seen=false;
+  try{seen=localStorage.getItem('elarien.seen311')==='1'}catch{}
   function restore(){
     disable();if(music.src)music.currentTime=0;
     stage.hidden=true;$('title-screen').inert=false;resetKeys();
+    if(!replay && !skipping && !quiet)brand311();
+    try{localStorage.setItem('elarien.seen311','1')}catch{}
     if(replay)returnFocus.focus();
   }
   const sequence=sequence308(shots,enter,draw,restore);
@@ -274,7 +277,9 @@ const opening = (() => {
   }
   function finish(){
     if(stage.hidden)return;
+    skipping=true;
     if(sequence.position.ended)restore();else sequence.stop();
+    skipping=false;
   }
   function advance(){
     if(!ready||sequence.position.ended)return;
@@ -314,7 +319,7 @@ const opening = (() => {
     if(stage.hidden)return;
     if(e.code==='Tab')return;
     e.stopImmediatePropagation();
-    if(e.code==='Escape'){e.preventDefault();finish();return}
+    if(e.code==='Escape'||(seen&&!replay&&e.code==='Enter'&&e.target===document.body)){e.preventDefault();finish();return}
     if(e.target===volume&&e.code.startsWith('Arrow'))return;
     if(e.target?.tagName==='BUTTON'&&['Space','Enter'].includes(e.code))return;
     if(!['KeyP','Space','Enter','KeyE','ArrowRight'].includes(e.code))return;

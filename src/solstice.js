@@ -40,6 +40,11 @@ function gildedTitle() {
   }
   line('LIA', 7, 6, 4, ['#fff9d8', '#ffd2ab', '#ff8f9a', '#ff5d93', '#f13876']);
   line('ADVENTURE', 3, 3, 49, ['#ffffdb', '#ffe781', '#ffad39']);
+  for (const y of [52,64]){
+    c.fillStyle='#2b1446';c.fillRect(171,y-2,10,11);
+    c.fillStyle='#aa205a';c.fillRect(172,y,8,8);
+    c.fillStyle=y===52?'#fff3bc':'#ffb740';c.fillRect(173,y,6,6);
+  }
   for (const [x, y, n] of [
     [12, 29, 4],
     [21, 15, 2],
@@ -87,6 +92,7 @@ function prepareSolstice() {
 // Máscaras de 14 unidades. O desenho não depende das fontes de emoji do aparelho.
 function controlGlyph(kind) {
   const patterns = {
+    hints: ['4 1 6 2','2 3 3 2','9 3 3 4','6 6 5 2','6 8 2 2','6 11 2 2'],
     pause: ['3 2 3 10', '8 2 3 10'],
     mute: ['4 3 2 8', '4 2 8 2', '10 2 2 8', '1 9 5 3', '7 8 5 3'],
     run: ['5 1 6 3', '6 4 5 6', '4 7 3 4', '2 9 9 3', '1 5 3 1', '0 7 3 1', '2 11 10 2 2', '6 2 4 1 1'],

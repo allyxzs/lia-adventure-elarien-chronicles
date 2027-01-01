@@ -1,8 +1,8 @@
-"""Capturas da edição 3.1.0 com navegação pelo título, perfis descartáveis e teste de recortes."""
+"""Capturas da edição 3.1.1 com navegação pelo título, perfis descartáveis e teste de recortes."""
 import browser as t
 import os
 
-out = t.root / 'docs/3.1.0/interface'
+out = t.root / 'docs/3.1.1/interface'
 out.mkdir(parents=True,exist_ok=True)
 t.errors = []
 handler = t.functools.partial(t.Handler, directory=t.root)
@@ -17,7 +17,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0), handler) as s, t.sync_playwright() a
         p.screenshot(path=out/(name+'.jpg'),quality=90)
     shot('inicio')
     ev = p.evaluate
-    assert '3.1.0' in p.title()
+    assert '3.1.1' in p.title()
     for w,h in [(360,640),(390,844),(844,390),(667,375),(768,1024),(1366,768)]:
         p.set_viewport_size(dict(width=w,height=h))
         p.wait_for_timeout(90)
@@ -37,7 +37,7 @@ with t.ThreadingHTTPServer(('127.0.0.1',0), handler) as s, t.sync_playwright() a
     ev("options.speed=0;runtime.time=5")
     assert ev('''()=>{
       const actions=document.querySelectorAll('.mobile-buttons button, .hud-buttons button');
-      if(actions.length!==12 || [...actions].some(b=>!b.getAttribute('aria-label')||!b.querySelector('canvas')))return false;
+      if(actions.length!==13 || [...actions].some(b=>!b.getAttribute('aria-label')||!b.querySelector('canvas')))return false;
       for(let i=0;i<16;i++){
         const cell=IMG['flora'+i];
         const rgba=cell.getContext('2d').getImageData(0,0,80,80).data;

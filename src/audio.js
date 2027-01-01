@@ -133,6 +133,7 @@ function stopMusic() {
   }
 }
 function applyOptions() {
+  document.documentElement.classList.toggle('compact311',options.compact);
   document.documentElement.classList.toggle('contrast', options.contrast);
   document.documentElement.classList.toggle('still',!options.motion);
   muted = options.mute;

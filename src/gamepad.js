@@ -103,6 +103,9 @@ function pollPad() {
     }
   for (const i of now)
     if (!pressedPad.has(i)) {
+      guide311.device('pad');
+      if(!scope && (i===4||i===5) && guide311.scroll(i===4?-1:1))continue;
+      if(!scope && i===11){guide311.toggle();continue}
       if (scope) {
         padNavigate(i, scope);
         break;

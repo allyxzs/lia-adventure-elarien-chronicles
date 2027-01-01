@@ -86,6 +86,7 @@ function action(k, up = false) {
     if (k === 'interact') advanceDialogue();
     return;
   }
+  guide311.action(k);
   if(runtime.moment)runtime.moment=null;
   if (k === 'attack') {
     runtime.charging = performance.now();
@@ -116,6 +117,22 @@ window.addEventListener('keydown', (e) => {
     if(e.code==='Escape'){e.preventDefault();e.target.blur()}
     return;
   }
+  guide311.device('keys');
+  if(!tab && runtime.started && !runtime.resting && !runtime.over && !remap){
+    if(['PageDown','PageUp'].includes(e.code)&&!resolveKey(e.code)&&guide311.scroll(e.code==='PageDown'?1:-1)){e.preventDefault();return}
+    if((e.code==='F1'||e.key==='?')&&!resolveKey(e.code)){
+      e.preventDefault();if(!e.repeat)guide311.toggle();return;
+    }
+    if(e.code==='Escape'&&!$('hint-bar').hidden){e.preventDefault();guide311.toggle();return}
+    if(['Enter','Space','NumpadEnter'].includes(e.code)){
+      if(e.target.closest?.('#guide-close,#btn-hints,#lesson button') && e.target.matches(':focus-visible'))return;
+      if(runtime.dialogue||guide311.held.has(e.code)){
+        e.preventDefault();
+        if(!e.repeat && runtime.dialogue){guide311.held.add(e.code);runtime.charging=null;advanceDialogue()}
+        return;
+      }
+    }
+  }
   if(e.code==='Escape'&&runtime.moment&&playing()){runtime.moment=null;return}
   if(e.code==='Escape'&&runtime.dialogue){skipScene();return}
   if (e.target.id==='garden-rest' && !e.target.hidden && ['Enter','Space'].includes(e.code))return;
@@ -123,10 +140,11 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     if (
       e.code !== 'Escape' &&
-      ((resolveKey(e.code) && resolveKey(e.code) !== remap) || e.ctrlKey || e.altKey || e.metaKey)
+      (e.code==='F1'||(resolveKey(e.code) && resolveKey(e.code) !== remap) || e.ctrlKey || e.altKey || e.metaKey)
     )
       return;
     if (e.code !== 'Escape') options.keys[remap] = e.code;
+    guide311.describe();
     remap = '';
     saveGame();
     settings();
@@ -143,10 +161,12 @@ window.addEventListener('keydown', (e) => {
   if (!e.repeat) action(k);
 });
 window.addEventListener('keyup', (e) => {
+  if(guide311.held.delete(e.code))return;
   const k = resolveKey(e.code);
   if (k) action(k, true);
 });
 function focusLost() {
+  guide311.held.clear();
   resetKeys();
   if (runtime.started) {
     saveGame();
@@ -168,6 +188,7 @@ function joyMove(e) {
     l = Math.max(1, Math.hypot(x, y));
   x /= l;
   y /= l;
+  if(Math.abs(x)>.28||Math.abs(y)>.28)guide311.action('up');
   stick.style.transform = 'translate(' + x * r.width * 0.31 + 'px,' + y * r.height * 0.31 + 'px)';
   Object.assign(keys, { left: x < -0.28, right: x > 0.28, up: y < -0.28, down: y > 0.28 });
 }

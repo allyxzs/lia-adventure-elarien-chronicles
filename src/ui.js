@@ -739,11 +739,11 @@ function settings() {
     r.onchange = saveGame;
   }
   el('h3',ptBR.ui_acessibilidade_e_efeitos);
-  const toggles=['contrast','motion','shake','particles','flashes','weather','moments','hitstop'];
+  const toggles=['compact','contrast','motion','shake','particles','flashes','weather','moments','hitstop'];
   if(navigator.vibrate)toggles.push('touchPulse');
   for (let k of toggles)
     button(
-      { motion:ptBR.ui_camera_suave_e_movimento,weather:ptBR.ui_clima,moments:ptBR.ui_faixas_de_descoberta,hitstop:ptBR.ui_pausa_de_impacto,touchPulse:ptBR.ui_vibracao_ao_tocar, contrast: 'Alto contraste', shake: ptBR.ui_tremor, particles: ptBR.ui_particulas, flashes: ptBR.ui_flashes }[k] +
+      { compact:ptBR.guide_compact,motion:ptBR.ui_camera_suave_e_movimento,weather:ptBR.ui_clima,moments:ptBR.ui_faixas_de_descoberta,hitstop:ptBR.ui_pausa_de_impacto,touchPulse:ptBR.ui_vibracao_ao_tocar, contrast: 'Alto contraste', shake: ptBR.ui_tremor, particles: ptBR.ui_particulas, flashes: ptBR.ui_flashes }[k] +
         (options[k] ? ' ✓' : ' ×'),
       () => {
         options[k] = !options[k];

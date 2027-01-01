@@ -1217,7 +1217,15 @@ const Landscape305 = (() => {
       }
     }
     if(segments.length)road(finish,92,segments);
-    cache.anim.push(...(habitats[key]||[]));
+    cache.fauna=[];
+    for(const entry of habitats[key]||[]){
+      const [kind,x,y,scale]=entry;
+      if(kind==='robin'||kind==='hare'){
+        const f=faunaRoute(kind,x,y);
+        cache.fauna.push(f);
+        cache.anim.push([kind,x,y,scale,y,false,f]);
+      }else cache.anim.push(entry);
+    }
     bracken(a,key);chapter(a,key);masonry(a,key);sigils(a,key);decor(a,key);
     // Nenhuma sobreposição estática apaga água animada ou correntes de um portão.
     for(const q of a.waters||[])c.clearRect(q.x,q.y,q.w,q.h);
@@ -1295,34 +1303,104 @@ const Landscape305 = (() => {
       label(gust?ptBR.landscape305_rajada_o_vento_empurra_para:ptBR.landscape305_calmaria_hora_de_atravessar,VW/2,36,gust?'#ff8a78':'#ffe38a');
     }
   }
+  // Fauna decorativa. A sombra e a ordenação seguem os pés, mesmo em voo.
+  // Calculamos rotas curtas no chão livre uma vez, sem alterar a malha dos atores.
+  const paw={l:8,r:8,t:3,bo:3};
+  function faunaRoute(kind,x,y){
+    const home=safePoint(x,y,paw),u=seed(x,y),bird=kind==='robin';
+    const route=[home];
+    for(let i=0;i<12;i++){
+      const ang=(i/12+u)*TAU;
+      for(let r=8;r<=64;r+=8){
+        const px=home.x+round(r*cos(ang)),py=home.y+round(r*sin(ang)*.66);
+        if(collides(px,py,paw))break;
+        if(r===32||r===64)route.push({x:px,y:py});
+      }
+    }
+    return {bird,route,x:home.x,y:home.y,from:home,to:home,dir:u<.5?1:-1,
+      start:state.playSeconds+.1+u*1.6,last:-1,step:0,hop:0,flight:false,alert:false,frame:0,u};
+  }
+  function stepFauna(f){
+    const t=state.playSeconds,route=f.route,home=route[0];
+    if(!options.motion||!skyPower()){
+      f.x=home.x;f.y=home.y;f.from=f.to=home;f.hop=f.frame=0;
+      f.flight=f.alert=false;f.start=t+.3;f.last=-1;
+      return;
+    }
+    if(f.last===t)return;
+    f.last=t;
+    const dx=f.x-state.x,dy=f.y-state.y,range=dx*dx+dy*dy;
+    const flee=range<74*74&&!f.alert;
+    if(range>125*125)f.alert=false;
+    if((t>=f.start||flee)&&f.from===f.to&&route.length>1){
+      let dest=home;
+      if(flee){
+        f.alert=true;
+        let far=range;
+        for(let i=1;i<route.length;i++){
+          const p=route[i],d=(p.x-state.x)**2+(p.y-state.y)**2;
+          if(d<=far)continue;
+          let clear=true;
+          for(let j=1;j<15;j++){
+            if(collides(f.x+(p.x-f.x)*j/15,f.y+(p.y-f.y)*j/15,paw)){clear=false;break}
+          }
+          if(clear){dest=p;far=d}
+        }
+        if(far===range)dest=f.to;
+      }else if(f.to===home){
+        dest=route[1+floor(seed(f.step++,round(f.u*971))*(route.length-1))];
+      }
+      f.from=f.to;f.to=dest;
+      f.flight=f.bird&&flee;
+      f.dir=dest.x>=f.x?1:-1;
+      f.start=t;
+      f.duration=flee?.65:f.bird?1.45:.94;
+      if(f.from===f.to)f.start+=.7;
+    }
+    if(f.from!==f.to){
+      const z=Math.min(1,Math.max(0,(t-f.start)/f.duration));
+      const hops=f.flight?1:f.bird?4:2;
+      const phase=z*hops%1;
+      const travel=(floor(z*hops)+phase*phase*(3-2*phase))/hops;
+      f.x=f.from.x+(f.to.x-f.from.x)*travel;
+      f.y=f.from.y+(f.to.y-f.from.y)*travel;
+      f.hop=4*phase*(1-phase)*(f.flight?44:f.bird?8:17);
+      f.frame=f.bird?floor(z*16)%7:floor(phase*12);
+      if(z===1){
+        f.from=f.to;f.start=t+(f.flight?2.35:1.05+f.u*1.5);
+        f.flight=false;
+      }
+    }else{
+      f.frame=floor((t+f.u*7)*(f.bird?6:5))%(f.bird?16:12);
+    }
+  }
   function queue(a,fila) {
     const time=options.motion===false?0:runtime.time;
-    for(const [kind,x,y,scale=1,z=y,hasShadow=false] of cache.anim) {
+    for(const [kind,x,y,scale=1,z=y,hasShadow=false,animal] of cache.anim) {
       if(!visible(x,y,215))continue;
       const obj=studio[objects[kind]];
       const ambient=kind==='moth'||kind==='star';
       if(ambient&&(!options.particles||!skyPower()||options.motion===false))continue;
       const variation=seed(x,y),t=time+variation*11;
-      const animal=kind==='robin'||kind==='hare',dir=variation<.5?1:-1;
-      const moves=animal&&options.motion!==false&&skyPower()>0;
-      const away=moves?Math.max(0,1-Math.hypot(state.x-x,state.y-y)/106):0;
-      const hop=moves?Math.max(0,sin(t*2.9)-.78)*22+sin(away*Math.PI)*10:0;
-      const bx=x+(kind==='moth'?sin(1.77*t)*26:dir*away*44);
+      if(animal)stepFauna(animal);
+      const bx=animal?animal.x:x+(kind==='moth'?sin(1.77*t)*26:0);
       const bob=kind==='ore'&&['santuario','palacio','coracao','eclipse'].includes(state.area);
-      const by=y-hop+(kind==='moth'?cos(2.09*t)*15:bob?-15+6*sin(t*1.7):0);
-      const alpha=state.y<z&&state.y>by-obj.height*scale&&abs(bx-state.x)<obj.width*scale*.5;
-      fila.push({k:z,f:()=>{
+      const by=animal?animal.y-animal.hop:y+(kind==='moth'?cos(2.09*t)*15:bob?-15+6*sin(t*1.7):0);
+      const depth=animal?animal.y:z;
+      const alpha=abs(bx-state.x)<obj.width*scale*.62&&
+        (animal?abs(by-state.y+34)<64:state.y<depth&&state.y>by-obj.height*scale);
+      fila.push({k:depth,f:()=>{
         const px=round(bx-runtime.camX),py=round(by-runtime.camY);
         ctx.save();
         if(alpha)ctx.globalAlpha=.4;
         if(!hasShadow&&(kind==='ore'||kind==='fountain'||kind==='moon')){
           groundShadow(px,round(y-runtime.camY)-4,obj.width*.34*scale,7*scale,.23);
         }
-        if(animal)groundShadow(px,round(y-runtime.camY)-3,14*scale,4*scale,.31);
-        ctx.translate(px,py);ctx.scale(animal?dir*scale:scale,scale);
+        if(animal)groundShadow(px,round(depth-runtime.camY)-3,(14-animal.hop*.1)*scale,4*scale,.31-animal.hop*.004);
+        ctx.translate(px,py);ctx.scale(animal?animal.dir*scale:scale,scale);
         if((kind==='wax'||kind==='opal')&&skyPower()){
           c=ctx;
-          veil(0,-24,63,kind==='wax'?'#ffb43659':'#3de5d73a');
+          veil(0,-24,63+(options.motion?4*sin(time*4+x):0),kind==='wax'?'#ffb43659':'#3de5d73a');
         }
         if(kind==='pennant'&&state.area==='temple'){
           c=ctx;panel(-5,-122,10,117,palette.mel);tile(-23,-12,46,18,palette.marfim,.3);
@@ -1330,7 +1408,14 @@ const Landscape305 = (() => {
         if(kind==='moon'){
           c=ctx;tile(-39,-20,78,19,palette.mel,.4);tile(-25,-28,50,12,palette.cedro,.65);
         }
-        obj.draw(ctx,0,0,!skyPower()?0:phase(obj,time,x,y));ctx.restore();
+        obj.draw(ctx,0,0,animal?animal.frame:!skyPower()?0:phase(obj,time,x,y));
+        if(animal?.flight){
+          const flap=round(3*sin(state.playSeconds*31));
+          ctx.fillStyle='#41354a';
+          for(let j=0;j<4;j++)ctx.fillRect(-5-j*4,-11+flap*j,6,8-j);
+          ctx.fillStyle='#a95d41';ctx.fillRect(-8,-10+flap,7,4);
+        }
+        ctx.restore();
       }});
     }
   }
@@ -1338,16 +1423,18 @@ const Landscape305 = (() => {
     const a=areaDef();
     if(a.room)return furnishing(p);
     if(p.img==='land1')return true; // a fonte é pintada na fila com animação
-    const home=/house|shop|guild|forge|blacksmith|barn/.test(p.img);
-    const tree=/tree|willow|pine|cherry/.test(p.img);
+    const home=breeze311.house.test(p.img);
+    const tree=/tree|willow|pine|cherry|twisted/.test(p.img);
     const shelves=state.area==='biblioteca'&&p.img==='extra8';
     if(!home&&!tree&&!shelves)return false;
     if(!visible(p.x+p.w/2,p.base,p.h+80))return true;
     const frame=p.anim?IMG[p.anim[weatherFrame(p)]]:IMG[p.img]; if(!frame)return false;
     const sx=round(p.x-runtime.camX),sy=round(p.y-runtime.camY),w=round(p.w),h=round(p.h);
     c=ctx;c.save();c.translate(sx,sy);
-    if(state.y<p.base-12&&state.y>p.y-18&&abs(state.x-p.x-w/2)<w*.46)c.globalAlpha=.4;
-    c.drawImage(frame,0,0,w,h);
+    // O telhado é opaco mesmo quando os pés estão na passagem dos fundos.
+    if(!home&&state.y<p.base&&state.y>p.y-18&&abs(state.x-p.x-w/2)<w*.46)c.globalAlpha=.4;
+    if(tree)breeze311.tree(p,frame,w,h);
+    else c.drawImage(frame,0,0,w,h);
     const k=state.area,x=w/2,y=h-4,u=seed(p.x,p.base);
     if(home){
       const arc= p.img==='map-shop'||p.img==='map-guild';
@@ -1420,6 +1507,6 @@ const Landscape305 = (() => {
   }
   // O tapete pertence à camada de piso. O brasão do herbário continua em paintUnderstory.
   function carpet(a) { if(!a.room)floorTrim(a); }
-  return { terrain, carpet, queue, prop, door, studio, swatch, materials:Object.keys(palette) };
+  return { get fauna(){return cache.fauna},terrain, carpet, queue, prop, door, studio, swatch, materials:Object.keys(palette) };
 })();
 

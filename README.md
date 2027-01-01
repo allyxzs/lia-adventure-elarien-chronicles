@@ -1,10 +1,38 @@
-# Lia Adventure 3.1.0 — Entre Sóis e Luas
+# Lia Adventure: Elarien Chronicles · 3.1.1
 
-[![Lia, Lari, Luccas, Dani, Alice e Julia na capa de Entre Sóis e Luas](docs/3.1.0/menu.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
+[![Lia Adventure: Elarien Chronicles](docs/3.1.1/capa.jpg)](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)
 
-**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Novidades](#entre-sóis-e-luas) · [Galeria](#seis-caminhos) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Relatório da 3.1.0](docs/3.1.0/RELATORIO.md)
+**[Jogar no navegador](https://allyxzs.github.io/lia-adventure-elarien-chronicles/)** · [Baixar o HTML portátil](https://github.com/allyxzs/lia-adventure-elarien-chronicles/releases/download/v3.1.1/Lia-Adventure-3.1.1.html) · [Controles](#controles) · [Mapa e personagens](docs/CATALOGO.md) · [Testes da 3.1.1](docs/3.1.1/RELATORIO.md)
+
+Uma aventura em pixel art **em português do Brasil**, para teclado, toque ou controle. São seis personagens jogáveis, 44 ambientes e dois finais. A instalação offline usa 31,65 MB. A data oficial de lançamento é 9 de janeiro de 2027.
 
 Todo ano, Yume deixa uma flor vermelha na janela de Lia. Hoje só sobrou o talo. Uma coruja inquieta aponta para a casa a noroeste da praça. Do outro lado da vila, uma pastora chamada Lari tenta proteger seu rebanho.
+
+## Primeiros passos
+
+Selecione **Começar aventura**, escolha uma dificuldade e um dos três arquivos. Na vila, caminhe até Yume e use **E** ou o balão de conversa. Para avançar uma fala, pressione **Enter**, **Espaço** ou toque no texto.
+
+### A vida na praça
+
+Pare entre os bancos e o poço. Os passarinhos ciscam, dão pequenos saltos e levantam voo quando você se aproxima. Mais adiante, observe as lebres saindo do capim. As aves e lebres têm pequenos trajetos próprios em 18 regiões.
+
+| Praça da Vila do Pôr do Sol | Floresta Sussurrante |
+|---|---|
+| ![Passarinhos circulam perto de Lia](docs/3.1.1/praca.gif) | ![Lebre entre folhas e copas ao vento](docs/3.1.1/bosque.gif) |
+| **Reflexos no Lago Espelhado** | **Casa de Nara** |
+| ![Luz na água junto ao veleiro](docs/3.1.1/lago.gif) | ![Luz das janelas e poeira no ar](docs/3.1.1/casa.gif) |
+
+As quatro gravações usam o jogo em execução. Veja também o [menu](docs/3.1.1/inicio.jpg) e uma [cena de combate](docs/3.1.1/combate.jpg). A capa agora traz somente a logo. A ilustração anterior continua na galeria de personagens.
+
+### Controles quando você precisar
+
+As dicas começam ocultas. Toque em **?**, pressione **F1** ou clique no analógico direito **R3**. O painel acompanha o último dispositivo usado, inclusive com teclas remapeadas. A escolha de manter o painel aberto vale para o navegador atual.
+
+[![Painel de dicas com um diálogo aberto](docs/3.1.1/dicas.jpg)](docs/3.1.1/dicas.jpg)
+
+[Ver os controles por toque](docs/3.1.1/toque.jpg) · [Ver em paisagem](docs/3.1.1/paisagem.jpg)
+
+Em **Pausa → Ajustes**, ative **HUD compacto** para recolher o minimapa e reduzir o painel superior. Também é possível reduzir o movimento, desligar partículas ou selecionar **Economia**. As orientações curtas da primeira partida somem ao executar a ação ou apertar ×.
 
 ## Entre Sóis e Luas
 
@@ -57,7 +85,7 @@ Em 14 cenas, a Corujinha sobrevoa a [cidade à noite](docs/3.1.0/vigil.jpg), pas
 
 As gravações mostram o próprio canvas do jogo. Veja também o [encontro nos Campos](docs/3.1.0/campos.jpg), o [combate](docs/3.1.0/interface/combate.jpg), o [lago](docs/3.1.0/interface/lago.jpg) e a [abertura em tela vertical](docs/3.1.0/abertura-mobile.jpg).
 
-No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [relatório da edição](docs/3.1.0/RELATORIO.md) e o [histórico das versões](CHANGELOG.md).
+No [ateliê](https://allyxzs.github.io/lia-adventure-elarien-chronicles/tools/preview.html#Viajantes%2Fluccas%2Fattack%2Fright), avance quadro a quadro e confira a marca de contato. Consulte o [relatório da 3.1.0](docs/3.1.0/RELATORIO.md) e o [histórico das versões](CHANGELOG.md).
 
 ## Escolha do grupo
 
@@ -183,7 +211,9 @@ Escolha História, Normal ou Desafio ao começar. Você pode mudar a dificuldade
 | Ação | Teclas padrão |
 |---|---|
 | Caminhar e correr | Setas ou WASD, Shift |
-| Conversar, avançar, usar e atravessar | E |
+| Mostrar ou ocultar dicas | F1, botão ? ou R3 no controle |
+| Conversar, usar e atravessar | E |
+| Avançar uma fala | E, Enter, Espaço ou toque |
 | Golpear ou carregar | Soltar Espaço, segurar por meio segundo para carregar |
 | Esquivar e usar poção | X e H |
 | Técnica de exploração ou combate | Q |
@@ -194,7 +224,7 @@ Escolha História, Normal ou Desafio ao começar. Você pode mudar a dificuldade
 
 No celular, use o direcional e os oito botões. O balão conversa, a seta esquiva e o frasco vermelho consome uma poção. Toque na pausa para abrir os demais menus. Os ajustes oferecem remapeamento, escala dos painéis, velocidade das falas, partículas, tremor e três volumes.
 
-No controle padrão, use o analógico esquerdo ou o direcional. A interage, B esquiva ou volta, X ataca, Y troca, LB pousa a coruja, RB usa a técnica, LT cura, RT corre, Select abre o mapa e Start pausa. Nos painéis, mova o foco com o direcional e confirme com A. Para pular uma cena, use Esc, B ou o botão na caixa de diálogo.
+No controle padrão, use o analógico esquerdo ou o direcional. A interage, B esquiva ou volta, X ataca, Y troca, LB pousa a coruja, RB usa a técnica, LT cura, RT corre, Select abre o mapa e Start pausa. Pressione o analógico direito para consultar as dicas. Quando o painel precisar de rolagem, use LB e RB ou Page Up e Page Down. Nos painéis, mova o foco com o direcional e confirme com A. Para pular uma cena, use Esc, B ou o botão na caixa de diálogo.
 
 <details><summary>Ver o jogo em retrato</summary>
 
@@ -204,7 +234,7 @@ No controle padrão, use o analógico esquerdo ou o direcional. A interage, B es
 
 ## Jogar sem internet
 
-No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O jogo completo usa 30,75 MB de recursos antes da sobrecarga do navegador. As folhas originais da galeria ficam disponíveis com conexão ou no HTML portátil. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
+No título, abra **Como jogar e instalar** e escolha **Preparar jogo offline**. Aguarde a confirmação antes de desconectar. O jogo completo usa 31,65 MB de recursos antes da sobrecarga do navegador. As folhas originais da galeria ficam disponíveis com conexão ou no HTML portátil. Em navegadores compatíveis, use a opção de instalar ou adicionar à tela inicial. Para receber uma revisão depois de conectar, feche todas as abas do jogo e abra de novo. Limpar dados do site pode apagar a cópia offline e os arquivos de progresso.
 
 ## Progresso e pós-jogo
 
@@ -214,15 +244,15 @@ Depois dos créditos, procure Nina Luz, Azim e Nuno. A Guilda oferece quatro cir
 
 ## Execução local
 
-O HTML portátil inclui a galeria e pesa cerca de 108 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
+O [HTML portátil](https://github.com/allyxzs/lia-adventure-elarien-chronicles/releases/download/v3.1.1/Lia-Adventure-3.1.1.html) inclui a galeria e pesa 108,32 MB. Salve-o no dispositivo e abra o arquivo em um navegador. Exporte seu progresso antes de trocar de arquivo ou perfil.
 
-A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.1.0.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
+A raiz do repositório já é a distribuição estática. Para gerar um HTML portátil independente, execute `node tools/portable.cjs` e abra `Lia-Adventure-3.1.1.html` no navegador. Não há servidor de aplicação nem compilação obrigatória.
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.1.0/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.1.0, abra a raiz do site.
+Abra [o jogo local](http://127.0.0.1:8000/). Para verificar o projeto, siga o [roteiro de testes](docs/3.1.1/RELATORIO.md). **Protótipos históricos** — `lia-adventure-jogo.html` e [game/](game/README.md) preservam versões antigas. Para jogar a 3.1.1, abra a raiz do site.
 
 <details><summary>Galerias das edições anteriores</summary>
 

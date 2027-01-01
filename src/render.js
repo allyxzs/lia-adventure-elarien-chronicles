@@ -245,7 +245,7 @@ function drawOneProp(p) {
   const sx = p.x - runtime.camX,
     sy = p.y - runtime.camY;
   if (sx + p.w < 0 || sy + p.h < 0 || sx > VW || sy > VH) return;
-  if (windBloom(p,img,sx,sy)) return;
+  if (breeze311.awning(p,img,sx,sy)||windBloom(p,img,sx,sy)) return;
   if (p.rot) {
     // peça girada em torno do centro (o trecho diagonal do rio dos Campos)
     ctx.save();
@@ -574,7 +574,8 @@ function drawAreaDecor(a) {
       sy = w.y - cy;
     if (sx + w.w < 0 || sy + w.h < 0 || sx > VW || sy > VH) continue;
     surface(darkWater || state.area === 'pantano' || state.area === 'cinzas' ? 5 : 4, w.x, w.y, w.w, w.h);
-    tideSurface(w,sx,sy,t);
+    tideSurface(w,sx,sy,options.motion?t:0);
+    breeze311.water(w,sx,sy,skyState());
     if (a.expedition) riverBank(a, w, sx, sy);
     ctx.fillStyle = darkWater ? 'rgba(140,170,190,0.18)' : 'rgba(190,230,255,0.35)';
     const n = Math.max(2, Math.floor(w.w / 90));
@@ -713,6 +714,7 @@ function chestArt(){
   return chestArt.tile=tile;
 }
 function render() {
+  breeze311.begin();
   const a = areaDef();
   ctx.clearRect(0, 0, VW, VH);
   if (a.map && IMG[a.map]) drawMapImage(a);
@@ -731,6 +733,8 @@ function render() {
   weatherGround(a);
   atelier305.light(a);
   paintUnderstory(a);
+  breeze311.ground(a);
+  breeze311.fringe();
   drawGarden(a);
   // SOMBRAS DAS CONSTRUÇÕES E PEÇAS (pedido da criadora): cada peça com
   // base no chão (casas, celeiro, ferreiro, barracas, árvores, cercas,
