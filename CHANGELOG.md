@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.1 — Elarien Chronicles · 01/01/2027
+
+- A marca aparece sozinha ao fim da abertura. A galeria preserva a capa de Entre Sóis e Luas.
+- Dicas ocultas por padrão, acessíveis pelo botão **?**, por **F1** ou por **R3**. O painel acompanha o dispositivo e as teclas personalizadas.
+- Enter e Espaço avançam as falas. As novas partidas recebem orientações curtas por contexto. O HUD compacto é opcional.
+- Os 43 passarinhos e lebres se deslocam em trajetos locais. As aves levantam voo ao se assustar. A vegetação, os toldos, a água e a luz das casas acompanham o cenário e o ciclo de oito minutos.
+- A construção volta a esconder quem anda atrás do telhado. O jogo preserva os arquivos antigos e mantém as dicas de primeira partida dispensadas nos saves migrados.
+- [Relatório, medições e limites dos testes](docs/3.1.1/RELATORIO.md) · [Notas da versão](docs/3.1.1/LANCAMENTO.md).
+
 ## 3.1.0 — Entre Sóis e Luas · 30/12/2026
 
 - O relógio ilustrado acompanha cinco períodos em oito minutos. As sombras mudam de direção e as janelas da vila e os lampiões ganham luz ao anoitecer.

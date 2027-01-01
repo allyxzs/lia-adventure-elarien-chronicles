@@ -4,7 +4,14 @@ import os,sys
 from pathlib import Path
 out=t.root/'docs/3.1.1'
 def check(b):
-    c=b.new_context(has_touch=True,offline=portable)
+    # No WebKit o modo offline do Playwright também barra a navegação file:.
+    # Recusar HTTP(S) nessa engine mantém a leitura local e detecta recursos externos.
+    wk=portable and b.browser_type.name=='webkit'
+    c=b.new_context(has_touch=True,offline=portable and not wk)
+    if wk:
+        c.route('http://**/*',lambda r:r.abort())
+        c.route('https://**/*',lambda r:r.abort())
+        c.on('requestfailed',lambda r:t.errors.append(r.url[:90]))
     p=t.game(c,1280,720)
     ev=p.evaluate
     def shot(name):

@@ -7,7 +7,17 @@ ref = root / 'tests/reference302.json'
 paths = ['index.html','sw.js','manifest.webmanifest','src/game.css']
 paths += [f.relative_to(root).as_posix() for folder in ('src','data') for f in sorted((root/folder).glob('*.js'))]
 def digest(f):
-    return hashlib.sha256(f.read_bytes()).hexdigest()
+    if f==root/'lia-adventure-jogo.html':
+        assert 'Protótipo histórico' in f.read_text()
+        f=root/'historico/lia-adventure-jogo.html'
+    raw=f.read_bytes()
+    # A única inserção autorizada no título antigo é o aviso literal.
+    # O SHA-256 continua verificando todos os bytes históricos da 3.0.2.
+    if f==root/'game/index.html':
+        banner='      <a href="https://allyxzs.github.io/lia-adventure-elarien-chronicles/" style="display:inline-block;background:#14283a;color:#ffebaf;padding:6px 12px">Protótipo histórico · Abrir a versão atual</a>\n'.encode()
+        assert raw.count(banner)==1, 'Aviso histórico ausente ou duplicado'
+        raw=raw.replace(banner,b'',1)
+    return hashlib.sha256(raw).hexdigest()
 def entry():
     return re.findall(r'<script src="([^"]+)"', (root/'index.html').read_text())
 def meta(path):

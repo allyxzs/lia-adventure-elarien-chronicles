@@ -96,6 +96,12 @@ def test(c, folder):
             p.click('#btn-how-close')
             old = cache_name(build)
             assert p.evaluate('caches.keys()') == [old]
+        # A mesma sequência de críticos e decisões da IA em cada reprodução.
+        # A semente só vale no navegador que constrói o arquivo histórico.
+        p.evaluate('''()=>{
+          let seed=311;
+          Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+        }''')
         p.evaluate(f'slot={slot};startGame();options.speed=0')
         p.evaluate((build/'tests/walk.js').read_text() + ';window.walkAll=journey;true')
         p.evaluate('walkAll()')
